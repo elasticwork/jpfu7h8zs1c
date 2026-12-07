@@ -1,0 +1,570 @@
+<!DOCTYPE html><html lang="bn" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LocalAI v4.10.0 — STAGS NextStack</title><meta name="description" content="Twenty-eight days and 280 pull requests. The work landed on three fronts: operating a fleet, feeding it models from private sources, and fixing the backends you depend on."><meta name="keywords" content="ওপেন সোর্স release note, রিলিজ ট্র্যাকার, changelog অ্যাগ্রিগেটর, ব্রেকিং চেঞ্জ, অবচয় ট্র্যাকার, কাফকা রিলিজ, Spring Boot রিলিজ, Kubernetes রিলিজ"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/bn/releases/localai/4.10.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/bn/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="LocalAI v4.10.0 — STAGS NextStack"><meta property="og:description" content="Twenty-eight days and 280 pull requests. The work landed on three fronts: operating a fleet, feeding it models from private sources, and fixing the backends you depend on."><meta property="og:url" content="https://www.stags.cn/bn/releases/localai/4.10.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="bn"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"bn","description":"STAGS ইনফ্রাস্ট্রাকচার এবং AI প্রকল্পগুলি থেকে release noteগুলিকে সূচী করে — ব্রেকিং পরিবর্তন, অবচয় এবং মাইগ্রেশন — একটি ইংরেজি-প্রথম ফিডে৷","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/bn/releases/localai/4.10.0/#article","headline":"LocalAI v4.10.0 release notes","datePublished":"2026-09-17","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/mudler/LocalAI"},"opinion":"集群或私有源部署该升，修了四个 CVE；单节点可等"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">বিষয়বস্তু এড়িয়ে যান</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/bn/" class="brand" aria-label="STAGS NextStack — ওপেন সোর্স রিলিজ ইন্টেলিজেন্স"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/bn/releases">মুক্তি দেয়</a><a href="/bn/projects">প্রকল্প</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/bn/releases" class="navmenu-item">মুক্তি দেয়</a><a href="/bn/projects" class="navmenu-item">প্রকল্প</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="অনুসন্ধান রিলিজ"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">অনুসন্ধান করুন</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="ভাষা"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">BN</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="ভাষা"> <p class="langmenu-head">ভাষা</p> <a class="langmenu-item" href="/releases/localai/4.10.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/LocalAI/LocalAI_v4.10.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/localai/4.10.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/localai/4.10.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/localai/4.10.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/localai/4.10.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/localai/4.10.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/localai/4.10.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/localai/4.10.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/localai/4.10.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/localai/4.10.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/localai/4.10.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/localai/4.10.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/localai/4.10.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/localai/4.10.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/localai/4.10.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/localai/4.10.0/" hreflang="bn" lang="bn" aria-current="true" data-on="true"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/localai/4.10.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/localai/4.10.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/localai/4.10.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/localai/4.10.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/localai/4.10.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/localai/4.10.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/localai/4.10.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/localai/4.10.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/localai/4.10.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/localai/4.10.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/localai/4.10.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/localai/4.10.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/localai/4.10.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/localai/4.10.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/localai/4.10.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/localai/4.10.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/localai/4.10.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/localai/4.10.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/bn/">বাড়ি</a> <span class="sep">/</span> <a href="/bn/releases">মুক্তি দেয়</a> <span class="sep">/</span> <a href="/bn/releases/localai">LocalAI</a> </nav> <h1 class="detail-title"> <span class="p">LocalAI</span> v4.10.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">সম্পাদকীয়</span>  <span class="sep" aria-hidden="true"></span> <span>7548 শব্দ · 35 মিনিট পড়া</span>  <span class="by-mode mode-analysis">STAGS analysis</span> </div> <div class="detail-meta"> <span class="chip chip--minor">নাবালক</span> <span><span class="k">প্রকাশিত হয়েছে</span>Sep 17, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/mudler/LocalAI" target="_blank" rel="noopener"> <span class="k">Source</span>mudler/LocalAI </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/localai/4.10.0/"> ইংরেজি মূল </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/bn/releases/localai/4.10.0/">লিঙ্ক কপি করুন</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">এই পৃষ্ঠাটি যান্ত্রিকভাবে অনূদিত। ইংরেজি মূল পাঠই নির্ভরযোগ্য।</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">স্ট্যাগস বিশ্লেষণ</p> <div class="verdict-hd"> <h2 id="verdict-h">আপগ্রেড রায়</h2> <span class="verdict-level level-upgrade">প্রস্তাবিত আপগ্রেড</span> </div> <p class="verdict-text">集群或私有源部署该升，修了四个 CVE；单节点可等</p> <div class="verdict-row"> <span class="verdict-k">কে যত্ন করা উচিত</span> <span class="verdict-tags"> <span class="tag">集群运维</span><span class="tag">私有源</span><span class="tag">benchmark</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">ঝুঁকি নোট</span> <span>修了四个 CVE 与 M5 崩溃，无破坏性变更</span> </div> <div class="verdict-row verdict-evidence"> <span class="verdict-k">প্রমাণ</span> <span class="verdict-links"> <a href="https://github.com/mudler/LocalAI/pull/11632" target="_blank" rel="noopener">প্রমাণ 1 ↗</a> </span> </div> </section>    <section data-strength="strong" class="prose analysis-body"><h1>LocalAI v4.10.0</h1>
+<h2>হাইলাইট</h2>
+<ul>
+<li><strong>ফ্লিট অপারেশনগুলি ফ্ল্যাট নোড মনিটরিং প্রতিস্থাপন করে</strong> — নোডস পৃষ্ঠাটি এখন ক্লাস্টার স্বাস্থ্য, ক্ষমতা, প্রতিরূপ বসানো এবং বাউন্ডেড কনকারেন্সি (#12046) সহ বাল্ক ড্রেন/রিজুমে/রিমুভ অ্যাকশন প্রদান করে। লাইফসাইকেল ট্রানজিশনগুলি পারমাণবিক, যখন শেষ পয়েন্টগুলি এখন অর্থপূর্ণ 404/409 প্রতিক্রিয়া প্রদান করে; জেনেরিক 500s আশা করার পরিবর্তে অটোমেশনের এইগুলি পরিচালনা করা উচিত।</li>
+<li><strong>ব্যক্তিগত-উৎস প্রমাণীকরণ কেন্দ্রীভূত এবং ঘূর্ণনযোগ্য</strong> — OCI রেজিস্ট্রি, গ্যালারী, HTTP ডাউনলোড এবং <code>github:</code> উত্সগুলির জন্য <code>--credentials-file</code> বা <code>LOCALAI_CREDENTIALS_FILE</code> এর মাধ্যমে <code>credentials.yaml</code> কনফিগার করুন। <code>_env</code> এবং <code>_file</code> গোপনীয়তাগুলি ব্যবহারের সময় পড়া হয়, Kubernetes পুনঃসূচনা ছাড়াই ঘোরানো মাউন্টের অনুমতি দেয়; ক্রস-হোস্ট পুনঃনির্দেশ শংসাপত্র গ্রহণ করে না। আপগ্রেড করার আগে নিয়মগুলি যাচাই করুন কারণ অজানা কী এবং ইনলাইন URL শংসাপত্রগুলি প্রত্যাখ্যান করা হয়েছে৷</li>
+<li><strong>CLI বেঞ্চমার্কিং পুনরাবৃত্তিযোগ্য পারফরম্যান্স চেক সমর্থন করে</strong> — <code>local-ai benchmark MODEL ...</code> কনফিগারযোগ্য ওয়ার্মআপ, রান এবং টোকেন সীমা সহ শেষ-টু-এন্ড মিনিট/মান/সর্বোচ্চ বিলম্ব এবং সমাপ্তি টোকেন/সেকেন্ড পরিমাপ করে। টেবিল এবং JSON আউটপুট CI ইন্টিগ্রেশন সমর্থন করে; পুনঃনির্দেশগুলি ব্লক করা হয়েছে, API কীগুলি সংশোধন করা হয়েছে, এবং প্রতিটি অনুরোধকৃত মডেল সফল হওয়ার পরেই রিপোর্টগুলি নির্গত হয়৷</li>
+<li><strong>মডেল ইন্টিগ্রেশন এবং প্রম্পট হ্যান্ডলিং আরও স্পষ্ট হয়ে উঠেছে</strong> — <code>/v1/models/capabilities</code> এখন client-সাইড টোকেন বাজেটিংয়ের জন্য <code>context_size</code> প্রকাশ করে৷ <code>template.system_messages_after_first</code> <code>merge</code> বা <code>user</code> এ সেট করুন যখন এজেন্ট ফ্রেমওয়ার্ক সংযুক্ত সিস্টেমটি Qwen3.x টেমপ্লেট ভেঙে দেয়। vllm-cpp ভিডিও ব্যাকএন্ড কনফিগার করা LoRA অ্যাডাপ্টারকে LTX2.5 এবং MiniMax-H3 ওজনে লোড করার সময় ফিউজ করে; অ্যাডাপ্টারগুলি প্রতি অনুরোধে সক্রিয় করার পরিবর্তে সর্বদা লোড করা হয়।</li>
+<li><strong>নিরাপত্তা এবং প্ল্যাটফর্মের সমাধানগুলি স্থাপনার ঝুঁকি হ্রাস করে</strong> — নির্ভরতা আপডেট প্যাচ CVE-2026-69192, CVE-2026-46680, CVE-2026-53488, এবং GHSA-qwww-vcr4-c8h2৷ <code>go-m1cpu</code> v0.2.2 বাম্প এছাড়াও Apple M5 স্টার্টআপ SIGSEGV-এর সমাধান করে।</li>
+<li><strong>কম্প্যাটিবিলিটি</strong> — কোন ব্রেকিং পরিবর্তন নেই।</li>
+</ul>
+<h1>🎉 LocalAI 4.10.0 রিলিজ! 🚀</h1>
+&lt;h1 align=&quot;center&quot;&gt;
+  &lt;br&gt;
+  &lt;img height=&quot;300&quot; src=&quot;https://raw.githubusercontent.com/mudler/LocalAI/refs/heads/master/core/http/static/logo.png&quot;&gt;৷
+  &lt;br&gt;
+  &lt;br&gt;
+&lt;/h1&gt;
+LocalAI 4.10.0 আউট!
+আটাশ দিন এবং 280 টান অনুরোধ. কাজটি তিনটি ফ্রন্টে অবতরণ করেছে: একটি নৌবহর পরিচালনা করা, এটিকে ব্যক্তিগত উত্স থেকে মডেল খাওয়ানো এবং আপনি যে ব্যাকএন্ডগুলির উপর নির্ভর করেন তা ঠিক করা৷ একটি ফ্লিট অপারেশন ড্যাশবোর্ড ফ্ল্যাট নোড তালিকাকে ক্লাস্টার-ওয়াইড স্বাস্থ্য, ক্ষমতা, চলমান মডেল এবং বাল্ক লাইফসাইকেল অ্যাকশন দিয়ে প্রতিস্থাপন করে। একটি শংসাপত্র ফাইল একটি `credentials.yaml` পরিবেশের ভেরিয়েবল জুড়ে টোকেন ছড়িয়ে না দিয়ে OCI রেজিস্ট্রি, গ্যালারী এবং সরাসরি ডাউনলোডগুলিকে প্রমাণীকরণ করতে দেয়। এবং `local-ai benchmark` CLI থেকে এন্ড-টু-এন্ড লেটেন্সি এবং থ্রুপুট পরিমাপ করে।
+ds4 ব্যাকএন্ডের চারটি সংশোধন ছিল যা একসাথে এটিকে CUDA-তে নির্ভরযোগ্য করে তোলে: কার্নেলগুলি এখন লক্ষ্য স্থাপত্যের জন্য তৈরি করে, পরিত্যক্ত অনুমান বাতিল করা হয়, প্রজন্মের সীমানা প্রয়োগ করা হয়, এবং প্রিফিল্ড যুক্তি বিষয়বস্তু থেকে আলাদা করা হয়। ডিস্ট্রিবিউটেড মোড স্টেজিং, লাইভনেস, ভার্চুয়াল মডেল এবং কন্ট্রোল-প্লেন ডাটাবেস জুড়ে সাতটি স্থিতিশীলতা সংশোধন করেছে। চারটি CVE প্যাচ করা হয়েছে, `enable_thinking=false` এখন প্রতিটি পাঠ্য ব্যাকএন্ড জুড়ে সম্মানিত, এবং Apple M5 আর স্টার্টআপে SIGSEGV নয়৷
+**হাইলাইটস:**
+- 📊 **ফ্লিট অপারেশন ড্যাশবোর্ড** - একটি রিয়েল-টাইম ক্লাস্টার ওভারভিউ ফ্ল্যাট নোড তালিকা প্রতিস্থাপন করে। সামগ্রিক স্বাস্থ্য ব্যান্ড, VRAM/RAM/CPU/ডিস্কের জন্য ক্ষমতা পরিমাপক, একটি চলমান-মডেল ট্যাব যা কর্মীদের জুড়ে প্রতিলিপি প্লেসমেন্ট দেখাচ্ছে, বাউন্ডেড কনকারেন্সি সহ বাল্ক ড্রেন/রিজুমে/রিমুভ, এবং একটি স্লাইড-আউট নোড ইন্সপেক্টর। শ্রমিকরা এখন রেজিস্ট্রেশন এবং হার্টবিট এ CPU টেলিমেট্রি রিপোর্ট করে।
+- 🔑 **ব্যক্তিগত উত্সগুলির জন্য শংসাপত্র ফাইল** - একটি `credentials.yaml` OCI রেজিস্ট্রি, গ্যালারী, HTTP ডাউনলোড এবং `github:` URIগুলিকে প্রমাণীকরণ করে৷ মৌলিক প্রমাণীকরণ, বহনকারী টোকেন এবং কাস্টম শিরোনাম সমর্থন করে, ব্যবহারের সময় গোপনীয় বিষয়গুলি পড়ার সাথে সাথে ঘোরানো K8s গোপন মাউন্টগুলি পুনরায় চালু না করেই কার্যকর হয় এবং লগ এবং ত্রুটি বার্তাগুলিতে সম্পূর্ণ মাস্কিং।
+- 📏 **`local-ai benchmark` CLI কমান্ড** - কনফিগার করা টেক্সট মডেলের বিপরীতে শেষ থেকে শেষ লেটেন্সি এবং থ্রুপুট পরিমাপ করে। টেবিল এবং JSON আউটপুট, রিডাইরেক্ট ব্লকিং এবং API-কী রিডাকশন সহ ওয়ার্মআপ এবং পরিমাপ করা রান জুড়ে সর্বনিম্ন/মান/সর্বোচ্চ বিলম্ব এবং সমাপ্তি টোকেন/সেকেন্ড রিপোর্ট করে।
+- 🔧 **লোডের সময় vllm-cpp LoRA ফিউশন** - `lora_adapters` এবং `lora_scales` এখন vllm-cpp ভিডিও ইঞ্জিন দ্বারা গ্রাস করা হয়, ইঞ্জিন লোডের সময় LoRA ডেল্টাকে DiT ওজনে ফিউশন করে৷ একটি জেনেরিক পাথের মাধ্যমে LTX2.5 এবং MiniMax-H3 উভয়ের জন্য কাজ করে।
+- 🌍 **মডেল প্রতি এনভায়রনমেন্ট ভেরিয়েবল** - মডেল কনফিগারে একটি `env:` মানচিত্র ব্যাকএন্ড প্রক্রিয়া পরিবেশে ভেরিয়েবলগুলিকে ইনজেক্ট করে, তাই `CUDA_VISIBLE_DEVICES` বা `VLLM_CACHE_DIR` স্ক্রিপ্টে ব্যাকএন্ড মোড়ানো ছাড়াই মডেল প্রতি পিন করা যেতে পারে।
+- 💬 **`template.system_messages_after_first`** - এজেন্ট ফ্রেমওয়ার্ক যা কথোপকথনের মাঝখানে সিস্টেম নির্দেশাবলী যুক্ত করে Qwen3.x মডেলগুলি আর ক্র্যাশ করে না। দেরী সিস্টেম বাঁক নেতৃস্থানীয় সিস্টেম বার্তা একত্রিত করা যেতে পারে বা ব্যবহারকারী বাঁক হিসাবে ফরওয়ার্ড করা যেতে পারে.
+- 🧠 **`/v1/models/capabilities`-এ `context_size`** - clients এখন প্রতিটি মডেলের কার্যকরী প্রসঙ্গ উইন্ডোকে বাজেট টোকেন পড়তে এবং মডেল কনফিগার আউট-অফ-ব্যান্ড পরীক্ষা না করে প্রম্পট ছেঁটে ফেলতে পারে।
+- 🛡️ **চারটি CVE প্যাচ করা হয়েছে** - ip-ঠিকানা 10.3.1 (CVE-2026-69192), ধারক 1.7.32 এবং 1.7.33 (CVE-2026-46680, CVE-2026), এবং 538-অ্যাক্ট (GHSA-qwww-vcr4-c8h2)।
+- 🍎 **Apple M5 SIGSEGV ফিক্সড** - `go-m1cpu` v0.2.2-এ ধাক্কা লেগেছে, স্টার্টআপের সময় Apple M5 হার্ডওয়্যারে একটি সেগমেন্টেশন ত্রুটি ঠিক করেছে৷
+এছাড়াও চ্যাট সেটিংসে একটি ফোকাস মোড টগল, 1:N রেজিস্ট্রির জন্য ফেস এনরোলমেন্ট রিপ্লে, `stablediffusion-ggml`-এর একটি ROCm বিল্ড, ডিস্ট্রিবিউটেড শিডিউলিং নিয়মের ইন-প্লেস এডিটিং, OCI লেয়ার ডাউনলোড রিসম্পশন এবং 140টি নতুন গ্যালারি এন্ট্রি।
+---
+## 📊 সংখ্যায় এই রিলিজ
+| | |
+|---|---|
+| পুল অনুরোধ একত্রিত | **280** |
+| কমিট | 382 |
+| ফাইল পরিবর্তিত | 633 (**+46,550** / -3,316) |
+| উন্নয়ন জানালা | 28 দিন (2026-08-20 থেকে 2026-09-17) |
+| মানব অবদানকারী | 29, যাদের মধ্যে **16 প্রথমবার** |
+| গ্যালারি এন্ট্রি | 1,707 থেকে **1,847** (+140) |
+যেখানে কাজটি অবতরণ করেছে:
+| এলাকা | পরিবর্তন |
+|---|---|
+| `core/` | 314টি ফাইল জুড়ে +25,773 / -1,993 |
+| `gallery/` | +6,734 / -417 |
+| `backend/` | 154টি ফাইল জুড়ে +4,932 / -433 |
+| `pkg/` | 55টি ফাইল জুড়ে +4,392/-91 |
+| `docs/` | 48টি ফাইল জুড়ে +2,526 / -101 |
+| `swagger/` | +322 |
+---
+## 📌 TL;DR
+| এলাকা | সারসংক্ষেপ |
+|------|---------|
+| 📊 **ফ্লিট ড্যাশবোর্ড** | নোডস পৃষ্ঠাটি ফ্লিট অপারেশন ড্যাশবোর্ড হিসাবে পুনরায় লেখা হয়। একটি ক্লাস্টার ওভারভিউ একক `GET /api/nodes` প্রতিক্রিয়া থেকে প্রাপ্ত VRAM, RAM, CPU এবং ডিস্কের জন্য স্বাস্থ্য ব্যান্ড (স্বাস্থ্যকর/ড্রেনিং/মনোযোগ) এবং ক্ষমতা পরিমাপক দেখায়। একটি NodeFleetTable ফিল্টার এবং পৃষ্ঠাগুলি জুড়ে চেকবক্স নির্বাচন সহ বাছাইযোগ্য, গ্রুপযোগ্য, পৃষ্ঠাযুক্ত সারি এবং বাউন্ডেড কনকারেন্সির সাথে বাল্ক ড্রেন/রিজুমে/রিমুভ (সীমা 8) অফার করে। একটি চলমান মডেল ট্যাব প্রতিরূপ গণনা, নোড গণনা, ইন-ফ্লাইট অনুরোধ এবং ব্যাকএন্ড প্রকার সহ মডেল দ্বারা গোষ্ঠীবদ্ধ সুস্থ কর্মীদের উপর সমস্ত লোড করা প্রতিলিপি দেখায়। নোড এবং মডেলের জন্য স্লাইড-আউট পরিদর্শক বিস্তারিত এবং ড্রিল-ডাউন প্রদান করে। শ্রমিকরা এখন নিবন্ধন এবং হৃদস্পন্দনে `cpu_logical_cores`, `cpu_usage_percent` এবং `cpu_load_1` রিপোর্ট করে। লাইফসাইকেল ট্রানজিশনগুলি পারমাণবিক হয়: `MarkDraining` স্ট্যাটাস ফ্লিপ করে এবং একটি লেনদেনে মডেল রেকর্ড মুছে দেয়, `ResumeNode` শর্তসাপেক্ষ (শুধুমাত্র স্বাস্থ্যকর হয়ে যাওয়া) এবং HTTP এন্ডপয়েন্টগুলি জেনেরিক 500 এর পরিবর্তে সঠিক 404/409 প্রদান করে।
+| 🔑 **শংসাপত্র ফাইল** | `--credentials-file` / `LOCALAI_CREDENTIALS_FILE` নিয়মগুলির একটি YAML তালিকা লোড করে, প্রতিটি একটি URL উপসর্গের সাথে মিলে যায় এবং একটি প্রমাণের ধরন বহন করে: মৌলিক (`username` + `password`/`password_env`/`password_file`), বাহক (`bearer`/ZZZZ5/ZZPHZ5 হেড), বা কাস্টম (`header.name` + `header.value`/`_env`/`_file`)। OCI রেজিস্ট্রি প্রথমে দোকানের সাথে পরামর্শ করে, তারপর docker কনফিগারেশন করে। HTTP ডাউনলোড, গ্যালারী এবং `github:` URI একটি `RoundTripper` এর মাধ্যমে প্রমাণীকরণ করে যা রিডাইরেক্ট হপ প্রতি অনুরোধকে ক্লোন করে, তাই ক্রস-হোস্ট রিডাইরেক্ট কখনই শংসাপত্র বহন করে না। গোপনীয়তাগুলি ব্যবহারের সময় পড়া হয়, লোডের সময় নয়, তাই একটি ঘোরানো K8s গোপন মাউন্ট পুনরায় আরম্ভ না করেই কার্যকর হয়৷ `Credential` এবং `Store` `String`, `GoString` এবং `LogValue` প্রয়োগ করে তাই কোন `fmt` ক্রিয়া বা `slog` কল গোপন উপাদান প্রিন্ট করতে পারে না। অজানা YAML কী ত্রুটি; `user:token@`, `?` বা `#` এর সাথে স্ট্রিংগুলি লোড করার সময় প্রত্যাখ্যান করা হয়। |
+| 📏 **CLI বেঞ্চমার্ক** | `local-ai benchmark MODEL [MODEL ...]` কনফিগারযোগ্য `--runs` (ডিফল্ট 3), `--warmup` (ডিফল্ট 1), `--max-tokens` (ডিফল্ট 128) এবং `--timeout` (ডিফল্ট 5m) সহ `temperature:0`-এ নন-স্ট্রিমিং `POST /v1/chat/completions` অনুরোধ পাঠায়। প্রতি মডেলে ন্যূনতম/গড়/সর্বোচ্চ লেটেন্সি এবং এন্ড-টু-এন্ড কমপ্লিশন টোকেন/সেকেন্ড রিপোর্ট করে। আউটপুট হল ডিফল্টভাবে একটি টেবিল বা `--json` প্রতি-নমুনা লেটেন্সি এবং বাতিলযোগ্য টোকেন সংখ্যা সহ কাঠামোগত ডেটার জন্য। HTTP client পুনঃনির্দেশ প্রত্যাখ্যান করে, API কী ত্রুটির বার্তাগুলি থেকে সংশোধন করা হয়, এবং সম্পূর্ণ প্রতিবেদনটি বাফার করা হয় এবং শুধুমাত্র সমস্ত মডেল সফল হওয়ার পরেই লেখা হয়, তাই একটি ব্যর্থতার আংশিক আউটপুট ছেড়ে যায় না। |
+| 🔧 **vllm-cpp LoRA ফিউশন** | `lora_adapters`, `lora_scales`, `lora_adapter` এবং `lora_scale` কনফিগারেশন ক্ষেত্রগুলি এখন vllm-cpp ভিডিও ব্যাকএন্ড দ্বারা গ্রাস করা হয়। `buildLoraExtras` এগুলিকে সূচীকৃত `lora_path`/`lora_strength` কী-মান জোড়ায় রূপান্তরিত করে (প্রথম অ্যাডাপ্টারটি আনসফিক্সড, পরবর্তীগুলি `_2`, `_3`, ...), সেগুলিকে ABI v18 এক্সট্রা সিমের মাধ্যমে প্যাক করে এবং `vllmVideoEngineLoad`-এ হস্তান্তর করে৷ vllm.cpp LoRA ডেল্টাগুলিকে লোডের সময় DiT ওজনে ফিউজ করে। একটি জেনেরিক পাথ LTX2.5 এবং MiniMax-H3 উভয়ই পরিবেশন করে। অ্যাডাপ্টার সবসময় লোড করা হয়; প্রতি-অনুরোধ প্রম্পট-অ্যাক্টিভেটেড LoRA সুযোগের বাইরে। |
+| 🌍 **প্রতি-মডেল env vars** | মডেল কনফিগারেশনে একটি `env:` মানচিত্র বেস env-এর পরে চাইল্ড প্রসেস এনভায়রনমেন্টে যুক্ত করা হয়, তাই মডেল vars উত্তরাধিকারসূত্রে পাওয়া সিস্টেম varsকে ওভাররাইড করে। `pkg/model/process.go`-এ সাধারণ প্রসেস-স্পোনিং লেয়ারের মাধ্যমে বিতরণ করা হয়েছে, তাই প্রতিটি gRPC ব্যাকএন্ড এটিকে উত্তরাধিকারসূত্রে প্রাপ্ত করে কোনো প্রতি-ব্যাকেন্ড ওয়্যারিং ছাড়াই। UI একটি সম্পাদনাযোগ্য কী/মান মানচিত্র রেন্ডার করে। মডেল ভার্সগুলি তখনই কার্যকর হয় যখন একটি মডেল তার নিজস্ব ব্যাকএন্ড প্রক্রিয়া তৈরি করে, যখন এটি কোনও কর্মী-তত্ত্বাবধানে পুনরায় ব্যবহার করে তখন নয়৷ |
+| 💬 **দেরী সিস্টেম বার্তা** | `template.system_messages_after_first` লিডিং সিস্টেম ব্লকের পরে সিস্টেম-রোল বার্তাগুলির কী ঘটবে তা নিয়ন্ত্রণ করে। `&quot;merge&quot;` তাদের একটি `\n\n` বিভাজক দিয়ে প্রথম সিস্টেম বার্তায় ভাঁজ করে; `&quot;user&quot;` তাদের `user` ভূমিকার জায়গায় পুনর্লিখন করে; আনসেট মাধ্যমে পাস. Qwen3.x টোকেনাইজার টেমপ্লেট দ্বারা উত্থাপিত একটি জিনজা ব্যতিক্রম (`System message must be at the beginning`) ঠিক করে যখন এজেন্ট ফ্রেমওয়ার্কগুলি কথোপকথনের মাঝখানে সিস্টেম নির্দেশাবলী যুক্ত করে। `stripEmptySystemMessages` পরে এবং টোকেনাইজার-টেমপ্লেট `system_prompt` ইনজেকশনের আগে চলে। |
+| 🧠 **প্রসঙ্গ_আকার উন্মুক্ত** | `/v1/models/capabilities` এখন `backend.EffectiveContextSize(cfg)` এর সাথে `entry.ContextSize` পপুলেট করে যখন ফলাফল ইতিবাচক হয়, clients বাজেট টোকেন দেয় এবং মডেল কনফিগার আউট-অফ-ব্যান্ড পরীক্ষা না করে প্রম্পট ছেঁটে দেয়। |
+| 🛡️ **CVE সংশোধন** | 10.3.1 (CVE-2026-69192) এর ip-ঠিকানা, 1.7.32 (CVE-2026-46680) এর কনটেইনার তারপর 1.7.33 (CVE-2026-53488), রিঅ্যাক্ট-রাউটার 1.7.328767 (GHSA-qwww-vcr4-c8h2)। |
+| 🍎 **Apple M5** | `go-m1cpu` v0.2.2-এ ধাক্কা লেগেছে, স্টার্টআপে Apple M5-এ একটি SIGSEGV ঠিক করা হয়েছে। |
+| 🧠 **মডেল** | 140টি নতুন গ্যালারি এন্ট্রি: Qwopus 3.6, OpenResearcher, LFM2.5 DSpark, Qwen3.8 ছোট ডিস্টিল এবং ফ্ল্যাশ নেক্সট, UI-Mate 27B, Homura 30B, Ornith 1.5 35B এবং 9B, Z6BZ55, গ্রানাইট Thomson 1.0 Small, PhoneLLM, WeMM এম্বেডিং, EXL3 vllm.cpp, Gemma 4 E4B, NeMo স্পিচের জন্য Orukeet, এবং আরও অনেক কিছু। |
+---
+## 🚀 নতুন বৈশিষ্ট্য এবং প্রধান বর্ধন
+### 📊 ফ্লিট অপারেশন ড্যাশবোর্ড
+নোড পৃষ্ঠাটি প্রতি-নোড কার্ডগুলির একটি সমতল তালিকা ছিল। এটি আপনাকে দেখিয়েছে যে কী নিবন্ধিত হয়েছে কিন্তু ক্লাস্টারটি কী করছে তা নয় এবং প্রতিটি লাইফসাইকেল অ্যাকশন এক সময়ে একটি নোড ছিল।
+পুনর্লিখন হল একটি ফ্লিট অপারেশন ড্যাশবোর্ড যেখানে দুটি ট্যাব এবং একটি শেয়ার করা সারাংশ পোলার রয়েছে।
+**ক্লাস্টার ওভারভিউ** শীর্ষে বসে। একটি স্বাস্থ্য ব্যান্ড নোডকে সুস্থ, নিষ্কাশন এবং মনোযোগের সংখ্যায় ভাগ করে। ক্যাপাসিটি গেজগুলি VRAM, RAM, CPU এবং ডিস্ক দেখায়, প্রত্যেকে রিপোর্ট করে যে কতজন কর্মী সেই মেট্রিক রিপোর্ট করে না তাই রিপোর্টিং নোডের উপর গড় না করে সংখ্যাটি সৎ। মুলতুবি অনুমোদনের জন্য একটি মনোযোগ সারি ফিল্টার, অফলাইন/অস্বাস্থ্যকর, কম VRAM, কম RAM এবং কম ডিস্ক, সার্ফেসিং নোড যেগুলির শিরোনাম মোট দ্বিগুণ গণনা ছাড়াই পদক্ষেপের প্রয়োজন৷
+**NodeFleetTable** বাছাইযোগ্য, গ্রুপযোগ্য (লেবেল বা টাইপ অনুসারে) এবং প্রতি পৃষ্ঠায় 50টি সারিতে পৃষ্ঠাবিন্যাস করা হয়েছে, চেকবক্স নির্বাচনের সাথে যা ফিল্টার এবং পৃষ্ঠাগুলি জুড়ে থাকে৷ বাল্ক ড্রেন, রিজিউম এবং রিমুভ বাউন্ডেড কনকারেন্সির সাথে চলে (সীমা 8) তাই হাজার হাজার রেজিস্ট্রেশন সহ একটি বহর ব্যবহারযোগ্য। কলাম: স্ট্যাটাস পিল, ঠিকানা, ক্ষমতা (VRAM + RAM), CPU, কাজের চাপ এবং হার্টবিট। মুলতুবি নোডগুলিতে একটি অনুমোদন বোতাম প্রদর্শিত হবে।
+**চলমান মডেল ট্যাব।** সুস্থ কর্মীদের উপর লোড করা প্রতিলিপিগুলির একটি ফ্লিট-ওয়াইড ভিউ, মডেল অনুসারে গোষ্ঠীবদ্ধ: মডেলের নাম, প্রতিরূপ গণনা, নোড গণনা, ইন-ফ্লাইট অনুরোধ, ব্যাকএন্ড প্রকার এবং সর্বশেষ ব্যবহৃত। প্রতি-মডেল স্টপ `POST /backend/shutdown {model}` এর মাধ্যমে সমস্ত প্লেসমেন্ট বন্ধ করে দেয়, যা এখন স্থানীয় প্রক্রিয়া থাকা অবস্থায়ও দূরবর্তী আনলোডারকে ফায়ার করে, এবং স্টপ বার্তা পাঠানোর আগে নোডগুলি কেটে দেয়।
+**ইন্সপেক্টর।** একটি স্লাইড-আউট নোডইন্সপেক্টর স্বাস্থ্য, লেবেল, রিসোর্স বার, সিপিইউ, লোড করা মডেল কাউন্ট, ব্যাকএন্ড (অলস-লোড) এবং ইন-ফ্লাইট, অনুমোদন/ড্রেন/রিজুম অ্যাকশন সহ দেখায়। একটি ModelInspector একটি NodeInspector মধ্যে ড্রিল যে clickable নোড নাম সহ নোড দ্বারা গোষ্ঠীবদ্ধ রেপ্লিকা প্লেসমেন্ট দেখায়।
+শ্রমিকরা এখন নিবন্ধন এবং হৃদস্পন্দনে `cpu_logical_cores`, `cpu_usage_percent` এবং `cpu_load_1` রিপোর্ট করে। ড্যাশবোর্ড `cpu_logical_cores * (1 - cpu_usage_percent / 100)` হিসাবে প্রাপ্ত নিষ্ক্রিয় কোর সহ CPU ক্ষমতা এবং ব্যবহার দেখায়।
+জীবনচক্রের রূপান্তরগুলি এখন পারমাণবিক। `MarkDraining` স্ট্যাটাস ফ্লিপ করে এবং `SetNodeModel` এর সাথে ইন্টারলিভ করতে পারে এমন আলাদা অপারেশনের পরিবর্তে একটি লেনদেনে মডেল রেকর্ড মুছে দেয়। `ResumeNode` শর্তসাপেক্ষ: শুধুমাত্র সুস্থ করার জন্য নিষ্কাশন করা, মুলতুবি অনুমোদনের ওভাররাইট করা বা সমকালীন অবস্থার পরিবর্তন প্রতিরোধ করা। HTTP এন্ডপয়েন্ট একটি জেনেরিক 500 এর পরিবর্তে সঠিক 404 (পাওয়া যায় নি) এবং 409 (স্ট্যাটাস কনফ্লিক্ট) প্রদান করে।
+&lt;img width=&quot;2880&quot; height=&quot;1800&quot; alt=&quot;ui-fleet-dashboard&quot; src=&quot;https://github.com/user-attachments/assets/14311767-9b0e-4c32-82a4-421c76d0f406&quot; /&gt;
+&gt; 🔗 PRs: #12046
+### 🔑 ব্যক্তিগত উৎসের জন্য শংসাপত্র ফাইল
+ব্যাকএন্ড, মডেল এবং গ্যালারি সূচীগুলি ব্যক্তিগত OCI রেজিস্ট্রি, অভ্যন্তরীণ HTTP সার্ভার বা ব্যক্তিগত GitHub রেপোর পিছনে থাকতে পারে। এর আগে, প্রতিটি ডাউনলোড পাথের নিজস্ব অ্যাড-হক প্রমাণীকরণ পদ্ধতি ছিল এবং টোকেনগুলি পরিবেশের ভেরিয়েবল জুড়ে ছড়িয়ে ছিটিয়ে ছিল।
+একটি `credentials.yaml` ফাইল, `--credentials-file` / `LOCALAI_CREDENTIALS_FILE` দ্বারা লোড করা, সেগুলিকে প্রমাণীকরণ করে৷ এটি নিয়মের একটি শীর্ষ-স্তরের YAML তালিকা। প্রতিটি নিয়মে একটি `match` URL উপসর্গ এবং ঠিক একটি প্রমাণের ধরন রয়েছে: মৌলিক (`username` + `password` / `password_env` / `password_file`), বাহক (`bearer` / `bearer_env` / `bearer_file`), বা ZZZPH1 +8 ZZ1 +8 `header.value_env` / `header.value_file`)। ঠিক সমতলের একটি, `_env` বা `_file` প্রতি গোপন ফর্ম; অজানা কীগুলি ত্রুটি তাই একটি ভুল বানান `pasword_env` জোরে ব্যর্থ হয়৷
+OCI রেজিস্ট্রি (ব্যাকএন্ড ইমেজ, `oci://` এবং `ollama://` মডেল, ডাইজেস্ট লুকআপ, রেঞ্জ রিজিউম, কসাইন ভেরিফাই) প্রথমে স্টোরের সাথে পরামর্শ করুন, তারপর `authn.DefaultKeychain` (docker কনফিগারেশন)। HTTP ডাউনলোড, গ্যালারী এবং `github:` URI একটি `http.RoundTripper` এর মাধ্যমে প্রমাণীকরণ করে যা অনুরোধের একটি ক্লোনের শংসাপত্র রাখে। net/http মূল শিরোনাম থেকে প্রতিটি রিডাইরেক্ট হপ পুনর্নির্মাণ করে, তাই অন্য হোস্টে রিডাইরেক্ট কখনই শংসাপত্র বহন করে না। একটি কলারের সরবরাহকৃত শংসাপত্র (যেমন `HF_TOKEN`) অগ্রাধিকার নেয়: পরিবহনটি একটি বিদ্যমান `Authorization` শিরোনামকে একা ছেড়ে দেয়।
+গোপনীয়তাগুলি ব্যবহারের সময় পড়া হয়, লোডের সময় নয়, তাই একটি ঘোরানো K8s গোপন মাউন্ট পুনরায় আরম্ভ না করেই কার্যকর হয়৷ `Credential` এবং `Store` `String`, `GoString` এবং `LogValue` প্রয়োগ করে, তাই কোন `fmt` ক্রিয়া বা `slog` কল, যখন অরপ্তানি করা হয়নি এমন ক্ষেত্রে নেস্ট করা সহ, গোপন উপাদান প্রিন্ট করতে পারে না। শংসাপত্রগুলি শুধুমাত্র `https`, বা `http`-এ যায় যখন নিয়মটি `allow_insecure` সেট করে। `user:token@`, `?` (যেখানে স্বাক্ষরিত ইউআরএল টোকেন বহন করে) বা `#` লোড করার সময় স্ট্রিংগুলিকে প্রত্যাখ্যান করা হয়। YAML ডিকোড ত্রুটিগুলি সংশোধন করা হয়েছে: উদ্ধৃত স্কেলার মান (প্রায়শই গোপন) ছিনতাই করা হয়, শুধুমাত্র লাইন সংখ্যা এবং পার্সার ওয়ার্ডিং রাখা হয়।
+&gt; 🔗 PRs: #12028
+### 📏 `local-ai benchmark` CLI কমান্ড
+কনফিগার করা টেক্সট মডেলের জন্য একটি বেঞ্চমার্ক কমান্ড, টার্মিনাল ছাড়াই &quot;এই হার্ডওয়্যারে এই মডেলটি কত দ্রুত&quot; উত্তর দেয়।
+`local-ai benchmark MODEL [MODEL ...]` কনফিগারযোগ্য `--runs` (ডিফল্ট 3), `--warmup` (ডিফল্ট 1), `--max-tokens` (ডিফল্ট 128) এবং ZZPH152ZmZ (ডিফল্ট) সহ `temperature:0`-এ নন-স্ট্রিমিং `POST /v1/chat/completions` অনুরোধ পাঠায়। এটি মডেল প্রতি ন্যূনতম, গড় এবং সর্বোচ্চ বিলম্ব এবং এন্ড-টু-এন্ড সমাপ্তির টোকেন/সেকেন্ড রিপোর্ট করে।
+মাপা রান জুড়ে থ্রুপুট মেট্রিক হল `sum(completion_tokens) / sum(latencies)`। যদি কোনো নমুনা প্রতিক্রিয়া ব্যবহার থেকে `completion_tokens` বাদ দেয়, বা মোট বিলম্ব শূন্য হয় তাহলে এটি `nil`/`N/A`। কমান্ড শুধুমাত্র ডিকোড গতি বা প্রথম টোকেন করার সময় পরিমাপ করে না; এটি একটি এন্ড-টু-এন্ড client বেঞ্চমার্ক যা HTTP ট্রান্সপোর্ট, সারিবদ্ধকরণ, প্রম্পট প্রসেসিং, জেনারেশন এবং পার্স কভার করে।
+HTTP client ডিফল্টরূপে পুনঃনির্দেশ প্রত্যাখ্যান করে, তাই একটি পুনঃনির্দেশের পিছনে একটি ভুল কনফিগার করা শেষ পয়েন্ট চুপচাপ সফল হয় না। API কী ত্রুটির বার্তাগুলি থেকে সংশোধন করা হয়, এবং শংসাপত্রের প্রতিধ্বনি এড়াতে কাঁচা পরিবহন ত্রুটিগুলিকে `HTTP request failed` হিসাবে মাস্ক করা হয়৷ সম্পূর্ণ প্রতিবেদনটি একটি `bytes.Buffer` এ বাফার করা হয় এবং সমস্ত মডেল সফল হওয়ার পরে শুধুমাত্র `io.Copy` এর মাধ্যমে লেখা হয়, তাই একটি ব্যর্থতা আংশিক আউটপুট ছেড়ে যায় না। সিগন্যাল হ্যান্ডলিং SIGINT/SIGTERM-এ সক্রিয় অনুরোধ বাতিল করে।
+আউটপুট হল ডিফল্টভাবে একটি টেবিল বা `--json` প্রতি-নমুনা লেটেন্সি এবং বাতিলযোগ্য টোকেন সংখ্যা সহ কাঠামোগত ডেটার জন্য। API কী JSON-এ অন্তর্ভুক্ত নয়। ব্যাকএন্ড তুলনা করতে, ব্যাকএন্ড প্রতি আলাদা মডেল উপনাম কনফিগার করুন এবং সেই উপনামের নামগুলি পাস করুন।
+&gt; 🔗 PRs: #12020
+### 🔧 vllm-cpp LoRA ফিউশন লোড সময়ে
+`lora_adapters` এবং `lora_scales` কনফিগার ক্ষেত্রগুলি হল মানক LocalAI ক্ষেত্র যা LoRA অ্যাডাপ্টারের ওজন ফাইল এবং প্রতি-অ্যাডাপ্টারের শক্তি গুণক তালিকাভুক্ত করে। vllm-cpp ভিডিও ব্যাকএন্ড এখন প্রথমবার সেগুলিকে গ্রাস করে, LoRA ডেল্টাকে ইঞ্জিন লোডের সময় DiT (ডিফিউশন ট্রান্সফরমার) ওজনে মিশ্রিত করে।
+`buildLoraExtras` কনফিগার ক্ষেত্রগুলিকে সূচীকৃত `lora_path` / `lora_strength` কী-মান জোড়ায় রূপান্তর করে। প্রথম অ্যাডাপ্টারটি আনসফিক্সড; পরবর্তীগুলি `_2`, `_3`, ইত্যাদি পায়৷ যদি একবচন `lora_adapter` সেট করা হয়, এটি বহুবচন তালিকার আগে প্রথম অ্যাডাপ্টার হিসাবে প্রিপেন্ড করা হয়৷ আপেক্ষিক অ্যাডাপ্টার পাথ মডেল পাথ যোগদান করা হয়; পরম পাথ মাধ্যমে পাস. কোন স্কেল প্রদান করা না হলে শক্তি ডিফল্ট 1.0.
+জোড়াগুলি ABI v18 এক্সট্রা সিমের মাধ্যমে প্যাক করা হয় এবং `vllmVideoEngineLoad`-এর কাছে হস্তান্তর করা হয়। vllm.cpp-এর `ResolveDitLoraSpecs` LoRA ডেল্টাকে লোডের সময় DiT ওজনে ফিউজ করে। একটি জেনেরিক পাথ LTX2.5 এবং MiniMax-H3 উভয়ই পরিবেশন করে, যেহেতু ইঞ্জিন চেকপয়েন্ট থেকে ডিআইটি পরিবারকে স্বয়ংক্রিয়ভাবে সনাক্ত করে।
+অ্যাডাপ্টার সবসময় লোড করা হয়; এই পাথে কোনো প্রতি-অনুরোধ সক্রিয়করণ নেই। রানটাইম প্রম্পট-অ্যাক্টিভেটেড LoRA (পুনিকা-স্টাইল `&lt;lora:name:strength&gt;`) সুযোগের বাইরে এবং আলাদাভাবে ট্র্যাক করা হয়েছে।
+&gt; 🔗 PRs: #12082
+### 🌍 মডেল প্রতি পরিবেশ ভেরিয়েবল
+মডেল কনফিগারেশনে একটি `env:` মানচিত্র ব্যাকএন্ড প্রক্রিয়া পরিবেশে ভেরিয়েবলকে ইনজেক্ট করে। প্রাথমিক ব্যবহারের ক্ষেত্রে জিপিইউ প্লেসমেন্ট নিয়ন্ত্রণ করতে মডেল প্রতি `CUDA_VISIBLE_DEVICES` পিন করা হচ্ছে, তবে এটি পরিবেশের ভেরিয়েবল পড়া যেকোনো ব্যাকএন্ডের ক্ষেত্রে প্রযোজ্য।
+```yaml
+name: vllm-model
+backend: vllm
+env:
+  CUDA_VISIBLE_DEVICES: &quot;0,1&quot;
+  VLLM_CACHE_DIR: &quot;/tmp/vllm_cache&quot;
+```
+মানচিত্রটি `pkg/model/process.go`-এ সাধারণ প্রসেস-স্পোনিং লেয়ারের মাধ্যমে বিতরণ করা হয়, তাই প্রতিটি gRPC ব্যাকএন্ড কোনো প্রতি-ব্যাকএন্ড ওয়্যারিং ছাড়াই এটিকে উত্তরাধিকার সূত্রে পায়। মডেল ভারগুলি বেস env-এর পরে সর্বশেষ যুক্ত করা হয়, তাই তারা একই-নামযুক্ত উত্তরাধিকারসূত্রে প্রাপ্ত সিস্টেম ভার্সকে ওভাররাইড করে। UI একটি সম্পাদনাযোগ্য কী/মান মানচিত্র রেন্ডার করে।
+মডেল ভার্সগুলি তখনই কার্যকর হয় যখন একটি মডেল তার নিজস্ব ব্যাকএন্ড প্রক্রিয়া তৈরি করে, যখন এটি কোনও কর্মী-তত্ত্বাবধানে পুনরায় ব্যবহার করে তখন নয়৷ কোন অনুমোদন তালিকা বা ব্লকলিস্ট নেই: মডেল কনফিগারগুলি হল একটি অপারেটর trust সীমানা, যা LocalAI-এর সাধারণ ভঙ্গির সাথে সামঞ্জস্যপূর্ণ।
+&gt; 🔗 PRs: #10721
+### 💬 `template.system_messages_after_first`
+এজেন্ট ফ্রেমওয়ার্ক বৈধভাবে কথোপকথনের মাঝখানে সিস্টেম নির্দেশাবলী যুক্ত করে: একটি কলের আগে একটি টুল-প্যারামিটার প্রম্পট, ফলাফলের পরে একটি সমন্বয় প্রম্পট। টোকেনাইজার টেমপ্লেটের Qwen3.x পরিবার প্রথম পালা করার পরে যেকোন সিস্টেম-রোল বার্তার জন্য `Jinja Exception: System message must be at the beginning` উত্থাপন করে, HTTP 500 ফেরত দেয়। প্লেইন চ্যাট স্বাস্থ্যকর দেখায়; প্রতিটি এজেন্ট কাজ ব্যর্থ হয়.
+`template.system_messages_after_first` নিয়ন্ত্রণ করে সিস্টেম-রোল বার্তাগুলির কী ঘটবে যা সংলগ্ন অগ্রণী সিস্টেম ব্লকের পরে প্রদর্শিত হয়:
+- `&quot;merge&quot;` দেরী সিস্টেম বার্তাগুলিকে একটি `\n\n` বিভাজক দিয়ে প্রথম সিস্টেম বার্তায় ভাঁজ করে, তাদের আসল অবস্থান থেকে ফেলে দেয়।
+- `&quot;user&quot;` এর অবস্থান এবং বিষয়বস্তু বজায় রেখে `user` ভূমিকার জায়গায় প্রতিটি দেরী সিস্টেম বার্তা পুনর্লিখন করে।
+- আনসেট (ডিফল্ট) অপরিবর্তিত মাধ্যমে পাস; টোকেনাইজার টেমপ্লেট সিদ্ধান্ত নেয়।
+`stripEmptySystemMessages` পরে এবং টোকেনাইজার-টেমপ্লেট `system_prompt` ইনজেকশনের আগে `ChatEndpoint`-এ স্বাভাবিকীকরণ চলে, তাই জিনজা টেমপ্লেট কখনই স্থানের বাইরের সিস্টেম বার্তা দেখতে পায় না। এটি শুধুমাত্র সেই অনুরোধগুলিকে স্পর্শ করে যার মডেল কনফিগারেশন নির্বাচন করে, তাই ডিফল্ট আচরণ অপরিবর্তিত থাকে।
+`&quot;user&quot;` হল এজেন্ট ওয়ার্কলোডের জন্য প্রস্তাবিত মোড: নির্দেশনা যেখানে ফ্রেমওয়ার্ক স্থাপন করেছে সেখানেই থাকে এবং মডেল এটি অনুসরণ করে।
+&gt; 🔗 PRs: #11906
+### 🧠 `/v1/models/capabilities` এ `context_size`
+ফলাফল ইতিবাচক হলে ক্ষমতার এন্ডপয়েন্ট এখন `entry.ContextSize` দিয়ে `backend.EffectiveContextSize(cfg)` পপুলেট করে। Clients প্রতিটি মডেলের কার্যকরী প্রসঙ্গ উইন্ডোকে বাজেট টোকেন, প্রম্পট এবং ইতিহাস ছেঁটে ফেলতে পারে এবং মডেল কনফিগার আউট-অফ-ব্যান্ড অনুসন্ধান না করেই মডেল গ্রহণের চেয়ে বেশি প্রসঙ্গ প্রেরণ এড়াতে পারে।
+&gt; 🔗 PRs: #12083
+### 🕵️ ফেস এনরোলমেন্ট রিপ্লে
+ফেস রিকগনিশন 1:N রেজিস্ট্রি একটি রিপ্লে পাথ লাভ করে। `FaceRegisterRequest` এখন একটি `Embedding` (প্রি-কম্পিউটেড ভেক্টর) এবং `RegisteredAt` (আসল টাইমস্ট্যাম্প) গ্রহণ করে, তাই একটি client যেটি আগে `/v1/face/embed` এর মাধ্যমে একটি এমবেডিং বের করেছিল তা সেভ করা ভেক্টর, নাম, লেবেল এবং টাইমস্ট্যাম্পকে সরাসরি ZZPH194 এ টাইমস্ট্যাম্প স্কিপিং করতে পারে। সম্পূর্ণভাবে কল করুন।
+স্টোরটি `uuid.NewSHA1` এর মাধ্যমে এমবেডিং বাইট এবং স্টোর নেমস্পেস থেকে একটি ডিটারমিনিস্টিক আইডি প্রাপ্ত করে, তাই রিস্টার্টের পর বা অন্য রেপ্লিকাতে একই ভেক্টর রিপ্লে করলে ডুপ্লিকেট তৈরি না করেই একই আইডি ফিরে আসে। সার্ভার নিজেই রেজিস্ট্রি বজায় রাখে না; clients পুনরায় চালু করার পরে রেজিস্ট্রি পুনরুদ্ধার করতে রেকর্ডগুলিকে ধরে রাখতে হবে এবং পুনরায় চালাতে হবে।
+&gt; 🔗 PRs: #11908
+### 🎯 ফোকাস মোড টগল
+ফোকাস মোড (যা গ্লোবাল অ্যাপ সাইডবারকে ভেঙে দেয় এবং একবার কথোপকথনে অন্তত একটি বার্তা থাকলে শিরোনামটিকে স্লিম করে, Esc সাময়িকভাবে সেগুলি পুনরুদ্ধার করে) আগে থেকেই সেশন-শুধু আচরণ হিসাবে বিদ্যমান। এটি `localai_chat_focus_mode` এর অধীনে `localStorage` দ্বারা সমর্থিত চ্যাট সেটিংস ড্রয়ারে একটি অবিরাম অপ্ট-আউট টগল যুক্ত করে৷ এটি সক্রিয় থেকে ডিফল্ট; টগল অফ হলে, সম্পূর্ণ লেআউটটি সক্রিয় কথোপকথনেও থাকে।
+&gt; 🔗 PRs: #11750
+### 🧰 ছোট বৈশিষ্ট্য সম্পর্কে জানার মতো
+- **`stablediffusion-ggml` একটি ROCm ভেরিয়েন্ট তৈরি করে।** স্থিতিশীল-ডিফিউশন ggml ব্যাকএন্ডের একটি ROCm বিল্ড, CUDA এবং মেটালের বাইরে এক্সেলারেটর কভারেজ প্রসারিত করে।
+- **শিডিউলিং নিয়মগুলি জায়গায় সম্পাদনাযোগ্য৷ ** বিতরণকৃত সময়সূচী নিয়মগুলি এখন কনফিগার ফাইলে রাউন্ড-ট্রিপের পরিবর্তে UI-তে জায়গায় সম্পাদনা করা যেতে পারে৷
+- **মডেল উপনাম দ্বারা চাবিকৃত সময়সূচী নিয়ম।** বিতরণকৃত সময়সূচী নিয়মগুলি একটি মডেল উপনাম দ্বারা কী করা যেতে পারে, শুধুমাত্র একটি মডেলের নাম নয়, তাই উপনামযুক্ত মডেলগুলি সঠিকভাবে সময়সূচীতে অংশগ্রহণ করে৷
+- **XIO কপি বাফার সাইজ কনফিগারযোগ্য।
+- **OCI স্তর ডাউনলোড পুনঃসূচনা। ** বাধাপ্রাপ্ত OCI স্তর ডাউনলোডগুলি স্ক্র্যাচ থেকে পুনরায় চালু করার পরিবর্তে পুনরায় শুরু হয়।
+- **প্রগতি আপডেট আর থ্রোটল ডাউনলোড করে না।** স্ট্যাটাস আপডেটগুলি ডাউনলোডগুলিকে থ্রোটলিং করে; অগ্রগতির পথটি এখন আবদ্ধ তাই এটি স্থানান্তরের সাথে প্রতিযোগিতা করে না।
+- **নোড অপারেশন কন্ট্রোল পুনরুদ্ধার করা হয়েছে।** নোড ডিটেইল পেজের অপারেশন কন্ট্রোল (ড্রেন, রিজিউম, রিমুভ) রিগ্রেশনের পরে পুনরুদ্ধার করা হয় যা তাদের লুকিয়ে রাখে এবং ব্যাকএন্ড অ্যাকশন তাদের মেনুর মাধ্যমে পরীক্ষা করা হয়।
+&gt; 🔗 PRs: #11774, #11667, #11771, #11660, #11688, #11661, #12068, #12069
+---
+## 🐛 বাগ ফিক্স (রিক্যাপ)
+**নিরাপত্তা / CVE:**
+- `fix`: 10.3.1 (CVE-2026-69192) - #11632 তে আইপি-ঠিকানা আপগ্রেড করুন
+- `fix`: 1.7.32 (CVE-2026-46680) - #11634 তে কনটেইনার আপগ্রেড করুন
+- `fix`: রিঅ্যাক্ট-রাউটারকে 7.18.2, 8.3.0 (GHSA-qwww-vcr4-c8h2) - #11644-এ আপগ্রেড করুন
+- `fix`: 1.7.33 (CVE-2026-53488) - #11655 এ কনটেইনার আপগ্রেড করুন
+- `fix(auth)`: CORS প্রিফ্লাইট (বিকল্প) অনুরোধের জন্য API-কী প্রমাণীকরণ বাইপাস করুন - #11113
+**ds4:**
+- `fix(ds4)`: বিষয়বস্তু থেকে পৃথক প্রিফিল্ড যুক্তি - #11802
+- `fix(ds4)`: প্রজন্মের সীমানা প্রয়োগ করুন - #11821
+- `fix(ds4)`: পরিত্যক্ত অনুমান বাতিল করুন - #11822
+- `fix(ds4)`: টার্গেট আর্কিটেকচারের জন্য CUDA কার্নেল তৈরি করুন - #11840
+- `fix(ds4)`: হাগিং ফেস রিপোজিটরি আমদানির সমাধান করুন - #11340
+**ডিস্ট্রিবিউটেড মোড:**
+- `fix(distributed)`: নোড লাইভনেস পরীক্ষা পুনরুদ্ধার করুন - #11694
+- `fix(distributed)`: একটি ধীরগতির কন্ট্রোল-প্লেন ডাটাবেস থেকে বেঁচে থাকুন - #11837
+- `fix(distributed)`: স্টেজ শব্দ সনাক্তকরণ অডিও - #11907
+- `fix(distributed)`: স্থগিত মডেল আপলোডগুলি চূড়ান্ত করুন - #11910৷
+- `fix(distributed)`: ভার্চুয়াল মডেলগুলির জন্য পথগুলি সমাধান করুন - #11911৷
+- `fix(distributed)`: আবদ্ধ ক্ষণস্থায়ী স্টেজিং - #11924
+- `fix(distributed)`: স্টেজিংয়ের মাধ্যমে কাঁচা JPEG base64 পাস করুন - #11956
+- `fix(distributed)`: স্টেজিং অপারেশন স্থিতিশীল রাখুন - #11663
+- `fix(distributed)`: মডেলের প্রতিলিপিগুলি কনফিগার-সামঞ্জস্যপূর্ণ রাখুন - #11664
+**রিয়েলটাইম:**
+- `fix(realtime)`: GA WebRTC সিগন্যালিং গ্রহণ করুন - #11778৷
+- `fix(realtime)`: খালি প্রতিলিপিগুলির জন্য প্রতিক্রিয়াগুলি এড়িয়ে যান - #11940
+- `fix(realtime)`: পাইপলাইন ভয়েস প্রোফাইলগুলি সমাধান করুন - #11942
+- `fix(realtime)`: ভয়েস প্রোফাইল স্যুইচিং সমর্থন করে - #11948
+**ব্যাকএন্ড:**
+- `fix(backends)`: honour enable_thinking=sglang এবং vllm-এ মিথ্যা - #11715
+- `fix(backends)`: honour enable_thinking=false in mlx এবং vllm-omni - #11962
+- `fix(diffusers)`: সিপিইউতে ডিফল্ট না হয়ে CUDA স্বয়ংক্রিয়ভাবে সনাক্ত করুন - #11891
+- `fix`: স্টার্টআপে Intel diffusers venv SYCL রানটাইম পছন্দ করুন - #11971
+- `fix(qwen-tts)`: CUDA 13 SDPA ফলব্যাক পুনরুদ্ধার করুন - #12067
+- `fix(faster-whisper)`: rocm সমর্থন সহ ম্যানুয়ালি ctranslate2 ইনস্টল করুন - #9839
+- `fix(whisper)`: অনার পজিশনাল লিসেন অ্যাড্রেস আর্গুমেন্ট - #11652
+- `fix(backends)`: আবদ্ধ অস্থায়ী স্ক্র্যাচ ফাইল - #11941
+- `fix(openresponses)`: কোডেক্স ওয়েবসকেট ওয়ার্ম-আপ সমর্থন - #11608
+**গ্যালারি এবং মডেল:**
+- `fix(gallery)`: ট্যাগ MTP-সক্ষম মডেল - #11653
+- `fix(gallery)`: ডুপ্লিকেট Qwupus এন্ট্রিগুলি সরান - #11670
+- `fix(gallery)`: qwythos-9b - #11792 এর জন্য প্রকাশিত F16 mmproj ব্যবহার করুন
+- `fix(gallery)`: অনুমান ডিফল্টগুলি বজায় রাখুন যেখানে লোডার সেগুলি পড়ে - #11232
+- `fix(gallery)`: ব্যাকএন্ডে ডিফল্ট অডিও-সিপিপি মডেল: সেরা - #11892
+- `fix(gallery)`: ব্যাচ পিআর দ্বারা ক্লোবার করা এন্ট্রিগুলি পুনরুদ্ধার করুন - #12016
+- `fix(gallery)`: নেটিভ মিনিস্ট্রাল টুল পার্সিং ব্যবহার করুন - #12022
+- `fix(vram)`: রিমোট প্রোব মেটাডেটা ধরে রাখুন - #11487
+- `fix(ollama)`: স্বীকার করুন : মডেল লুকআপের সর্বশেষ ট্যাগ - #11732৷
+**UI:**
+- `fix(ui)`: খালি সিস্টেম প্রম্পট বাদ দিন তাই মডেল ডিফল্ট প্রযোজ্য - #11838
+- `fix(ui)`: মানানসই নয় এমন GPU সুপারিশগুলি বাদ দিন - #11945
+- `fix(ui)`: রুট প্যারামিটারে শতাংশ চিহ্ন সংরক্ষণ করুন - #11883
+- `fix(ui)`: নোড অপারেশন নিয়ন্ত্রণ পুনরুদ্ধার করুন - #12068
+- `fix(ui)`: তাদের মেনু - #12069 এর মাধ্যমে ব্যাকএন্ড অ্যাকশন পরীক্ষা করুন
+- `fix(ui)`: আকারের মডেল ক্লাস্টারের সাথে মানানসই - #11765৷
+**অন্যান্য:**
+- `fix(deps)`: Apple M5 - #11736-এ SIGSEGV ঠিক করতে v0.2.2 থেকে go-m1cpu-এ বাম্প করুন
+- `fix(downloader)`: file:// ইন্সটলগুলি আবার পৌঁছানো যায় - #11734৷
+- `fix(detection)`: অস্থায়ী ছবি ফাইল এড়িয়ে চলুন - #11938
+- `fix(worker)`: পরীক্ষায় অস্থায়ী পথগুলি সমাধান করুন - #11944
+- `fix(ci)`: আবদ্ধ ডিসকর্ড রিলিজ সারাংশ - #11695
+- `fix(ci)`: একটি সবুজ স্যুট ব্যর্থ হওয়া থেকে e2e টিয়ারডাউন বন্ধ করুন - #11816
+- `fix(ci)`: e2e বিল্ড এবং ডারউইন ভিএলএলএম-মেটাল পিনটি আনব্রেক করুন - #11849
+- `fix(progress)`: স্ট্যাটাস আপডেট থ্রটলিং ডাউনলোড বন্ধ করুন - #11661
+- `fix(oci)`: বাধাপ্রাপ্ত স্তর ডাউনলোডগুলি পুনরায় শুরু করুন - #11688৷
+---
+## 🧠 মডেল
+এই চক্রে 140টি নতুন গ্যালারি এন্ট্রি করেছে, সূচকটি 1,707 থেকে 1,847 এ নিয়ে গেছে।
+পাঠ্য প্রজন্ম: Qwupus 3.6, OpenResearcher, LFM2.5 DSpark, Qwen3.8 ছোট ডিস্টিলস, Qwen3.8 ফ্ল্যাশ নেক্সট, Qwen3.8 OBLITERATED, Qwen3.8 কোল্ড ফিউশন, Qwen3.8 GSQ-RCO, UI-Bthura, Hot 1.5 35B এবং 9B (অবলিটারেটেড সহ), গ্রানাইট 4.2, Tiel-Coder 35B, Thomson 1.0 Small, PhoneLLM, এবং Huihui Qwen3.8 Flash Next।
+এম্বেডিং: WeMM এম্বেডিং ভেরিয়েন্ট।
+EXL3: vllm.cpp EXL3 মডেল।
+দৃষ্টি: Gemma 4 E4B HauhauCS ভেরিয়েন্ট।
+স্পিচ: Orukeet NeMo স্পিচ ব্যাকএন্ডে যোগ করা হয়েছে।
+&gt; 🔗 PRs: #11662, #11658, #11676, #11675, #11672, #11680, #11691, #11714, #11719, #11723, #11766, #11772, #175, #17, #17, #17 #11754, #11751, #11787, #11803, #11912, #11625, #11903, #11921, #11998, #11716
+---
+## 👒 নির্ভরতা
+সাবমডিউল এবং পিন বাম্প এই চক্রকে:
+| প্রকল্প | বাম্পস |
+|---|---|
+| 0xShug0/audio.cpp | 16 |
+| ggml-org/llama.cpp | 12 |
+| CrispStrobe/CrispASR | 10 |
+| ikawrakow/ik_llama.cpp | 8 |
+| leejet/stable-diffusion.cpp | 7 |
+| mudler/vllm.cpp | 6 |
+| ggml-org/whisper.cpp | 6 |
+| antirez/ds4 | 6 |
+| ServeurpersoCom/omnivoice.cpp | 5 |
+| NVIDIA/NeMo-Speech.cpp | 4 |
+| PrismML-Eng/llama.cpp | 3 |
+| mudler/depth-anything.cpp | 2 |
+| vllm-project/vllm cu130 চাকা, vllm-ধাতু (ডারউইন), OpenNMT/CTranslate2 ROCm চাকা, TheTom/llama-cpp-turboquant | 1 প্রতিটি |
+Python ব্যাকএন্ডে প্লাস vllm 0.26.0 থেকে 0.29.0, টর্চ 2.13.0+xpu থেকে 2.14.0+xpu, grpcio থেকে 1.83.1 জুড়ে coqui/rerankers/vllm/টেমপ্লেট, ZPHZ000-সেট Securego/gosec থেকে 2.29.0, LocalAGI এবং v0.6.5 থেকে লোকাল রিকল, 16টি পুরানো নির্ভরযোগ্য এন্ট্রি সরানো হয়েছে, npm_and_yarn গ্রুপ আপডেট, এবং অনুমান ডিফল্টগুলি আনস্লথ থেকে রিফ্রেশ করা হয়েছে।
+---
+## 📖 ডকুমেন্টেশন
+CLI বেঞ্চমার্ক কমান্ড এবং শংসাপত্র ফাইল / ব্যক্তিগত উত্স গাইডের জন্য নতুন পৃষ্ঠা। ডিস্ট্রিবিউটেড-মোড ডক্স ফ্লিট ড্যাশবোর্ড, CPU টেলিমেট্রি এবং নতুন এন্ডপয়েন্ট ত্রুটি কোড নথিভুক্ত করে। মডেল কনফিগারেশন `env:` মানচিত্র, `template.system_messages_after_first` এবং `context_size` ডকুমেন্টেশন অর্জন করেছে। DCO গাইড স্পষ্ট করে যে রক্ষণাবেক্ষণকারী-চালিত অটোমেশন সাইন অফ হতে পারে। ইনস্টলেশন পাথগুলি সরলীকৃত করা হয়েছিল, একটি Apache APISIX বিপরীত প্রক্সি উদাহরণ যোগ করা হয়েছিল, মৃত অ্যাঙ্কর এবং বিভাগ লিঙ্কগুলি স্থির করা হয়েছিল, নথিভুক্ত env var এবং CLI পতাকা নামগুলি সংশোধন করা হয়েছিল, এবং কন্টেইনার পৃষ্ঠাটি Podman ছবির যোগ্যতার জন্য স্থির করা হয়েছিল৷ একটি FAQ নোটে `OPENAI_BASE_URL` কে LocalAI-তে clients নির্দেশ করার জন্য কভার করা হয়েছে এবং Solstone README এবং ADOPTERS.md-এ যোগ করা হয়েছে।
+&gt; 🔗 PRs: #11631, #11294, #11850, #11700, #11885, #11884, #11886, #11749, #11904, #11310, #12044, #12045
+---
+## 🙌 নতুন অবদানকারী
+- @localai-org-bot তাদের প্রথম অবদান #11631 এ করেছে
+- @DanielSwift1992 #11686-এ তাদের প্রথম অবদান
+- @leilei3167 #11715 এ তাদের প্রথম অবদান
+- @sz-po #11736 এ তাদের প্রথম অবদান রেখেছে
+- @blackd তাদের প্রথম অবদান #11750 এ
+- @ginavalent #11806 এ তাদের প্রথম অবদান রেখেছে
+- @FiloSpaTeam #11802 এ তাদের প্রথম অবদান রেখেছে
+- @aimansour তাদের প্রথম অবদান #11700 এ
+- @simpleqt #11885 এ তাদের প্রথম অবদান রেখেছে
+- @alex-mazzariol তাদের প্রথম অবদান #11749 এ
+- @seven7763 #11310 এ তাদের প্রথম অবদান
+- @QiuLsG #11883 সালে তাদের প্রথম অবদান রেখেছে
+- @SomSamantray #11652 এ তাদের প্রথম অবদান রেখেছেন
+- @devv-shayan #11962 সালে তাদের প্রথম অবদান রেখেছিল
+- @Nathan-Roll1 #11998 সালে তাদের প্রথম অবদান রেখেছিল
+- @quartzjer তাদের প্রথম অবদান #12045 এ
+@mudler, @anupamme, @mvanhorn, @jimmykarily, @Nold360, @Anai-Guo, @SuperMarioYL, @eglia এবং @walcz-de কেও ধন্যবাদ এই চক্রে তাদের অবদানের জন্য।
+&lt;!-- Release noteগুলি মাস্টার এ .github/release.yml এ কনফিগারেশন ব্যবহার করে তৈরি করা হয়েছে --&gt;
+## কি পরিবর্তন হয়েছে
+### বাগ ফিক্স :বাগ:
+* ঠিক করুন: https://github.com/mudler/LocalAI/pull/11632-এ @anupamme দ্বারা 10.3.1 (CVE-2026-69192) আইপি-ঠিকানা আপগ্রেড করুন
+* ঠিক করুন: https://github.com/mudler/LocalAI/pull/11634-এ @anupamme দ্বারা github.com/containerd/containerd 1.7.32 (CVE-2026-46680) তে আপগ্রেড করুন
+* ঠিক করুন: https://github.com/mudler/LocalAI/pull/11644-এ @anupamme দ্বারা 7.18.2, 8.3.0 (GHSA-qwww-vcr4-c8h2) রিঅ্যাক্ট-রাউটার আপগ্রেড করুন
+* ফিক্স(গ্যালারি): https://github.com/mudler/LocalAI/pull/11653-এ @localai-org-maint-bot দ্বারা MTP-সক্ষম মডেলগুলি ট্যাগ করুন
+* ঠিক করুন: https://github.com/mudler/LocalAI/pull/11655-এ @anupamme দ্বারা github.com/containerd/containerd 1.7.33 (CVE-2026-53488) এ আপগ্রেড করুন
+* ফিক্স(গ্যালারি): https://github.com/mudler/LocalAI/pull/11670-এ @localai-org-maint-bot-এর ডুপ্লিকেট Qwopus এন্ট্রিগুলি সরিয়ে দিন
+* ফিক্স(vram): https://github.com/mudler/LocalAI/pull/11487-এ @localai-org-maint-bot দ্বারা রিমোট প্রোব মেটাডেটা বজায় রাখুন
+* ফিক্স (বিতরণ করা): https://github.com/mudler/LocalAI/pull/11694-এ @localai-org-maint-bot দ্বারা নোড লাইভনেস পরীক্ষা পুনরুদ্ধার করুন
+* ফিক্স(ব্যাকএন্ডস): https://github.com/mudler/LocalAI/pull/11715-এ @leilei3167 দ্বারা sglang এবং vllm-এ অনার enable_thinking=false
+* ঠিক করুন(ollama): স্বীকার করুন : https://github.com/mudler/LocalAI/pull/11732-এ @leilei3167 দ্বারা মডেল লুকআপের সর্বশেষ ট্যাগ
+* ফিক্স(deps): https://github.com/mudler/LocalAI/pull/11736-এ @sz-po দ্বারা Apple M5-এ SIGSEGV ঠিক করতে v0.2.2 থেকে go-m1cpu-কে বাম্প করুন
+* ফিক্স (রিয়েলটাইম): https://github.com/mudler/LocalAI/pull/11778-এ @localai-org-maint-bot দ্বারা GA WebRTC সিগন্যালিং গ্রহণ করুন
+* ফিক্স(গ্যালারি): https://github.com/mudler/LocalAI/pull/11792-এ @leilei3167 দ্বারা qwythos-9b-এর জন্য প্রকাশিত F16 mmproj ব্যবহার করুন
+* ফিক্স(ds4): https://github.com/mudler/LocalAI/pull/11802-এ @FiloSpaTeam-এর কন্টেন্ট থেকে প্রিফিল করা যুক্তি আলাদা
+* ফিক্স(ds4): https://github.com/mudler/LocalAI/pull/11821-এ @FiloSpaTeam দ্বারা প্রজন্মের সীমানা প্রয়োগ করুন
+* ফিক্স(ডিস্ট্রিবিউটেড): https://github.com/mudler/LocalAI/pull/11837-এ @localai-org-maint-bot দ্বারা একটি ধীরগতির কন্ট্রোল-প্লেন ডাটাবেস থেকে বেঁচে থাকুন
+* ফিক্স(ui): খালি সিস্টেম প্রম্পট বাদ দিন যাতে https://github.com/mudler/LocalAI/pull/11838-এ @leilei3167 দ্বারা মডেল ডিফল্ট প্রযোজ্য হয়
+* ফিক্স(ds4): https://github.com/mudler/LocalAI/pull/11822-এ @FiloSpaTeam দ্বারা পরিত্যক্ত অনুমান বাতিল করুন
+* ফিক্স(ds4): https://github.com/mudler/LocalAI/pull/11840-এ @FiloSpaTeam দ্বারা টার্গেট আর্কিটেকচারের জন্য CUDA কার্নেল তৈরি করুন
+* ফিক্স(গ্যালারি): অনুমান ডিফল্টগুলি বজায় রাখুন যেখানে লোডার https://github.com/mudler/LocalAI/pull/11232-এ @jimmykarily দ্বারা সেগুলি পড়ে
+* ফিক্স(ডাউনলোডার): https://github.com/mudler/LocalAI/pull/11734-এ @Anai-Guo-এর দ্বারা ফাইল:// ইনস্টলগুলিকে আবার পৌঁছানোর যোগ্য করুন (#11701)
+* ফিক্স(ডিস্ট্রিবিউটেড): https://github.com/mudler/LocalAI/pull/11907-এ @localai-org-maint-bot দ্বারা স্টেজ সাউন্ড ডিটেকশন অডিও
+* ফিক্স(ডিস্ট্রিবিউটেড): https://github.com/mudler/LocalAI/pull/11910-এ @localai-org-maint-bot-এর দ্বারা স্থবির হওয়া মডেল আপলোডগুলি চূড়ান্ত করুন
+* ফিক্স (ডিস্ট্রিবিউটেড): https://github.com/mudler/LocalAI/pull/11911-এ @localai-org-maint-bot-এর মাধ্যমে ভার্চুয়াল মডেলের জন্য পথগুলি সমাধান করুন
+* ফিক্স(ডিফিউসার): https://github.com/mudler/LocalAI/pull/11891-এ @blackd দ্বারা CPU-তে ডিফল্ট করার পরিবর্তে CUDA স্বয়ংক্রিয়ভাবে সনাক্ত করুন
+* ফিক্স(গ্যালারি): ব্যাকএন্ডে ডিফল্ট অডিও-সিপিপি মডেল: https://github.com/mudler/LocalAI/pull/11892-এ @blackd দ্বারা সেরা
+* ফিক্স(ডিস্ট্রিবিউটেড): https://github.com/mudler/LocalAI/pull/11924-এ @localai-org-maint-bot দ্বারা আবদ্ধ ক্ষণস্থায়ী স্টেজিং
+* ফিক্স(সনাক্তকরণ): https://github.com/mudler/LocalAI/pull/11938-এ @localai-org-maint-bot দ্বারা অস্থায়ী ছবি ফাইলগুলি এড়িয়ে চলুন
+* ফিক্স (রিয়েলটাইম): https://github.com/mudler/LocalAI/pull/11940-এ @localai-org-maint-bot-এর খালি প্রতিলিপিগুলির জন্য প্রতিক্রিয়াগুলি এড়িয়ে যান
+* ফিক্স (রিয়েলটাইম): https://github.com/mudler/LocalAI/pull/11942-এ @localai-org-maint-bot-এর দ্বারা পাইপলাইন ভয়েস প্রোফাইলগুলি সমাধান করুন
+* ফিক্স(ব্যাকএন্ড): https://github.com/mudler/LocalAI/pull/11941-এ @localai-org-maint-bot দ্বারা অস্থায়ী স্ক্র্যাচ ফাইলগুলিকে আবদ্ধ করুন
+* ফিক্স(কর্মী): https://github.com/mudler/LocalAI/pull/11944-এ @localai-org-maint-bot দ্বারা পরীক্ষায় অস্থায়ী পথের সমাধান করুন
+* ফিক্স (রিয়েলটাইম): https://github.com/mudler/LocalAI/pull/11948-এ @localai-org-maint-bot-এর মাধ্যমে ভয়েস প্রোফাইল স্যুইচিং সমর্থন করুন
+* ফিক্স(ডিস্ট্রিবিউটেড): https://github.com/mudler/LocalAI/pull/11956-এ @localai-org-maint-bot-এর মাধ্যমে স্টেজিংয়ের মাধ্যমে কাঁচা JPEG base64 পাস করুন
+* ফিক্স(ui): https://github.com/mudler/LocalAI/pull/11945-এ @localai-org-maint-bot-এর দ্বারা উপযুক্ত নয় এমন GPU সুপারিশগুলি বাদ দিন
+* ঠিক করুন: https://github.com/mudler/LocalAI/pull/11971-এ @mvanhorn দ্বারা স্টার্টআপে Intel diffusers venv SYCL রানটাইম পছন্দ করুন
+* ফিক্স(ds4): https://github.com/mudler/LocalAI/pull/11340-এ @localai-org-maint-bot-এর দ্বারা Hugging Face repository আমদানির সমাধান করুন
+* ফিক্স (ওপেন রেসপন্স): https://github.com/mudler/LocalAI/pull/11608-এ @aimansour-এর কোডেক্স ওয়েবসকেট ওয়ার্ম-আপ সমর্থন করুন
+* ফিক্স(ui): https://github.com/mudler/LocalAI/pull/11883-এ @QiuLsG দ্বারা রুট প্যারামিটারে শতাংশ চিহ্ন সংরক্ষণ করুন
+* ফিক্স (ফিসফিস): https://github.com/mudler/LocalAI/pull/11652-এ @SomSamantray-এর অবস্থানগত শুনুন ঠিকানার যুক্তিকে সম্মান করুন
+* ফিক্স(প্রমাণ): https://github.com/mudler/LocalAI/pull/11113-এ @SuperMarioYL দ্বারা CORS প্রিফ্লাইট (বিকল্প) অনুরোধের জন্য API-কী প্রমাণীকরণ বাইপাস করুন
+* ফিক্স(ব্যাকএন্ড): https://github.com/mudler/LocalAI/pull/11962-এ @devv-shayan দ্বারা mlx এবং vllm-omni-এ সম্মান enable_thinking=false
+* ফিক্স (দ্রুত-হুইস্পার): https://github.com/mudler/LocalAI/pull/9839-এ @eglia দ্বারা অন্যান্য নির্ভরতা ইনস্টল করার আগে rocm সমর্থন সহ ম্যানুয়ালি ctranslate2 ইনস্টল করুন
+* ফিক্স(গ্যালারি): ব্যাচ পিআর দ্বারা ক্লোবার করা এন্ট্রিগুলি পুনরুদ্ধার করুন https://github.com/mudler/LocalAI/pull/12016-এ @localai-org-maint-bot দ্বারা প্রযোজ্য
+* ফিক্স(গ্যালারি): https://github.com/mudler/LocalAI/pull/12022-এ @localai-org-maint-bot দ্বারা পার্সিং করা নেটিভ মিনিস্ট্রাল টুল ব্যবহার করুন
+* ফিক্স(ui): https://github.com/mudler/LocalAI/pull/12068-এ @localai-org-maint-bot দ্বারা নোড অপারেশন নিয়ন্ত্রণ পুনরুদ্ধার করুন
+* ফিক্স(qwen-tts): https://github.com/mudler/LocalAI/pull/12067-এ @localai-org-maint-bot দ্বারা CUDA 13 SDPA ফলব্যাক পুনরুদ্ধার করুন
+* ফিক্স(ui): https://github.com/mudler/LocalAI/pull/12069-এ @localai-org-maint-bot দ্বারা তাদের মেনুর মাধ্যমে ব্যাকএন্ড অ্যাকশন পরীক্ষা করুন
+### উত্তেজনাপূর্ণ নতুন বৈশিষ্ট্য 🎉
+* feat(ui): https://github.com/mudler/LocalAI/pull/11750-এ @blackd দ্বারা ক্রমাগতভাবে সাইডবার অটো-কল্যাপস টগল করতে চ্যাট সেটিংসে 'ফোকাস মোড' বিকল্প যোগ করুন
+* কৃতিত্ব(মুখ): https://github.com/mudler/LocalAI/pull/11908-এ @localai-org-maint-bot-এর দ্বারা সংরক্ষিত ফেস এনরোলমেন্ট পুনরায় চালান
+* [চ্যাট] ফিট: template.system_messages_after_first — https://github.com/mudler/LocalAI/pull/11906-এ @walcz-de দ্বারা লেট সিস্টেমকে মার্জ বা ফরওয়ার্ড করুন
+* [মডেল-কনফিগ] ফিট: https://github.com/mudler/LocalAI/pull/10721-এ @Nold360 দ্বারা ব্যাকএন্ডের জন্য পরিবেশ ভেরিয়েবল সমর্থন যোগ করুন
+* feat(cli): https://github.com/mudler/LocalAI/pull/12020-এ @localai-org-maint-bot দ্বারা বেঞ্চমার্ক কনফিগার করা টেক্সট মডেল
+* ফিট(ডাউনলোড): https://github.com/mudler/LocalAI/pull/12028-এ @localai-org-maint-bot-এর মাধ্যমে একটি প্রমাণপত্রের ফাইল থেকে রেজিস্ট্রি, গ্যালারী এবং ডাউনলোডগুলি প্রমাণীকরণ করুন
+* কৃতিত্ব(নোড): https://github.com/mudler/LocalAI/pull/12046-এ @localai-org-maint-bot দ্বারা ফ্লিট অপারেশন ড্যাশবোর্ড যোগ করুন
+* কৃতিত্ব: https://github.com/mudler/LocalAI/pull/12083-এ @localai-org-maint-bot দ্বারা /v1/models/capabilities-এ context_size প্রকাশ করুন
+* [vllm-cpp] https://github.com/mudler/LocalAI/pull/12082-এ @localai-org-maint-bot দ্বারা DiT লোড-টাইম ফিউশনে lora_adapters/lora_scales তার
+### 🧠 মডেল
+* ফিট(গ্যালারি): https://github.com/mudler/LocalAI/pull/11662-এ @localai-org-maint-bot দ্বারা Qwupus 3.6 ভেরিয়েন্ট যোগ করুন
+* feat(গ্যালারি): https://github.com/mudler/LocalAI/pull/11658-এ @localai-org-maint-bot-এর দ্বারা OpenResearcher ভেরিয়েন্ট যোগ করুন
+* ফিট(গ্যালারি): https://github.com/mudler/LocalAI/pull/11676-এ @localai-org-maint-bot দ্বারা LFM2.5 DSpark ভেরিয়েন্ট যোগ করুন
+* কৃতিত্ব(গ্যালারি): https://github.com/mudler/LocalAI/pull/11675-এ @localai-org-maint-bot দ্বারা Qwen3.8 ছোট ডিস্টিল যোগ করুন
+* কৃতিত্ব(গ্যালারি): https://github.com/mudler/LocalAI/pull/11672-এ @localai-org-maint-bot দ্বারা UI-Mate 27B ভেরিয়েন্ট যোগ করুন
+* কৃতিত্ব(গ্যালারি): https://github.com/mudler/LocalAI/pull/11680-এ @localai-org-maint-bot দ্বারা Homura 30B যোগ করুন
+* ফিট(গ্যালারি): https://github.com/mudler/LocalAI/pull/11691-এ @localai-org-maint-bot দ্বারা Qwen3.8 OBLITERATED ভেরিয়েন্ট যোগ করুন
+* ফিট(গ্যালারি): https://github.com/mudler/LocalAI/pull/11714-এ @localai-org-maint-bot দ্বারা Ornith 1.5 35B ভেরিয়েন্ট যোগ করুন
+* কৃতিত্ব(গ্যালারি): https://github.com/mudler/LocalAI/pull/11719-এ @localai-org-maint-bot দ্বারা গ্রানাইট 4.2 ভেরিয়েন্ট যোগ করুন
+* ফিট(গ্যালারি): https://github.com/mudler/LocalAI/pull/11723-এ @localai-org-maint-bot দ্বারা Tiel-Coder 35B ভেরিয়েন্ট যোগ করুন
+* feat(গ্যালারি): https://github.com/mudler/LocalAI/pull/11766-এ @localai-org-maint-bot-এর দ্বারা Thomson 1.0 ছোট ভেরিয়েন্ট যোগ করুন
+* কৃতিত্ব(গ্যালারি): https://github.com/mudler/LocalAI/pull/11772-এ @localai-org-maint-bot দ্বারা PhoneLLM ভেরিয়েন্ট যোগ করুন
+* কৃতিত্ব(গ্যালারি): https://github.com/mudler/LocalAI/pull/11763-এ @localai-org-maint-bot দ্বারা Qwen3.8 ফ্ল্যাশ নেক্সট যোগ করুন
+* ফিট(গ্যালারি): https://github.com/mudler/LocalAI/pull/11775-এ @localai-org-maint-bot দ্বারা WeMM এম্বেডিং ভেরিয়েন্ট যোগ করুন
+* কৃতিত্ব(গ্যালারি): https://github.com/mudler/LocalAI/pull/11779-এ @localai-org-maint-bot দ্বারা গ্রানাইট 4.2 ভেরিয়েন্ট যোগ করুন
+* ফিট(গ্যালারি): https://github.com/mudler/LocalAI/pull/11754-এ @localai-org-maint-bot দ্বারা Qwen3.8 কোল্ড ফিউশন যোগ করুন
+* ফিট(গ্যালারি): https://github.com/mudler/LocalAI/pull/11751-এ @localai-org-maint-bot দ্বারা LFM2.5 8B DSpark ভেরিয়েন্ট যোগ করুন
+* কৃতিত্ব(গ্যালারি): https://github.com/mudler/LocalAI/pull/11787-এ @localai-org-maint-bot দ্বারা Qwen3.8 GSQ-RCO ভেরিয়েন্ট যোগ করুন
+* কৃতিত্ব(গ্যালারি): https://github.com/mudler/LocalAI/pull/11803-এ @localai-org-maint-bot দ্বারা বিলুপ্ত Ornith 1.5 9B যোগ করুন
+* কৃতিত্ব(গ্যালারি): https://github.com/mudler/LocalAI/pull/11912-এ @localai-org-maint-bot দ্বারা EXL3 vllm.cpp মডেল যোগ করুন
+* ফিট(গ্যালারি): https://github.com/mudler/LocalAI/pull/11625-এ @localai-org-maint-bot দ্বারা Ornith 1.5 35B ভেরিয়েন্ট যোগ করুন
+* ফিট(গ্যালারি): https://github.com/mudler/LocalAI/pull/11903-এ @localai-org-maint-bot-এর দ্বারা Gemma 4 E4B HauhauCS ভেরিয়েন্ট যোগ করুন
+* কৃতিত্ব(গ্যালারি): https://github.com/mudler/LocalAI/pull/11921-এ @localai-org-maint-bot দ্বারা Huihui Qwen3.8 ফ্ল্যাশ নেক্সট যোগ করুন
+* [গ্যালারি] কৃতিত্ব: https://github.com/mudler/LocalAI/pull/11998-এ @Nathan-Roll1 দ্বারা NeMo স্পিচ ব্যাকএন্ডে Orukeet যোগ করুন
+### 📖 ডকুমেন্টেশন এবং উদাহরণ
+* ডক্স (ওয়েবসাইট): https://github.com/mudler/LocalAI/pull/11631-এ @localai-org-bot দ্বারা ইনস্টলেশনের পথ সহজ করুন
+* ডক্স: https://github.com/mudler/LocalAI/pull/11294-এ @localai-org-maint-bot দ্বারা Apache APISIX বিপরীত প্রক্সি উদাহরণ যোগ করুন
+* ডক্স(dco): https://github.com/mudler/LocalAI/pull/11850-এ @localai-org-maint-bot দ্বারা রক্ষণাবেক্ষণকারী-চালিত অটোমেশন সাইন অফ করতে দিন
+* ডক্স(ল্লামা-সিপিপি): https://github.com/mudler/LocalAI/pull/11700-এ @aimansour দ্বারা মাল্টিমোডাল স্পেকুলেটিভ ডিকোডিং স্পষ্ট করুন
+* ডক্স: https://github.com/mudler/LocalAI/pull/11885-এ @simpleqt দ্বারা মৃত অ্যাঙ্কর এবং একটি মৃত বিভাগের লিঙ্ক ঠিক করুন
+* ডক্স: https://github.com/mudler/LocalAI/pull/11884-এ @simpleqt দ্বারা PR টেমপ্লেট এবং ব্যাকএন্ড ডক্সে মৃত লিঙ্কগুলি ঠিক করুন
+* ডক্স: https://github.com/mudler/LocalAI/pull/11886 এ @simpleqt দ্বারা সঠিক নথিভুক্ত env var এবং CLI পতাকা নাম
+* https://github.com/mudler/LocalAI/pull/11749-এ @alex-mazzariol দ্বারা পডম্যান ছবির যোগ্যতা ঠিক করতে containers.md আপডেট করুন
+* ডক্স(ইটিগ্রেশন): https://github.com/mudler/LocalAI/pull/11904-এ @blackd দ্বারা ডিস্ট্রিবিউশন প্যাকেজ বিভাগ যোগ করুন
+* ডক্স(ফ্যাক): https://github.com/mudler/LocalAI/pull/11310-এ @seven7763 দ্বারা LocalAI-তে clients নির্দেশ করার জন্য OPENAI_BASE_URL env var নোট করুন
+* https://github.com/mudler/LocalAI/pull/12044-এ @mudler দ্বারা README-এ Solstone অ্যাপের লিঙ্ক এবং ছবি যোগ করুন
+* https://github.com/mudler/LocalAI/pull/12045-এ @quartzjer দ্বারা ADOPTERS.md-এ solstone যোগ করুন
+### 👒 নির্ভরতা
+* chore(deps): https://github.com/mudler/LocalAI/pull/11637-এ @dependabot[bot] দ্বারা /backend/python/vllm-এ &gt;=3.4.9 থেকে &gt;=3.5.1-এ অক্ষর সেট-নর্মালাইজার প্রয়োজনীয়তা আপডেট করুন
+* chore(deps): https://github.com/mudler/LocalAI/pull/11686-এ @DanielSwift1992 দ্বারা আর বিদ্যমান নেই এমন ডিরেক্টরিগুলির জন্য 16টি নির্ভরযোগ্য এন্ট্রি সরিয়ে দিন
+* chore(deps): https://github.com/mudler/LocalAI/pull/11752-এ @dependabot[bot] দ্বারা /backend/python/vllm-এ 0.26.0 থেকে 0.28.0 পর্যন্ত বাম্প vllm
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11793-এ @localai-org-maint-bot দ্বারা `6b3edaaf32cc19e5bb2d819c788bd557eddc8eba`-এ leejet/stable-diffusion.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11796-এ @localai-org-maint-bot দ্বারা `eacbd8234c6654cdbf2c377f72b2106875479bdc`-এ ggml-org/whisper.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11799-এ @localai-org-maint-bot দ্বারা `18b3e3f8456748a6380dc4c13817df244b695d39`-এ CrispStrobe/CrispASR আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11809-এ @localai-org-maint-bot দ্বারা `3c58ae373a0081c884099f435fb16ca720852bf7`-এ ikawrakow/ik_llama.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11797-এ @localai-org-maint-bot দ্বারা `6a544bdb89eb5a3512ac922241439e45f24d74d4`-এ mudler/vllm.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11794-এ @localai-org-maint-bot দ্বারা `bf3315fe4aaa16dc1125f580c29aff90a8900b36`-এ 0xShug0/audio.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11810-এ @localai-org-maint-bot দ্বারা `02ba082274e001a63e50de5a1eb0ccc50c6af4b1`-এ mudler/depth-anything.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11811-এ @localai-org-maint-bot দ্বারা `78c545eb80409b91291642ddb23b3a6dc044fd34`-এ CrispStrobe/CrispASR আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11818-এ @localai-org-maint-bot দ্বারা `3497b7cc44753e2c141d8fe60ac42cec433e3281`-এ 0xShug0/audio.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11817-এ @localai-org-maint-bot দ্বারা `839ea1ceddb787778b6bd86a38a917a1aab74d8f`-এ mudler/vllm.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11798-এ @localai-org-maint-bot দ্বারা `3466812d1f06728effe7c0f3c0671117f461672d`-এ ggml-org/llama.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11830-এ @localai-org-maint-bot দ্বারা `f334cff70a68ea3d2e40d6638733e8c1ec434164`-এ 0xShug0/audio.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11828-এ @localai-org-maint-bot দ্বারা `6bf3abb580982f4fd2e4525ef37802ee0ce28981`-এ mudler/vllm.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11842-এ @localai-org-maint-bot দ্বারা `caf7eae5282d840d77e9f91a56df7d2ef28fa612`-এ ikawrakow/ik_llama.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11846-এ @localai-org-maint-bot দ্বারা `56b60d432f1731d6d5b28a4c5a31cbaf871daba1`-এ NVIDIA/NeMo-Speech.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11829-এ @localai-org-maint-bot দ্বারা `ff3945c94cab9191199a5d531a32c4e9535c094b`-এ CrispStrobe/CrispASR আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11843-এ @localai-org-maint-bot দ্বারা `c18b7f737aac0a2855e9f963a427498739ad40fe`-এ 0xShug0/audio.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11845-এ @localai-org-maint-bot দ্বারা `9cffdcc801582616250520966699cb5b25d28243`-এ ggml-org/llama.cpp আপডেট করুন
+* chore(deps): https://github.com/mudler/LocalAI/pull/11835-এ @dependabot[bot]-এর দ্বারা 2টি আপডেট সহ 1টি ডিরেক্টরি জুড়ে npm_and_yarn গোষ্ঠীকে বাম্প করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11864-এ @localai-org-maint-bot দ্বারা `fe215a8ccdce6b844d2a3a3bbde08ae76a6284bf`-এ ikawrakow/ik_llama.cpp আপডেট করুন
+* chore(deps): https://github.com/mudler/LocalAI/pull/11856-এ @dependabot[bot] দ্বারা /backend/python/coqui-এ grpcioকে 1.83.0 থেকে 1.83.1-এ বাম্প করুন
+* chore(deps): https://github.com/mudler/LocalAI/pull/11852-এ @dependabot[bot] দ্বারা /backend/python/rerankers-এ grpcio 1.82.1 থেকে 1.83.1-এ আচমকা
+* chore(deps): https://github.com/mudler/LocalAI/pull/11853-এ @dependabot[bot] দ্বারা /backend/python/vllm-এ grpcio 1.83.0 থেকে 1.83.1-এ বাম্প করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11861-এ @localai-org-maint-bot দ্বারা `8fe1ab805555c72aaf06d83828b523dfc6ed796d`-এ 0xShug0/audio.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11865-এ @localai-org-maint-bot দ্বারা `78ce63c90d36b94a765073e8cbe0d241fc114590`-এ ServeurpersoCom/omnivoice.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11863-এ @localai-org-maint-bot দ্বারা `69d7fd46b253043ed6649bf35d68407448912a8e`-এ NVIDIA/NeMo-Speech.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11877-এ @localai-org-maint-bot দ্বারা `52a939a2a762224e255d366c1182b2af4dd1a032`-এ ggml-org/whisper.cpp আপডেট করুন
+* chore(deps): https://github.com/mudler/LocalAI/pull/11858-এ @dependabot[bot] দ্বারা /backend/python/common/template-এ grpcioকে 1.82.1 থেকে 1.83.1-এ বাম্প করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11878-এ @localai-org-maint-bot দ্বারা `cd98afb3264044aeff33618df486c81de1bee7e7`-এ 0xShug0/audio.cpp আপডেট করুন
+* chore(deps): https://github.com/mudler/LocalAI/pull/11869-এ @dependabot[bot]-এর দ্বারা 3টি আপডেট সহ 1টি ডিরেক্টরি জুড়ে npm_and_yarn গোষ্ঠীকে বাম্প করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11866-এ @localai-org-maint-bot দ্বারা `427291b5b34cd914a31b3fd3b61a68f6184f4b9f`-এ ggml-org/llama.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11862-এ @localai-org-maint-bot দ্বারা `c6d4265ae2ee2b8931b09d7d25d5c65c75c36a41`-এ CrispStrobe/CrispASR আপডেট করুন
+* chore(deps): https://github.com/mudler/LocalAI/pull/11859-এ @dependabot[bot] দ্বারা /backend/python/common/template-এ 2.13.0+xpu থেকে 2.14.0+xpu পর্যন্ত বাম্প টর্চ
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11887-এ @localai-org-maint-bot দ্বারা `ffa38cb2408f1e832a36d46fef5e3e1e80d07e6c`-এ NVIDIA/NeMo-Speech.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11890-এ @localai-org-maint-bot দ্বারা `040c8b344d8c670ce1475194751d119b5ef82c78`-এ ServeurpersoCom/omnivoice.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11888-এ @localai-org-maint-bot দ্বারা `c41ffefb44c16345c0ac57a0030f4cd3b5fbc4b8`-এ 0xShug0/audio.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11889-এ @localai-org-maint-bot দ্বারা `74a7c897f049c17e7080423aa2111776eff6ebbf`-এ ggml-org/llama.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11899-এ @localai-org-maint-bot দ্বারা `f6277c1695a83cf388a8282c1c1a8757cf626f18`-এ 0xShug0/audio.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11897-এ @localai-org-maint-bot দ্বারা `465e49b9cea78a68b9c244ffb48d0ee24a82873d`-এ ggml-org/llama.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11808-এ @localai-org-maint-bot দ্বারা `9ab705347c1775e7599ede7eb81a6255ec7dccb5`-এ antirez/ds4 আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11898-এ @localai-org-maint-bot দ্বারা `d8fb10c02977c8ca999f3fb4e02df9ecf10f7ba6`-এ leejet/stable-diffusion.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11920-এ @localai-org-maint-bot দ্বারা `67672dc5b76f8bc17785a19d3dc6d1463fc2902c`-এ ggml-org/llama.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11919-এ @localai-org-maint-bot দ্বারা `d04e8950c1ec8d30248cbe996682b3182fb1adf6`-এ leejet/stable-diffusion.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11918-এ @localai-org-maint-bot দ্বারা `14f7461d1f704761a038ac9f50dbde8fdb7275e2`-এ mudler/depth-anything.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11917-এ @localai-org-maint-bot দ্বারা `f62ca29a308724cde5bc99134ede19104b2a3260`-এ antirez/ds4 আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11916-এ @localai-org-maint-bot দ্বারা `301acd87b036764973b8bfba71e0a21818036d33`-এ CrispStrobe/CrispASR আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11915-এ @localai-org-maint-bot দ্বারা `9c6a282337cc83f227cc10428867a478947706ad`-এ 0xShug0/audio.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11937-এ @localai-org-maint-bot দ্বারা `c44b60b8053bbf2a5c1e014f11323fb3f2485177`-এ ggml-org/whisper.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11936-এ @localai-org-maint-bot দ্বারা `6289c516273979173abbc062209a81dd3706b804`-এ antirez/ds4 আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11935-এ @localai-org-maint-bot দ্বারা `a5b6953c4a579a2bbd1c0913ad8a85c2a4d99953`-এ NVIDIA/NeMo-Speech.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11933-এ @localai-org-maint-bot দ্বারা `05e508a70e3600b01454c647cdb122133ba8e64c`-এ 0xShug0/audio.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11932-এ @localai-org-maint-bot দ্বারা `1a2a8604a6c6c6413c06bf9adfc2f64329af4366`-এ ikawrakow/ik_llama.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11934-এ @localai-org-maint-bot দ্বারা `f3f1a8f2760f28325a5ec20c05b171e5b7c83a29`-এ ggml-org/llama.cpp আপডেট করুন
+* chore(deps): https://github.com/mudler/LocalAI/pull/11957-এ @dependabot[bot]-এর দ্বারা 2টি আপডেট সহ 1টি ডিরেক্টরি জুড়ে npm_and_yarn গোষ্ঠীকে বাম্প করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11955-এ @localai-org-maint-bot দ্বারা `fa5aaac9266a98c68f8a5c9fcd1ba6ff65875416`-এ 0xShug0/audio.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11952-এ @localai-org-maint-bot দ্বারা `3e416d7f5a9d4cc3195e8171dbf891541ca59c6a`-এ ikawrakow/ik_llama.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11953-এ @localai-org-maint-bot দ্বারা `434ddbbc0e30522e897670681e503b797c12b7c1`-এ ggml-org/llama.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11954-এ @localai-org-maint-bot দ্বারা `0.29.0`-এ vllm-project/vllm cu130 চাকা আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11964-এ @localai-org-maint-bot দ্বারা `efb04233dab73aeee4b2912042a90e7b36329061`-এ 0xShug0/audio.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11967-এ @localai-org-maint-bot দ্বারা `3bb386eb68ffee0a5dc7db21da0735d594929eeb`-এ ikawrakow/ik_llama.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11966-এ @localai-org-maint-bot দ্বারা `df03399b885831b2a1603b3abb0d8c156808e363`-এ ggml-org/llama.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11965-এ @localai-org-maint-bot দ্বারা `b68d58624d227682eb4b95ef8bcf569cd1311eb5`-এ leejet/stable-diffusion.cpp আপডেট করুন
+* chore(deps): https://github.com/mudler/LocalAI/pull/11854-এ @dependabot[bot] দ্বারা 2.27.1 থেকে 2.29.0-এ বাম্প সিকিউরগো/গোসেক
+* chore(deps): https://github.com/mudler/LocalAI/pull/11961-এ @dependabot[bot] দ্বারা /backend/python/vllm-এ 0.28.0 থেকে 0.29.0 পর্যন্ত বাম্প vllm
+* chore(deps): https://github.com/mudler/LocalAI/pull/11985-এ @localai-org-maint-bot দ্বারা v0.6.5-এ লোকালজিআই এবং লোকাল রিকল
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/12012-এ @localai-org-maint-bot দ্বারা `7f410a3793c5bba8eb198e962ce7a3d6095f9d89`-এ leejet/stable-diffusion.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/12011-এ @localai-org-maint-bot দ্বারা `ab87fba65a4ade1ef30ccaa881458a0914aae557`-এ CrispStrobe/CrispASR আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/12010-এ @localai-org-maint-bot দ্বারা `5ba81ac54fb071b835680973f8868546b4db372b`-এ 0xShug0/audio.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/12009-এ @localai-org-maint-bot দ্বারা `1da4dc82fa7996d4edda05890dca65aeceaafd6d`-এ ggml-org/whisper.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/12004-এ @localai-org-maint-bot দ্বারা `v4.8.2`-এ OpenNMT/CTranslate2 ROCm চাকা আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/12006-এ @localai-org-maint-bot দ্বারা `2ebbdcf281ce4b632e326011974da5a8b35c6b27`-এ ServeurpersoCom/omnivoice.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/12007-এ @localai-org-maint-bot দ্বারা `v0.29.0`-এ vllm-ধাতু (ডারউইন) আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/12035-এ @localai-org-maint-bot দ্বারা `a4db74cfd13c8674a7815608baaa505e673ce930`-এ CrispStrobe/CrispASR আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/12033-এ @localai-org-maint-bot দ্বারা `ff1bcc4555ff99c4383329b0b21b52a18cc8b3cd`-এ 0xShug0/audio.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/12013-এ @localai-org-maint-bot দ্বারা `a04f46fa423e45712c8c7e430eff422479f314a3`-এ antirez/ds4 আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/12014-এ @localai-org-maint-bot দ্বারা `60990ee784101f74f6d1775575e9e89dfb26f73a`-এ mudler/vllm.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/12008-এ @localai-org-maint-bot দ্বারা `5f436dddb440a288ee5611d7d1eca564a6aca9f4`-এ ggml-org/llama.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/12034-এ @localai-org-maint-bot দ্বারা `42d6c0ab92fe6595776b28e3f7c8925db79b31f5`-এ leejet/stable-diffusion.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/12005-এ @localai-org-maint-bot দ্বারা `d8f26eec76da6d09bb708bcba51ef64b8cd868a3`-এ PrismML-Eng/llama.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/12003-এ @localai-org-maint-bot দ্বারা `407f3237bfb3eeaff61546797de3d8c1a96be748`-এ TheTom/llama-cpp-turboquant আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/12052-এ @localai-org-maint-bot দ্বারা `7434a014237e55b2e0d36edc2ace6acfb82fea1c`-এ ikawrakow/ik_llama.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/12054-এ @localai-org-maint-bot দ্বারা `97cea0919f1b5abfa2395f5791f88a05a0151223`-এ CrispStrobe/CrispASR আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/12056-এ @localai-org-maint-bot দ্বারা `582a63ca8b6f76235f1b8636e734930218c78c05`-এ 0xShug0/audio.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/12053-এ @localai-org-maint-bot দ্বারা `67c81102777296fdd506945860eb3030b9fad71a`-এ mudler/vllm.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/12062-এ @localai-org-maint-bot দ্বারা `9139e2ae58a41503968a500f36f75895c1ba63fc`-এ antirez/ds4 আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/12055-এ @localai-org-maint-bot দ্বারা `6ac5eb087009a762a3f61876f7dc152bc8600bf4`-এ PrismML-Eng/llama.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/12057-এ @localai-org-maint-bot দ্বারা `96ffdc41ceb055e1c2d3d96667ae6d9f0ccb710b`-এ ggml-org/llama.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/12059-এ @localai-org-maint-bot দ্বারা `3d341e55d365423476f8739d396b9a03d5277055`-এ ServeurpersoCom/omnivoice.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/12060-এ @localai-org-maint-bot দ্বারা `1d549b3cecc2d98d76d4ddc2edca0d1512f5d7a0`-এ ggml-org/whisper.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/12061-এ @localai-org-maint-bot দ্বারা `59c23bce0d82be3a922023ab811194f05b3e2faa`-এ leejet/stable-diffusion.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/12079-এ @localai-org-maint-bot দ্বারা `3c30bdcfe6cc53121bd7a7b377bf8b55f526efa3`-এ ServeurpersoCom/omnivoice.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/12078-এ @localai-org-maint-bot দ্বারা `d85a1d7e91e5bc2f83a796542a8d5c436d32c99f`-এ ikawrakow/ik_llama.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/12077-এ @localai-org-maint-bot দ্বারা `89dfbc05d1466f6c7517986c6ff85179507431f8`-এ CrispStrobe/CrispASR আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/12073-এ @localai-org-maint-bot দ্বারা `4af143229384fb6da3f373dc87de145ae954609b`-এ 0xShug0/audio.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/12076-এ @localai-org-maint-bot দ্বারা `da54572229bcf64ba367d96c7ef15770376c4280`-এ ggml-org/whisper.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/12074-এ @localai-org-maint-bot দ্বারা `b54db871e8478d0a3450132fa793d30cc336b321`-এ mudler/vllm.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/12075-এ @localai-org-maint-bot দ্বারা `38a5b42d9a3e82e0a586bcd1caed121f36c87a73`-এ ggml-org/llama.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/12072-এ @localai-org-maint-bot দ্বারা `7dffb158de30ebb8ef9d64f33c6b0b2d7c1e6313`-এ PrismML-Eng/llama.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/12093-এ @localai-org-maint-bot দ্বারা `8db1d1d155cb0400a86a86b9c62d0defb3a6148b`-এ antirez/ds4 আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/12092-এ @localai-org-maint-bot দ্বারা `ba3499e7c7f6013a73738cad530b252d59675f49`-এ CrispStrobe/CrispASR আপডেট করুন
+### অন্যান্য পরিবর্তন
+* ডক্স(ব্লগ): https://github.com/mudler/LocalAI/pull/11629-এ @localai-bot দ্বারা 4.9 রিলিজ পোস্ট এবং এর ডেমো clips যোগ করুন
+* ডক্স: :arrow_up: https://github.com/mudler/LocalAI/pull/11643 এ @localai-bot দ্বারা ডক্স সংস্করণ মুডলার/লোকালএআই আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11618-এ @localai-bot দ্বারা `d59d455fd8ea09e5a2e87ce2a9d668267ffb5ccd`-এ ggml-org/llama.cpp আপডেট করুন
+* কাজ: https://github.com/mudler/LocalAI/pull/11654-এ @github-ক্রিয়া[বট] দ্বারা আনস্লথ থেকে বাম্প ইনফারেন্স ডিফল্ট
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11649-এ @localai-bot দ্বারা `43001a7e0f452d80f4588e613f13332940dd4d3a`-এ 0xShug0/audio.cpp আপডেট করুন
+* কাজ(মডেল-গ্যালারি): :arrow_up: https://github.com/mudler/LocalAI/pull/11645-এ @localai-bot দ্বারা চেকসাম আপডেট করুন
+* feat(xio): https://github.com/mudler/LocalAI/pull/11660-এ @localai-bot দ্বারা কপি বাফার সাইজ কনফিগারযোগ্য করুন
+* ফিক্স(প্রগতি): https://github.com/mudler/LocalAI/pull/11661-এ @localai-bot-এর দ্বারা থ্রটলিং স্ট্যাটাস আপডেট বন্ধ করুন
+* ফিক্স(ডিস্ট্রিবিউটেড): https://github.com/mudler/LocalAI/pull/11663-এ @localai-bot দ্বারা স্টেজিং অপারেশন স্থিতিশীল রাখুন
+* feat(ui): https://github.com/mudler/LocalAI/pull/11667-এ @localai-bot দ্বারা নির্ধারিত সময়সূচী সম্পাদনা করুন
+* কাজ(মডেল-গ্যালারি): :arrow_up: https://github.com/mudler/LocalAI/pull/11665-এ @localai-bot দ্বারা চেকসাম আপডেট করুন
+* ফিক্স (ডিস্ট্রিবিউটেড): https://github.com/mudler/LocalAI/pull/11664-এ @localai-bot দ্বারা মডেলের প্রতিলিপি কনফিগার-সামঞ্জস্যপূর্ণ রাখুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11650-এ @localai-bot দ্বারা `74bb374a8cc74284348d76a0a6e944180fbe6b07`-এ CrispStrobe/CrispASR আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11666-এ @localai-bot দ্বারা `4d383be1bff107e823ffc19120dcb6c78d493c0f`-এ 0xShug0/audio.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11648-এ @localai-bot দ্বারা `233fe1fc9b48a09e361d3594520838ca266537fe`-এ ggml-org/whisper.cpp আপডেট করুন
+* কাজ(মডেল-গ্যালারি): :arrow_up: https://github.com/mudler/LocalAI/pull/11690-এ @localai-bot দ্বারা চেকসাম আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11685-এ @localai-bot দ্বারা `c1d4597a80e300b803dc642519718f2c999589da`-এ antirez/ds4 আপডেট করুন
+* কাজ (ওয়েবসাইট): https://github.com/mudler/LocalAI/pull/11697-এ @localai-bot দ্বারা কাউন্টারগুলি রিফ্রেশ করুন
+* ফিক্স(ci): https://github.com/mudler/LocalAI/pull/11695-এ @localai-org-maint-bot দ্বারা আবদ্ধ ডিসকর্ড রিলিজ সারাংশ
+* ফিক্স(oci): https://github.com/mudler/LocalAI/pull/11688-এ @localai-bot দ্বারা বাধাপ্রাপ্ত স্তর ডাউনলোডগুলি পুনরায় শুরু করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11684-এ @localai-bot দ্বারা `ae4474dd8306384a0e697183d863dfc52e69a2fb`-এ CrispStrobe/CrispASR আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11683-এ @localai-bot দ্বারা `288a2712316470847a730e55db9ac9e5062a2b03`-এ 0xShug0/audio.cpp আপডেট করুন
+* feat(swagger): https://github.com/mudler/LocalAI/pull/11682-এ @localai-bot দ্বারা সোয়াগার আপডেট করুন
+* কাজ (মডেল গ্যালারি): :রোবট: https://github.com/mudler/LocalAI/pull/11692-এ @localai-bot দ্বারা গ্যালারি এজেন্টের মাধ্যমে 1টি নতুন মডেল যোগ করুন
+* কাজ(মডেল-গ্যালারি): :arrow_up: https://github.com/mudler/LocalAI/pull/11707-এ @localai-bot দ্বারা চেকসাম আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11708-এ @localai-bot দ্বারা `0ed847d3140baead542abe3e5e6fe841013e7340`-এ ikawrakow/ik_llama.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11710-এ @localai-bot দ্বারা `d25ffac094a9d5a240940b4955ea79ad9b7b4c78`-এ 0xShug0/audio.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11646-এ @localai-bot দ্বারা `f280b26983ad0fdb705a0d9ebf0503e76f2899b0`-এ ggml-org/llama.cpp আপডেট করুন
+* ফিট(গ্যালারি): https://github.com/mudler/LocalAI/pull/11716-এ @localai-org-maint-bot দ্বারা Ornith 1.5 397B ভেরিয়েন্ট যোগ করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11726-এ @localai-bot দ্বারা `08b500b958a3f1102e6500e5c425e65517d6fb7e`-এ ikawrakow/ik_llama.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11722-এ @localai-bot দ্বারা `c79e58899bf13db4d78fd06372da23cc13f55b28`-এ 0xShug0/audio.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11711-এ @localai-bot দ্বারা `978113305b2ead22249b881deafa131dc8884911`-এ ggml-org/whisper.cpp আপডেট করুন
+* কাজ(মডেল-গ্যালারি): :arrow_up: https://github.com/mudler/LocalAI/pull/11730-এ @localai-bot দ্বারা চেকসাম আপডেট করুন
+* https://github.com/mudler/LocalAI/pull/11717-এ @Copilot-এর সাথে @mudler-এর মডেল অ্যাডমিন টেস্ট স্যুটে ফ্ল্যাকি &quot;টেস্ট-অ্যাপল&quot; CI কাজ ঠিক করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11724-এ @localai-bot দ্বারা `eab8ee41f889ef7823af517e8098fb8a9b3cf601`-এ ggml-org/llama.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11725-এ @localai-bot দ্বারা `50d640568388f876b0d63ee6ddb6bc86d997ec64`-এ leejet/stable-diffusion.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11647-এ @localai-bot দ্বারা `6738e0b4639199f3ff0998815e4d32bfa7fe5be2`-এ mudler/vllm.cpp আপডেট করুন
+* কাজ(মডেল-গ্যালারি): :arrow_up: https://github.com/mudler/LocalAI/pull/11742-এ @localai-bot দ্বারা চেকসাম আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11740-এ @localai-bot দ্বারা `312bb2a93ea2bf798333fa859614fbf913ecb9e2`-এ PrismML-Eng/llama.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11741-এ @localai-bot দ্বারা `0.28.0`-এ vllm-project/vllm cu130 চাকা আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11743-এ @localai-bot দ্বারা `ef40550042973817ac391ca95a2ff041f512257b`-এ ikawrakow/ik_llama.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11744-এ @localai-bot দ্বারা `925e1179947ea0c0ebfb0032df18af3a729822be`-এ ggml-org/llama.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11746-এ @localai-bot দ্বারা `db21cbdd60f3d2ff62114bc863781ff8073ac39b`-এ 0xShug0/audio.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11758-এ @localai-bot দ্বারা `739992d10bf9472c46dcd4622b14d2b20766c58d`-এ mudler/depth-anything.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11757-এ @localai-bot দ্বারা `7cff686d3732bfef5ce18bc4a6115fbceda29c14`-এ ikawrakow/ik_llama.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11760-এ @localai-bot দ্বারা `be0e34480dada95f8ce9a021bbb95c5de85d67c7`-এ leejet/stable-diffusion.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11759-এ @localai-bot দ্বারা `17751c0e8c48a3d56dcf05eeb60464409ecc69ce`-এ 0xShug0/audio.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11755-এ @localai-bot দ্বারা `e70802a01f03f0ed31a26338a5664796f3824371`-এ ggml-org/llama.cpp আপডেট করুন
+* ফিক্স(ui): আকারের মডেল ক্লাস্টারের বিপরীতে ফিট করুন এবং https://github.com/mudler/LocalAI/pull/11765-এ @localai-bot দ্বারা নির্বাচকের মধ্যে নোড লেবেলগুলি সরান
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11767-এ @localai-bot দ্বারা `15dddc60b3fc937a9e2a210359ecce392ccdf446`-এ ikawrakow/ik_llama.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11768-এ @localai-bot দ্বারা `8db89fe083ae4d17c9a2428ccd29803d3ae8f577`-এ antirez/ds4 আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11770-এ @localai-bot দ্বারা `d7bd3bfcad3e29c7e49fd26f38c79ee3e9a3fd6b`-এ ggml-org/llama.cpp আপডেট করুন
+* কৃতিত্ব(বিতরণ করা): https://github.com/mudler/LocalAI/pull/11771-এ @localai-bot-এর মডেল ওরফে দ্বারা মূল শিডিউলিং নিয়ম
+* কাজ: https://github.com/mudler/LocalAI/pull/11773-এ @github-ক্রিয়া[বট] দ্বারা আনস্লথ থেকে বাম্প ইনফারেন্স ডিফল্ট
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11769-এ @localai-bot দ্বারা `89a0e9803380880305e9e1b83c93614f9df2c893`-এ 0xShug0/audio.cpp আপডেট করুন
+* কাজ: :arrow_up: https://github.com/mudler/LocalAI/pull/11745-এ @localai-bot দ্বারা `150b37852c123f7855fb219b37347572ca9427e7`-এ mudler/vllm.cpp আপডেট করুন
+* feat(stablediffusion-ggml): https://github.com/mudler/LocalAI/pull/11774-এ @localai-bot দ্বারা একটি ROCm ভেরিয়েন্ট তৈরি করুন
+* কাজ (মডেল গ্যালারি): :রোবট: https://github.com/mudler/LocalAI/pull/11777-এ @localai-bot দ্বারা গ্যালারি এজেন্টের মাধ্যমে 1টি নতুন মডেল যোগ করুন
+* রিফ্যাক্টর(কর্মী): https://github.com/mudler/LocalAI/pull/11806-এ @ginavalent দ্বারা SplitSeq-এর সাথে নোড লেবেল জোড়ার পুনরাবৃত্তি করুন
+* ফিক্স(ci): https://github.com/mudler/LocalAI/pull/11816-এ @localai-org-maint-bot-এর দ্বারা সবুজ স্যুটকে ব্যর্থ করা থেকে e2e টিয়ারডাউন বন্ধ করুন
+* কাজ(মডেল-গ্যালারি): :arrow_up: https://github.com/mudler/LocalAI/pull/11831-এ @localai-org-maint-bot দ্বারা চেকসাম আপডেট করুন
+* ফিক্স(ci): https://github.com/mudler/LocalAI/pull/11849-এ @localai-org-maint-bot দ্বারা e2e বিল্ড এবং ডারউইন ভিএলএলএম-মেটাল পিন ভাঙা
+* কাজ(মডেল-গ্যালারি): :arrow_up: https://github.com/mudler/LocalAI/pull/11868-এ @localai-org-maint-bot দ্বারা চেকসাম আপডেট করুন
+* কাজ(মডেল গ্যালারি): :রোবট: https://github.com/mudler/LocalAI/pull/11880-এ @localai-org-maint-bot দ্বারা গ্যালারি এজেন্টের মাধ্যমে 1টি নতুন মডেল যোগ করুন
+* feat(swagger): https://github.com/mudler/LocalAI/pull/11914-এ @localai-org-maint-bot দ্বারা সোয়াগার আপডেট করুন
+* কাজ (ওয়েবসাইট): https://github.com/mudler/LocalAI/pull/11902-এ @localai-org-maint-bot দ্বারা কাউন্টারগুলি রিফ্রেশ করুন
+* কাজ(মডেল-গ্যালারি): :arrow_up: https://github.com/mudler/LocalAI/pull/11939-এ @localai-org-maint-bot দ্বারা চেকসাম আপডেট করুন
+* কাজ(মডেল-গ্যালারি): :arrow_up: https://github.com/mudler/LocalAI/pull/11968-এ @localai-org-maint-bot দ্বারা চেকসাম আপডেট করুন
+## নতুন অবদানকারী
+* @localai-org-bot https://github.com/mudler/LocalAI/pull/11631-এ তাদের প্রথম অবদান রেখেছে
+* @DanielSwift1992 https://github.com/mudler/LocalAI/pull/11686-এ তাদের প্রথম অবদান রেখেছে
+* @leilei3167 https://github.com/mudler/LocalAI/pull/11715-এ তাদের প্রথম অবদান রেখেছে
+* @sz-po https://github.com/mudler/LocalAI/pull/11736-এ তাদের প্রথম অবদান রেখেছে
+* @blackd https://github.com/mudler/LocalAI/pull/11750-এ তাদের প্রথম অবদান রেখেছে
+* @ginavalent https://github.com/mudler/LocalAI/pull/11806-এ তাদের প্রথম অবদান রেখেছে
+* @FiloSpaTeam https://github.com/mudler/LocalAI/pull/11802-এ তাদের প্রথম অবদান রেখেছে
+* @aimansour https://github.com/mudler/LocalAI/pull/11700-এ তাদের প্রথম অবদান রেখেছে
+* @simpleqt https://github.com/mudler/LocalAI/pull/11885-এ তাদের প্রথম অবদান রেখেছে
+* @alex-mazzariol https://github.com/mudler/LocalAI/pull/11749-এ তাদের প্রথম অবদান রেখেছে
+* @seven7763 https://github.com/mudler/LocalAI/pull/11310-এ তাদের প্রথম অবদান
+* @QiuLsG https://github.com/mudler/LocalAI/pull/11883-এ তাদের প্রথম অবদান রেখেছে
+* @SomSamantray https://github.com/mudler/LocalAI/pull/11652-এ তাদের প্রথম অবদান রেখেছে
+* @devv-shayan https://github.com/mudler/LocalAI/pull/11962-এ তাদের প্রথম অবদান রেখেছে
+* @Nathan-Roll1 https://github.com/mudler/LocalAI/pull/11998-এ তাদের প্রথম অবদান রেখেছে
+* @quartzjer https://github.com/mudler/LocalAI/pull/12045-এ তাদের প্রথম অবদান রেখেছে
+**সম্পূর্ণ Changelog**: https://github.com/mudler/LocalAI/compare/v4.9.0...v4.10.0
+---
+&gt; **উৎস** [মুডলার/লোকালএআই](https://github.com/mudler/LocalAI) · `v4.10.0` · 2026-09-17 · [আপস্ট্রিম রিলিজ](https://github.com/mudler/LocalAI/releases/tag/v4.10.0)
+*সূচীকরণের জন্য মিরর করা শব্দগুচ্ছ। সমস্ত অধিকার আপস্ট্রিম প্রকল্পের অন্তর্গত।*</section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release notes আপস্ট্রিম প্রকল্প থেকে আসে এবং নীচে সম্পূর্ণ রাখা হয়। এই পৃষ্ঠায় আপগ্রেডের রায়, চিত্র এবং বিশ্লেষণগুলি STAGS দ্বারা লেখা হয়েছে৷ কপিরাইট আপস্ট্রিম লেখকদের সাথে থাকে। </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/localai/4.11.0"> <span class="k">← পরবর্তী</span> <span class="t">v4.11.0</span> </a> <a href="/releases/localai/4.9.0"> <span class="k">আগের →</span> <span class="t">v4.9.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/mudler/LocalAI/releases/tag/v4.10.0" target="_blank" rel="noopener"> <span>GitHub-এ আসল</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/mudler/LocalAI" target="_blank" rel="noopener"> <span>mudler/LocalAI</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">এই পৃষ্ঠায়</summary> <nav> <a href="#" class>হাইলাইট</a><a href="#" class>📊 সংখ্যায় এই রিলিজ</a><a href="#" class>📌 TL;DR</a><a href="#" class>🚀 নতুন বৈশিষ্ট্য এবং প্রধান বর্ধন</a><a href="#" class="lv3">📊 ফ্লিট অপারেশন ড্যাশবোর্ড</a><a href="#" class="lv3">🔑 ব্যক্তিগত উৎসের জন্য শংসাপত্র ফাইল</a><a href="#" class="lv3">📏 local-ai benchmark CLI কমান্ড</a><a href="#" class="lv3">🔧 vllm-cpp LoRA ফিউশন লোড সময়ে</a><a href="#" class="lv3">🌍 মডেল প্রতি পরিবেশ ভেরিয়েবল</a><a href="#" class="lv3">💬 template.systemmessagesafterfirst</a><a href="#" class="lv3">🧠 /v1/models/capabilities এ contextsize</a><a href="#" class="lv3">🕵️ ফেস এনরোলমেন্ট রিপ্লে</a><a href="#" class="lv3">🎯 ফোকাস মোড টগল</a><a href="#" class="lv3">🧰 ছোট বৈশিষ্ট্য সম্পর্কে জানার মতো</a><a href="#" class>🐛 বাগ ফিক্স (রিক্যাপ)</a><a href="#" class>🧠 মডেল</a><a href="#" class>👒 নির্ভরতা</a><a href="#" class>📖 ডকুমেন্টেশন</a><a href="#" class>🙌 নতুন অবদানকারী</a><a href="#" class>কি পরিবর্তন হয়েছে</a><a href="#" class="lv3">বাগ ফিক্স :বাগ:</a><a href="#" class="lv3">উত্তেজনাপূর্ণ নতুন বৈশিষ্ট্য 🎉</a><a href="#" class="lv3">🧠 মডেল</a><a href="#" class="lv3">📖 ডকুমেন্টেশন এবং উদাহরণ</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">সংস্করণ ইতিহাস</summary> <ul class="rail-list"> <li> <a href="/releases/localai/4.12.1"> <span class="v">v4.12.1</span> <span class="d">26-10-23</span> </a> </li><li> <a href="/releases/localai/4.12.0"> <span class="v">v4.12.0</span> <span class="d">26-10-22</span> </a> </li><li> <a href="/releases/localai/4.11.0"> <span class="v">v4.11.0</span> <span class="d">26-10-02</span> </a> </li><li> <a href="/releases/localai/4.10.0" aria-current="true"> <span class="v">v4.10.0</span> <span class="d">26-09-17</span> </a> </li><li> <a href="/releases/localai/4.9.0"> <span class="v">v4.9.0</span> <span class="d">26-08-20</span> </a> </li><li> <a href="/releases/localai/4.8.2"> <span class="v">v4.8.2</span> <span class="d">26-08-07</span> </a> </li><li> <a href="/releases/localai/4.8.1"> <span class="v">v4.8.1</span> <span class="d">26-08-06</span> </a> </li><li> <a href="/releases/localai/4.8.0"> <span class="v">v4.8.0</span> <span class="d">26-08-05</span> </a> </li> </ul> <a href="/bn/releases/localai" class="mono rail-all"> সমস্ত 19 দেখুন →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/bn/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>ওপেন সোর্স রিলিজ ইন্টেলিজেন্স, প্রতিদিন প্রকাশিত।</p> </div> <div class="footer-col"> <h3>ট্র্যাক</h3> <ul> <li><a href="/bn/releases">মুক্তি দেয়</a></li> <li><a href="/bn/projects">প্রকল্প</a></li> <li><a href="/bn/releases.xml">আরএসএস ফিড</a></li> </ul> </div> <div class="footer-col"> <h3>সংরক্ষণাগার</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">চীনা সংরক্ষণাগার</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">প্রযুক্তিগত নোট</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>মেটা</h3> <ul> <li><a href="/privacy">গোপনীয়তা নীতি</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note তাদের আপস্ট্রিম প্রকল্পের অন্তর্গত।</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="অনুসন্ধান রিলিজ"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="রিলিজ, প্রকল্প, সংস্করণ অনুসন্ধান করুন..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

@@ -1,0 +1,682 @@
+<!DOCTYPE html><html lang="bn" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>dify 1.13.1 — STAGS NextStack</title><meta name="description" content="Added Hologres as a supported backend option for both vector retrieval and full-text search. · Added Service API endpoints for dataset document downloads · Batch ZIP download for selected documents."><meta name="keywords" content="ওপেন সোর্স release note, রিলিজ ট্র্যাকার, changelog অ্যাগ্রিগেটর, ব্রেকিং চেঞ্জ, অবচয় ট্র্যাকার, কাফকা রিলিজ, Spring Boot রিলিজ, Kubernetes রিলিজ"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/bn/releases/dify/1.13.1/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/bn/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="dify 1.13.1 — STAGS NextStack"><meta property="og:description" content="Added Hologres as a supported backend option for both vector retrieval and full-text search. · Added Service API endpoints for dataset document downloads · Batch ZIP download for selected documents."><meta property="og:url" content="https://www.stags.cn/bn/releases/dify/1.13.1/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="bn"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"bn","description":"STAGS ইনফ্রাস্ট্রাকচার এবং AI প্রকল্পগুলি থেকে release noteগুলিকে সূচী করে — ব্রেকিং পরিবর্তন, অবচয় এবং মাইগ্রেশন — একটি ইংরেজি-প্রথম ফিডে৷","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/bn/releases/dify/1.13.1/#article","headline":"dify 1.13.1 release notes","datePublished":"2026-03-17","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/langgenius/dify"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">বিষয়বস্তু এড়িয়ে যান</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/bn/" class="brand" aria-label="STAGS NextStack — ওপেন সোর্স রিলিজ ইন্টেলিজেন্স"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/bn/releases">মুক্তি দেয়</a><a href="/bn/projects">প্রকল্প</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/bn/releases" class="navmenu-item">মুক্তি দেয়</a><a href="/bn/projects" class="navmenu-item">প্রকল্প</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="অনুসন্ধান রিলিজ"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">অনুসন্ধান করুন</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="ভাষা"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">BN</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="ভাষা"> <p class="langmenu-head">ভাষা</p> <a class="langmenu-item" href="/releases/dify/1.13.1/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/dify/dify_1.13.1" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/dify/1.13.1/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/dify/1.13.1/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/dify/1.13.1/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/dify/1.13.1/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/dify/1.13.1/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/dify/1.13.1/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/dify/1.13.1/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/dify/1.13.1/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/dify/1.13.1/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/dify/1.13.1/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/dify/1.13.1/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/dify/1.13.1/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/dify/1.13.1/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/dify/1.13.1/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/dify/1.13.1/" hreflang="bn" lang="bn" aria-current="true" data-on="true"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/dify/1.13.1/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/dify/1.13.1/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/dify/1.13.1/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/dify/1.13.1/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/dify/1.13.1/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/dify/1.13.1/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/dify/1.13.1/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/dify/1.13.1/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/dify/1.13.1/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/dify/1.13.1/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/dify/1.13.1/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/dify/1.13.1/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/dify/1.13.1/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/dify/1.13.1/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/dify/1.13.1/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/dify/1.13.1/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/dify/1.13.1/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/dify/1.13.1/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/bn/">বাড়ি</a> <span class="sep">/</span> <a href="/bn/releases">মুক্তি দেয়</a> <span class="sep">/</span> <a href="/bn/releases/dify">dify</a> </nav> <h1 class="detail-title"> <span class="p">dify</span> 1.13.1 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">সম্পাদকীয়</span>  <span class="sep" aria-hidden="true"></span> <span>6701 শব্দ · 31 মিনিট পড়া</span>  <span class="by-mode mode-mirror">শব্দগুচ্ছ আয়না</span> </div> <div class="detail-meta"> <span class="chip chip--patch">প্যাচ</span> <span><span class="k">প্রকাশিত হয়েছে</span>Mar 17, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/langgenius/dify" target="_blank" rel="noopener"> <span class="k">Source</span>langgenius/dify </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/dify/1.13.1/"> ইংরেজি মূল </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/bn/releases/dify/1.13.1/">লিঙ্ক কপি করুন</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">এই পৃষ্ঠাটি যান্ত্রিকভাবে অনূদিত। ইংরেজি মূল পাঠই নির্ভরযোগ্য।</p>      <section data-strength="weak" class="prose analysis-body"><h1>ডিফাই 1.13.1</h1>
+<h2>হাইলাইট</h2>
+<ul>
+<li><strong>ব্রেকিং পরিবর্তন</strong> — HITL ইমেলগুলি এখন মার্কডাউন রেন্ডার করে, তাই কাস্টম টেমপ্লেটগুলি যেগুলি প্লেইন/কাঁচা পাঠ্যের উপর নির্ভর করে তা আলাদা দেখতে পারে; আপগ্রেড করার আগে তাদের পর্যালোচনা এবং পরীক্ষা করুন। ড্রাফ্ট ভেরিয়েবলগুলি এখন ব্যবহারকারী-স্কোপড, এবং ঐতিহাসিক অ্যাপ-স্কোপড ড্রাফ্টগুলি স্থানান্তরিত হয় না—আগে থেকে গুরুত্বপূর্ণ কিছু সংরক্ষণ করুন। <code>PUBSUB_*</code> সেটিংস <code>EVENT_BUS_*</code>-এর পক্ষে অবহেলিত।</li>
+<li><strong>কর্মী এবং স্থাপনার প্রয়োজনীয়তা</strong> — কর্মীদের অবশ্যই নতুন <code>dataset_summary</code> সেলারি কিউতে সদস্যতা নিতে হবে বা সারাংশের কাজগুলি ব্যাকলগ হবে৷ কাস্টম <code>CELERY_QUEUES</code> অবশ্যই <code>workflow_based_app_execution</code> এবং <code>ENABLE_API_TOKEN_LAST_USED_UPDATE_TASK=true</code> হলে <code>api_token</code> অন্তর্ভুক্ত করতে হবে। উত্স স্থাপনা অবশ্যই <code>uv sync</code> এবং <code>uv run flask db upgrade</code> চালাতে হবে; Docker <code>db_postgres</code> DNS ত্রুটির সম্মুখীন হওয়া ডিপ্লোয়মেন্টগুলি <code>docker compose --profile postgresql up -d</code> দিয়ে শুরু হওয়া উচিত। <code>REDIS_MAX_CONNECTIONS</code> নতুন কনফিগারযোগ্য।</li>
+<li><strong>নিরাপত্তা এবং ডেটা-অখণ্ডতা সংশোধন</strong> — ভেক্টর-স্টোরের প্রশ্নগুলি এখন প্যারামিটারাইজড SQL ব্যবহার করে, HITL বিষয়/বডি স্যানিটাইজ করা হয় এবং SMTP হেডার ইনজেকশনের বিরুদ্ধে সুরক্ষিত থাকে, কথোপকথন মুছে ফেলা মালিকানা প্রয়োগ করে, এবং প্লাগইন আনইনস্টল পুরানো প্রদানকারীর শংসাপত্রগুলি সাফ করে। অন্যান্য সংশোধনের ঠিকানা ওভাররাইট করা <code>workflow_runs.started_at</code>, নীরব মেটাডেটা ব্যাচ-সম্পাদনা ব্যর্থতা, ভাঙ্গা পুনরুদ্ধার ফিল্টার, অনুপস্থিত উদ্ধৃতি, এবং HITL কথোপকথন-ভেরিয়েবল রিসেট।</li>
+<li><strong>নতুন ক্ষমতা</strong> — হোলোগ্রেস ভেক্টর পুনরুদ্ধার এবং পূর্ণ-পাঠ্য অনুসন্ধানের জন্য সমর্থিত; পরিষেবা API ব্যাচ জিপ এবং স্বাক্ষরিত একক-ফাইল নথি ডাউনলোড যুক্ত করে; <code>export-app-messages</code> স্থানীয়ভাবে বা ক্লাউড স্টোরেজে <code>JSONL.GZ</code> বার্তা এবং প্রতিক্রিয়া রপ্তানি করে। ওয়ার্কফ্লো এডিটিং এজ ডিলিট করে এবং নোডের ধরন পরিবর্তন করার সময় সংযোগ সংরক্ষণ করে, যখন এমবেডেড চ্যাট কনফিগারযোগ্য <code>Enter</code>/<code>Shift+Enter</code> আচরণ যোগ করে এবং মেসেজ-এন্ড স্ট্রিম প্রতিক্রিয়া ফাইল পেলোড অন্তর্ভুক্ত করতে পারে।</li>
+<li><strong>আপগ্রেড সুপারিশ</strong> — এটি একটি সারগর্ভ রিলিজ, রি-ট্যাগ বা শুধুমাত্র মেটাডেটা আপডেট নয়। আপনি যদি HITL ইমেল, কথোপকথন API, প্লাগইন, ভেক্টর স্টোর, বা প্রভাবিত ওয়ার্কফ্লো/ডেটাসেট বৈশিষ্ট্যগুলি ব্যবহার করেন তবে দ্রুত আপগ্রেড করুন৷ সেই নির্ভরতা ছাড়া দলগুলি এবং কোনও কাস্টম সেলারি কনফিগারেশন যুক্তিসঙ্গতভাবে পিছিয়ে দিতে পারে, তবে <code>1.13.1</code>-এ যাওয়ার আগে ইমেল-টেমপ্লেট, ড্রাফ্ট-ভেরিয়েবল এবং কিউ মাইগ্রেশনের সময় নির্ধারণ করা উচিত।</li>
+</ul>
+<h2>🚀 প্রধান কার্যকরী পরিবর্তন</h2>
+<h3>ডেটা প্ল্যাটফর্ম এবং ডেটাসেট অপারেশন</h3>
+<ul>
+<li>ভেক্টর পুনরুদ্ধার এবং পূর্ণ-পাঠ্য অনুসন্ধান উভয়ের জন্য একটি সমর্থিত ব্যাকএন্ড বিকল্প হিসাবে <strong>Hologres</strong> যোগ করা হয়েছে।</li>
+<li>ডেটাসেট নথি ডাউনলোডের জন্য API শেষ পয়েন্ট যোগ করা হয়েছে:
+<ul>
+<li>নির্বাচিত নথিগুলির জন্য ব্যাচ জিপ ডাউনলোড।</li>
+<li>একক-নথির মূল ফাইলগুলির জন্য স্বাক্ষরিত URL ডাউনলোড৷</li>
+</ul>
+</li>
+</ul>
+<h3>ওয়ার্কফ্লো এবং চ্যাটের অভিজ্ঞতার উন্নতি</h3>
+<ul>
+<li><strong>ব্রেকিং পরিবর্তন:</strong> HITL ইমেল সামগ্রী এখন ডেলিভারির আগে মার্কডাউন রেন্ডারিং ব্যবহার করে।
+বিদ্যমান ইমেল টেমপ্লেটগুলি যা কাঁচা/সরল আচরণের উপর নির্ভর করে আপগ্রেড করার পরে ভিন্নভাবে রেন্ডার হতে পারে।</li>
+<li>ড্রাফ্ট ভেরিয়েবলগুলি এখন অ্যাপ-স্কোপের পরিবর্তে ব্যবহারকারী-ক্ষেত্রযুক্ত। আপগ্রেড করার পর ঐতিহাসিক খসড়া ভেরিয়েবল পাওয়া যাবে না।</li>
+<li>সরাসরি প্রান্ত মুছে ফেলা সহ ওয়ার্কফ্লো ক্যানভাসে প্রান্ত প্রসঙ্গ মেনু সমর্থন যোগ করা হয়েছে।</li>
+<li>ওয়ার্কফ্লো সম্পাদনায় নোডের ধরন পরিবর্তন করার সময় বিদ্যমান সংযোগগুলি সংরক্ষিত।</li>
+<li>এম্বেড করা চ্যাট ইনপুটের জন্য কনফিগারযোগ্য সেন্ড-কী আচরণ (<code>Enter</code> বনাম <code>Shift+Enter</code>) যোগ করা হয়েছে।</li>
+<li>মেসেজ-এন্ড স্ট্রিম প্রতিক্রিয়াগুলিতে ফাইল পেলোড যোগ করা হয়েছে।</li>
+<li>ডিফল্ট মডেল নির্বাচন লজিক থেকে GPT-4-নির্দিষ্ট হার্ডকোডেড আচরণ সরানো হয়েছে।</li>
+<li><code>JSONL.GZ</code> (স্থানীয় বা ক্লাউড স্টোরেজ) অ্যাপ্লিকেশন বার্তা এবং সম্পর্কিত প্রতিক্রিয়া রপ্তানি করতে একটি নতুন <code>export-app-messages</code> CLI কমান্ড যোগ করা হয়েছে।</li>
+</ul>
+<h2>🔐 নিরাপত্তা আপডেট</h2>
+<ul>
+<li>প্রভাবিত বাস্তবায়নে প্যারামিটারাইজড এসকিউএল-এ স্যুইচ করে ভেক্টর-স্টোর ক্যোয়ারী পাথগুলিতে এসকিউএল ইনজেকশন ঝুঁকি প্রতিরোধ করা হয়েছে।</li>
+<li>কঠোর HITL ইমেল বিতরণ:
+<ul>
+<li>বিষয় এবং শরীরের বিষয়বস্তু স্যানিটাইজ করুন।</li>
+<li>SMTP হেডার-ইনজেকশন ভেক্টর প্রতিরোধ করতে বিষয় থেকে CR/LF ছিনিয়ে নিন।</li>
+</ul>
+</li>
+<li>কথোপকথন মুছে ফেলার APIs-এর জন্য জোরপূর্বক মালিকানা চেক।</li>
+<li>অবশিষ্ট শংসাপত্রের ঝুঁকি কমাতে প্লাগইন আনইনস্টল করার সময় বাসি প্রদানকারীর শংসাপত্রগুলি সাফ করা হয়েছে৷</li>
+<li>অবৈধ/ মেয়াদোত্তীর্ণ লাইসেন্স রাজ্যের জন্য উন্নত এন্টারপ্রাইজ API ত্রুটি পরিচালনা এবং লাইসেন্স-প্রয়োগকারী আচরণ।</li>
+</ul>
+<h2>🏗️ কনফিগারেশন, আর্কিটেকচার, এবং স্থাপনার আপডেট</h2>
+<h3>স্থাপনা এবং অপারেশন</h3>
+<ul>
+<li>একটি ডেডিকেটেড সেলারি সারি যোগ করা হয়েছে: LLM-ভারী সারাংশ প্রজন্মের কাজের জন্য <code>dataset_summary</code>।
+<ul>
+<li>সারাংশ-জব ব্যাকলগ এড়াতে কর্মীরা এই সারিতে সাবস্ক্রাইব করা নিশ্চিত করুন।</li>
+</ul>
+</li>
+<li>রিটেনশন ক্লিনআপ কাজগুলির জন্য টেলিমেট্রি মেট্রিক্স যুক্ত করা হয়েছে (বার্তা/ওয়ার্কফ্লো চলে), এবং স্বল্প-কালীন কমান্ড কাজের জন্য ফ্লাশ আচরণ।</li>
+</ul>
+<h3>কনফিগারেশন পরিবর্তন</h3>
+<ul>
+<li><code>REDIS_MAX_CONNECTIONS</code> যোগ করা হয়েছে।</li>
+<li><code>PUBSUB_*</code> ইভেন্ট-বাস সেটিংস <code>EVENT_BUS_*</code> সেটিংসের অনুকূলে বাতিল করা হয়েছে।</li>
+</ul>
+<h2>🛠 অন্যান্য উল্লেখযোগ্য পরিবর্তন</h2>
+<ul>
+<li>ফিক্সড <code>workflow_runs.started_at</code> রিজিউমে ওভাররাইট করা হচ্ছে।</li>
+<li>স্থির মেটাডেটা ব্যাচ-এডিট নীরব ব্যর্থতা বিভক্ত-লেনদেন প্রান্তের ক্ষেত্রে সৃষ্ট।</li>
+<li>জ্ঞান পুনরুদ্ধারের ক্ষেত্রে মেটাডেটা ফিল্টার নিষ্কাশন সংক্রান্ত সমস্যাগুলি (<code>{{...}}</code> শর্ত)।</li>
+<li>উন্নত চ্যাট অ্যাপ্লিকেশনগুলিতে উদ্ধৃতি দৃশ্যমানতা পুনরুদ্ধার করা হয়েছে।</li>
+<li>HITL নোডের পরে স্থির কথোপকথন পরিবর্তনশীল রিসেট আচরণ।</li>
+<li>জ্ঞান-পুনরুদ্ধার নোড কনফিগারেশন প্রবাহে একটি পৃষ্ঠা ক্র্যাশ সংশোধন করা হয়েছে।</li>
+<li>স্থির চ্যাট সহকারী অবরুদ্ধ প্রতিক্রিয়া-মোড আচরণ।</li>
+<li>আরও ভাল সামঞ্জস্যের জন্য Weaviate ভেক্টর বৈশিষ্ট্যগুলিতে <code>doc_type</code> হ্যান্ডলিং যুক্ত করা হয়েছে।</li>
+<li>প্রসঙ্গ-বিচ্ছিন্ন ত্রুটিগুলি সমাধান করতে OpenTelemetry নির্ভরতা আপগ্রেড করা হয়েছে৷</li>
+</ul>
+<hr />
+<h2>আপগ্রেড গাইড</h2>
+<blockquote>
+<p>[!গুরুত্বপূর্ণ]
+আপনি যদি কাস্টম <code>CELERY_QUEUES</code> ব্যবহার করেন তবে নিশ্চিত করুন যে <code>workflow_based_app_execution</code> অন্তর্ভুক্ত রয়েছে।<br />
+<code>ENABLE_API_TOKEN_LAST_USED_UPDATE_TASK=true</code> হলে, <code>api_token</code>ও অন্তর্ভুক্ত করুন।</p>
+<p>পটভূমি এবং বিশদ বিবরণের জন্য, উপরে <strong>⚠️ গুরুত্বপূর্ণ আপগ্রেড নোট</strong> এবং <strong>🔧 অপারেশনাল নোট</strong> দেখুন।</p>
+</blockquote>
+<h3>Docker কম্পোজ ডিপ্লোয়মেন্ট</h3>
+<ol>
+<li>আপনার কাস্টমাইজ করা docker-কম্পোজ YAML ফাইলের ব্যাক আপ নিন (ঐচ্ছিক)
+<pre><code class="language-bash">cd dockercp docker-compose.yaml docker-compose.yaml.$(date +%s).bak
+</code></pre></li>
+<li>প্রধান শাখা থেকে সর্বশেষ কোড পান
+<pre><code class="language-bash">git checkout maingit pull origin main
+</code></pre></li>
+<li>পরিষেবা বন্ধ করুন। অনুগ্রহ করে docker ডিরেক্টরিতে চালান
+<pre><code class="language-bash">docker compose down
+</code></pre></li>
+<li>ডেটা ব্যাক আপ করুন
+<pre><code class="language-bash">tar -cvf volumes-$(date +%s).tgz volumes
+</code></pre></li>
+<li>পরিষেবা আপগ্রেড করুন
+<pre><code class="language-bash">docker compose up -d
+</code></pre></li>
+</ol>
+<blockquote>
+<p>[!দ্রষ্টব্য]</p>
+<p>আপনি নিচের মত ত্রুটি সম্মুখীন হলে</p>
+<pre><code class="language-bash">2025/11/26 11:37:57 /app/internal/db/pg/pg.go:30
+[error] failed to initialize database, got error failed to connect to `host=db_postgres user=postgres database=dify_plugin`: hostname resolving error (lookup db_postgres on 127.0.0.11:53: server misbehaving)
+
+2025/11/26 11:37:57 /app/internal/db/pg/pg.go:34
+[error] failed to initialize database, got error failed to connect to `host=db_postgres user=postgres database=postgres`: hostname &gt; resolving error (lookup db_postgres on 127.0.0.11:53: server misbehaving)
+2025/11/26 11:37:57 init.go:99: [PANIC]failed to init dify plugin db: failed to connect to `host=db_postgres user=postgres database=postgres`: hostname resolving error (lookup db_postgres on 127.0.0.11:53: server misbehaving)
+panic: [PANIC]failed to init dify plugin db: failed to connect to `host=db_postgres user=postgres database=postgres`: hostname resolving error (lookup db_postgres on 127.0.0.11:53: server misbehaving)
+</code></pre>
+<p>পরিবর্তে নিম্নলিখিত কমান্ড ব্যবহার করুন. বিস্তারিত জানার জন্য, অনুগ্রহ করে এই https://github.com/langgenius/dify/issues/28706 পড়ুন</p>
+<pre><code class="language-bash">   docker compose --profile postgresql up -d
+</code></pre>
+</blockquote>
+<h3>সোর্স কোড স্থাপনা</h3>
+<ol>
+<li>API সার্ভার, কর্মী, এবং ওয়েব ফ্রন্টএন্ড সার্ভার বন্ধ করুন।</li>
+<li>রিলিজ শাখা থেকে সর্বশেষ কোড পান:
+<pre><code class="language-bash">git checkout 1.13.1
+</code></pre></li>
+<li>Python নির্ভরতা আপডেট করুন:
+<pre><code class="language-bash">cd apiuv sync
+</code></pre></li>
+<li>তারপর, মাইগ্রেশন স্ক্রিপ্ট রান করা যাক:
+<pre><code class="language-bash">uv run flask db upgrade
+</code></pre></li>
+<li>অবশেষে, API সার্ভার, কর্মী, এবং ওয়েব ফ্রন্টএন্ড সার্ভার আবার চালান।</li>
+</ol>
+<hr />
+<h2>কি পরিবর্তন হয়েছে</h2>
+<ul>
+<li>feat(api): https://github.com/langgenius/dify/pull/31843-এ @razerzhang দ্বারা নির্দিষ্ট ওয়ার্কফ্লো লগের জন্য নির্ধারিত ক্লিনআপ টাস্ক যোগ করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32201-এ @সৌম্যতালওয়ানি দ্বারা কিছু বেস উপাদানের জন্য ইউনিট পরীক্ষা যোগ করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32187-এ @CodingOnStar দ্বারা ডেটাসেট মডিউলের জন্য ব্যাপক ইউনিট এবং ইন্টিগ্রেশন পরীক্ষা যোগ করুন</li>
+<li>পরীক্ষা(ওয়েব): https://github.com/langgenius/dify/pull/32220-এ @CodingOnStar দ্বারা প্লাগইন এবং টুল মডিউলগুলির জন্য ব্যাপক ইউনিট এবং ইন্টিগ্রেশন পরীক্ষা যোগ করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32227-এ @CodingOnStar দ্বারা বিলিং উপাদানগুলির জন্য ব্যাপক ইউনিট এবং ইন্টিগ্রেশন পরীক্ষা যোগ করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32246-এ @CodingOnStar-এর দ্বারা শেয়ার, ডেভেলপ, এবং গোটো-এনিথিং মডিউলের জন্য ইউনিট এবং ইন্টিগ্রেশন টেস্ট যোগ করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32237-এ @CodingOnStar দ্বারা RAG পাইপলাইন উপাদানগুলির জন্য ব্যাপক ইউনিট এবং ইন্টিগ্রেশন পরীক্ষা যোগ করুন</li>
+<li>কৃতিত্ব(পরীক্ষা): https://github.com/langgenius/dify/pull/32248-এ @CodingOnStar-এর মাধ্যমে এক্সপ্লোর অ্যাপ তালিকা, ইনস্টল করা অ্যাপ, এবং সাইডবার লাইফসাইকেল প্রবাহের জন্য ইন্টিগ্রেশন টেস্ট যোগ করুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/32041-এ @veeceey দ্বারা বিভক্ত লেনদেন এবং গিলে ফেলা ব্যতিক্রমগুলির কারণে মেটাডেটা ব্যাচ সম্পাদনা নীরবে ব্যর্থ হয়েছে</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/32276-এ @hyoban দ্বারা একক রানে ফাইল আপলোড করা যাবে না</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/32250-এ @dependabot[bot] দ্বারা 12.0.0 থেকে 12.1.1 পর্যন্ত বাম্প বালিশ</li>
+<li>কৃতিত্ব: https://github.com/langgenius/dify/pull/30887-এ @bowenliang123 দ্বারা প্লাগইন তৈরি করা ফাইলগুলির কনফিগার সর্বোচ্চ আকার সমর্থন করে</li>
+<li>feat(api): https://github.com/langgenius/dify/pull/32263-এ @connermo-এর দ্বারা OceanBase ভেক্টর স্টোরের কর্মক্ষমতা এবং কনফিগারযোগ্যতা অপ্টিমাইজ করুন</li>
+<li>পরীক্ষা(ওয়েব): https://github.com/langgenius/dify/pull/32268-এ @CodingOnStar দ্বারা একাধিক মডিউল জুড়ে ফ্রন্টএন্ড স্বয়ংক্রিয় পরীক্ষা যোগ করুন এবং উন্নত করুন</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/32290-এ @dependabot[bot] দ্বারা /web-এ 6.14.1 থেকে 6.14.2-এ বাম্প qs</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32154-এ @poojanInfocusp দ্বারা বেস উপাদান-পার্ট-১-এর জন্য ইউনিট পরীক্ষা যোগ করুন</li>
+<li>পরীক্ষা: অ্যাপ কার্ড অপারেশনের জন্য ইন্টিগ্রেশন টেস্ট যোগ করুন, তালিকা ব্রাউজিং করুন এবং https://github.com/langgenius/dify/pull/32298-এ @CodingOnStar দ্বারা অ্যাপ ফ্লো তৈরি করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32265-এ @সৌম্যতালওয়ানির কিছু বেস উপাদানের জন্য পরীক্ষা যোগ করুন</li>
+<li>রিফ্যাক্টর(ওয়েব): জটিল উপাদান থেকে কাস্টম হুক বের করুন এবং https://github.com/langgenius/dify/pull/32301-এ @CodingOnStar দ্বারা ব্যাপক পরীক্ষা যোগ করুন</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/32315-এ @dependabot[bot] দ্বারা /api-এ 0.5.3 থেকে 0.5.4 পর্যন্ত বাম্প sqlparse</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32249-এ @poojanInfocusp দ্বারা বেস চ্যাট উপাদানগুলির জন্য ইউনিট পরীক্ষা যোগ করুন</li>
+<li>ফিক্স(অ্যাপ-কপি): https://github.com/langgenius/dify/pull/32323-এ @GareArc দ্বারা আসল অ্যাপ থেকে ওয়েব অ্যাপের অনুমতি প্রাপ্ত করুন</li>
+<li>ফিক্স(api): DB মাইগ্রেশন Redis লক TTL কনফিগারযোগ্য করে তুলুন এবং https://github.com/langgenius/dify/pull/32299-এ @lin-snow দ্বারা মাস্কিং ব্যর্থতা থেকে LockNotOwnedError প্রতিরোধ করুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/32320-এ @lyzno1-এর মাধ্যমে অন্বেষণের প্রসঙ্গ সরান এবং orpc চুক্তিতে কোয়েরি স্থানান্তর করুন</li>
+<li>রিফ্যাক্টর(ওয়েব): ভূমিকা-ভিত্তিক রুট গার্ডকে কেন্দ্রীভূত করুন এবং https://github.com/langgenius/dify/pull/32302-এ @lyzno1 দ্বারা অ্যান্টি-প্যাটার্ন ঠিক করুন</li>
+<li>ci: https://github.com/langgenius/dify/pull/32346-এ @asukaminato0721 দ্বারা dependabot কনফিগারেশন আপডেট করুন</li>
+<li>chore(deps-dev): https://github.com/langgenius/dify/pull/32349-এ @dependabot[bot] দ্বারা 3.1.0.20250401 থেকে 3.3.0.20251206 পর্যন্ত বাম্প টাইপস-গ্রিনলেট</li>
+<li>ফিক্স(i18n): ওয়ার্কফ্লোতে ফারসি (fa-IR) অনুবাদগুলি সংশোধন করুন। https://github.com/langgenius/dify/pull/32342-এ @Haohao-end দ্বারা json</li>
+<li>রিফ্যাক্টর(ওয়ার্কফ্লো-ফাইল): https://github.com/langgenius/dify/pull/32252-এ @WH-2099 দ্বারা <code>core.file</code> <code>core.workflow.file</code>-এ সরান</li>
+<li>রিফ্যাক্টর(ডকুমেন্ট_এক্সট্রাক্টর): https://github.com/langgenius/dify/pull/31828-এ @laipz8200 দ্বারা কনফিগার বের করুন</li>
+<li>রিফ্যাক্টর(ওয়েব): https://github.com/langgenius/dify/pull/32386-এ @apoorvdarshan-এর দ্বারা নন-গ্লোবাল regex-এর জন্য String.match() কে RegExp.exec() দিয়ে প্রতিস্থাপন করুন</li>
+<li>ci: https://github.com/langgenius/dify/pull/32398-এ @asukaminato0721 দ্বারা পিপ এবং ইউভি ইকোসিস্টেমের জন্য সাপ্তাহিক সময়সূচী যোগ করুন</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/32402-এ @dependabot[bot] দ্বারা /api-এ 2.2.1 থেকে 2.3.0-এ gmpy2 বাম্প</li>
+<li>chore(deps-dev): https://github.com/langgenius/dify/pull/32401-এ @dependabot[bot] দ্বারা /api-এ ~=3.7.0 থেকে ~=3.10.2 টাইপ-মার্কডাউন প্রয়োজনীয়তা আপডেট করুন</li>
+<li>chore(deps-dev): https://github.com/langgenius/dify/pull/32400-এ @dependabot[bot] দ্বারা 2.4.0 থেকে 3.1.0-এ /api-এ বাম্প opensearch-py</li>
+<li>রিফ্যাক্টর(ওয়েব): শুধুমাত্র-নিয়ন্ত্রিত সুইচ করুন এবং https://github.com/langgenius/dify/pull/32399-এ @lyzno1 দ্বারা কল সাইটগুলি স্থানান্তর করুন</li>
+<li>chore(deps-dev): https://github.com/langgenius/dify/pull/32403-এ @dependabot[bot] দ্বারা 2.7 থেকে 2.10 এ /api-এ বাম্প ইম্পোর্ট-লিন্টার</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/32406-এ @kurokobo-এর ভুল বার্তায় সঠিক বিভ্রান্তিকর পুনরায় চেষ্টা গণনা</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32396-এ @সৌম্যতালওয়ানি দ্বারা বেস &gt; তারিখ-সময়-পিকারের জন্য পরীক্ষা যোগ করুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/32380 এ @laipz8200 দ্বারা প্লাগইন আনইনস্টল করার সময় বাসি সরবরাহকারীর শংসাপত্রগুলি পরিষ্কার করুন</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/32427-এ @dependabot[bot] দ্বারা 6.6.2 থেকে 6.7.1-এ /api-এ বাম্প pypdf</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/32431-এ @dependabot[bot] দ্বারা 3.1.5 থেকে 3.1.6 তে /api তে বাম্প ওয়ার্কজেউগ</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/32432-এ @dependabot[bot] দ্বারা 3.1.2 থেকে 3.1.3 পর্যন্ত বাম্প ফ্লাস্ক /api</li>
+<li>রিফ্যাক্টর: https://github.com/langgenius/dify/pull/32426-এ @asukaminato0721 দ্বারা ট্রায়ালে কিছু ধরণের পরিমার্জন করুন</li>
+<li>ফিক্স: পরিবর্তনের পরে নোড ঠিক করুন https://github.com/langgenius/dify/pull/32441-এ @fatelei দ্বারা স্টার্ট নোড নির্বাচন করতে পারবেন না</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32281-এ @akashseth-ifp দ্বারা ব্যবহারকারী-দৃশ্যমান চশমা শক্ত করুন এবং কী-ভ্যালিডেটরের জন্য কভারেজ বাড়ান</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32283-এ @mahammadasim দ্বারা শিরোনাম অ্যাকাউন্ট, অ্যাকাউন্ট সেটিং এবং অ্যাকাউন্ট ড্রপডাউন</li>
+<li>পরীক্ষা (ওয়েব): https://github.com/langgenius/dify/pull/32358-এ @akashseth-ifp দ্বারা হেডার ফোল্ডারে মডেল-প্রমাণ ফাইলের জন্য পরীক্ষা যোগ করা হয়েছে</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32313-এ @mahammadasim দ্বারা ডেটা সোর্স ইন্টিগ্রেশন (ধারণা, ওয়েবসাইট) এবং মডেলগুলির জন্য ইউনিট পরীক্ষা যোগ করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32314-এ @সৌম্যতালওয়ানি দ্বারা কিছু বেস উপাদানের জন্য পরীক্ষার কেস যোগ করুন</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/32462-এ @dependabot[bot] দ্বারা /api-এ ~=2.11.4 থেকে ~=2.12.5-এ pydantic প্রয়োজনীয়তা আপডেট করুন</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/32463-এ @dependabot[bot] দ্বারা python-docx প্রয়োজনীয়তা ~=1.1.0 থেকে ~=1.2.0 এ /api-এ আপডেট করুন</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/32464-এ @dependabot[bot] দ্বারা redis[hiredis] প্রয়োজনীয়তা ~=6.1.0 থেকে ~=7.2.0/api-এ আপডেট করুন</li>
+<li>রিফ্যাক্টর: https://github.com/langgenius/dify/pull/32461-এ @tysoncung দ্বারা সঠিক বিমূর্ত পদ্ধতি ব্যবহারের জন্য AppQueueManager-এ ABC উত্তরাধিকারী করুন</li>
+<li>পরীক্ষা(ওয়েব): https://github.com/langgenius/dify/pull/32311-এ @akashseth-ifp-এর মাধ্যমে সদস্য-পৃষ্ঠা অ্যাকাউন্ট-সেটিং স্পেসিক্স যোগ করুন এবং কভারেজ উন্নত করুন</li>
+<li>পরীক্ষা(ওয়েব): হেডার অ্যাকাউন্টে মডেল-প্রোভাইডার-পৃষ্ঠা ফাইলের জন্য পরীক্ষা যোগ করুন- https://github.com/langgenius/dify/pull/32360-এ @akashseth-ifp দ্বারা</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/32475-এ @KinomotoMio-এর BaseVector.create-এ রিটার্ন টাইপ টীকা যোগ করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32487-এ @KinomotoMio-এর দ্বারা টেস্ট কনটেইনারগুলিতে ডেটাসেট/ডকুমেন্ট সম্পত্তি পরীক্ষা স্থানান্তরিত করুন</li>
+<li>রিফ্যাক্টর: https://github.com/langgenius/dify/pull/32490-এ @Hypertension42 দ্বারা opentelemetry হিস্টোগ্রাম টাইপ অ্যাসাইনমেন্ট ত্রুটি ঠিক করুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/32491-এ @tysoncung দ্বারা Moderation.validate_config বিমূর্ত পদ্ধতিতে রিটার্ন টাইপ টীকা যোগ করুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/32493-এ @J0su3Code দ্বারা বিমূর্ত _publish পদ্ধতিতে রিটার্ন টাইপ টীকা যোগ করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32408-এ @poojanInfocusp দ্বারা বেস-কম্পোনেন্ট পার্ট-3-এর জন্য ইউনিট পরীক্ষা যোগ করুন</li>
+<li>পরীক্ষা: প্রম্পট এডিটরের কম্পোনেন্ট পিকার ব্লক প্লাগইনের জন্য ইউনিট টেস্ট যোগ করুন। https://github.com/langgenius/dify/pull/32412 এ @মহাম্মাদাসিম দ্বারা</li>
+<li>পরীক্ষা (ওয়েব): https://github.com/langgenius/dify/pull/32392-এ @akashseth-ifp দ্বারা হেডার ফোল্ডারের ভিতরে উপাদানগুলির জন্য পরীক্ষার কভারেজ বাড়ান</li>
+<li>পরীক্ষা(ওয়েব): https://github.com/langgenius/dify/pull/32481-এ @akashseth-ifp দ্বারা 'ওয়েব টেস্ট' GitHub অ্যাকশনে ব্যর্থ হওয়া ওয়েব পরীক্ষা ঠিক করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32397-এ @saumyatalwani দ্বারা বেস &gt; বৈশিষ্ট্যের জন্য পরীক্ষা যোগ করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32409-এ @poojanInfocusp দ্বারা বেস-কম্পোনেন্ট-পার্ট-2-এর জন্য ইউনিট পরীক্ষা যোগ করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32356 এ @সৌম্যতালওয়ানি দ্বারা কিছু বেস উপাদানের জন্য পরীক্ষা যোগ করুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/32498-এ @stakeswky দ্বারা SDK-এর সাথে মিলের জন্য ল্যাংফিউজ ট্রেস এন্টিটিতে সঠিক টাইপ টীকা</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32373-এ @saumyatalwani দ্বারা ফাইল-আপলোড উপাদানগুলির জন্য পরীক্ষা যোগ করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32370-এ @সৌম্যতালওয়ানি দ্বারা কিছু বেস উপাদানের জন্য পরীক্ষা যোগ করা হয়েছে</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/32507-এ @tysoncung দ্বারা parser.py-এ পাইরাইট খারাপ-সূচক ত্রুটিগুলি সমাধান করুন</li>
+<li>পরীক্ষা(ওয়েব): https://github.com/langgenius/dify/pull/32374-এ @akashseth-ifp দ্বারা মডেল-প্রদানকারী-পৃষ্ঠা ফোল্ডারের জন্য পরীক্ষার কভারেজ বাড়ান</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32367-এ @poojanInfocusp দ্বারা চ্যাট উপাদানগুলির জন্য ইউনিট পরীক্ষা যোগ করুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/32516 এ @লংওয়ে-কোড দ্বারা বেসভেক্টর বিমূর্ত পদ্ধতিতে সুস্পষ্ট রিটার্ন টাইপ টীকা যোগ করুন</li>
+<li>পরীক্ষা(ওয়েব): https://github.com/langgenius/dify/pull/32377-এ @akashseth-ifp দ্বারা ফোল্ডার প্লাগইন-পৃষ্ঠা এবং মডেল-প্রোভাইডার-পৃষ্ঠার ফাইলগুলির কভারেজ বাড়ান</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32361-এ @poojanInfocusp দ্বারা চ্যাট/এমবেডেড-চ্যাটবট উপাদানগুলির জন্য ইউনিট পরীক্ষা যোগ করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32415-এ @সৌম্যতালওয়ানি দ্বারা কিছু বেস উপাদানের জন্য পরীক্ষা যোগ করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32416-এ @সৌম্যতালওয়ানি দ্বারা বেস &gt; ইমেজ-আপলোডারের জন্য পরীক্ষা যোগ করুন</li>
+<li>পরীক্ষা(বেস): https://github.com/langgenius/dify/pull/32436-এ @akashseth-ifp দ্বারা উপাদান গঠনের জন্য পরীক্ষার কভারেজ যোগ করা হয়েছে</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32519-এ @KinomotoMio-এর দ্বারা টেস্টকন্টেইনারগুলিতে ওয়ার্কফ্লো রান রিপোজিটরি SQL পরীক্ষা স্থানান্তর করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32523-এ @KinomotoMio-এর দ্বারা বাকী ডকুমেন্ট সেগমেন্ট নেভিগেশন এসকিউএল পরীক্ষাগুলি টেস্ট কনটেইনারগুলিতে স্থানান্তরিত করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32530-এ @KinomotoMio-এর দ্বারা টেস্ট কনটেইনারগুলিতে শেষ ব্যবহারকারী পরিষেবা SQL পরীক্ষাগুলি স্থানান্তরিত করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32532-এ @KinomotoMio-এর মাধ্যমে টেস্ট কনটেইনারগুলিতে বার্তার অতিরিক্ত বিষয়বস্তু পরীক্ষাগুলি স্থানান্তরিত করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32525-এ @KinomotoMio-এর মাধ্যমে ওয়ার্কফ্লো ট্রিগার লগ রিপোজিটরি sql পরীক্ষাগুলিকে টেস্ট কনটেইনারগুলিতে স্থানান্তর করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32524-এ @KinomotoMio দ্বারা নোড এক্সিকিউশন রিপোজিটরি sql পরীক্ষাগুলি টেস্টকন্টেইনারগুলিতে স্থানান্তর করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32547-এ @KinomotoMio-এর দ্বারা রিমুভ_অ্যাপ_এন্ড_রিলেটেড_ডেটা_টাস্ক এসকিউএল পরীক্ষাগুলি পরীক্ষা কন্টেইনারগুলিতে স্থানান্তরিত করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32545-এ @KinomotoMio-এর দ্বারা test_document_service_display_status SQL পরীক্ষাগুলি টেস্ট কনটেইনারগুলিতে স্থানান্তর করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32549-এ @KinomotoMio-এর দ্বারা পরীক্ষা কন্টেইনারগুলিতে ডিলিট_আর্কাইভড_ওয়ার্কফ্লো_রান এসকিউএল পরীক্ষাগুলি স্থানান্তর করুন</li>
+<li>পরীক্ষা(বেস): https://github.com/langgenius/dify/pull/32437-এ @akashseth-ifp দ্বারা আরও বেস/ফর্ম উপাদানের জন্য পরীক্ষার কভারেজ যোগ করুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/32557-এ @hjlarry দ্বারা ইনপুট মডেলের ক্ষেত্রের উচ্চতা ভুল ফর্ম</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/32552-এ @dependabot[bot] দ্বারা /api-এ 0.1.7 থেকে 0.1.8 পর্যন্ত বাম্প ফিকলিং</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32527-এ @KinomotoMio দ্বারা কথোপকথন পরিষেবা এসকিউএল পরীক্ষা কনটেইনারে পরীক্ষা করে</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32539-এ @KinomotoMio-এর দ্বারা টেস্ট কনটেইনারে এসকিউএল পরীক্ষা বাইন্ডিং ডেটাসেট সংগ্রহ স্থানান্তর করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32548-এ @KinomotoMio-এর দ্বারা ডেটাসেট পরিষেবা আপডেট-টেস্ট কনটেইনারগুলিতে SQL পরীক্ষা মুছে ফেলুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32057-এ @rajatagarwal-oss দ্বারা controllers.files, controllers.mcp এবং controllers.trigger মডিউলের জন্য ইউনিট পরীক্ষার ক্ষেত্রে</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32073-এ @cryptus-neoxys দ্বারা controllers.service_api-এর জন্য ইউনিট পরীক্ষা উন্নত করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32472-এ @সৌম্যতালওয়ানি দ্বারা বেস &gt; প্রম্পট-এডিটরে কিছু উপাদানের জন্য পরীক্ষা যোগ করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32479-এ @সৌম্যতালওয়ানি দ্বারা কিছু বেস উপাদানের জন্য পরীক্ষা যোগ করুন</li>
+<li>রিফ্যাক্টর(ওয়ার্কফ্লো): https://github.com/langgenius/dify/pull/32365-এ @laipz8200 দ্বারা কারখানা এবং ডিফল্টগুলির মাধ্যমে http অনুরোধ নোড কনফিগারেশন ইনজেক্ট করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32528-এ @KinomotoMio-এর দ্বারা টেস্ট কনটেইনারগুলিতে ডেটাসেট পরিষেবা পুনরুদ্ধার SQL পরীক্ষা স্থানান্তরিত করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32452-এ @poojanInfocusp দ্বারা বেস উপাদান-পার্ট-4-এর জন্য ইউনিট পরীক্ষা যোগ করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32457-এ @poojanInfocusp দ্বারা বেস-কম্পোনেন্ট-পার্ট-5-এর জন্য ইউনিট পরীক্ষা যোগ করুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/32568-এ @hjlarry দ্বারা অন্ধকার মোডে ভুল স্থানধারক রঙ</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/32560-এ @Pandaaaa906 দ্বারা স্পিন-অ্যানিমেশন অ্যানিমেশন-বিলম্ব</li>
+<li>feat(aliyun-trace): https://github.com/langgenius/dify/pull/32489-এ @hieheihei দ্বারা app_id অ্যাট্রিবিউট যোগ করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32459-এ @asukaminato0721 দ্বারা sql পরীক্ষা #32454 করার জন্য [Refactor/Chore] টেস্টকন্টেইনার ব্যবহার করার উদাহরণ</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/32510-এ @ajuijas দ্বারা পার্সারে পরীক্ষা করার ত্রুটি টাইপ করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32544-এ @KinomotoMio-এর দ্বারা test_dataset_service_get_segments SQL পরীক্ষাগুলি টেস্ট কনটেইনারগুলিতে স্থানান্তর করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32590-এ @KinomotoMio-এর দ্বারা পরীক্ষার কনটেইনারগুলিতে SQL পরীক্ষা পুনঃস্থাপন_আর্কাইভড_ওয়ার্কফ্লো_রান করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32591-এ @KinomotoMio-এর দ্বারা ওয়ার্কফ্লো_নোড_এক্সিকিউশন_সার্ভিস_রিপোজিটরি এসকিউএল পরীক্ষাগুলি পরীক্ষা কন্টেইনারগুলিতে স্থানান্তরিত করুন</li>
+<li>কৃতিত্ব: https://github.com/langgenius/dify/pull/31596 এ @Pandaaaa906 দ্বারা এজেন্ট নোডের জন্য ত্রুটি হ্যান্ডেল সমর্থন যোগ করা</li>
+<li>ci: https://github.com/langgenius/dify/pull/32620 এ @asukaminato0721 দ্বারা প্রধান রেপো থেকে চেষ্টা করুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/32603-এ @stakeswky দ্বারা ডেটাসেট ভেক্টর সূচক পরীক্ষায় tenant.id-এর জন্য কোন চেক নেই</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32529-এ @KinomotoMio-এর দ্বারা ক্লিন_ডেটাসেট_টাস্ক এসকিউএল পরীক্ষাগুলি টেস্ট কনটেইনারগুলিতে স্থানান্তর করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32531-এ @KinomotoMio দ্বারা ডেটাসেট_ইনডেক্সিং_টাস্ক এসকিউএল পরীক্ষাগুলি টেস্ট কনটেইনারগুলিতে স্থানান্তর করুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/32653-এ @toroleapinc দ্বারা ওভারলোড ত্রুটি সমাধান করতে dict() মার্জ ডিক্ট আনপ্যাকিংয়ের সাথে প্রতিস্থাপন করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32533-এ @KinomotoMio-এর দ্বারা টেস্ট কনটেইনারগুলিতে ডেটাসেট পরিষেবা আপডেট-ডেটাসেট SQL পরীক্ষাগুলি স্থানান্তরিত করুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/32652-এ @toroleapinc দ্বারা BaseStorage.exists এবং BaseStorage.download-এ টাইপ টীকা যোগ করুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/32661-এ @stakeswky দ্বারা নতুন সেমকনভ ইম্পোর্টের সাথে অবচয়িত স্প্যান অ্যাট্রিবিউট এবং রিসোর্স অ্যাট্রিবিউটগুলি প্রতিস্থাপন করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32628-এ @poojanInfocusp দ্বারা হেডার উপাদানগুলির জন্য কভারেজ উন্নত করুন</li>
+<li>রিফ্যাক্টর(api): https://github.com/langgenius/dify/pull/32618-এ @laipz8200 দ্বারা নোড কারখানা থেকে কোড নির্বাহক ইনজেক্ট করা</li>
+<li>রিফ্যাক্টর(ওয়ার্কফ্লো): https://github.com/langgenius/dify/pull/32622-এ @laipz8200 দ্বারা গ্রাফ ইঞ্জিন ম্যানেজারে redis ইনজেক্ট করুন</li>
+<li>প্রত্যাবর্তন: https://github.com/langgenius/dify/pull/32683-এ @laipz8200 দ্বারা &quot;স্থির করুন: চিত্রের পূর্বরূপ বাইনারি ডাউনলোডকে ট্রিগার করে&quot;</li>
+<li>রিফ্যাক্টর(ওয়ার্কফ্লো): https://github.com/langgenius/dify/pull/32569-এ @laipz8200 দ্বারা LLM নোডগুলিতে শংসাপত্র/মডেল অ্যাক্সেস পোর্টগুলি ইনজেক্ট করুন</li>
+<li>কাজ: https://github.com/langgenius/dify/pull/32680-এ @Inlei দ্বারা README.md আপডেট করুন</li>
+<li>রিফ্যাক্টর(ওয়েব): https://github.com/langgenius/dify/pull/32636-এ @haku-ink দ্বারা ইউজ-রিসাইজ-প্যানেল ক্লিনআপে মাউসআপ লিসেনার সরিয়ে ফেলুন</li>
+<li>কাজ(ci): https://github.com/langgenius/dify/pull/32685-এ @laipz8200-এর দ্বারা ফোল্ড পাইরেফ্লাই ডিফ মন্তব্য</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32688 এ @laipz8200 দ্বারা ফাইল প্রিভিউ মাইমেটাইপ প্রত্যাশা সারিবদ্ধ করুন</li>
+<li>chore(deps-dev): https://github.com/langgenius/dify/pull/32691-এ @dependabot[bot] দ্বারা 3.9.2 থেকে 3.9.3 তে /api তে nltk</li>
+<li>ফিক্স: স্ট্রাকচার আউটপুট মডেলের অ্যাকশন বোতামটি https://github.com/langgenius/dify/pull/32700 এ @hjlarry দ্বারা ডানদিকে সারিবদ্ধ হওয়া উচিত</li>
+<li>ডক্স(api): https://github.com/langgenius/dify/pull/32704-এ @laipz8200 দ্বারা README সেটআপ এবং কর্মী নির্দেশিকা সহজ করুন</li>
+<li>রিফ্যাক্টর: https://github.com/langgenius/dify/pull/32515-এ @fatelei দ্বারা ডেটাসোর্স_নোড থেকে বিজনেস লজিক ডিকপল করুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/32058-এ @veeceey দ্বারা কোডবেসড এক্সটেনশন পরীক্ষায় সঠিক মক রিটার্ন টাইপ</li>
+<li>কাজ: https://github.com/langgenius/dify/pull/32646-এ @hyoban দ্বারা eslint 10-এ আপডেট করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32534-এ @KinomotoMio-এর দ্বারা ডকুমেন্ট_ইনডেক্সিং_সিঙ্ক_টাস্ক এসকিউএল পরীক্ষাগুলি টেস্ট কনটেইনারগুলিতে স্থানান্তরিত করুন</li>
+<li>ফিট(ওয়েব): https://github.com/langgenius/dify/pull/32707-এ @laipz8200 দ্বারা প্রদানকারী অনুসন্ধানের জন্য হোভার ক্লিয়ার বোতাম যোগ করুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/32701-এ @tda1017 দ্বারা বিমূর্ত _publish পদ্ধতিতে রিটার্ন টাইপ যোগ করুন</li>
+<li>chore(deps-dev): https://github.com/langgenius/dify/pull/32659-এ @dependabot[bot] দ্বারা /web-এ 10.2.0 থেকে 10.2.10-এ বাম্প স্টোরিবুক</li>
+<li>ci(ওয়েব): https://github.com/langgenius/dify/pull/32713-এ @lyzno1 দ্বারা 4-শার্ড ভিটেস্ট শার্ডিংয়ের সাথে ওয়েব টেস্টগুলিকে সমান্তরাল করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32535-এ @KinomotoMio-এর দ্বারা test_dataset_service SQL পরীক্ষাগুলি টেস্ট কনটেইনারগুলিতে স্থানান্তরিত করুন</li>
+<li>chore(deps-dev): https://github.com/langgenius/dify/pull/32714-এ @lyzno1 দ্বারা 10.2.13-এ সমস্ত @storybook/* প্যাকেজ সারিবদ্ধ করুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/32718-এ @nielskaspers দ্বারা pyrefly-diff-comment workflow-এ YAML সিনট্যাক্স ত্রুটি</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32536-এ @KinomotoMio-এর দ্বারা ডকুমেন্ট_সার্ভিস_স্ট্যাটাস এসকিউএল পরীক্ষাগুলি টেস্ট কনটেইনারগুলিতে স্থানান্তরিত করুন</li>
+<li>কৃতিত্ব: https://github.com/langgenius/dify/pull/32719 এ @hj24 দ্বারা ব্যাকএন্ড-কোড-রিভিউ দক্ষতা যোগ করুন</li>
+<li>ফিক্স(ci): https://github.com/langgenius/dify/pull/32728-এ @tysoncung দ্বারা অবৈধ ওয়ার্কফ্লো ফাইল pyrefly-diff.yml ঠিক করুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/32727-এ @tysoncung-এর দ্বারা () থেকে ফলন দিয়ে পৌঁছানো যায় না এমন ইয়েল্ড এক্সপ্রেশন প্রতিস্থাপন করুন</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/32736-এ @dependabot[bot] দ্বারা 6.7.1 থেকে 6.7.4-এ বাম্প pypdf</li>
+<li>রিফ্যাক্টর: https://github.com/langgenius/dify/pull/32746-এ @laipz8200 দ্বারা ModelInstance-এ LLM রানটাইম মডেল স্টেট একত্রিত করুন</li>
+<li>রিফ্যাক্টর(ওয়ার্কফ্লো): https://github.com/langgenius/dify/pull/32750-এ @laipz8200 দ্বারা core.workflow-এ ভেরিয়েবল প্যাকেজ সরান</li>
+<li>রিফ্যাক্টর: https://github.com/langgenius/dify/pull/32754-এ @laipz8200 দ্বারা LLMNode-এ মেমরি ইন্টারফেস ইনজেক্ট করুন</li>
+<li>পরীক্ষা(api): https://github.com/langgenius/dify/pull/32752-এ @laipz8200 দ্বারা ম্যাজিকমক-ভিত্তিক প্যাচ ব্যবহারে অটোস্পেক যোগ করুন</li>
+<li>কাজ: https://github.com/langgenius/dify/pull/32559-এ @hyoban-এর ডেভ সার্ভার হিসেবে vinext যোগ করুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/32326-এ @FFXN দ্বারা বিভিন্ন মোডের জন্য প্রতিক্রিয়া বিন্যাসের অভিযোজন সমস্যা সমাধান করা হয়েছে</li>
+<li>রিফ্যাক্টর(ওয়েব): https://github.com/langgenius/dify/pull/32768-এ @slegarraga দ্বারা pnpm.overrides দিয়ে রেজোলিউশন প্রতিস্থাপন করুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/32770-এ @hyoban দ্বারা url থেকে REDIRECT_URL_KEY সরান</li>
+<li>ফিক্স: কিছু Qwen3 মডেল শুধুমাত্র স্ট্রিমিং আউটপুট সমর্থন করে। https://github.com/langgenius/dify/pull/32766-এ @FFXN দ্বারা</li>
+<li>ফিক্স(ওয়ার্কফ্লো): https://github.com/langgenius/dify/pull/32762-এ @WH-2099 দ্বারা http অনুরোধ নোড বাহ্যিক নির্ভরতাগুলিকে ডিকপল করুন</li>
+<li>ফিক্স(api): https://github.com/langgenius/dify/pull/32772-এ @Br1an67 দ্বারা পরিষ্কার() পদ্ধতিতে সুস্পষ্ট রিটার্ন টাইপ টীকা যোগ করুন</li>
+<li>ঠিক করুন(api): বেসট্রেসইনস্ট্যান্স এবং অপসট্রেস ম্যানেজারে @Br1an67 দ্বারা https://github.com/langgenius/dify/pull/32773-এ টাইপ ত্রুটিগুলি সমাধান করুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/32699-এ @tda1017 দ্বারা অথ ডেকোরেটরদের রিটার্ন টাইপ টীকা যোগ করুন</li>
+<li>ফিক্স(ওয়েব): https://github.com/langgenius/dify/pull/32757 এ @laipz8200 দ্বারা চ্যাট সম্পাদনা ইনপুট আচরণ এবং শর্টকাট উন্নত করুন</li>
+<li>রিফ্যাক্টর(ওয়ার্কফ্লো): https://github.com/langgenius/dify/pull/32759-এ @WH-2099 দ্বারা কোড নোড হেল্পার আমদানি অপসারণ করুন</li>
+<li>ঠিক করুন: TanStack ক্যোয়ারী client সেটআপ উন্নত করুন এবং https://github.com/langgenius/dify/pull/32422-এ @lyzno1 দ্বারা queryKey বাগ ঠিক করুন</li>
+<li>ফিট(এন্টারপ্রাইজ): https://github.com/langgenius/dify/pull/32308-এ @lin-snow দ্বারা ডিফল্ট ওয়ার্কস্পেসে নতুন নিবন্ধিত অ্যাকাউন্টগুলি স্বয়ংক্রিয়ভাবে যোগদান করুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/31528-এ @akkoaya দ্বারা অনুপস্থিত পাইপলাইন_টেমপ্লেট যোগ করুন</li>
+<li>ফিক্স(api): https://github.com/langgenius/dify/pull/32686-এ @laipz8200 দ্বারা কথোপকথন মুছে ফেলার জন্য মালিকানা চেক প্রয়োগ করুন</li>
+<li>কাজ: https://github.com/langgenius/dify/pull/32782-এ @BeautyyuYanli দ্বারা ব্যাকএন্ড টাইপ-চেক পাইপলাইন থেকে ty সরিয়ে দিন</li>
+<li>কাজ (ওয়েব): https://github.com/langgenius/dify/pull/30252-এ @majiayu000 দ্বারা PM2 প্রসেস ম্যানেজার সরিয়ে দিন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/32747-এ @weiguangli-io-এর দ্বারা json.dumps-এর মাধ্যমে ডেটা_source_info সিরিয়াল করুন</li>
+<li>প্রত্যাবর্তন (গ্রাফ-ইঞ্জিন): https://github.com/langgenius/dify/pull/32789-এ @laipz8200 দ্বারা রোলব্যাক স্টপ-ইভেন্ট একীকরণ</li>
+<li>কাজ: https://github.com/langgenius/dify/pull/32788-এ @hjlarry দ্বারা vinext-এর জন্য কোড-ইন্সপেক্টর সমর্থন করুন</li>
+<li>রিফ্যাক্টর(api): https://github.com/langgenius/dify/pull/32786-এ @laipz8200 দ্বারা অ্যাপ গ্রাফ লেয়ারে llm কোটা কাটা সরান</li>
+<li>রিফ্যাক্টর: https://github.com/langgenius/dify/pull/32784 এ @laipz8200 দ্বারা প্রোটোকলের মাধ্যমে ওয়ার্কফ্লো নোড মেমরি ইনজেক্ট করুন</li>
+<li>রিফ্যাক্টর(ওয়ার্কফ্লো): https://github.com/langgenius/dify/pull/32796-এ @laipz8200 দ্বারা মডেল_runtime.memory-এ PromptMessageMemory সরান</li>
+<li>রিফ্যাক্টর(ওয়ার্কফ্লো): https://github.com/langgenius/dify/pull/32793-এ @WH-2099 দ্বারা নোড বাহ্যিক নির্ভরতা ডিকপল শুরু করুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/32800-এ @fatelei দ্বারা আমদানি ত্রুটি ঠিক করুন</li>
+<li>ঠিক করুন: ওয়েবস্ক্র্যাপার প্লাগইন বিবরণে টাইপো: https://github.com/langgenius/dify/pull/32790-এ @Copilot দ্বারা &quot;স্ক্র্যাপার&quot; → &quot;স্ক্র্যাপার&quot;</li>
+<li>ফিক্স(ci): https://github.com/langgenius/dify/pull/32778-এ @hwb96 দ্বারা ডায়াগনস্টিকসের উপর pyrefly diff মন্তব্য ফোকাস করুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/32654-এ @toroleapinc দ্বারা পরীক্ষায় অস্তিত্বহীন নথির বৈশিষ্ট্যগুলির রেফারেন্সগুলি সরান</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/32656-এ @toroleapinc দ্বারা WorkflowNodeExecutionModel.<strong>table_args</strong>-এর জন্য ঘোষিত_attr.directive ব্যবহার করুন</li>
+<li>ফিট(ওয়েব): https://github.com/langgenius/dify/pull/32807-এ @lyzno1 দ্বারা পোর্টাল স্ট্যাকিং প্রসঙ্গের জন্য রুট আইসোলেশন লেয়ার যোগ করুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/32815-এ @hj24 দ্বারা ওয়ার্কফ্লো_রান আইটার কোয়েরি অপ্টিমাইজ করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32818-এ @CodingOnStar দ্বারা বেস উপাদানগুলির জন্য ইউনিট পরীক্ষা যোগ করুন</li>
+<li>রিফ্যাক্টর(ci): https://github.com/langgenius/dify/pull/32813 এ @stablegenius49 দ্বারা পাইরেফ্লাই ডিফ আউটপুটের জন্য diff -u ব্যবহার করুন</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/32804-এ @dependabot[bot] দ্বারা /api-এ ~=2.10.1 থেকে ~=2.11.0-এ pyjwt প্রয়োজনীয়তা আপডেট করুন</li>
+<li>chore(deps-dev): https://github.com/langgenius/dify/pull/32803-এ @dependabot[bot] দ্বারা /api-এ ~=24.1.0 থেকে ~=25.1.0-এ টাইপ-আইওফাইলের প্রয়োজনীয়তা আপডেট করুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/32394-এ @fatelei দ্বারা চ্যাট সহকারী প্রতিক্রিয়া মোড ব্লক করা ঠিক করা কাজ করছে না</li>
+<li>রিফ্যাক্টর: https://github.com/langgenius/dify/pull/32828 এ @Echo0ff দ্বারা পাইরেফ্লাই-ডিফ ওয়ার্কফ্লোতে ইউনিফাইড ডিফ ফরম্যাট ব্যবহার করুন</li>
+<li>রিফ্যাক্টর: https://github.com/langgenius/dify/pull/32801-এ @stablegenius49 দ্বারা pyrefly বাদ দিয়ে পরীক্ষা এবং কোর/র্যাগ সরিয়ে ফেলুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/32059-এ @veeceey দ্বারা Arize ফিনিক্স ট্রেসিং-এ সমস্ত নোডটাইপ মান ম্যাপ করুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/32825-এ @GareArc দ্বারা প্রসঙ্গ বিচ্ছিন্ন ত্রুটি ঠিক করতে OpenTelemetry 0.49b0 তে আপগ্রেড করুন</li>
+<li>কৃতিত্ব: https://github.com/langgenius/dify/pull/32765-এ @fatelei দ্বারা ডকুমেন্ট আইডি মিস না হয়েছে তা নিশ্চিত করুন</li>
+<li>ফিক্স(api): https://github.com/langgenius/dify/pull/32774-এ @Br1an67 দ্বারা filter_none_values() এ রিটার্ন টাইপ টীকা যোগ করুন</li>
+<li>রিফ্যাক্টর: জেডজেডপিএইচ২৪৩জেজেড-এ @ফেটেলির দ্বারা নলেজ ইনডেক্স নোড ব্যবসায়িক যুক্তিকে ডিকপল করে</li>
+<li>কৃতিত্ব(পরীক্ষা): https://github.com/langgenius/dify/pull/32841-এ @CodingOnStar দ্বারা ওয়ার্কফ্লো ইউটিলিটি এবং নোড তৈরির জন্য ব্যাপক পরীক্ষা স্যুট যোগ করুন</li>
+<li>রিফ্যাক্টর: https://github.com/langgenius/dify/pull/32844-এ @laipz8200 দ্বারা dify_graph-এ ওয়ার্কফ্লো প্যাকেজ সরান</li>
+<li>পারফ: https://github.com/langgenius/dify/pull/32847-এ @fatelei দ্বারা ডেটাসেট api কোয়েরির গতি অপ্টিমাইজ করুন</li>
+<li>রিফ্যাক্টর(api): https://github.com/langgenius/dify/pull/32858 এ @laipz8200 দ্বারা dify_graph এ মডেল_রানটাইম সরান</li>
+<li>কাজ: ভিনেক্সট আপডেট করুন, https://github.com/langgenius/dify/pull/32878-এ @hyoban-এর কাজ যোগ করুন</li>
+<li>রিফ্যাক্টর(ওয়েব): https://github.com/langgenius/dify/pull/32887-এ @CodingOnStar দ্বারা কম্পোনেন্ট পচন ও ফোল্ডার সংগঠন সহ অ্যাপ-সাইডবার পুনর্গঠন করুন</li>
+<li>রিফ্যাক্টর: https://github.com/langgenius/dify/pull/32879-এ @fatelei দ্বারা TemplateTransformNode ডিক্যুপল কোড নির্বাহক</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/32882-এ @dependabot[bot] দ্বারা 6.7.4 থেকে 6.7.5-এ /api-এ বাম্প pypdf</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/32883-এ @dependabot[bot] দ্বারা /web-এ 1.13.4 থেকে 1.13.6-এ @orpc/client বাম্প</li>
+<li>রিফ্যাক্টর(dify_graph): https://github.com/langgenius/dify/pull/32873-এ @WH-2099 দ্বারা ওয়ার্কফ্লোতে ইনভোক এবং ব্যবহারকারীর উৎসকে একীভূত করুন</li>
+<li>ঠিক করুন: API পরিষেবাতে doc_form-এর অনুপস্থিত বৈধতা যোগ করুন। https://github.com/langgenius/dify/pull/32892-এ @FFXN দ্বারা</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/32897-এ @hyoban দ্বারা নোড সংস্করণ 22-এ ডাউনগ্রেড করুন</li>
+<li>ফিট(ওয়েব): https://github.com/langgenius/dify/pull/32824-এ @lyzno1 দ্বারা ওভারলে মাইগ্রেশন গার্ডেল + বেস UI আদিম</li>
+<li>পরীক্ষা(ওয়েব): https://github.com/langgenius/dify/pull/32904-এ @lyzno1 দ্বারা বেস UI র‍্যাপার আদিম জন্য উচ্চ-মানের ইউনিট পরীক্ষা যোগ করুন</li>
+<li>রিফ্যাক্টর(ওয়েব): https://github.com/langgenius/dify/pull/32339-এ @lyzno1 দ্বারা nuqs-এ ডকুমেন্ট লিস্ট কোয়েরি স্টেট মাইগ্রেট করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32537-এ @KinomotoMio-এর দ্বারা test_dataset_service_batch_update_document_status SQL পরীক্ষাগুলি পরীক্ষা কন্টেইনারগুলিতে স্থানান্তর করুন</li>
+<li>ঠিক করুন: i18n অলস হয়ে যান, https://github.com/langgenius/dify/pull/32917-এ @hyoban-এর দ্বারা vinext নির্মাণ কাজ করুন</li>
+<li>কাজ: https://github.com/langgenius/dify/pull/32721-এ @nightcityblade দ্বারা Dependabot কনফিগারেশনে নির্ভরতা গোষ্ঠী যোগ করুন</li>
+<li>ঠিক করুন(api): https://github.com/langgenius/dify/pull/32771-এ @Br1an67 দ্বারা OpenTelemetry হিস্টোগ্রামের অমিল সমাধান করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32538-এ @KinomotoMio-এর দ্বারা test_dataset_service_create_dataset SQL পরীক্ষাগুলি টেস্ট কনটেইনারগুলিতে স্থানান্তরিত করুন</li>
+<li>ফিক্স(ওয়েব): https://github.com/langgenius/dify/pull/32922-এ @lyzno1 দ্বারা ফিগমা ডিজাইনের সাথে ড্রপডাউন-মেনু শৈলীগুলি সারিবদ্ধ করুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/32918-এ @lyzno1 দ্বারা থিম পরিবর্তন করার সময় অ্যাকাউন্ট ড্রপডাউন খোলা রাখুন</li>
+<li>কাজ: https://github.com/langgenius/dify/pull/32928-এ @hyoban দ্বারা ভিনেক্সটের জন্য লোড এনভি এবং ট্রিশ্যাকিং ঠিক করুন</li>
+<li>পরীক্ষা(ওয়ার্কফ্লো): https://github.com/langgenius/dify/pull/32932 এ @CodingOnStar দ্বারা ওয়ার্কফ্লো স্টোর স্লাইসগুলির জন্য ইউনিট পরীক্ষা যোগ করুন</li>
+<li>রিফ্যাক্টর: https://github.com/langgenius/dify/pull/32915-এ @lyzno1 দ্বারা বেস ডায়ালগে ওয়ার্কফ্লো অনবোর্ডিং মোডাল স্থানান্তর করুন</li>
+<li>কৃতিত্ব: https://github.com/langgenius/dify/pull/32935-এ @fatelei দ্বারা redis সংযোগ সমর্থন সর্বাধিক সংযোগ</li>
+<li>রিফ্যাক্টর: https://github.com/langgenius/dify/pull/32900-এ @fatelei দ্বারা মানব ইনপুট নোড ডিকপল ডিবি</li>
+<li>কৃতিত্ব: https://github.com/langgenius/dify/pull/32586-এ @fatelei দ্বারা redis xstream সমর্থন করুন</li>
+<li>কৃতিত্ব: https://github.com/langgenius/dify/pull/32942-এ @RenzoMXD দ্বারা db_session_with_containers দিয়ে db.session প্রতিস্থাপন করুন</li>
+<li>রিফ্যাক্টর(ওয়েব): https://github.com/langgenius/dify/pull/32941-এ @lyzno1 দ্বারা ফোকাস-দৃশ্যমান সহ বেস UI-তে বোতাম স্থানান্তর করুন</li>
+<li>ফিট(ওয়েব): https://github.com/langgenius/dify/pull/32933-এ @lyzno1 দ্বারা অ্যাপ-কার্ড মাইগ্রেশন উদাহরণ সহ বেস অ্যালার্টডায়লগ যুক্ত করুন</li>
+<li>perf(api): https://github.com/langgenius/dify/pull/32944-এ @QuantumGhost-এর মেসেজ জিজ্ঞাসা করার সময় message_workflow_run_id_idx ব্যবহার করুন</li>
+<li>ফিক্স(api): https://github.com/langgenius/dify/pull/32938-এ @লিন-স্নো দ্বারা ব্যক্তিগত ওয়ার্কস্পেস তৈরি থেকে ডিকপল এন্টারপ্রাইজ ডিফল্ট-ওয়ার্কস্পেস যোগদান করুন</li>
+<li>রিফ্যাক্টর: https://github.com/langgenius/dify/pull/32947-এ @hyoban দ্বারা খণ্ড ভাগ করতে i18n সম্পদ json আমদানি করবেন না</li>
+<li>রিফ্যাক্টর: https://github.com/langgenius/dify/pull/32949-এ @fatelei দ্বারা ডকুমেন্ট এক্সট্র্যাক্ট নোড ডিকপল ssrf_proxy</li>
+<li>কাজ: https://github.com/langgenius/dify/pull/32955-এ @lyzno1 দ্বারা oRPC চুক্তি-প্রথম দক্ষতা নির্দেশিকা পরিমার্জন করুন</li>
+<li>পরীক্ষা(ওয়ার্কফ্লো): https://github.com/langgenius/dify/pull/32958-এ @CodingOnStar দ্বারা ব্যাপক হুক ইউনিট পরীক্ষা এবং রিফ্যাক্টর পরীক্ষার পরিকাঠামো (পর্ব 3) যোগ করুন</li>
+<li>কাজ: https://github.com/langgenius/dify/pull/32838-এ @hyoban দ্বারা সার্উইস্টের সাথে pwa ড্রপ করুন</li>
+<li>কাজ: https://github.com/langgenius/dify/pull/32973-এ @hyoban দ্বারা sw ফাইল পরিষ্কার করুন</li>
+<li>কাজ: https://github.com/langgenius/dify/pull/32996-এ @hyoban-এর ভিনেক্সটের জন্য রিঅ্যাক্ট রিফ্রেশ প্লাগইন যোগ করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32540-এ @KinomotoMio-এর দ্বারা পরীক্ষা কনটেইনারগুলিতে ডুপ্লিকেট_ডকুমেন্ট_ইনডেক্সিং_টাস্ক SQL পরীক্ষা স্থানান্তর করুন</li>
+<li>কাজ: https://github.com/langgenius/dify/pull/33001-এ @lyzno1 দ্বারা পপওভার, ড্রপডাউন, ডায়ালগে ওভারলে মাইগ্রেশন ESLint নিয়মগুলি প্রসারিত করুন</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/32999-এ @dependabot[bot] দ্বারা /api-এ 0.1.8 থেকে 0.1.9-এ বাম্প ফিকলিং</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/32998-এ @dependabot[bot] দ্বারা /api-এ 1.6.6 থেকে 1.6.7-এ বাম্প অথলিব</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33000-এ @dependabot[bot] দ্বারা /web-এ 5.1.4 থেকে 5.1.5-এ বাম্প অপরিবর্তনীয়</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32542-এ @KinomotoMio-এর দ্বারা test_document_service_rename_document SQL পরীক্ষাগুলি টেস্ট কনটেইনারগুলিতে স্থানান্তর করুন</li>
+<li>কাজ: https://github.com/langgenius/dify/pull/32995-এ @caoergou দ্বারা AGENTS.md-এ TypedDict সম্পর্কিত প্রম্পট যোগ করুন</li>
+<li>কাজ: i18n hmr সমর্থন, https://github.com/langgenius/dify/pull/32997-এ @hyoban-এর অ্যাপ প্রসঙ্গের জন্য hmr ঠিক করুন</li>
+<li>রিফ্যাক্টর: https://github.com/langgenius/dify/pull/33019-এ @CodingOnStar দ্বারা AppInitializer কম্পোনেন্টে oauthNewUser স্টেট হ্যান্ডলিং সহজ করুন</li>
+<li>রিফ্যাক্টর(ডিফাই_গ্রাফ): https://github.com/langgenius/dify/pull/32964-এ @WH-2099 দ্বারা রান_প্রসঙ্গ চালু করুন এবং চাইল্ড ইঞ্জিন তৈরির প্রতিনিধিত্ব করুন</li>
+<li>পরীক্ষা(ওয়ার্কফ্লো): https://github.com/langgenius/dify/pull/33012 এ @CodingOnStar দ্বারা ওয়ার্কফ্লো এবং নোড কম্পোনেন্ট রেন্ডারিং পার্ট 3 এর জন্য বৈধতা পরীক্ষা যোগ করুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/33030-এ @zxhlyh দ্বারা ওয়ার্কফ্লো ক্যানভাস সিঙ্ক</li>
+<li>রিফ্যাক্টর: https://github.com/langgenius/dify/pull/33033-এ @hyoban-এর দ্বারা ভাল hmr-এর জন্য ছিটকে যাওয়া প্রসঙ্গ</li>
+<li>কাজ: https://github.com/langgenius/dify/pull/33039-এ @lyzno1 দ্বারা vite-প্লাগইন-পরিদর্শনের কারণে স্টোরিবুক ক্র্যাশ প্রতিরোধ করুন</li>
+<li>কৃতিত্ব: https://github.com/langgenius/dify/pull/32616-এ @Nov1c444 দ্বারা create_at এবং আপডেট_at সহ app_id-এর জন্য কথোপকথনে আংশিক সূচী যোগ করুন</li>
+<li>কৃতিত্ব: 204 HTTP স্ট্যাটাস কোড https://github.com/langgenius/dify/pull/33023-এ @fatelei দ্বারা সামগ্রী ফেরত দেয় না</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/33028-এ @fatelei দ্বারা ওয়ার্কফ্লো_রান চেক করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32543-এ @KinomotoMio-এর দ্বারা test_dataset_service_delete_dataset SQL পরীক্ষাগুলি টেস্ট কনটেইনারগুলিতে স্থানান্তর করুন</li>
+<li>কাজ(api): https://github.com/langgenius/dify/pull/33056-এ @lavish0000 দ্বারা Python টাইপ-চেকার সংস্করণ আপডেট করুন</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33062-এ @dependabot[bot] দ্বারা /web-এ 3.3.0 থেকে 3.3.2-এ বাম্প ডমপিউরিফাই</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32546-এ @KinomotoMio-এর দ্বারা টেস্ট কনটেইনারগুলিতে ডেটাসেট অনুমতি পরিষেবা SQL পরীক্ষা স্থানান্তরিত করুন</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33064-এ @dependabot[bot] দ্বারা 3.5.2 থেকে 3.8.1 এ /api-এ বাম্প মার্কডাউন</li>
+<li>রিফ্যাক্টর(api): https://github.com/langgenius/dify/pull/32925-এ @statxc দ্বারা মডেল/model.py-এ TypedDict সংজ্ঞা যোগ করুন</li>
+<li>কাজ: https://github.com/langgenius/dify/pull/33059-এ @BeautyyuYanli-এর দ্বারা স্থানীয় পাইরেফ্লাই এক্সক্লুড ওয়ার্কফ্লো যোগ করুন</li>
+<li>ফিক্স(api): https://github.com/langgenius/dify/pull/33065-এ @lavish0000 দ্বারা ক্রোমা এবং Clickzetta অ্যাড_টেক্সট থেকে সন্নিবেশিত আইডি ফেরত দিন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/32985-এ @kurokobo দ্বারা উন্নত চ্যাট অ্যাপে উদ্ধৃতিগুলি দেখান</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/32936-এ @hjlarry দ্বারা HITL নোডের পরে কথোপকথন var অপ্রত্যাশিত রিসেট</li>
+<li>ফিক্স(i18n): https://github.com/langgenius/dify/pull/33067-এ @Copilot দ্বারা মেডিকেল টার্ম থেকে UI-উপযুক্ত পদে &quot;অক্ষম&quot; এর সঠিক ফরাসি অনুবাদ</li>
+<li>ফিক্স(টাইপ-চেক): অ্যাপ ডেটাসেটে অনুপস্থিত-অ্যাট্রিবিউটের সমাধান করুন https://github.com/langgenius/dify/pull/33071-এ @hjlarry দ্বারা আপডেট হ্যান্ডলার যোগ করুন</li>
+<li>কাজ: https://github.com/langgenius/dify/pull/33075-এ @nite-knite দ্বারা সমর্থন ইমেল env যোগ করুন</li>
+<li>কৃতিত্ব(কাজ): https://github.com/langgenius/dify/pull/32972-এ @euxx দ্বারা ডেডিকেটেড ডেটাসেট_সারাংশ সারিতে সারাংশ তৈরি করা</li>
+<li>কাজ: https://github.com/langgenius/dify/pull/33078-এ @hyoban দ্বারা কোড-ইন্সপেক্টর-প্লাগইন প্রতিস্থাপন করতে react-grab ব্যবহার করুন</li>
+<li>ঠিক করুন(api): https://github.com/langgenius/dify/pull/32851-এ @QuantumGhost পুনরায় শুরু করার সময় workflow_runs.started_at ওভাররাইট করা হয়েছে এমন সমস্যাটির সমাধান করুন</li>
+<li>পারফ: https://github.com/langgenius/dify/pull/33086-এ @RockChinQ দ্বারা স্বয়ংক্রিয় আপগ্রেডের জন্য আর ইনস্টলের সংখ্যা রেকর্ড করা হবে না</li>
+<li>কাজ: https://github.com/langgenius/dify/pull/33088-এ @hyoban দ্বারা কোড-ইন্সপেক্টর-প্লাগইন এবং এজেন্টেশন ফিরিয়ে আনুন</li>
+<li>কাজ: https://github.com/langgenius/dify/pull/33093-এ @nite-knite দ্বারা অ্যাকাউন্ট ড্রপডাউন পরীক্ষা ঠিক করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32916-এ @saumyatalwani দ্বারা কিছু পরীক্ষার ফাইলের কভারেজ উন্নত করুন</li>
+<li>ফিট(টোস্ট): https://github.com/langgenius/dify/pull/33096-এ @CodingOnStar দ্বারা টাইপ নিরাপত্তা বাড়াতে IToastProps টাইপ ইম্পোর্ট যোগ করুন</li>
+<li>রিফ্যাক্টর: https://github.com/langgenius/dify/pull/32732-এ @pepsile দ্বারা ডিক্টের পরিবর্তে সরাসরি নলেজ কনফিগারেশন পাস করুন</li>
+<li>কৃতিত্ব: https://github.com/langgenius/dify/pull/32990 এ @hj24 দ্বারা এক্সপোর্ট অ্যাপ বার্তা যোগ করুন</li>
+<li>কৃতিত্ব: https://github.com/langgenius/dify/pull/32242-এ @Stormhand দ্বারা বার্তার শেষ pr32019-এ ফাইল যোগ করুন</li>
+<li>কাজ: https://github.com/langgenius/dify/pull/33116-এ @CoralGarden52 দ্বারা api/AGENTS.md-এ TypedDict সম্পর্কিত প্রম্পট যোগ করুন</li>
+<li>ফিক্স(ওয়েব): https://github.com/langgenius/dify/pull/33134-এ @lyzno1 দ্বারা DST ট্রানজিশনের বিরুদ্ধে ডেজেএস টাইমজোন পরীক্ষাগুলিকে স্থিতিশীল করুন</li>
+<li>পরীক্ষা: হেডারের অবশিষ্ট অংশ এবং https://github.com/langgenius/dify/pull/33052-এ @akashseth-ifp দ্বারা শাখা কভারেজ বৃদ্ধি করুন</li>
+<li>রিফ্যাক্টর: https://github.com/langgenius/dify/pull/33121-এ @fatelei দ্বারা time.sleep-এর পরিবর্তে থ্রেড.টাইমার ব্যবহার করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32056-এ @rajatagarwal-oss দ্বারা controllers.common মডিউলের জন্য ইউনিট টেস্ট কেস</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/33131-এ @yijiaquan দ্বারা রপ্তানি করা DOCX জিপ এন্ট্রিগুলিতে ব্যাকস্ল্যাশ পাথ বিভাজক পরিচালনা করুন...(#33129)</li>
+<li>কাজ: ভিনেক্সট, এজেন্টেশন আপডেট করুন, https://github.com/langgenius/dify/pull/33142-এ @hyoban-এর দ্বারা লেক্সিকাল-এ প্রিজম রিমুভ করুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/33141-এ @fatelei দ্বারা {{}} থেকে নিষ্কাশন না করা মেটাডেটা ফিল্টারের অবস্থা ঠিক করুন</li>
+<li>ফিট(ওয়েব): https://github.com/langgenius/dify/pull/33125 এ @lyzno1 দ্বারা প্রসঙ্গ মেনু আদিম এবং ড্রপডাউন লিঙ্ক আইটেম যোগ করুন</li>
+<li>ফিক্স(ওয়েব): https://github.com/langgenius/dify/pull/33148-এ @lyzno1 দ্বারা ব্লক নির্বাচকের মধ্যে উল্লম্বভাবে কেন্দ্রীভূত না হওয়া টুল আইটেম পাঠ্য সংশোধন করুন</li>
+<li>রিফ্যাক্টর: https://github.com/langgenius/dify/pull/32715-এ @Olexandr88 দ্বারা ConfigHelper-এ লিগ্যাসি সেকশন ম্যাপিং ডিডুপ্লিকেট</li>
+<li>কৃতিত্ব: https://github.com/langgenius/dify/pull/31982 এ @hjlarry দ্বারা নোড পরিবর্তন করার সময় সংযোগ রাখুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/32554 এ @hjlarry দ্বারা json ইনপুট দিয়ে workflow_as_tool কাজ করে না</li>
+<li>কৃতিত্ব: যখন মাল্টি নোডগুলিকে কপি/পেস্ট করার প্রয়োজন হয় না তখন https://github.com/langgenius/dify/pull/32631-এ @hjlarry দ্বারা পুনরায় সংযোগ করার প্রয়োজন হয় না</li>
+<li>ফিক্স: https://github.com/langgenius/dify/pull/33031-এ @fatelei দ্বারা হ্যান্ডেলের মান ঠিক করুন</li>
+<li>কৃতিত্ব: https://github.com/langgenius/dify/pull/32834 এ @hj24 দ্বারা বার্তা পরিষ্কার কমান্ডের জন্য আপেক্ষিক মোড সমর্থন করুন</li>
+<li>ডক্স: https://github.com/langgenius/dify/pull/33077-এ @haosenwang1018 দ্বারা README-এ ধারাবাহিকভাবে docker রচনা কমান্ড ব্যবহার করুন</li>
+<li>রিফ্যাক্টর: https://github.com/langgenius/dify/pull/32678-এ @fatelei দ্বারা নতুন একটি তৈরি করার পরিবর্তে redis সংযোগ পুনরায় ব্যবহার করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32150-এ @cryptus-neoxys দ্বারা controllers.web-এর জন্য ইউনিট পরীক্ষা উন্নত করুন</li>
+<li>রিফ্যাক্টর: https://github.com/langgenius/dify/pull/33076-এ @fatelei দ্বারা ফাইল সেভার ডিকপল ডিবি ইঞ্জিন এবং ssrf প্রক্সি</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/33154-এ @hjlarry দ্বারা প্রদর্শিত না হওয়া আইকন প্রতিক্রিয়া বন্ধ করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32179-এ @rajatagarwal-oss দ্বারা console.datasets মডিউলের জন্য ইউনিট পরীক্ষার ক্ষেত্রে</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32181-এ @rajatagarwal-oss দ্বারা controllers.console.workspace মডিউলের জন্য ইউনিট টেস্ট কেস</li>
+<li>ci: https://github.com/langgenius/dify/pull/33161-এ @hyoban-এর কিছু বড় আপডেট উপেক্ষা করুন</li>
+<li>ci: https://github.com/langgenius/dify/pull/33167-এ @hyoban-এর আপডেটে ky এবং tailwind-merge উপেক্ষা করুন</li>
+<li>chore(deps-dev): https://github.com/langgenius/dify/pull/33163-এ @dependabot[bot]-এর দ্বারা 7টি আপডেটের সাথে /web-এ স্টোরিবুক গ্রুপকে বাম্প করুন</li>
+<li>chore(deps-dev): https://github.com/langgenius/dify/pull/33168-এ @dependabot[bot]-এর দ্বারা 5টি আপডেট সহ /web-এ eslint-গ্রুপ গোষ্ঠীকে বাম্প করুন</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33170-এ @dependabot[বট] দ্বারা 55টি আপডেট সহ 1টি ডিরেক্টরি জুড়ে npm-নির্ভরতা গোষ্ঠীকে বাম্প করুন</li>
+<li>ci: অ্যাকশন সংস্করণ আপডেট করুন, https://github.com/langgenius/dify/pull/33177-এ @hyoban-এর দ্বারা কম্পোজিট অ্যাকশনের মাধ্যমে ওয়ার্কফ্লো পুনরায় ব্যবহার করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32247-এ @rajatagarwal-oss দ্বারা controllers.console.app মডিউলের জন্য ইউনিট টেস্ট কেস</li>
+<li>রিফ্যাক্টর: https://github.com/langgenius/dify/pull/33166-এ @fatelei দ্বারা টুল নোড ডিকপল ডিবি</li>
+<li>ফিক্স(ওয়েব): https://github.com/langgenius/dify/pull/33173-এ @JzoNgKVO দ্বারা টীকা উত্তর সম্পূর্ণ করার পরে সঠিক প্রতিক্রিয়ার অবস্থা</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32587-এ @cryptus-neoxys দ্বারা api core.trigger-এর জন্য UTs যোগ করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32186-এ @rajatagarwal-oss দ্বারা console.explore এবং ট্যাগ মডিউলের জন্য ইউনিট পরীক্ষার কেস</li>
+<li>কৃতিত্ব: জিপ হিসাবে ডেটাসেট নথির জন্য ব্যাচ ডাউনলোড যোগ করুন এবং একক নথি ডাউনলোডের জন্য স্বাক্ষরিত URL। https://github.com/langgenius/dify/pull/33100-এ @ZeroZ-ল্যাব দ্বারা</li>
+<li>ডক্স: https://github.com/langgenius/dify/pull/32336-এ @vincentkoc দ্বারা Opik ইন্টারগ্রেশন ডক্স আপডেট করুন</li>
+<li>বৈশিষ্ট্য: https://github.com/langgenius/dify/pull/32300-এ @agent-steven দ্বারা এমবেডেড চ্যাটে (#32295) কনফিগারযোগ্য Enter/Shift+Enter পাঠানোর আচরণ</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/32662-এ @stakeswky দ্বারা হিউম্যান ইনপুট নোড পজ/রিজুমের পরে কপি বোতামটি নিষ্ক্রিয় থাকে</li>
+<li>কৃতিত্ব: https://github.com/langgenius/dify/pull/33058-এ @Desel72 দ্বারা সেলারি ওয়ার্কার প্রশ্নের জন্য SQL মন্তব্য প্রসঙ্গ উন্নত করুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/33182-এ @bgondell দ্বারা ওয়াটারক্রল ডেটাসোর্সের জন্য সঠিক plugin_id ব্যবহার করুন</li>
+<li>chore(ui): https://github.com/langgenius/dify/pull/33185-এ @lyzno1 দ্বারা উত্তরাধিকার সহাবস্থানের জন্য ওভারলে আদিম z-সূচক বাড়ান</li>
+<li>পরীক্ষা: বার্তা পরিষেবা ইউটিলিটিগুলির জন্য নতুন ইউনিট পরীক্ষা যোগ করুন, বার্তা, প্রতিক্রিয়া এবং ধারণ পরিষেবা পান। https://github.com/langgenius/dify/pull/33169 এ @মহাম্মাদাসিম দ্বারা</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/32419-এ @tysoncung-এর ইনলাইন মার্কডাউন চিত্রগুলির জন্য p-এর ভিতরে ডিভ নেস্টিং থেকে হাইড্রেশন সতর্কতা প্রতিরোধ করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32630-এ @rajatagarwal-oss দ্বারা core.rag মডিউলের জন্য ইউনিট পরীক্ষা</li>
+<li>কৃতিত্ব: https://github.com/langgenius/dify/pull/33158 এ @wylswz দ্বারা এন্টারপ্রাইজ প্লাগইন আনইনস্টল করার আগে</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/33189-এ @fatelei দ্বারা অনুরোধ.metadata_model_config প্যারাম চেক করুন</li>
+<li>রিফ্যাক্টর: https://github.com/langgenius/dify/pull/33192-এ @ZeroZ-ল্যাব দ্বারা পরীক্ষার অ্যাকাউন্ট পাসওয়ার্ড তৈরি করার জন্য <code>generate_valid_password</code> সাহায্যকারী ব্যবহার করুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/33188-এ @Saber-youMianJing-এর দ্বারা API কী আপডেটগুলি অব্যাহত রয়েছে তা নিশ্চিত করুন</li>
+<li>ফিক্স: নেস্টেড স্প্যান এবং ট্রেস; https://github.com/langgenius/dify/pull/33049-এ @aadereiko দ্বারা</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/32287-এ @hizhujianfeng দ্বারা অ-সুরক্ষিত (HTTP) প্রসঙ্গে clipboard-এ অনুলিপি করা যায়নি</li>
+<li>রিফ্যাক্টর: https://github.com/langgenius/dify/pull/32971 এ @WTW0313 দ্বারা স্ট্রিমডাউন দিয়ে রিঅ্যাক্ট মার্কডাউন প্রতিস্থাপন করুন</li>
+<li>ci: https://github.com/langgenius/dify/pull/33193-এ @elliotllliu দ্বারা নিম্ন-মানের AI PRs সনাক্ত করতে অ্যান্টি-স্লপ GitHub অ্যাকশন যোগ করুন</li>
+<li>chore(deps-dev): https://github.com/langgenius/dify/pull/33198-এ @dependabot[bot]-এর দ্বারা 7টি আপডেটের সাথে /web-এ স্টোরিবুক গ্রুপকে বাম্প করুন</li>
+<li>কাজ: https://github.com/langgenius/dify/pull/33201-এ @hyoban দ্বারা 1.14.3-এ ky আপডেট করুন</li>
+<li>chore(deps-dev): https://github.com/langgenius/dify/pull/33209-এ @dependabot[bot]-এর দ্বারা 2টি আপডেট সহ /web-এ eslint-গ্রুপ গোষ্ঠীকে বাম্প করুন</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33197-এ @dependabot[bot] দ্বারা /web-এ 4.56.0 থেকে 4.59.0 পর্যন্ত বাম্প রোলআপ</li>
+<li>কাজ: https://github.com/langgenius/dify/pull/33085-এ @hjlarry দ্বারা ডোমেন দ্বারা বিভক্ত কমান্ড</li>
+<li>কাজ: ভিনেক্সটকে এনপিএম-এ স্যুইচ করুন, https://github.com/langgenius/dify/pull/33234-এ @hyoban দ্বারা নির্ভরযোগ্য থেকে npm সরিয়ে দিন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32414-এ @mahammadasim দ্বারা api কোর ডেটাসোর্সের জন্য পরীক্ষা যোগ করুন</li>
+<li>ফিক্স(ci): https://github.com/langgenius/dify/pull/33236-এ @RogueTex দ্বারা অ্যান্টি-স্লপ ওয়ার্কফ্লোতে ক্লোজ-পিআর এবং ব্যর্থতার লেবেল যোগ করুন</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33238-এ @dependabot[bot] দ্বারা 6.7.5 থেকে 6.8.0 এ /api-এ বাম্প pypdf</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/33241-এ @fatelei দ্বারা ব্যর্থ পরীক্ষা ঠিক করুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/33224-এ @fatelei দ্বারা টেবিল সেলে পার্স mailto/http লিঙ্ক ঠিক করুন</li>
+<li>কৃতিত্ব: https://github.com/langgenius/dify/pull/33244-এ @zyssyz123 দ্বারা প্লাগইন কাজের জন্য উৎস</li>
+<li>ঠিক করুন: PromptEditor একটি মুলতুবি ব্লার টাইমার ছেড়ে দেয় যা https://github.com/langgenius/dify/pull/33253-এ @ZeroZ-ল্যাবের দ্বারা একটি Vitest আন-হ্যান্ডেলড ত্রুটি ট্রিগার করে</li>
+<li>কাজ: https://github.com/langgenius/dify/pull/33256-এ @hyoban দ্বারা অপ্টিমাইজ স্বতন্ত্র স্ক্রিপ্ট সরান</li>
+<li>কাজ: https://github.com/langgenius/dify/pull/33261-এ @hyoban দ্বারা docker নির্মাণের জন্য স্ক্রিপ্ট আপডেট করুন</li>
+<li>কাজ: কিছু স্বয়ংক্রিয় সমাধান নিষ্ক্রিয় করুন, https://github.com/langgenius/dify/pull/33265-এ @hyoban দ্বারা e18e নিয়মগুলি নিষ্ক্রিয় করুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/33180-এ @fatelei দ্বারা সংযম পরিবর্তিত ইনপুট এবং ক্যোয়ারী ব্যবহার করুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/33258-এ @fatelei দ্বারা mcp টুল প্যারামিটার নির্যাস ঠিক করুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/33260-এ @hjlarry-এর দ্বারা HTTP এবং Webhuok-এ উল্লম্বভাবে কেন্দ্রে কী-মান টেবিল হেডার</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32583-এ @saumyatalwani দ্বারা পরিষেবা মডিউলে কিছু ফাইলের জন্য পরীক্ষা যোগ করুন</li>
+<li>রিফ্যাক্টর(অবতার): https://github.com/langgenius/dify/pull/33268 এ @lyzno1 দ্বারা রেকর্ড আকারের ভেরিয়েন্ট সহ বেস UI আদিমতে স্থানান্তর করুন</li>
+<li>কাজ: https://github.com/langgenius/dify/pull/33277-এ @hyoban-এর দ্বারা নির্ভরযোগ্য সতর্কতাগুলি ঠিক করুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/33276 এ @hjlarry দ্বারা প্রধান CI</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32866-এ @poojanInfocusp দ্বারা কিছু পরিষেবার জন্য ইউনিট পরীক্ষা যোগ করুন</li>
+<li>রিফ্যাক্টর: https://github.com/langgenius/dify/pull/32966-এ @hyoban দ্বারা আধুনিক মোনাকোতে যান</li>
+<li>কাজ: https://github.com/langgenius/dify/pull/33287-এ @hyoban-এর মার্জ করার জন্য প্রি-কমিট চেক এড়িয়ে যান</li>
+<li>রিফ্যাক্টর(নির্বাচন): https://github.com/langgenius/dify/pull/33286-এ @lyzno1 দ্বারা বেস UI ডেটা অ্যাট্রিবিউট এবং ফিগমা স্পেক্সের সাথে সারিবদ্ধ করুন</li>
+<li>বৈশিষ্ট্য: https://github.com/langgenius/dify/pull/32192-এ @zyssyz123 দ্বারা বিজ্ঞপ্তি</li>
+<li>কৃতিত্ব: https://github.com/langgenius/dify/pull/33255-এ @iamjoel দ্বারা সাইট বার্তায় সমর্থন</li>
+<li>কাজ: https://github.com/langgenius/dify/pull/33297-এ @Copilot দ্বারা যৌক্তিক নির্ভরতা বিভাগ দ্বারা বিভক্ত /api নির্ভরশীল গোষ্ঠীগুলি</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33301-এ @dependabot[bot]-এর দ্বারা 4টি আপডেট সহ /api-এ ফ্লাস্ক গ্রুপকে বাম্প করুন</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33304-এ @dependabot[bot]-এর দ্বারা 5টি আপডেট সহ /api-এ Google গ্রুপকে বাম্প করুন</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33303-এ @dependabot[bot] দ্বারা github-অ্যাকশন-ডিপেনডেন্সি গ্রুপে 7.3.1 থেকে 7.4.0-এ astral-sh/setup-uv বাম্প</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33302-এ @dependabot[bot]-এর দ্বারা 2টি আপডেট সহ /api-এ pydantic গোষ্ঠীকে বাম্প করুন</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33299-এ @dependabot[bot]-এর দ্বারা 2টি আপডেটের সাথে /api-এ Google গ্রুপকে বাম্প করুন</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33298-এ @dependabot[bot]-এর দ্বারা 3টি আপডেট সহ /api-এ ফ্লাস্ক গ্রুপকে আচমকা দিন</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33305-এ @dependabot[bot]-এর দ্বারা 6টি আপডেট সহ /api-এ LLM গোষ্ঠীকে বাম্প করুন</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33306-এ @dependabot[bot] দ্বারা ডাটাবেস গ্রুপে redis[hiredis] প্রয়োজনীয়তা ~=7.2.0 থেকে ~=7.3.0-এ /api-এ আপডেট করুন</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33315-এ @dependabot[bot]-এর দ্বারা 7টি আপডেট সহ /api-এ স্টোরেজ গ্রুপকে বাম্প করুন</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33317-এ @dependabot[বট] দ্বারা 1টি ডিরেক্টরি জুড়ে /api-এ 3.6.0 থেকে 3.10.1 পর্যন্ত mlflow-skinny</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33308-এ @dependabot[bot] দ্বারা opentelemetry গ্রুপে opentelemetry-প্রচারক-b3 1.28.0 থেকে 1.40.0-এ /api</li>
+<li>রিফ্যাক্টর: https://github.com/langgenius/dify/pull/32780-এ @BeautyyuYanli দ্বারা NodeConfigDict.data এবং BaseNodeData একত্রিত করুন</li>
+<li>chore(deps-dev): https://github.com/langgenius/dify/pull/33322-এ @dependabot[বট]-এর দ্বারা 18টি আপডেট সহ 1টি ডিরেক্টরি জুড়ে ডেভ গ্রুপকে বাম্প করুন</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33319-এ @dependabot[bot]-এর দ্বারা 13টি আপডেট সহ 1টি ডিরেক্টরি জুড়ে python-প্যাকেজ গোষ্ঠীকে বাম্প করুন</li>
+<li>ci: &quot;chore(deps): https://github.com/langgenius/dify/pull/33331-এ @asukaminato0721 দ্বারা 13টি আপডেট সহ 1টি ডিরেক্টরি জুড়ে python-প্যাকেজ গোষ্ঠীকে আচমকা করুন&quot;</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32203-এ @cryptus-neoxys দ্বারা controllers.inner_api-এর জন্য ইউনিট পরীক্ষা উন্নত করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32471-এ @rajatagarwal-oss দ্বারা core.callback, core.base, core.entities মডিউলের জন্য ইউনিট পরীক্ষার ক্ষেত্রে</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32474-এ @rajatagarwal-oss দ্বারা ইউনিট টেস্ট কেস core.agent মডিউল</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/33339-এ @douxc দ্বারা অত্যধিক দৈর্ঘ্যের কারণে একটি ক্ষেত্রের মান ওভারফ্লো হলে লাইন বিরতির অনুমতি দিন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32482-এ @rajatagarwal-oss দ্বারা core.app.apps মডিউলের জন্য ইউনিট টেস্ট কেস</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32588-এ @cryptus-neoxys দ্বারা api/ services.plugin-এর জন্য UTs যোগ করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32637-এ @rajatagarwal-oss দ্বারা core.variables, core.plugin, core.prompt মডিউলের জন্য ইউনিট পরীক্ষার ক্ষেত্রে</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32645-এ @cryptus-neoxys দ্বারা api/পরিষেবা সুপারিশ_অ্যাপ, টুলস, কর্মপ্রবাহের জন্য UTs যোগ করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32468-এ @mahammadasim দ্বারা কোর এক্সটেনশন, এক্সটার্নাল_ডেটা_টুল এবং এলএলএম জেনারেটরের জন্য পরীক্ষা যোগ করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32478 এ @মহাম্মাদাসিম দ্বারা কোর লগিং এবং কোর এমসিপি যোগ করা হয়েছে</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32512-এ @mahammadasim দ্বারা কোর টোকেন বাফার মেমরি এবং মডেল রানটাইমের জন্য যোগ করা পরীক্ষা</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32447-এ @rajatagarwal-oss দ্বারা core.tools মডিউলের জন্য ইউনিট টেস্ট কেস</li>
+<li>কাজ: https://github.com/langgenius/dify/pull/33347-এ @hyoban দ্বারা vinext আপডেট করুন</li>
+<li>রিফ্যাক্টর(সুইচ): https://github.com/langgenius/dify/pull/33345 এ @lyzno1 দ্বারা লোডিং/কঙ্কাল ভেরিয়েন্ট সহ বেস UI মাইগ্রেশন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/33207-এ @সৌম্যতালওয়ানি দ্বারা বেসে কিছু ফাইলের জন্য কভারেজ প্যারামিটার উন্নত করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/33218-এ @saumyatalwani দ্বারা কিছু ফাইলের কভারেজ উন্নত করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32639-এ @mahammadasim দ্বারা ব্যাকএন্ড core.ops মডিউলের জন্য যোগ করা পরীক্ষা</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32893-এ @mahammadasim দ্বারা অপারেশন, সারাংশ, ভেক্টর, ওয়েবসাইট এবং জি... এর পরিষেবার জন্য যোগ করা পরীক্ষা</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/33126-এ @rajatagarwal-oss দ্বারা core.workflow মডিউলের জন্য টেস্ট কেস যোগ করা হয়েছে</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/33350-এ @CodingOnStar দ্বারা মার্কডাউন কম্পোনেন্ট পরীক্ষায় রিফ্যাক্টর মক বাস্তবায়ন</li>
+<li>কাজ: https://github.com/langgenius/dify/pull/33363-এ @hyoban-এর ভিনেক্সটের জন্য tsconfigPaths ব্যবহার করুন</li>
+<li>ফিক্স: HTTP অনুরোধ নোড প্যানেল https://github.com/langgenius/dify/pull/33359-এ @douxc দ্বারা পরিবর্তনশীল মানগুলির জন্য লাইন ব্রেক এবং ওভারফ্লো হ্যান্ডলিং সমর্থন করে</li>
+<li>ঠিক করুন: test_get_credentials_and_config_selects_plugin_id_and_key_api_ke… https://github.com/langgenius/dify/pull/33361-এ @fatelei দ্বারা</li>
+<li>কাজ(ওয়েব): https://github.com/langgenius/dify/pull/33309-এ @Copilot-এর i18 পরবর্তী সমর্থন বিজ্ঞপ্তি অক্ষম করুন</li>
+<li>কাজ: ডেভ প্রক্সি সার্ভার যোগ করুন, https://github.com/langgenius/dify/pull/33371-এ @hyoban দ্বারা ডেপ আপডেট করুন</li>
+<li>কাজ: https://github.com/langgenius/dify/pull/33378-এ @majiayu000 দ্বারা অব্যবহৃত WEAVIATE_GRPC_ENABLED কনফিগার অপশন সরিয়ে দিন</li>
+<li>ফিট(ওয়ার্কফ্লো): https://github.com/langgenius/dify/pull/33391-এ @lyzno1 দ্বারা ডিলিট সমর্থন সহ প্রান্ত প্রসঙ্গ মেনু যোগ করুন</li>
+<li>কাজ: https://github.com/langgenius/dify/pull/33394-এ @iamjoel-এর সাইট মেসেজের ট্র্যাকিং তথ্য যোগ করুন</li>
+<li>ঠিক করুন: with_debug_recipient() নীরবে ডিবাগ ইমেল ড্রপ করে যখন user_id None হয় বা https://github.com/langgenius/dify/pull/33373-এ @gambletan দ্বারা খালি স্ট্রিং</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/33395-এ @CodingOnStar দ্বারা ওয়েব পরীক্ষায় অ্যাপ/কম্পোনেন্ট কভারেজ গেট প্রয়োগ করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/32460-এ @asukaminato0721 দ্বারা sql পরীক্ষা #32454 করতে [রিফ্যাক্টর/চোর] টেস্টকন্টেইনার ব্যবহার করুন</li>
+<li>chore(deps): বাম্প orjson 3.11.4 থেকে 3.11.6 তে https://github.com/langgenius/dify/pull/33380 এ @dependabot[bot] দ্বারা /api</li>
+<li>কাজ: https://github.com/langgenius/dify/pull/33407-এ @hyoban-এর vite plus ব্যবহার করুন</li>
+<li>রিফ্যাক্টর(ওয়েব): https://github.com/langgenius/dify/pull/33408-এ @CodingOnStar দ্বারা টেক্সট-জেনারেশন ভাগ করুন এবং উচ্চ-কভারেজ পরীক্ষা যোগ করুন</li>
+<li>ফিক্স(api): https://github.com/langgenius/dify/pull/33364-এ @yevanmore দ্বারা আপলোড করা ফাইলের নামগুলিতে বিরাম চিহ্নের অনুমতি দিন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/33403-এ @hjlarry দ্বারা পুনরুদ্ধার করা আর্কাইভ করা ওয়ার্কফ্লোতে প্রয়োজনীয় কলামগুলি সঠিকভাবে সনাক্ত করুন</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33437-এ @dependabot[bot] দ্বারা /api-এ 2.11.0 থেকে 2.12.0 পর্যন্ত বাম্প pyjwt</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33436-এ @dependabot[bot] দ্বারা /api-এ 0.1.9 থেকে 0.1.10 পর্যন্ত বাম্প ফিকলিং</li>
+<li>রিফ্যাক্টর: https://github.com/langgenius/dify/pull/33332-এ @tmimmanuel দ্বারা s টাইপের জন্য ম্যাপড_কলামে EnumText দিয়ে sa.String প্রতিস্থাপন করুন।</li>
+<li>রিফ্যাক্টর(পরীক্ষা): https://github.com/langgenius/dify/pull/33441-এ @nielskaspers দ্বারা স্ট্যাটাস ক্ষেত্রের জন্য স্ট্রিং লিটারেলের পরিবর্তে enum মান ব্যবহার করুন</li>
+<li>রিফ্যাক্টর: https://github.com/langgenius/dify/pull/33448-এ @tmimmanuel দ্বারা EnumText 2 দিয়ে অবশিষ্ট sa.String প্রতিস্থাপন করুন</li>
+<li>রিফ্যাক্টর(ওয়ার্কফ্লো): https://github.com/langgenius/dify/pull/33431-এ @WH-2099 দ্বারা এজেন্ট নোডকে মূল ওয়ার্কফ্লোতে নিয়ে যান</li>
+<li>রিফ্যাক্টর(api): ওয়ার্কফ্লো জ্ঞান নোডগুলি সরান এবং https://github.com/langgenius/dify/pull/33445 এ @laipz8200 দ্বারা নোডগুলিকে ট্রিগার করুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/33424-এ @majiayu000 দ্বারা এক্সপোর্ট করা DSL-এ কাস্টম আইকন সংরক্ষণ করুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/33398-এ @RickDamon-এর দ্বারা Weaviate বৈশিষ্ট্য এবং ডিফল্ট ভেক্টর বৈশিষ্ট্যগুলিতে doc_type যোগ করুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/33447-এ @laipz8200 দ্বারা Docker ডেস্কটপের জন্য INTERNAL_FILES_URL উদাহরণ ডিফল্ট আপডেট করুন</li>
+<li>কৃতিত্ব: https://github.com/langgenius/dify/pull/32830-এ @TimothyDing-এর VDB এবং ফুলটেক্সট DB পছন্দ হিসাবে হোলোগ্রেস যোগ করুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/33429-এ @tysoncung-এর দ্বারা ERROR থেকে WARNING-এ চিত্র ডাউনলোড ব্যর্থতার লগ ডাউনগ্রেড করুন</li>
+<li>ঠিক করুন(api): https://github.com/langgenius/dify/pull/33467-এ @mahmoodhamdi দ্বারা API পরিষেবার টাইপ ত্রুটিগুলি সমাধান করুন</li>
+<li>বৈশিষ্ট্য: https://github.com/langgenius/dify/pull/33458-এ @laipz8200 দ্বারা ডিফল্ট মডেল নির্বাচন থেকে GPT-4 বিশেষ-কেসিং সরান</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/33421-এ @mango766 দ্বারা ভেক্টর স্টোরগুলিতে এসকিউএল ইনজেকশন প্রতিরোধ করতে প্যারামিটারাইজড প্রশ্নগুলি ব্যবহার করুন</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33487-এ @dependabot[বট] দ্বারা ডাটাবেস গ্রুপে /api-এ 2.0.44 থেকে 2.0.48 পর্যন্ত sqlalchemy</li>
+<li>রিফ্যাক্টর: https://github.com/langgenius/dify/pull/33400-এ @fatelei দ্বারা llm decouple কোড নির্বাহক মডিউল</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33488-এ @dependabot[bot]-এর দ্বারা 2টি আপডেট সহ /api-এ স্টোরেজ গ্রুপকে বাম্প করুন</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33485-এ @dependabot[bot] দ্বারা 4টি আপডেট সহ github-অ্যাকশন-নির্ভরশীলতা গোষ্ঠীকে বাম্প করুন</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33480-এ @dependabot[bot] দ্বারা llm গ্রুপে 1.82.1 থেকে 1.82.2-এ বাম্প লিটেলম</li>
+<li>chore(deps-dev): https://github.com/langgenius/dify/pull/33482-এ @dependabot[bot] দ্বারা ডেভ গ্রুপে /api-এ ~=40.8.0 থেকে ~=40.11.0-এ জাল প্রয়োজনীয়তা আপডেট করুন</li>
+<li>কাজ: https://github.com/langgenius/dify/pull/32849-এ @hjlarry-এর দ্বারা human_input_forms ক্যোয়ারী প্যাটার্নের জন্য সূচী যোগ করুন</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33481-এ @dependabot[bot]-এর দ্বারা 2টি আপডেট সহ /api-এ স্টোরেজ গ্রুপকে বাম্প করুন</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33491-এ @dependabot[bot]-এর দ্বারা 2টি আপডেট সহ 1টি ডিরেক্টরি জুড়ে LLM গোষ্ঠীকে বাম্প করুন</li>
+<li>chore(deps): python-প্যাকেজ গোষ্ঠীকে /api-এ @dependabot[bot] দ্বারা https://github.com/langgenius/dify/pull/33484-এ 13টি আপডেট সহ</li>
+<li>ci: https://github.com/langgenius/dify/pull/33495-এ @asukaminato0721 দ্বারা Docker ফাইলে nltk ডেটা ডাউনলোড সহজ করুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/33044-এ @GareArc দ্বারা এন্টারপ্রাইজ API ত্রুটি পরিচালনা এবং লাইসেন্স প্রয়োগ</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33483-এ @dependabot[bot]-এর দ্বারা Google গ্রুপে 2.49.0 থেকে 2.49.1-এ /api-এ google-auth-কে বাম্প করুন</li>
+<li>কৃতিত্ব: https://github.com/langgenius/dify/pull/27910-এ @lcedaw দ্বারা ওয়েভিয়েট client একক উদাহরণ যোগ করুন</li>
+<li>রিফ্যাক্টর(ওয়েব): https://github.com/langgenius/dify/pull/33456-এ @lyzno1 দ্বারা ক্যোয়ারী/মিউটেশন নির্দেশিকা একত্রিত করুন এবং ব্যবহার-বেস র্যাপারগুলিকে অবমূল্যায়ন করুন</li>
+<li>chore(deps-dev): https://github.com/langgenius/dify/pull/33502-এ @dependabot[bot]-এর দ্বারা 15টি আপডেট সহ 1টি ডিরেক্টরি জুড়ে vdb গোষ্ঠীকে বাম্প করুন</li>
+<li>কাজ: https://github.com/langgenius/dify/pull/33066-এ @hjlarry দ্বারা স্কোপ করা ব্যবহারকারীর খসড়া var পরিবর্তন করুন</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/33511-এ @fatelei দ্বারা weaviate_vector পরীক্ষা ব্যর্থ হয়েছে</li>
+<li>ফিট(ডিফ-কভারেজ): https://github.com/langgenius/dify/pull/33514-এ @CodingOnStar দ্বারা পরিবর্তিত উপাদানগুলির জন্য কভারেজ বিশ্লেষণ প্রয়োগ করুন</li>
+<li>রিফ্যাক্টর(ওয়েব): https://github.com/langgenius/dify/pull/33499-এ @CodingOnStar দ্বারা পাঠ্য-প্রজন্মের ফলাফল প্রবাহকে বিভক্ত করুন এবং কভারেজ বাড়ান</li>
+<li>কাজ: https://github.com/langgenius/dify/pull/33512-এ @hyoban-এর পরবর্তী ফন্টটি সরিয়ে দিন</li>
+<li>ফিট(ডিফ-কভারেজ): https://github.com/langgenius/dify/pull/33516-এ @CodingOnStar-এর মাধ্যমে মাল্টি-লাইন স্টেটমেন্ট এবং শাখাগুলির জন্য কভারেজ রিপোর্টিং উন্নত করুন</li>
+<li>কাজ: https://github.com/langgenius/dify/pull/33506-এ @fatelei দ্বারা স্কিম ছাড়াই সামঞ্জস্যপূর্ণ রিসোর্স_মেটাডেটা ফেরত</li>
+<li>কাজ: https://github.com/langgenius/dify/pull/33517-এ @hyoban দ্বারা পরবর্তী img সরিয়ে ফেলুন</li>
+<li>কৃতিত্ব: HITL ইমেলে মার্কডাউন রেন্ডারিং প্রয়োগ করুন, https://github.com/langgenius/dify/pull/32305-এ @Blackoutta দ্বারা ইমেলের বিষয় এবং বডি স্যানিটাইজ করুন</li>
+<li>পরীক্ষা: https://github.com/langgenius/dify/pull/33523-এ @CodingOnStar দ্বারা বর্তমান পুশ পরিসরে ওয়েব ডিফ কভারেজ সীমাবদ্ধ করুন</li>
+<li>কাজ: Docker-এ 0.5.4-local-এ প্লাগইন ডেমন সংস্করণ আপডেট করুন https://github.com/langgenius/dify/pull/33526-এ @QuantumGhost দ্বারা ফাইলগুলি রচনা করুন</li>
+<li>কাজ: https://github.com/langgenius/dify/pull/33527-এ @hyoban-এর দ্বারা ডেপ অ্যালার্ট ঠিক করুন</li>
+<li>কাজ(api): https://github.com/langgenius/dify/pull/33528-এ @QuantumGhost দ্বারা <code>EVENT_BUS_REDIS_CLUSTERS</code> কনফিগারেশনের নাম পরিবর্তন করুন</li>
+<li>ফিক্স(ওয়েব): https://github.com/langgenius/dify/pull/33520-এ @lyzno1 দ্বারা বেস UI নম্বরফিল্ডে ইনপুট নম্বর স্থানান্তর করুন</li>
+<li>রিফ্যাক্টর(কাস্টম): ওয়েব অ্যাপ ব্র্যান্ড মডিউল পুনর্গঠন করুন এবং https://github.com/langgenius/dify/pull/33531-এ @CodingOnStar দ্বারা কভারেজ থ্রেশহোল্ড বাড়ান</li>
+<li>chore(deps-dev): https://github.com/langgenius/dify/pull/33525-এ @dependabot[বট]-এর দ্বারা 19টি আপডেট সহ 1টি ডিরেক্টরি জুড়ে ডেভ গ্রুপকে বাম্প করুন</li>
+<li>রিফ্যাক্টর(api): https://github.com/langgenius/dify/pull/33538-এ @laipz8200 দ্বারা প্রতিক্রিয়া সেশনের যোগ্যতা সহজ করুন</li>
+<li>কাজ: https://github.com/langgenius/dify/pull/33533-এ @CodingOnStar দ্বারা ওয়েব টেস্ট ওয়ার্কফ্লোতে কভারেজ সারাংশ আপডেট করুন</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33544-এ @dependabot[bot] দ্বারা /api-এ 1.6.7 থেকে 1.6.9-এ বাম্প অথলিব</li>
+<li>রিফ্যাক্টর(api): https://github.com/langgenius/dify/pull/33550-এ @statxc দ্বারা ডেটাসেট মডেলে টাইপডিক্ট দিয়ে dict/ম্যাপিং প্রতিস্থাপন করুন</li>
+<li>ফিক্স(ওয়েব): https://github.com/langgenius/dify/pull/33553-এ @JzoNgKVO দ্বারা ডেটাসেট নির্বাচন এবং স্কোর থ্রেশহোল্ডের কারণে জ্ঞান পুনরুদ্ধার নোডে পৃষ্ঠা ক্র্যাশ</li>
+<li>ঠিক করুন: https://github.com/langgenius/dify/pull/33557 এ @lyzno1 দ্বারা ব্লক নির্বাচক ওভারলে z-সূচক বাড়ান</li>
+<li>রিফ্যাক্টর: https://github.com/langgenius/dify/pull/33540-এ @hyoban দ্বারা উত্তোলিত আধুনিক মোনাকো ব্যবহার করুন</li>
+<li>রিফ্যাক্টর(api): trigger.py-এ টাইপডিক্ট দিয়ে dict/ম্যাপিং প্রতিস্থাপন করুন এবং https://github.com/langgenius/dify/pull/33562-এ @statxc দ্বারা workflow.py</li>
+<li>পরীক্ষা(ওয়েব): https://github.com/langgenius/dify/pull/33564-এ @CodingOnStar দ্বারা ডিফল্ট কভারেজে ডিফল্ট-শাখা মার্জ কমিট উপেক্ষা করুন</li>
+<li>কাজ: https://github.com/langgenius/dify/pull/33566-এ @hyoban দ্বারা #33540 #32966 প্রত্যাবর্তন করুন</li>
+<li>কৃতিত্ব: https://github.com/langgenius/dify/pull/33143-এ @hjlarry দ্বারা পরিষ্কার বার্তা এবং ওয়ার্কফ্লো-চালিত টাস্কে মেট্রিক্স যোগ করুন</li>
+<li>ফিক্স(ওয়েব): https://github.com/langgenius/dify/pull/33552-এ @laipz8200 দ্বারা বিরতির পরে পাবলিক ওয়ার্কফ্লো SSE পুনরায় সংযোগ সংরক্ষণ করুন</li>
+</ul>
+<h2>নতুন অবদানকারী</h2>
+<ul>
+<li>@razerzhang https://github.com/langgenius/dify/pull/31843-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@সৌম্যতালওয়ানি https://github.com/langgenius/dify/pull/32201-এ তাদের প্রথম অবদান রেখেছেন</li>
+<li>@poojanInfocusp https://github.com/langgenius/dify/pull/32154-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@হাওহাও-এন্ড https://github.com/langgenius/dify/pull/32342-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@apoorvdarshan https://github.com/langgenius/dify/pull/32386-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@akashseth-ifp https://github.com/langgenius/dify/pull/32281-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@মহাম্মাদাসিম https://github.com/langgenius/dify/pull/32283-এ তাদের প্রথম অবদান রেখেছেন</li>
+<li>@tysoncung https://github.com/langgenius/dify/pull/32461-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@Hypertension42 https://github.com/langgenius/dify/pull/32490-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@J0su3Code https://github.com/langgenius/dify/pull/32493-এ তাদের প্রথম অবদান</li>
+<li>@stakeswky https://github.com/langgenius/dify/pull/32498-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@rajatagarwal-oss https://github.com/langgenius/dify/pull/32057-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@cryptus-neoxys https://github.com/langgenius/dify/pull/32073-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@Pandaaaa906 https://github.com/langgenius/dify/pull/32560-এ তাদের প্রথম অবদান</li>
+<li>@ajuijas https://github.com/langgenius/dify/pull/32510-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@toroleapinc https://github.com/langgenius/dify/pull/32653 এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@haku-ink https://github.com/langgenius/dify/pull/32636-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@tda1017 https://github.com/langgenius/dify/pull/32701-এ তাদের প্রথম অবদান</li>
+<li>@nielskaspers https://github.com/langgenius/dify/pull/32718-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@slegarraga https://github.com/langgenius/dify/pull/32768-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@Br1an67 https://github.com/langgenius/dify/pull/32772-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@akkoaya https://github.com/langgenius/dify/pull/31528-এ তাদের প্রথম অবদান</li>
+<li>@hwb96 https://github.com/langgenius/dify/pull/32778-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@stablegenius49 https://github.com/langgenius/dify/pull/32813 এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@Echo0ff https://github.com/langgenius/dify/pull/32828-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@nightcityblade https://github.com/langgenius/dify/pull/32721-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@RenzoMXD https://github.com/langgenius/dify/pull/32942-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@caoergou https://github.com/langgenius/dify/pull/32995 এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@lavish0000 https://github.com/langgenius/dify/pull/33056-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@statxc তাদের প্রথম অবদান https://github.com/langgenius/dify/pull/32925 এ করেছে</li>
+<li>@pepsile https://github.com/langgenius/dify/pull/32732 এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@Stormhand https://github.com/langgenius/dify/pull/32242-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@CoralGarden52 https://github.com/langgenius/dify/pull/33116-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@Olexandr88 https://github.com/langgenius/dify/pull/32715-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@haosenwang1018 https://github.com/langgenius/dify/pull/33077-এ তাদের প্রথম অবদান</li>
+<li>@ভিনসেন্টকোক https://github.com/langgenius/dify/pull/32336-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@এজেন্ট-স্টিভেন https://github.com/langgenius/dify/pull/32300-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@Desel72 https://github.com/langgenius/dify/pull/33058-এ তাদের প্রথম অবদান</li>
+<li>@bgondell https://github.com/langgenius/dify/pull/33182-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@Saber-youMianJing https://github.com/langgenius/dify/pull/33188-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@aadereiko https://github.com/langgenius/dify/pull/33049-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@hizhujianfeng https://github.com/langgenius/dify/pull/32287-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@elliotllliu https://github.com/langgenius/dify/pull/33193-এ তাদের প্রথম অবদান</li>
+<li>@RogueTex https://github.com/langgenius/dify/pull/33236-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@gambletan তাদের প্রথম অবদান https://github.com/langgenius/dify/pull/33373 এ করেছে</li>
+<li>@tmimmanuel https://github.com/langgenius/dify/pull/33332-এ তাদের প্রথম অবদান</li>
+<li>@RickDamon https://github.com/langgenius/dify/pull/33398-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@TimothyDing https://github.com/langgenius/dify/pull/32830-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@mahmoodhamdi https://github.com/langgenius/dify/pull/33467-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@mango766 https://github.com/langgenius/dify/pull/33421-এ তাদের প্রথম অবদান রেখেছে
+<strong>সম্পূর্ণ Changelog</strong>: https://github.com/langgenius/dify/compare/1.13.0...1.13.1</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>উৎস</strong> <a href="https://github.com/langgenius/dify">langgenius/dify</a> · <code>1.13.1</code> · 2026-03-17 · <a href="https://github.com/langgenius/dify/releases/tag/1.13.1">আপস্ট্রিম রিলিজ</a>
+<em>সূচীকরণের জন্য মিরর করা শব্দগুচ্ছ। সমস্ত অধিকার আপস্ট্রিম প্রকল্পের অন্তর্গত।</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release notes আপস্ট্রিম প্রকল্প থেকে আসে এবং নীচে সম্পূর্ণ রাখা হয়। এই পৃষ্ঠায় আপগ্রেডের রায়, চিত্র এবং বিশ্লেষণগুলি STAGS দ্বারা লেখা হয়েছে৷ কপিরাইট আপস্ট্রিম লেখকদের সাথে থাকে। </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/dify/1.13.2"> <span class="k">← পরবর্তী</span> <span class="t">1.13.2</span> </a> <a href="/releases/dify/1.13.0"> <span class="k">আগের →</span> <span class="t">1.13.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/langgenius/dify/releases/tag/1.13.1" target="_blank" rel="noopener"> <span>GitHub-এ আসল</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/langgenius/dify" target="_blank" rel="noopener"> <span>langgenius/dify</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">এই পৃষ্ঠায়</summary> <nav> <a href="#" class>হাইলাইট</a><a href="#" class>🚀 প্রধান কার্যকরী পরিবর্তন</a><a href="#" class="lv3">ডেটা প্ল্যাটফর্ম এবং ডেটাসেট অপারেশন</a><a href="#" class="lv3">ওয়ার্কফ্লো এবং চ্যাটের অভিজ্ঞতার উন্নতি</a><a href="#" class>🔐 নিরাপত্তা আপডেট</a><a href="#" class>🏗️ কনফিগারেশন, আর্কিটেকচার, এবং স্থাপনার আপডেট</a><a href="#" class="lv3">স্থাপনা এবং অপারেশন</a><a href="#" class="lv3">কনফিগারেশন পরিবর্তন</a><a href="#" class>🛠 অন্যান্য উল্লেখযোগ্য পরিবর্তন</a><a href="#" class>আপগ্রেড গাইড</a><a href="#" class="lv3">Docker কম্পোজ ডিপ্লোয়মেন্ট</a><a href="#" class="lv3">সোর্স কোড স্থাপনা</a><a href="#" class>কি পরিবর্তন হয়েছে</a><a href="#" class>নতুন অবদানকারী</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">সংস্করণ ইতিহাস</summary> <ul class="rail-list"> <li> <a href="/releases/dify/1.20.0"> <span class="v">1.20.0</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/dify/1.19.0"> <span class="v">1.19.0</span> <span class="d">26-11-04</span> </a> </li><li> <a href="/releases/dify/1.18.0"> <span class="v">1.18.0</span> <span class="d">26-10-23</span> </a> </li><li> <a href="/releases/dify/1.17.1"> <span class="v">1.17.1</span> <span class="d">26-09-10</span> </a> </li><li> <a href="/releases/dify/1.17.0"> <span class="v">1.17.0</span> <span class="d">26-08-25</span> </a> </li><li> <a href="/releases/dify/1.16.1"> <span class="v">1.16.1</span> <span class="d">26-07-28</span> </a> </li><li> <a href="/releases/dify/1.16.0"> <span class="v">1.16.0</span> <span class="d">26-07-17</span> </a> </li><li> <a href="/releases/dify/1.16.0-rc1"> <span class="v">1.16.0-rc1</span> <span class="d">26-07-09</span> </a> </li> </ul> <a href="/bn/releases/dify" class="mono rail-all"> সমস্ত 34 দেখুন →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/bn/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>ওপেন সোর্স রিলিজ ইন্টেলিজেন্স, প্রতিদিন প্রকাশিত।</p> </div> <div class="footer-col"> <h3>ট্র্যাক</h3> <ul> <li><a href="/bn/releases">মুক্তি দেয়</a></li> <li><a href="/bn/projects">প্রকল্প</a></li> <li><a href="/bn/releases.xml">আরএসএস ফিড</a></li> </ul> </div> <div class="footer-col"> <h3>সংরক্ষণাগার</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">চীনা সংরক্ষণাগার</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">প্রযুক্তিগত নোট</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>মেটা</h3> <ul> <li><a href="/privacy">গোপনীয়তা নীতি</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note তাদের আপস্ট্রিম প্রকল্পের অন্তর্গত।</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="অনুসন্ধান রিলিজ"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="রিলিজ, প্রকল্প, সংস্করণ অনুসন্ধান করুন..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

@@ -1,0 +1,462 @@
+<!DOCTYPE html><html lang="bn" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>pulsar v4.2.0 — STAGS NextStack</title><meta name="description" content="PIP-434: Expose Netty channel configuration WRITE_BUFFER_WATER_MARK to pulsar conf and pause receive requests when channel is unwritable · PIP-437: Granular and Fixed-Delay Policies for Message Delivery"><meta name="keywords" content="ওপেন সোর্স release note, রিলিজ ট্র্যাকার, changelog অ্যাগ্রিগেটর, ব্রেকিং চেঞ্জ, অবচয় ট্র্যাকার, কাফকা রিলিজ, Spring Boot রিলিজ, Kubernetes রিলিজ"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/bn/releases/pulsar/4.2.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/bn/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="pulsar v4.2.0 — STAGS NextStack"><meta property="og:description" content="PIP-434: Expose Netty channel configuration WRITE_BUFFER_WATER_MARK to pulsar conf and pause receive requests when channel is unwritable · PIP-437: Granular and Fixed-Delay Policies for Message Delivery"><meta property="og:url" content="https://www.stags.cn/bn/releases/pulsar/4.2.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="bn"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"bn","description":"STAGS ইনফ্রাস্ট্রাকচার এবং AI প্রকল্পগুলি থেকে release noteগুলিকে সূচী করে — ব্রেকিং পরিবর্তন, অবচয় এবং মাইগ্রেশন — একটি ইংরেজি-প্রথম ফিডে৷","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/bn/releases/pulsar/4.2.0/#article","headline":"pulsar v4.2.0 release notes","datePublished":"2026-03-31","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/apache/pulsar"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">বিষয়বস্তু এড়িয়ে যান</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/bn/" class="brand" aria-label="STAGS NextStack — ওপেন সোর্স রিলিজ ইন্টেলিজেন্স"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/bn/releases">মুক্তি দেয়</a><a href="/bn/projects">প্রকল্প</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/bn/releases" class="navmenu-item">মুক্তি দেয়</a><a href="/bn/projects" class="navmenu-item">প্রকল্প</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="অনুসন্ধান রিলিজ"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">অনুসন্ধান করুন</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="ভাষা"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">BN</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="ভাষা"> <p class="langmenu-head">ভাষা</p> <a class="langmenu-item" href="/releases/pulsar/4.2.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/pulsar/pulsar_v4.2.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/pulsar/4.2.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/pulsar/4.2.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/pulsar/4.2.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/pulsar/4.2.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/pulsar/4.2.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/pulsar/4.2.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/pulsar/4.2.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/pulsar/4.2.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/pulsar/4.2.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/pulsar/4.2.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/pulsar/4.2.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/pulsar/4.2.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/pulsar/4.2.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/pulsar/4.2.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/pulsar/4.2.0/" hreflang="bn" lang="bn" aria-current="true" data-on="true"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/pulsar/4.2.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/pulsar/4.2.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/pulsar/4.2.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/pulsar/4.2.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/pulsar/4.2.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/pulsar/4.2.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/pulsar/4.2.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/pulsar/4.2.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/pulsar/4.2.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/pulsar/4.2.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/pulsar/4.2.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/pulsar/4.2.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/pulsar/4.2.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/pulsar/4.2.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/pulsar/4.2.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/pulsar/4.2.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/pulsar/4.2.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/pulsar/4.2.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/bn/">বাড়ি</a> <span class="sep">/</span> <a href="/bn/releases">মুক্তি দেয়</a> <span class="sep">/</span> <a href="/bn/releases/pulsar">pulsar</a> </nav> <h1 class="detail-title"> <span class="p">pulsar</span> v4.2.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">সম্পাদকীয়</span>  <span class="sep" aria-hidden="true"></span> <span>5418 শব্দ · 25 মিনিট পড়া</span>  <span class="by-mode mode-mirror">শব্দগুচ্ছ আয়না</span> </div> <div class="detail-meta"> <span class="chip chip--minor">নাবালক</span> <span><span class="k">প্রকাশিত হয়েছে</span>Mar 31, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/apache/pulsar" target="_blank" rel="noopener"> <span class="k">Source</span>apache/pulsar </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/pulsar/4.2.0/"> ইংরেজি মূল </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/bn/releases/pulsar/4.2.0/">লিঙ্ক কপি করুন</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">এই পৃষ্ঠাটি যান্ত্রিকভাবে অনূদিত। ইংরেজি মূল পাঠই নির্ভরযোগ্য।</p>      <section data-strength="weak" class="prose analysis-body"><h1>পালসার v4.2.0</h1>
+<h4>2026-04-01</h4>
+<h3>অনুমোদিত পিআইপি</h3>
+<ul>
+<li><a href="https://github.com/apache/pulsar/tree/master/pip/pip-434.md">PIP-434: Netty চ্যানেল কনফিগারেশন WRITE_BUFFER_WATER_MARK কে পালসার কনফিগারেশনে উন্মুক্ত করুন এবং চ্যানেল অলিখিত হলে অনুরোধ প্রাপ্তিতে বিরতি দিন</a></li>
+<li><a href="https://github.com/apache/pulsar/tree/master/pip/pip-437.md">PIP-437: বার্তা বিতরণের জন্য দানাদার এবং স্থায়ী-বিলম্বের নীতি</a></li>
+<li><a href="https://github.com/apache/pulsar/tree/master/pip/pip-439.md">PIP-439: পরিচালিত লেনদেন মোড়ানোর মাধ্যমে পালসার ফাংশনে লেনদেন সমর্থন যোগ করা</a></li>
+<li><a href="https://github.com/apache/pulsar/tree/master/pip/pip-442.md">পিআইপি-442: ব্রোকার এবং প্রক্সিতে CommandGetTopicsOfNamespace এবং CommandWatchTopicList</a> এর জন্য মেমরির সীমা যোগ করুন</li>
+<li><a href="https://github.com/apache/pulsar/tree/master/pip/pip-443.md">PIP-443: নতুন কোডে Netty রিসাইক্লার ব্যবহার করা বন্ধ করুন</a></li>
+<li><a href="https://github.com/apache/pulsar/tree/master/pip/pip-444.md">PIP-444: zk চাপ কমানোর জন্য লেজার মুছে ফেলার জন্য হারের সীমা।</a></li>
+<li><a href="https://github.com/apache/pulsar/tree/master/pip/pip-446.md">পিআইপি-৪৪৬: পালসার জাভা Client</a> এ নেটিভ OpenTelemetry ট্রেসিং সমর্থন করে</li>
+<li><a href="https://github.com/apache/pulsar/tree/master/pip/pip-447.md">PIP-447: বিষয় মেট্রিক্সের জন্য কাস্টমাইজযোগ্য Prometheus লেবেল</a></li>
+<li><a href="https://github.com/apache/pulsar/tree/master/pip/pip-452.md">PIP-452: বৈশিষ্ট্য সহ নামস্থানের কাস্টমাইজযোগ্য বিষয় তালিকা</a></li>
+<li><a href="https://github.com/apache/pulsar/tree/master/pip/pip-453.md">PIP-453: মেটাডেটা স্টোর থ্রেডিং মডেল উন্নত করুন</a></li>
+<li><a href="https://github.com/apache/pulsar/tree/master/pip/pip-454.md">PIP-454: মেটাডেটা স্টোর মাইগ্রেশন ফ্রেমওয়ার্ক</a></li>
+<li><a href="https://github.com/apache/pulsar/tree/master/pip/pip-464.md">PIP-464: SchemaType.JSON</a> এর জন্য লিগ্যাসি জ্যাকসন JsonSchema ফরম্যাট বাতিল করুন</li>
+</ul>
+<h3>লাইব্রেরি আপডেট</h3>
+<ul>
+<li>[উন্নতি [ব্রোকার] বুককিপারকে 4.17.3 (<a href="https://github.com/apache/pulsar/pull/25166">#25166</a>) এ আপগ্রেড করুন</li>
+<li>[উন্নতি [ml] অক্সিয়া client 0.7.0 (<a href="https://github.com/apache/pulsar/pull/24824">#24824</a>) এ আপগ্রেড করুন</li>
+<li>টমক্যাট-এমবেড-কোর এবং ডার্বির জন্য বাদ যোগ করা হয়েছে এবং মিনা-কোরকে প্রতিকারযোগ্য CVE-তে ওভাররাইড করা হয়েছে (<a href="https://github.com/apache/pulsar/pull/24949">#24949</a>)</li>
+<li>[স্থির করুন][সেকেন্ড] বাম্প at.yawk.lz4:lz4-java থেকে 1.9.0 থেকে 1.10.1 এ /pulsar-common (<a href="https://github.com/apache/pulsar/pull/25045">#25045</a>)</li>
+<li>[স্থির করুন] [সেকেন্ড] github.com/dvsekhvalnov/jose2go 1.6.0 থেকে 1.7.0 এ /pulsar-function-go (<a href="https://github.com/apache/pulsar/pull/24987">#24987</a>)</li>
+<li>[স্থির করুন][সেকেন্ড] /pulsar-function-go (<a href="https://github.com/apache/pulsar/pull/25353">#25353</a>) এ google.golang.org/grpc থেকে 1.60.0 থেকে 1.79.3</li>
+<li>[স্থির করুন][সেকেন্ড] বাম্প io.vertx:vertx-web 4.5.10 থেকে 4.5.22 (<a href="https://github.com/apache/pulsar/pull/24889">#24889</a>)</li>
+<li>[fix][sec] বাম্প org.apache.solr:solr-core 9.8.0 থেকে 9.10.1 এ /pulsar-io/solr (<a href="https://github.com/apache/pulsar/pull/25175">#25175</a>)</li>
+<li>[স্থির করুন]</li>
+<li>[স্থির করুন][সেকেন্ড] কমন্স-সংগ্রহ নির্ভরতা দূর করুন (<a href="https://github.com/apache/pulsar/pull/25024">#25024</a>)</li>
+<li>[স্থির করুন] [সেকেন্ড] org.lz4:lz4-java বাদ দিন এবং CVE-2025-12183 এবং CVE-2025-66566 (<a href="https://github.com/apache/pulsar/pull/25198">#25198</a>) প্রতিকার করতে at.yawk.lz4-java-এ প্রমিত করুন</li>
+<li>[স্থির করুন][সেকেন্ড] কমন্স-বিনুটিল এবং কমন্স-কনফিগারেশন2 ওভাররাইড করুন সিভিইগুলিকে প্রতিকার করতে (<a href="https://github.com/apache/pulsar/pull/24936">#24936</a>)</li>
+<li>[স্থির করুন] CVE-2024-31141 এবং CVE-2025-27817 (<a href="https://github.com/apache/pulsar/pull/24935">#24935</a>)</li>
+<li>[স্থির করুন][সেকেন্ড] CVE-2026-21452 (<a href="https://github.com/apache/pulsar/pull/25233">#25233</a>) ঠিকানার জন্য 0.9.11-এ msgpack-core ওভাররাইড করুন</li>
+<li>[স্থির করুন][সেকেন্ড] CVE-2023-52428 এবং CVE-2025-53864 (<a href="https://github.com/apache/pulsar/pull/24937">#24937</a>) প্রতিকার করতে nimbus-jose-jwt ওভাররাইড করুন</li>
+<li>[স্থির করুন][সেকেন্ড] Hbase সংস্করণকে 2.6.3-hadoop3-এ আপডেট করুন এবং Hbase-client থেকে অভ্রকে বাদ দিয়ে CVEগুলিকে সংশোধন করুন (<a href="https://github.com/apache/pulsar/pull/24953">#24953</a>)</li>
+<li>CVE-2025-67721 (<a href="https://github.com/apache/pulsar/pull/25256">#25256</a>) সমাধান করতে এয়ার কমপ্রেসারকে 2.0.3 এ আপগ্রেড করুন</li>
+<li>[স্থির করুন][সেকেন্ড] CVE-2025-8916 (<a href="https://github.com/apache/pulsar/pull/24923">#24923</a>) প্রতিকার করতে বাউন্সি ক্যাস্টল FIPSকে 2.0.10-এ আপগ্রেড করুন</li>
+<li>[স্থির করুন][সেকেন্ড] 3.4.0 থেকে 3.4.1 (<a href="https://github.com/apache/pulsar/pull/24950">#24950</a>) hadoop3 সংস্করণ আপগ্রেড করুন</li>
+<li>[স্থির করুন] [সেকেন্ড] জ্যাকসন সংস্করণকে 2.18.6 (<a href="https://github.com/apache/pulsar/pull/25264">#25264</a>) এ আপগ্রেড করুন</li>
+<li>CVE-2025-5115 ঠিকানার জন্য জেটিকে 9.4.58.v20250814 এ আপগ্রেড করুন (<a href="https://github.com/apache/pulsar/pull/24897">#24897</a>)</li>
+<li>[স্থির করুন][সেকেন্ড] CVE-2024-29371 ঠিকানার জন্য jose4j কে 0.9.6 তে আপগ্রেড করুন (<a href="https://github.com/apache/pulsar/pull/25095">#25095</a>)</li>
+<li>[স্থির করুন][সেকেন্ড] CVE-2025-68161 ঠিকানার জন্য 2.25.3-এ log4j আপগ্রেড করুন (<a href="https://github.com/apache/pulsar/pull/25102">#25102</a>)</li>
+<li>[স্থির করুন][সেকেন্ড] CVEs (<a href="https://github.com/apache/pulsar/pull/24717">#24717</a>) এড্রেস করতে Netty 4.1.127.Final তে আপগ্রেড করুন</li>
+<li>[স্থির করুন][সেকেন্ড] Netty 4.1.130.Final (<a href="https://github.com/apache/pulsar/pull/25078">#25078</a>) এ আপগ্রেড করুন</li>
+<li>[স্থির করুন][সেকেন্ড] CVE-2025-9624 (<a href="https://github.com/apache/pulsar/pull/25206">#25206</a>) প্রতিকার করতে 2.19.4-এ OpenSearch আপগ্রেড করুন</li>
+<li>[স্থির করুন][সেকেন্ড] CVE-2026-0994 ঠিকানার জন্য Python প্রোটোবাফ সংস্করণকে 6.33.5-এ আপগ্রেড করুন (<a href="https://github.com/apache/pulsar/pull/25250">#25250</a>)</li>
+<li>[স্থির করুন][সেকেন্ড] CVE-2025-22233 এবং CVE-2025-41249 (<a href="https://github.com/apache/pulsar/pull/24903">#24903</a>) প্রতিকার করতে 6.2.12-এ স্প্রিং আপগ্রেড করুন</li>
+<li>CVE-2026-1002 ঠিকানায় vertx আপগ্রেড করুন (<a href="https://github.com/apache/pulsar/pull/25152">#25152</a>)</li>
+<li>জেটি 12 আপগ্রেড করার পরে Eclipse/VSCode সমর্থন ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/25169">#25169</a>)</li>
+<li>জেটি 12 আপগ্রেড করার পরে ইন্টেলিজে বিল্ড ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/25155">#25155</a>)</li>
+<li>[fix][ci] Gradle Develocity Maven এক্সটেনশন (<a href="https://github.com/apache/pulsar/pull/24767">#24767</a>) আপগ্রেড সহ Java 25-এর জন্য CI ফিক্স করুন</li>
+<li>[উন্নতি [fn] Kubernetes client-জাভা সংস্করণকে 23.0.0-এ আপগ্রেড করুন এবং k8s e2e ইন্টিগ্রেশন পরীক্ষা যোগ করুন (<a href="https://github.com/apache/pulsar/pull/25000">#25000</a>)</li>
+<li>[উন্নতি [fn] পালসার Python client সংস্করণকে 3.10.0 (<a href="https://github.com/apache/pulsar/pull/25251">#25251</a>) এ আপগ্রেড করুন</li>
+<li>[স্থির করুন [পরীক্ষা] docker-java 3.7.0 (<a href="https://github.com/apache/pulsar/pull/25209">#25209</a>) এ আপগ্রেড করুন</li>
+<li>[উন্নত করুন][io] টেস্ট কনটেইনারে RabbitMQ দিয়ে পরীক্ষায় Qpid প্রতিস্থাপন করুন এবং RabbitMQ client সংস্করণ আপগ্রেড করুন (<a href="https://github.com/apache/pulsar/pull/25085">#25085</a>)</li>
+<li>[উন্নত করুন][io] ডেবেজিয়ামকে 3.4.2 এবং Kafka Client/4.1.1 (<a href="https://github.com/apache/pulsar/pull/25335">#25335</a>) এ আপগ্রেড করুন</li>
+<li>[উন্নতি [io] ডেবেজিয়াম সংস্করণকে 3.2.4.Final (<a href="https://github.com/apache/pulsar/pull/24896">#24896</a>) এ আপগ্রেড করুন</li>
+<li>[উন্নতি [io] ডেবেজিয়াম সংস্করণকে 3.2.5.Final (<a href="https://github.com/apache/pulsar/pull/25029">#25029</a>) এ আপগ্রেড করুন</li>
+<li>[উন্নতি [io] Debezium 3.2.2 (<a href="https://github.com/apache/pulsar/pull/24712">#24712</a>) এ আপগ্রেড করুন</li>
+<li>[উন্নতি [মনিটর] OpenTelemetry 1.56.0, Otel যন্ত্রাংশ 2.21.0 এবং Otel সেমকনভ 1.37.0 (<a href="https://github.com/apache/pulsar/pull/24994">#24994</a>) এ আপগ্রেড করুন</li>
+<li>[উন্নত করুন] [বিল্ড] অ্যাপাচি প্যারেন্ট পিওএমকে 35 সংস্করণে আপগ্রেড করুন (<a href="https://github.com/apache/pulsar/pull/24742">#24742</a>)</li>
+<li>2.45.0 সংস্করণে (<a href="https://github.com/apache/pulsar/pull/25054">#25054</a>) এররপ্রোন আপগ্রেড করুন [উন্নতি [বিল্ড] করুন]</li>
+<li>[উন্নতি [বিল্ড] লাইটপ্রোটোকে 0.6.1 (<a href="https://github.com/apache/pulsar/pull/25332">#25332</a>) এ আপগ্রেড করুন</li>
+<li>JDK25 (<a href="https://github.com/apache/pulsar/pull/24763">#24763</a>) সম্পূর্ণ সমর্থন করতে Lombok কে 1.18.42-এ আপগ্রেড করুন [উন্নতি করুন]</li>
+<li>JDK25 (<a href="https://github.com/apache/pulsar/pull/24764">#24764</a>) সম্পূর্ণরূপে সমর্থন করতে মকিটো, অ্যাসার্টজে এবং বাইটবাডিকে আপগ্রেড করুন [উন্নতি করুন]</li>
+<li>JDK25 সমর্থন করে এমন একটি সংস্করণে SpotBugs আপগ্রেড করুন (<a href="https://github.com/apache/pulsar/pull/24768">#24768</a>)</li>
+<li>টেস্ট কনটেইনারগুলিকে 1.21.3 (<a href="https://github.com/apache/pulsar/pull/24982">#24982</a>) এ আপগ্রেড করুন [উন্নতি করুন]</li>
+<li>[উন্নতি [ci] ubuntu-24.04 (<a href="https://github.com/apache/pulsar/pull/24841">#24841</a>) ব্যবহার করতে GitHub অ্যাকশন ওয়ার্কফ্লো আপগ্রেড করুন</li>
+<li>[উন্নতি [বিবিধ] jjwt লাইব্রেরি সংস্করণকে 0.13.0 (<a href="https://github.com/apache/pulsar/pull/25043">#25043</a>) এ আপগ্রেড করুন</li>
+<li>[উন্নতি [বিবিধ] Netty 4.1.128.Final (<a href="https://github.com/apache/pulsar/pull/24911">#24911</a>) এ আপগ্রেড করুন</li>
+<li>[উন্নতি [বিভিন্ন] 1.1.10.8 (<a href="https://github.com/apache/pulsar/pull/25182">#25182</a>) এ স্ন্যাপী সংস্করণ আপগ্রেড করুন</li>
+<li>[উন্নতি [বিবিধ] আলপাইন 3.23 (<a href="https://github.com/apache/pulsar/pull/25180">#25180</a>) এ আপগ্রেড করুন</li>
+<li>[উন্নতি [বিবিধ] জেটিতে আপগ্রেড করুন 12.1.x (<a href="https://github.com/apache/pulsar/pull/25100">#25100</a>)</li>
+<li>[ফিট][মেটা] অক্সিয়া সংস্করণকে 0.7.2 (<a href="https://github.com/apache/pulsar/pull/24976">#24976</a>) এ আপগ্রেড করুন</li>
+<li>[ফিট][বিবিধ] অক্সিয়া সংস্করণকে 0.6.2 (<a href="https://github.com/apache/pulsar/pull/24689">#24689</a>) এ আপগ্রেড করুন</li>
+<li>Gson আপগ্রেড করুন 2.13.2 (<a href="https://github.com/apache/pulsar/pull/25022">#25022</a>)</li>
+<li>আলপাইন বেস ইমেজকে 3.22 সংস্করণে আপগ্রেড করুন (<a href="https://github.com/apache/pulsar/pull/24840">#24840</a>)</li>
+<li>[উন্নতি] অ্যাপাচি কমন্স লাইব্রেরি সংস্করণ আপগ্রেড করুন (<a href="https://github.com/apache/pulsar/pull/24983">#24983</a>)</li>
+<li>ক্যাফেইনকে 3.2.3 (<a href="https://github.com/apache/pulsar/pull/24984">#24984</a>) তে আপগ্রেড করুন [উন্নত করুন]</li>
+<li>[উন্নতি] Log4j2 2.25.2 এবং slf4j থেকে 2.0.17 (<a href="https://github.com/apache/pulsar/pull/24985">#24985</a>) এ আপগ্রেড করুন</li>
+<li>[উন্নতি] Netty 4.1.131.Final (<a href="https://github.com/apache/pulsar/pull/25232">#25232</a>) এ আপগ্রেড করুন</li>
+<li>রোরিংবিটম্যাপকে 1.6.9 সংস্করণে আপগ্রেড করুন (<a href="https://github.com/apache/pulsar/pull/25253">#25253</a>)</li>
+<li>[স্থির করুন] gRPC 1.75.0 (<a href="https://github.com/apache/pulsar/pull/24813">#24813</a>) এ আপডেট করুন</li>
+<li>[স্থির করুন] বুককিপার থেকে কমন্স-ল্যাং ডিপ বাদ দিন (<a href="https://github.com/apache/pulsar/pull/24749">#24749</a>)</li>
+<li>[উন্নতি] jcip টীকাগুলিকে jsr305 টীকাগুলিতে প্রতিস্থাপন করুন (<a href="https://github.com/apache/pulsar/pull/25252">#25252</a>)</li>
+</ul>
+<h3>দালাল</h3>
+<ul>
+<li>[স্থির করুন] [ব্রোকার] বাকি প্রোডাক্টের মধ্যে স্কিমা সংস্করণ যোগ করুন api (<a href="https://github.com/apache/pulsar/pull/25004">#25004</a>)</li>
+<li>[স্থির করুন] [ব্রোকার] বিষয়গুলি লোড করার সময় বিষয় নীতি পরিষেবা থেকে বিরতিহীন ত্রুটির অনুমতি দিন (<a href="https://github.com/apache/pulsar/pull/24829">#24829</a>)</li>
+<li>[ঠিক করুন] [ব্রোকার] AvgShedder তুলনা ত্রুটি (<a href="https://github.com/apache/pulsar/pull/24954">#24954</a>)</li>
+<li>[স্থির করুন][ব্রোকার] পলিসি ক্যাশে ক্লিনআপের সময় কনকারেন্টহ্যাশম্যাপে পুনরাবৃত্ত আপডেট এড়িয়ে চলুন (<a href="https://github.com/apache/pulsar/pull/24939">#24939</a>)</li>
+<li>[স্থির করুন][ব্রোকার] বিভক্ত না হওয়া বান্ডেল এড়িয়ে চলুন (<a href="https://github.com/apache/pulsar/pull/25031">#25031</a>)</li>
+<li>[fix][broker] যখন কার্সার mdPosition একটি খোলা খাতায় থাকে তখন BacklogMessageAge রিসেট করা হয় না (<a href="https://github.com/apache/pulsar/pull/24915">#24915</a>)</li>
+<li>[স্থির করুন][ব্রোকার] নিশ্চিত করুন কী-শেয়ারড স্টিকি মোড ভোক্তা নির্ধারিত রেঞ্জকে সম্মান করে (<a href="https://github.com/apache/pulsar/pull/24730">#24730</a>)</li>
+<li>[স্থির করুন [ব্রোকার] মেটাডেটা পরিষেবা আবার উপলব্ধ হওয়ার পরে লোডশেডিং টাস্ক নির্ধারিত হয়েছে তা নিশ্চিত করুন (<a href="https://github.com/apache/pulsar/pull/24838">#24838</a>)</li>
+<li>[স্থির করুন][ব্রোকার] এক্সটেনসিবল লোডম্যানেজার: ব্রোকার মেটাডেটা পুনরায় নিবন্ধন করতে সেশন রিস্ট্যাব্লিড এবং পুনঃসংযুক্ত ইভেন্টগুলি পরিচালনা করুন (<a href="https://github.com/apache/pulsar/pull/24932">#24932</a>)</li>
+<li>সমবর্তী টাইমস্ট্যাম্প-ভিত্তিক অবস্থান লুকআপ এড়াতে টাইমস্ট্যাম্প দ্বারা বেড়া রিসেট কার্সার (<a href="https://github.com/apache/pulsar/pull/25151">#25151</a>)</li>
+<li>[fix][broker] প্রথম এন্ট্রি বাদ দেওয়া হবে যদি NonDurableCursor খোলার সময় ট্রিমড লেজার প্রথম এন্ট্রি যোগ করা হয়। (<a href="https://github.com/apache/pulsar/pull/24738">#24738</a>)</li>
+<li>[স্থির করুন][ব্রোকার] PersistentMessageExpiryMonitor-এ বাগ ফিক্স করুন যা আরও মেয়াদোত্তীর্ণকে ব্লক করেছে (<a href="https://github.com/apache/pulsar/pull/24941">#24941</a>)</li>
+<li>[স্থির করুন][ব্রোকার] অ্যাডমিন api (<a href="https://github.com/apache/pulsar/pull/24731">#24731</a>) দ্বারা অনুগ্রহপূর্বক ব্রোকার বন্ধ করা যাবে না ফিক্স</li>
+<li>[স্থির করুন][ব্রোকার] যখন কোনো ভোক্তা পাওয়া যায় না তখন খণ্ডিত বার্তার ক্ষতির সমাধান করুন (<a href="https://github.com/apache/pulsar/pull/25077">#25077</a>)</li>
+<li>[ফিক্স][ব্রোকার] ফিক্স কমপ্যাকশন দিগন্ত একটি পুরানো অবস্থানে পুনরায় সেট করা হতে পারে যখন দ্বিতীয় পর্ব বাধাপ্রাপ্ত হয় (<a href="https://github.com/apache/pulsar/pull/25119">#25119</a>)</li>
+<li>[স্থির করুন][ব্রোকার] BucketDelayedDeliveryTracker (<a href="https://github.com/apache/pulsar/pull/25346">#25346</a>)-এ একযোগে বাগ ঠিক করুন</li>
+<li>[স্থির করুন [ব্রোকার] বিভাজিত বিষয়গুলির জন্য প্রতিলিপিকৃত সাবস্ক্রিপশন তৈরি করা ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/24997">#24997</a>)</li>
+<li>[স্থির করুন][ব্রোকার] লেজার ট্রিমিংয়ে কার্সারের অবস্থানের স্থায়ীত্ব ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/25087">#25087</a>)</li>
+<li>[স্থির করুন][ব্রোকার] ব্রোকার রিস্টার্টের পরে এক্সটেনসিবল লোডম্যানেজার ইমপ্লের আটকে থাকা বান্ডিল স্থিতি ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/25379">#25379</a>)</li>
+<li>SystemTopicBasedTopicPoliciesServiceTest (<a href="https://github.com/apache/pulsar/pull/25098">#25098</a>) এ [স্থির করুন [ব্রোকার] ফ্ল্যাকি পরীক্ষা ঠিক করুন</li>
+<li>লেনদেনBufferDisable-এ [fix][broker] ফিক্স getMaxReadPosition সর্বশেষ ফিরে আসা উচিত (<a href="https://github.com/apache/pulsar/pull/24898">#24898</a>)</li>
+<li>[স্থির করুন [ব্রোকার] httpProxyTimeout কনফিগারেশন ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/25223">#25223</a>)</li>
+<li>[স্থির করুন][ব্রোকার] BucketDelayedDeliveryTracker.addMessage এ IllegalArgumentException ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/25371">#25371</a>)</li>
+<li>[স্থির করুন][ব্রোকার] বিষয় সম্পত্তি আপডেট/মুছে ফেলার পদ্ধতিতে অসম্পূর্ণ ফিউচার ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/25228">#25228</a>)</li>
+<li>[স্থির করুন] [ব্রোকার] ভুল বিষয় লোডিং লেটেন্সি মেট্রিক ঠিক করুন এবং টাইমআউট সম্মানিত নাও হতে পারে (<a href="https://github.com/apache/pulsar/pull/24785">#24785</a>)</li>
+<li>[স্থির করুন] [ব্রোকার] জিও-প্রতিলিপিতে স্কিম ভ্যালিডেশন এনফোর্সডের সাথে সমস্যার সমাধান করুন (<a href="https://github.com/apache/pulsar/pull/25012">#25012</a>)</li>
+<li>[fix][broker] Fix ManagedCursorImpl.asyncDelete() পদ্ধতি রেস অবস্থায় পূর্ববর্তী অ্যাসিঙ্ক চিহ্ন মুছে ফেলার বৈশিষ্ট্যগুলি হারাতে পারে (<a href="https://github.com/apache/pulsar/pull/25165">#25165</a>)</li>
+<li>[স্থির করুন][ব্রোকার] ManagedLedgerImpl.maybeUpdateCursorBeforeTrimmingConsumedLedger() পদ্ধতিতে markDeletedPosition রেসের অবস্থা ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/25110">#25110</a>)</li>
+<li>[স্থির করুন [ব্রোকার] যখন মেট্রিকগুলি FastThreadLocalThread (<a href="https://github.com/apache/pulsar/pull/24719">#24719</a>) ব্যতীত অন্য কোনো থ্রেডে আপডেট করা হয় তখন মেমরি লিক ঠিক করুন</li>
+<li>সাবস্ক্রিপশন প্রিফিক্স না মিললে MultiRolesTokenAuthorizationProvider ত্রুটি ঠিক করুন। (<a href="https://github.com/apache/pulsar/pull/25121">#25121</a>)</li>
+<li>[স্থির করুন][ব্রোকার] NPE ফিক্স করুন এবং ManagedCursorContainer (<a href="https://github.com/apache/pulsar/pull/24706">#24706</a>) এর জন্য বাতিলযোগ্য রিটার্ন মান টীকা করুন</li>
+<li>[স্থির করুন][ব্রোকার] একটি বৈধ অবস্থান ফিরিয়ে দিয়ে InMemTransactionBuffer.appendBufferToTxn-এ সম্ভাব্য NPE ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/25039">#25039</a>)</li>
+<li>SystemTopicBasedTopicPoliciesService (<a href="https://github.com/apache/pulsar/pull/24980">#24980</a>) এ [স্থির করুন][ব্রোকার] প্রস্তুতি InitPoliciesCacheAsync ঠিক করুন</li>
+<li>[স্থির করুন][ব্রোকার] সার্ভারসিএনএক্স প্রযোজক/ভোক্তা অ্যাসিঙ্ক কলব্যাকগুলিতে রেসের অবস্থা ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/25352">#25352</a>)</li>
+<li>[স্থির করুন [ব্রোকার] নেমস্পেস নামের রেজেক্স ম্যাচিং ঠিক করুন যাতে একটি রেজেক্স অক্ষর থাকতে পারে (<a href="https://github.com/apache/pulsar/pull/25136">#25136</a>)</li>
+<li>একটি সংযোগ বন্ধ করার সময় রেসের অবস্থার কারণে সৃষ্ট স্ট্যাক ওভারফ্লো ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/24934">#24934</a>)</li>
+<li>[স্থির করুন][ব্রোকার] টেস্টসার্ভিস কনফিগারেশন রিটেনশন পলিসি ইউনিট পরীক্ষা ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/24756">#24756</a>)</li>
+<li>[স্থির করুন][ব্রোকার] নন-পারসিস্টেন্ট ডিসপ্যাচার (<a href="https://github.com/apache/pulsar/pull/24885">#24885</a>)</li>
+<li>[স্থির করুন][ব্রোকার] লেনদেন ঠিক করুন মেটাডেটা ফিউচার সম্পূর্ণ শূন্য মান সহ (<a href="https://github.com/apache/pulsar/pull/25231">#25231</a>)</li>
+<li>[স্থির করুন [ব্রোকার] পালসারক্লাস্টার মেটাডেটাসেটআপে টাইপ ভুলগুলি ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/24750">#24750</a>)</li>
+<li>[স্থির করুন][ব্রোকার] প্রধানত লগিং এবং String.format প্যারামিটারে (<a href="https://github.com/apache/pulsar/pull/25059">#25059</a>) বিভিন্ন ত্রুটি-প্রবণ সনাক্ত করা ত্রুটিগুলি ঠিক করুন</li>
+<li>[স্থির করুন][ব্রোকার] namespace.allowed_clusters ব্যবহার করার সময় ভুল আচরণ ঠিক করুন, যেমন নামস্থান মুছে ফেলা এবং নামস্থান নীতি আপডেট করা (<a href="https://github.com/apache/pulsar/pull/24860">#24860</a>)</li>
+<li>[স্থির করুন][ব্রোকার] ফ্ল্যাকি-টেস্ট: ExtensibleLoadManagerImplTest.testDisableBroker (<a href="https://github.com/apache/pulsar/pull/24770">#24770</a>)</li>
+<li>[স্থির করুন][ব্রোকার] ফ্ল্যাকি-টেস্ট: TopicTransactionBufferTest.testMessagePublishInOrder (<a href="https://github.com/apache/pulsar/pull/24826">#24826</a>)</li>
+<li>[fix][broker] /ledgers/available znode (<a href="https://github.com/apache/pulsar/pull/25067">#25067</a>) এর পরিবর্তনের কারণে rackInfoMap আপডেট হওয়ার পরে নেটওয়ার্ক অবস্থান সমাধানের জন্য Ensemble Policies বাধ্য করুন</li>
+<li>[স্থির করুন [ব্রোকার] দীর্ঘ ওভারফ্লো থেকে AsyncTokenBucket রক্ষা করুন (<a href="https://github.com/apache/pulsar/pull/25262">#25262</a>)</li>
+<li>[স্থির করুন [ব্রোকার] স্ন্যাপশট অনুরোধ প্রক্রিয়াকরণের সময় অনুপস্থিত প্রতিলিপিকারকে পরিচালনা করুন (<a href="https://github.com/apache/pulsar/pull/25266">#25266</a>)</li>
+<li>[স্থির করুন][ব্রোকার] Key_Shared সাবস্ক্রিপশন সর্বদা রিপ্লে সারি থেকে বার্তা সরবরাহ করে না যখন একজন গ্রাহক সংযোগ বিচ্ছিন্ন করে এবং একটি ব্যাকলগ রেখে যান (<a href="https://github.com/apache/pulsar/pull/24736">#24736</a>)</li>
+<li>[স্থির করুন] [ব্রোকার] ZK টাইমআউট সঠিকভাবে কনফিগার করতে বুককিপার client কনফিগারেশনের কাছে মেটাডেটাস্টোর সেশনটাইমআউটমিলিস পাস করুন (<a href="https://github.com/apache/pulsar/pull/24624">#24624</a>)</li>
+<li>[স্থির করুন [ব্রোকার] PIP-442: অ্যাসিঙ্ক সেমাফোর পারমিট আপডেটগুলিতে রেসের অবস্থা ঠিক করুন যা মেমরি সীমাকে অকার্যকর করে তোলে (<a href="https://github.com/apache/pulsar/pull/25066">#25066</a>)</li>
+<li>[স্থির করুন][ব্রোকার] টপিক পর্যবেক্ষকদের মিস করা বিষয় পরিবর্তন রোধ করুন এবং প্যাটার্নঅটোডিসকভারি পিরিয়ড ইন্টারভাল (<a href="https://github.com/apache/pulsar/pull/25188">#25188</a>) সহ পর্যায়ক্রমিক রিফ্রেশের সময়সূচী করুন</li>
+<li>[স্থির করুন][ব্রোকার] প্রেরণকারীর রিড কলব্যাকে অপ্রত্যাশিত রিসাইকেল ব্যর্থতা প্রতিরোধ করুন (<a href="https://github.com/apache/pulsar/pull/24741">#24741</a>)</li>
+<li>[স্থির করুন][ব্রোকার] অ্যাসিঙ্ক পদ্ধতিতে ব্যতিক্রম নিক্ষেপ করার পরিবর্তে ব্যর্থ ভবিষ্যত ফেরত দিন (<a href="https://github.com/apache/pulsar/pull/25289">#25289</a>)</li>
+<li>[স্থির করুন [ব্রোকার] শুধুমাত্র ভাড়াটে/নেমস্পেস নিবন্ধিত হলেই রিসোর্সগ্রুপ কাজ চালান (<a href="https://github.com/apache/pulsar/pull/24859">#24859</a>)</li>
+<li>[স্থির করুন][ব্রোকার] রেপ্লিকেটর বন্ধ হয়ে গেলে এন্ট্রি পড়ার জন্য পুনরায় চেষ্টা করা বন্ধ করুন (<a href="https://github.com/apache/pulsar/pull/24880">#24880</a>)</li>
+<li>[স্থির করুন][ব্রোকার] বান্ডেলগুলি আনলোড হয়ে গেলে সাপোর্ট নেমস্পেস আনসাবস্ক্রাইব করুন (<a href="https://github.com/apache/pulsar/pull/25276">#25276</a>)</li>
+<li>[স্থির করুন][ব্রোকার] অস্তিত্বহীন বিষয়ের জন্য শুধুমাত্র একবার বিষয় তৈরির ইভেন্ট ট্রিগার করুন (<a href="https://github.com/apache/pulsar/pull/24802">#24802</a>)</li>
+<li>[স্থির করুন][ব্রোকার] <code>NoSuchElementException</code> (<a href="https://github.com/apache/pulsar/pull/24933">#24933</a>) এড়াতে <code>remove</code> পরিবর্তে <code>poll</code> ব্যবহার করুন</li>
+<li>[স্থির করুন][ব্রোকার] JsonSchemaCompatibilityCheck (<a href="https://github.com/apache/pulsar/pull/25255">#25255</a>) এ সামঞ্জস্যপূর্ণ Avro নাম যাচাইকারী ব্যবহার করুন</li>
+<li>[স্থির করুন][ব্রোকার] স্কিমা রেকর্ডের নামগুলিতে '$' মঞ্জুরি দিতে সামঞ্জস্যপূর্ণ Avro নাম যাচাইকারী ব্যবহার করুন (<a href="https://github.com/apache/pulsar/pull/25193">#25193</a>)</li>
+<li>[fix][broker]Dispatcher সম্প্রতি Joined Consumers এর জন্য অপ্রয়োজনীয় বাছাই করেছে এবং শোরগোল ত্রুটির লগ মুদ্রিত করেছে (<a href="https://github.com/apache/pulsar/pull/24634">#24634</a>)</li>
+<li>[স্থির করুন][ব্রোকার]নেমস্পেস লেভেল অফলোড থ্রেশহোল্ডের নোংরা পড়া ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/24696">#24696</a>)</li>
+<li>একই সাবস্ক্রিপশনে একাধিক স্বীকৃতির ধরন ব্যবহার করলে ভুল ব্যাকলগ ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/25047">#25047</a>)</li>
+<li>[ফিক্স][ব্রোকার]নতুন BK API (<a href="https://github.com/apache/pulsar/pull/25199">#25199</a>) ব্যবহার করে ফিক্স লেজারহ্যান্ডেল পড়তে ব্যর্থ হয়েছে</li>
+<li>[স্থির করুন][ব্রোকার]কাস্টমাইজড ম্যানেজড লেজার ইমপ্লিমেন্টেশন ব্যবহার করার সময় মেমরি লিক ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/25016">#25016</a>)</li>
+<li>[ফিক্স][ব্রোকার]জেডকে (<a href="https://github.com/apache/pulsar/pull/24580">#24580</a>) থেকে বড় প্রতিক্রিয়া পেলে মেটাডেটা স্টোরের খারাপ সংস্করণের সমস্যাটি কখনই পুনরুদ্ধার করা হবে না।</li>
+<li>[স্থির করুন][ব্রোকার]পরীক্ষার ভুল যুক্তি সংশোধন করুন PartitionCreationTest.testCreateMissedPartitions (<a href="https://github.com/apache/pulsar/pull/24683">#24683</a>)</li>
+<li>[স্থির করুন][ব্রোকার]ভুল ব্যাকলগ যা প্রত্যাশার চেয়ে বড় (<a href="https://github.com/apache/pulsar/pull/25037">#25037</a>)</li>
+<li>[স্থির করুন][ব্রোকার]প্রথমবার ব্যর্থ হলে এবং লেনদেন সক্ষম হলে বিষয়টি মুছে ফেলতে অসীমভাবে ব্যর্থ হয়েছে (<a href="https://github.com/apache/pulsar/pull/25073">#25073</a>)</li>
+<li>[স্থির করুন] [ব্রোকার] GC দ্বারা বিভক্ত বিষয় মুছে ফেলার পরে অনাথ স্কিমা এবং বিষয়-স্তরের নীতিগুলি ছেড়ে দেওয়া (<a href="https://github.com/apache/pulsar/pull/24971">#24971</a>)</li>
+<li>[স্থির করুন] ব্রোকার] pulsar_ml_reads_inflight_bytes এবং pulsar_ml_reads_available_inflight_bytes একই সময়ে 0 (<a href="https://github.com/apache/pulsar/pull/25105">#25105</a>)</li>
+<li>সক্রিয় নেমস্পেস-লেভেল রেপ্লিকেশন (<a href="https://github.com/apache/pulsar/pull/25312">#25312</a>) পরে ক্লাস্টার জুড়ে বিভিন্ন পার্টিশনের সাথে [ফিক্স][ব্রোকার]সিস্টেম বিষয় তৈরি করা হয়েছিল</li>
+<li>[fix][broker]নেমস্পেস নীতিগুলি থেকে স্থানীয় ক্লাস্টার সরানোর পরে বিষয় মুছে ফেলা ব্যর্থ হয়েছে (<a href="https://github.com/apache/pulsar/pull/25114">#25114</a>)</li>
+<li>[স্থির করুন][ব্রোকার]একসাথে লেনদেন বাফার স্ন্যাপশট (<a href="https://github.com/apache/pulsar/pull/24945">#24945</a>) গ্রহণ করলে লেনদেনমূলক বার্তা সফলভাবে পাঠানো যাবে না</li>
+<li>[স্থির করুন][ব্রোকার]ভুল ব্যাকলগ: প্রত্যাশিত 0 কিন্তু পেয়েছেন 1 (<a href="https://github.com/apache/pulsar/pull/24938">#24938</a>)</li>
+<li>[fix][admin] 204 (<a href="https://github.com/apache/pulsar/pull/25124">#25124</a>) হ্যান্ডেল করার জন্য asyncGetRequest ঠিক করুন</li>
+<li>[স্থির করুন][অ্যাডমিন] অফলোড নীতির অসঙ্গতিপূর্ণ সমস্যাটি ঠিক করুন। (<a href="https://github.com/apache/pulsar/pull/25149">#25149</a>)</li>
+<li>[স্থির করুন][অ্যাডমিন] বাকি api (<a href="https://github.com/apache/pulsar/pull/25050">#25050</a>) এ সিঙ্ক করতে রিফ্যাক্টর বুকি অ্যাফিনিটি গ্রুপ সিঙ্ক অপারেশনগুলি</li>
+<li>[ফিক্স][অ্যাডমিন] বাকি api (<a href="https://github.com/apache/pulsar/pull/25086">#25086</a>) এ সিঙ্ক করতে রিফ্যাক্টর নেমস্পেস অ্যান্টি অ্যাফিনিটি গ্রুপ সিঙ্ক অপারেশনগুলি</li>
+<li>[স্থির করুন][অ্যাডমিন] নেমস্পেস তৈরির সময় পাস করা &quot;বান্ডেলের সংখ্যা&quot; ওভাররাইট স্থানীয় নীতিগুলি সেট করুন (<a href="https://github.com/apache/pulsar/pull/24762">#24762</a>)</li>
+<li>[fix][ml] ফিক্স <code>getNumberOfEntries</code> মুছে ফেলা লেজারের দিকে নির্দেশ করতে পারে (<a href="https://github.com/apache/pulsar/pull/24852">#24852</a>)</li>
+<li>[স্থির করুন][ml] ব্যক্তিগত acks (<a href="https://github.com/apache/pulsar/pull/25089">#25089</a>) এর জন্য কার্সার ব্যাকলগ আকার ঠিক করুন</li>
+<li>[fix][ml] ফিক্স লেজার ট্রিমিং রেস যাতে কার্সার মুছে ফেলা লেজারের দিকে নির্দেশ করে (<a href="https://github.com/apache/pulsar/pull/24855">#24855</a>)</li>
+<li>[fix][ml] রেসের অবস্থার কারণে EntryCountEstimator-এ NoSuchElementException ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/25177">#25177</a>)</li>
+<li>[ফিক্স][ml] নেতিবাচক ব্যাকলগ এবং অ্যাকড পজিশন বিদ্যমান নেই এবং একই সাথে বিষয়ের মালিক (<a href="https://github.com/apache/pulsar/pull/24722">#24722</a>) দখল করার সময় বার্তা হারিয়ে যায়</li>
+<li>[fix][ml] PIP-430: MessageMetadata ক্যাশিং-এ একযোগে সমস্যা সমাধান করুন এবং ক্যাশিং উন্নত করুন (<a href="https://github.com/apache/pulsar/pull/24836">#24836</a>)</li>
+<li>[স্থির করুন] [ml] অফলোড রিডহ্যান্ডলক্লোজড এক্সেপশনের সম্মুখীন হলে অফলোড পড়ার পুনরায় চেষ্টা করুন (<a href="https://github.com/apache/pulsar/pull/25148">#25148</a>)</li>
+<li>[fix][ml]সক্রিয় বিষয়গুলি অফলোড করার পরে EOFException ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/24753">#24753</a>)</li>
+<li>[ফিক্স][অফলোড] BlobStoreBackedReadHandleImplV2.closeAsync (<a href="https://github.com/apache/pulsar/pull/25296">#25296</a>) এ সমস্ত সংস্থান বন্ধ করুন</li>
+<li>[ফিক্স][মেটা] মেটাডেটা ক্যাশে রিফ্রেশ কার্যকর নাও হতে পারে (<a href="https://github.com/apache/pulsar/pull/25246">#25246</a>)</li>
+<li>[উন্নতি [ব্রোকার] http (<a href="https://github.com/apache/pulsar/pull/25224">#25224</a>) এর জন্য নিষ্ক্রিয় টাইমআউট সমর্থন যোগ করুন</li>
+<li>[উন্নতি [ব্রোকার] ভিন্ন ভিন্ন নেটওয়ার্ক পরিবেশের অভিযোজনের জন্য ওভাররাইড ব্রোকারনিক্স যোগ করুন (<a href="https://github.com/apache/pulsar/pull/24883">#24883</a>)</li>
+<li>[উন্নতি [ব্রোকার] স্পষ্ট প্রমাণীকরণ পদ্ধতির প্রয়োজনের জন্য strictAuthMethod যোগ করুন (<a href="https://github.com/apache/pulsar/pull/25185">#25185</a>)</li>
+<li>[উন্নতি [ব্রোকার] বিজ্ঞাপিত ঠিকানার জন্য নিখুঁত FQDN ব্যবহার করার জন্য পরীক্ষা যোগ করুন এবং ব্রোকারআইডি থেকে অতিরিক্ত ডট সরান (<a href="https://github.com/apache/pulsar/pull/24787">#24787</a>)</li>
+<li>[উন্নতি [ব্রোকার] ধরে রাখার নীতি নির্বিশেষে খালি স্থায়ী বিষয়গুলি মুছে ফেলার অনুমতি দিন (<a href="https://github.com/apache/pulsar/pull/24733">#24733</a>)</li>
+<li>[উন্নতি [ব্রোকার] স্টোরেজ রিড কমাতে নিষ্ক্রিয় বিষয়গুলির জন্য ক্যাশে শেষ প্রকাশের টাইমস্ট্যাম্প (<a href="https://github.com/apache/pulsar/pull/24825">#24825</a>)</li>
+<li>[উন্নতি [ব্রোকার] যখন কার্সার মার্ক-মুছে ফেলা অবস্থান লেজারটি বিদ্যমান না থাকে তখন সতর্কতা থেকে ডিবাগে লগ লেভেল পরিবর্তন করুন (<a href="https://github.com/apache/pulsar/pull/25200">#25200</a>)</li>
+<li>[উন্নতি [ব্রোকার] NotAllowedException (<a href="https://github.com/apache/pulsar/pull/25130">#25130</a>) নিক্ষেপ করার সময় ত্রুটি থেকে তথ্যে লগ লেভেল পরিবর্তন করুন</li>
+<li>[উন্নত করা [ব্রোকার] যখন একটি অ-বিভাজনবিহীন বিষয় (<a href="https://github.com/apache/pulsar/pull/24943">#24943</a>) আপডেটPartitionedTopic কল করা হয় তখন একটি ত্রুটি লগ করবেন না</li>
+<li>[উন্নতি [ব্রোকার] লোকালহোস্টে ফলব্যাক সহ বিজ্ঞাপনের ঠিকানার রেজোলিউশন উন্নত করুন (<a href="https://github.com/apache/pulsar/pull/25238">#25238</a>)</li>
+<li>[উন্নতি [ব্রোকার] সার্ভারসিএনএক্সে স্কিমা ব্যর্থতা যোগ করার জন্য লগিং উন্নত করুন (<a href="https://github.com/apache/pulsar/pull/25048">#25048</a>)</li>
+<li>[উন্নতি [ব্রোকার] মেটাডেটা সেশন স্টেট দৃশ্যমানতা নিশ্চিত করুন এবং ServiceUnitStateChannelImpl (<a href="https://github.com/apache/pulsar/pull/25132">#25132</a>) এর জন্য অস্থির পর্যবেক্ষণযোগ্যতা উন্নত করুন</li>
+<li>[উন্নতি [ব্রোকার] চিহ্ন মুছে ফেলার আপডেট এবং স্ন্যাপশট সমাপ্তির সাথে প্রতিলিপিকৃত সাবস্ক্রিপশন রেসের অবস্থা ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/16651">#16651</a>)</li>
+<li>[উন্নতি [ব্রোকার] ManagedCursorImpl.removeProperty (<a href="https://github.com/apache/pulsar/pull/25104">#25104</a>) এ থ্রেড নিরাপত্তা সমস্যা সমাধান করুন</li>
+<li>[উন্নতি [ব্রোকার] প্রমাণীকরণ ব্যর্থ হলে বিশদ ত্রুটির বার্তা দিন যখন AuthenticationException (<a href="https://github.com/apache/pulsar/pull/25221">#25221</a>)</li>
+<li>[উন্নতি [ব্রোকার] যদি পরিষেবাটিতে কোনও অচলাবস্থা থাকে, তবে প্রোবের ব্যর্থতা ফিরিয়ে দেওয়া উচিত কারণ পরিষেবাটি অনুপলব্ধ হতে পারে (<a href="https://github.com/apache/pulsar/pull/23634">#23634</a>)</li>
+<li>[উন্নতি [ব্রোকার] প্রতিলিপিকৃত সাবস্ক্রিপশন স্ন্যাপশট ক্যাশে উন্নত করুন যাতে সাবস্ক্রিপশনগুলি প্রতিলিপি করা যায় যখন মার্ক মুছে ফেলার অবস্থান আপডেট ঘন ঘন না হয় (<a href="https://github.com/apache/pulsar/pull/25044">#25044</a>)</li>
+<li>[উন্নতি [ব্রোকার] প্রোটোবাফ থেকে লাইটপ্রোটো (<a href="https://github.com/apache/pulsar/pull/25337">#25337</a>) তে অবশিষ্ট ব্রোকার প্রোটো ফাইলগুলি স্থানান্তর করুন</li>
+<li>[উন্নতি [ব্রোকার] বিগইনটেজারে ফলব্যাক কমাতে AsyncTokenBucket ওভারফ্লো সমাধানকে আরও অপ্টিমাইজ করুন (<a href="https://github.com/apache/pulsar/pull/25269">#25269</a>)</li>
+<li>[উন্নতি [ব্রোকার] অপটিমাইজ লুকআপ ফলাফল সতর্কীকরণ লগ (<a href="https://github.com/apache/pulsar/pull/24942">#24942</a>)</li>
+<li>[উন্নতি [ব্রোকার] টপিক পলিসিস সার্ভিসে পাঠক তৈরির অপ্টিমাইজ করুন (<a href="https://github.com/apache/pulsar/pull/24658">#24658</a>)</li>
+<li>[উন্নত [ব্রোকার] PIP-434-এর পার্ট-1: Netty চ্যানেল কনফিগারেশন WRITE_BUFFER_WATER_MARK কে পালসার কনফিগারেশনে প্রকাশ করুন এবং চ্যানেল অলিখিত হলে অনুরোধ প্রাপ্তির জন্য বিরতি দিন (<a href="https://github.com/apache/pulsar/pull/24423">#24423</a>)</li>
+<li>[উন্নতি [ব্রোকার] PIP-434 এর পার্ট-2: সরাসরি channel.readable পরিবর্তন করার পরিবর্তে ServerCnxThrottleTracker ব্যবহার করুন (<a href="https://github.com/apache/pulsar/pull/24799">#24799</a>)</li>
+<li>[উন্নতি [ব্রোকার] PIP-402: ঐচ্ছিকভাবে ভূমিকা/মূল প্রধান লগিং প্রতিরোধ করুন (<a href="https://github.com/apache/pulsar/pull/23386">#23386</a>)</li>
+<li>[উন্নতি [ব্রোকার] PIP-433: জিও (<a href="https://github.com/apache/pulsar/pull/24652">#24652</a>) শুরু করার আগে বিষয় তৈরি করা নিশ্চিত করুন</li>
+<li>[উন্নতি [ব্রোকার] PIP-434: ব্রোকার.conf-এ কনফিগারেশন যোগ করুন (<a href="https://github.com/apache/pulsar/pull/24800">#24800</a>)</li>
+<li>[উন্নতি [ব্রোকার] PIP-442: বিষয় তালিকা প্রহরীর জন্য মেমরি সীমা যোগ করুন (পার্ট 2) (<a href="https://github.com/apache/pulsar/pull/25070">#25070</a>)</li>
+<li>[উন্নতি [ব্রোকার] PIP-444: জেডকে চাপ কমানোর জন্য লেজার মুছে ফেলার জন্য হারের সীমা। (<a href="https://github.com/apache/pulsar/pull/24760">#24760</a>)</li>
+<li>[উন্নতি [ব্রোকার] PIP-464: SchemaType.JSON (<a href="https://github.com/apache/pulsar/pull/25362">#25362</a>) এর জন্য কঠোর অভ্র স্কিমা বৈধতা</li>
+<li>[উন্নতি [ব্রোকার] ইভেন্ট লুপ শাটডাউনের জন্য অকেজো অপেক্ষা এড়াতে ব্রোকার বন্ধ করার সময় কমিয়ে দিন (<a href="https://github.com/apache/pulsar/pull/24895">#24895</a>)</li>
+<li>[উন্নত [ব্রোকার] ব্রোকার ক্যাশে পার্স করা উদাহরণ ক্যাশে করে অপ্রয়োজনীয় বার্তা মেটাডেটা পার্সিং কম করুন (<a href="https://github.com/apache/pulsar/pull/24682">#24682</a>)</li>
+<li>[উন্নতি [ব্রোকার] checkTopicNsOwnership দিয়ে isServiceUnitActiveAsync প্রতিস্থাপন করুন (<a href="https://github.com/apache/pulsar/pull/24780">#24780</a>)</li>
+<li>[উন্নতি [ব্রোকার] netty বরাদ্দকারীর ডিফল্ট খণ্ডের আকার 4MB থেকে 8MB এ আপডেট করুন এবং অভ্যন্তরীণ JVM অপটগুলিকে PULSAR_EXTRA_OPTS থেকে OPTS (<a href="https://github.com/apache/pulsar/pull/25274">#25274</a>) এ সরান</li>
+<li>[উন্নতি [ব্রোকার] চলমান লেনদেন গণনার জন্য পারমাণবিক কাউন্টার ব্যবহার করুন (<a href="https://github.com/apache/pulsar/pull/25053">#25053</a>)</li>
+<li>[উন্নতি [ব্রোকার]PulsarAdmin client (<a href="https://github.com/apache/pulsar/pull/25026">#25026</a>) এর সাথে বিভক্ত বিষয় মেটাডেটা পাওয়ার জন্য পরীক্ষা যোগ করুন</li>
+<li>[উন্নত করুন] [ব্রোকার] নির্ধারিত কাজের জন্য নির্ধারিত কাজের জন্য একযোগে কল করুন, scheduleAtFixedRate (<a href="https://github.com/apache/pulsar/pull/24596">#24596</a>)</li>
+<li>[উন্নত করা [ব্রোকার]বিষয়টি মুছে ফেলতে ব্যর্থ হওয়ার ত্রুটির প্রতিক্রিয়ার উন্নতি করুন যদি এটির প্রতিলিপিকারী সংযুক্ত থাকে (<a href="https://github.com/apache/pulsar/pull/24975">#24975</a>)</li>
+<li>[উন্নত করা [ব্রোকার]নেমস্পেস সার্ভিস লগ উন্নত করুন যা ক্লাস্টার সরানোর সময় মুদ্রিত হয় (<a href="https://github.com/apache/pulsar/pull/24801">#24801</a>)</li>
+<li>[উন্নতি [ব্রোকার]PIP-433-এর পার্ট-2 নামস্থান-স্তরের জিও-রিপ্লিকেশন সক্ষম করার সময় বৈধতা যোগ করুন (<a href="https://github.com/apache/pulsar/pull/25170">#25170</a>)</li>
+<li>[উন্নতি [ব্রোকার] ঘন ঘন প্রিন্ট করা সতর্কতা লগটি সরান (<a href="https://github.com/apache/pulsar/pull/25018">#25018</a>)</li>
+<li>[উন্নতি [ব্রোকার] মেয়াদ শেষ হওয়ার লক্ষ্য অবস্থান থাকলে মুছে ফেলা চিহ্নিত করতে এড়িয়ে যান... (<a href="https://github.com/apache/pulsar/pull/24881">#24881</a>)</li>
+<li>[স্থির করুন][মনিটর] ভুল মেট্রিক্সের নাম ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/21981">#21981</a>)</li>
+<li>[উন্নত করুন][অ্যাডমিন] সম্ভাব্য HTTP কল টাইমআউট এড়াতে বিষয়গুলিতে বিশ্লেষণ-ব্যাকলগ করতে client সাইড লুপিং যোগ করুন (<a href="https://github.com/apache/pulsar/pull/25127">#25127</a>)</li>
+<li>[উন্নতি [প্রশাসক] PersistentTopics.analyzeSubscriptionBacklog() বাকি api (<a href="https://github.com/apache/pulsar/pull/25091">#25091</a>) এ মার্কার বার্তাগুলির জন্য কাউন্টার যোগ করুন</li>
+<li>[fix][txn] ট্রানজ্যাকশনBufferHandlerImpl#endTxn (<a href="https://github.com/apache/pulsar/pull/23551">#23551</a>) এ আটকে থাকা সমসাময়িক ত্রুটি ঠিক করুন</li>
+<li>[উন্নতি] [ml] পরিচালিত-খাতা কোড পরিষ্কার করুন: লজিক ডিডুপ্লিকেট করুন এবং শেয়ার্ড ইউটিলিটি ব্যবহার করুন (<a href="https://github.com/apache/pulsar/pull/25298">#25298</a>)</li>
+<li>[উন্নত করুন][ml] বিদ্যমান চেক সরিয়ে ক্যাশে সন্নিবেশ কার্যকারিতা উন্নত করুন যেহেতু এটি ইতিমধ্যেই putIfAbsent (<a href="https://github.com/apache/pulsar/pull/24699">#24699</a>) দ্বারা আচ্ছাদিত</li>
+<li>[উন্নত করুন] [ml] প্রোটোবাফ থেকে LightProto (<a href="https://github.com/apache/pulsar/pull/25336">#25336</a>) ম্যানেজড-লেজার মাইগ্রেট করুন</li>
+<li>[উন্নতি [অফলোড] 3.4.3-এ বাম্প হ্যাডুপ এবং 2.6.4 (<a href="https://github.com/apache/pulsar/pull/25396">#25396</a>)</li>
+<li>[উন্নতি [মেটা] অ্যাবস্ট্রাক্ট মেটাডাটাস্টোরের চিলড্রেন ক্যাশে (<a href="https://github.com/apache/pulsar/pull/24868">#24868</a>) বাইটের আকারের সীমা যোগ করুন</li>
+<li>[উন্নতি [মেটা] PIP-453: মেটাডেটা স্টোর থ্রেডিং মডেল উন্নত করুন (<a href="https://github.com/apache/pulsar/pull/25187">#25187</a>)</li>
+<li>[ক্লিনআপ][ব্রোকার] অব্যবহৃত কনফিগারেশন maxMessageSizeCheckIntervalInSeconds (<a href="https://github.com/apache/pulsar/pull/24958">#24958</a>) সরান</li>
+<li>[ফিট][ব্রোকার] টপিক-লেভেল সাবস্ক্রিপশনের মেয়াদ শেষ হওয়ার নীতি যোগ করুন (<a href="https://github.com/apache/pulsar/pull/25258">#25258</a>)</li>
+<li>[ফিট][ব্রোকার] PIP-452: বৈশিষ্ট্য সহ নামস্থানের কাস্টমাইজযোগ্য বিষয় তালিকা (<a href="https://github.com/apache/pulsar/pull/25160">#25160</a>)</li>
+<li>বিষয় মেট্রিক্স (<a href="https://github.com/apache/pulsar/pull/24991">#24991</a>) এর জন্য কাস্টমাইজযোগ্য Prometheus লেবেলের জন্য [ফিট][মনিটর] PIP-447</li>
+<li>[ফিট][মনিটর] OTel মেট্রিক্স (<a href="https://github.com/apache/pulsar/pull/24815">#24815</a>) হিসাবে ML রাইট লেটেন্সি হিস্টোগ্রাম এবং এন্ট্রি সাইজ হিস্টোগ্রাম যোগ করুন</li>
+<li>[ফিট][মনিটর] OTel মেট্রিক্স হিসাবে প্রকাশের লেটেন্সি হিস্টোগ্রাম যোগ করুন (<a href="https://github.com/apache/pulsar/pull/24810">#24810</a>)</li>
+<li>[স্থির করুন][বিবিধ] এনবিএফ দাবি ছাড়াই ওপেনআইডি প্রমাণীকরণে JWT টোকেনকে অনুমতি দিন (<a href="https://github.com/apache/pulsar/pull/25197">#25197</a>)</li>
+<li>[ফিট] PIP-442: CommandGetTopicsOfNamespace এর জন্য মেমরির সীমা যোগ করুন (<a href="https://github.com/apache/pulsar/pull/24833">#24833</a>)</li>
+<li>[স্থির করুন] মিশ্র লুকআপ/পার্টিশন মেটাডেটা রিকোয়েস্টগুলি ফিক্স করুন যার ফলে নির্ভরযোগ্যতা সমস্যা এবং ভুল প্রতিক্রিয়া (<a href="https://github.com/apache/pulsar/pull/24832">#24832</a>)</li>
+<li>[স্থির করুন] SslClosedEngineException এড়াতে TLS close_notify হ্যান্ডেল করুন: SSLEngine ইতিমধ্যেই বন্ধ হয়ে গেছে (<a href="https://github.com/apache/pulsar/pull/24986">#24986</a>)</li>
+<li>[উন্নতি [client/broker] একাধিক PulsarClient দৃষ্টান্ত জুড়ে DNS ক্যাশে ভাগ করতে DnsResolverGroup যোগ করুন (<a href="https://github.com/apache/pulsar/pull/24784">#24784</a>)</li>
+<li>[উন্নতি] client এবং জিও-রিপ্লিকেশন (<a href="https://github.com/apache/pulsar/pull/25011">#25011</a>) এ বিভক্ত বিষয়গুলির জন্য অপ্রয়োজনীয় ডুপ্লিকেট স্কিমা লুকআপগুলি বাদ দিন</li>
+</ul>
+<h3>Client</h3>
+<ul>
+<li>[স্থির করুন][client] ClientBuilder (<a href="https://github.com/apache/pulsar/pull/24728">#24728</a>) এ বর্ণনা পদ্ধতি যোগ করুন</li>
+<li>[স্থির করুন][client] বিভিন্ন থ্রেডের মধ্যে একই কনকারেন্টবিটসেট রিসাইকেল করা এড়িয়ে চলুন (<a href="https://github.com/apache/pulsar/pull/24725">#24725</a>)</li>
+<li>[স্থির করুন] [client] নিয়ন্ত্রিতক্লাস্টারফেইলওভার অপ্রয়োজনীয় পুনঃসংযোগ এড়ান। (<a href="https://github.com/apache/pulsar/pull/25178">#25178</a>)</li>
+<li>[ফিক্স][client] client-সাইড নির্ভরতা থেকে io.prometheus:simpleclient_caffeine বাদ দিন (<a href="https://github.com/apache/pulsar/pull/24761">#24761</a>)</li>
+<li>টার্মিনাল অবস্থায় থাকা অবস্থায় ProducerImpl-এ অবিলম্বে ব্যর্থ বার্তাগুলিকে [শুনুন [client] (<a href="https://github.com/apache/pulsar/pull/25317">#25317</a>)</li>
+<li>[স্থির করুন][client] যাচাইকরণ ত্রুটির ব্যর্থ ফিউচারগুলি ফেরত দিতে অ্যাসিঙ্ক APIগুলিকে ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/25287">#25287</a>)</li>
+<li>[স্থির করুন][client] AutoProduceBytesSchema.clone() পদ্ধতি ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/25015">#25015</a>)</li>
+<li>[ফিক্স][client] মেথড প্যারামিটার অন্তর্ভুক্ত করতে getPartitionedTopicMetadata-এর জন্য ডিডুপ্লিকেশন ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/24965">#24965</a>)</li>
+<li>[শুদ্ধ করুন][client] isValidConsumerEpoch পদ্ধতিতে বার্তাটির ডবল recycling ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/25008">#25008</a>)</li>
+<li>[স্থির করুন][client] PartitionedTopicProducerStatsRecorderImpl-এর জন্য getPendingQueueSize ঠিক করুন: NPE এড়িয়ে চলুন এবং সমষ্টি প্রয়োগ করুন (<a href="https://github.com/apache/pulsar/pull/24830">#24830</a>)</li>
+<li>[fix][client] TopicsImpl.getListAsync পদ্ধতিতে Map.get-এ পাস করা অবৈধ প্যারামিটার টাইপ ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/25069">#25069</a>)</li>
+<li>[স্থির করুন][client] লুকআপ অনুরোধ সেমাফোর রিলিজ না করার সমস্যাটি ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/25038">#25038</a>)</li>
+<li>[স্থির করুন][client] TypedMessageBuilderImpl (<a href="https://github.com/apache/pulsar/pull/24691">#24691</a>) এ সম্ভাব্য NPE ঠিক করুন</li>
+<li>[ফিক্স][client] ফেইলPendingMessages পদ্ধতিতে প্রযোজক সিঙ্ক্রোনাস পুনঃপ্রচেষ্টা পরিচালনার সমাধান করুন (<a href="https://github.com/apache/pulsar/pull/25207">#25207</a>)</li>
+<li>[স্থির করুন][client] PulsarAdmin বিবরণ পরীক্ষা করুন এবং পরীক্ষা যোগ করুন (<a href="https://github.com/apache/pulsar/pull/24734">#24734</a>)</li>
+<li>[ফিক্স][client] ভুল ব্যবহারের কারণে PersistentAcknowledgementsGroupingTracker-এ isDuplicate() এবং flushAsync() পদ্ধতির মধ্যে রেসের অবস্থা ঠিক করুন Netty রিসাইক্লার (<a href="https://github.com/apache/pulsar/pull/25208">#25208</a>)</li>
+<li>[স্থির করুন][client] মেমরি সীমা ছাড়াই রিসিভার সারি অটো-স্কেল ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/24743">#24743</a>)</li>
+<li>[সমাধান করুন][client] SameAuthParamsLookupAutoClusterFailover-এ বাসি স্বাস্থ্যকর অবস্থা ঠিক করুন যার ফলে ফ্ল্যাকি টেস্ট (<a href="https://github.com/apache/pulsar/pull/25388">#25388</a>)</li>
+<li>[ফিক্স][client] রিলোডলুকআপ পদ্ধতিতে থ্রেড লিক ঠিক করুন যা ServiceUrlProvider দ্বারা ব্যবহৃত হয় (<a href="https://github.com/apache/pulsar/pull/24794">#24794</a>)</li>
+<li>[স্থির করুন][client] AutoProduceBytesSchema এর থ্রেড-নিরাপত্তা ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/25014">#25014</a>)</li>
+<li>[স্থির করুন][client] PIP-344 (<a href="https://github.com/apache/pulsar/pull/24822">#24822</a>) ছাড়া পুরানো ব্রোকারদের জন্য স্বয়ংক্রিয় পার্টিশন আপডেট কাজ করুন</li>
+<li>[fix][client] PIP-84: ভোক্তা যুগ আর বৈধ না থাকলে বার্তা শ্রোতার মধ্যে একটি বার্তা প্রক্রিয়াকরণ এড়িয়ে যান (<a href="https://github.com/apache/pulsar/pull/25007">#25007</a>)</li>
+<li>[fix][client] পালসার cli কমান্ড আউটপুট (<a href="https://github.com/apache/pulsar/pull/25254">#25254</a>) এর পার্সিং ঠিক করতে OAuth auth-এ লগিং হ্রাস করুন</li>
+<li>[শুদ্ধ করুন] [client] রোলব্যাক TopicListWatcher পুনরায় চেষ্টা করার আচরণ (<a href="https://github.com/apache/pulsar/pull/24752">#24752</a>)</li>
+<li>[স্থির করুন] [client] সমস্ত chunkMessageIds পুনরায় বিতরণের জন্য ব্রোকারকে পাঠান (<a href="https://github.com/apache/pulsar/pull/25229">#25229</a>)</li>
+<li>[স্থির করুন] [client] ভোক্তা বন্ধ হয়ে গেলে শ্রোতার মধ্যে বার্তা প্রক্রিয়াকরণ এড়িয়ে যান (<a href="https://github.com/apache/pulsar/pull/25006">#25006</a>)</li>
+<li>[fix][client]মেসেজ.numMessagesInBatch (<a href="https://github.com/apache/pulsar/pull/25106">#25106</a>) এর ভুল মানের কারণে প্রযোজক আটকে গেছে বা জিও-প্রতিলিপি আটকে গেছে</li>
+<li>[fix][client]PatternMultiTopicsConsumerImpl.closeAsync() পদ্ধতি (<a href="https://github.com/apache/pulsar/pull/24698">#24698</a>) কল করার সময় TopicListWatcher বন্ধ হয় না</li>
+<li>[উন্নতি [client] PIP-407 স্কিমা এবং লেনদেনের সাথে নতুন বার্তা যোগ করুন (<a href="https://github.com/apache/pulsar/pull/23942">#23942</a>)</li>
+<li>[উন্নতি [client] NullPointerException (<a href="https://github.com/apache/pulsar/pull/25036">#25036</a>) প্রতিরোধ করতে MessageAcknowledger পদ্ধতির জন্য নাল চেক যোগ করুন</li>
+<li>[উন্নতি [client] ব্যবহারকারী-এজেন্ট শিরোনামে কাস্টম বিবরণ যোগ করার অনুমতি দিন (<a href="https://github.com/apache/pulsar/pull/24729">#24729</a>)</li>
+<li>[উন্নতি [client] ডিফল্ট গ্লোবাল jsr310 রূপান্তরকে ওভাররাইড করার অনুমতি দিন (<a href="https://github.com/apache/pulsar/pull/24311">#24311</a>)</li>
+<li>[উন্নত করুন][client] BinaryProtoLookupService (<a href="https://github.com/apache/pulsar/pull/24962">#24962</a>) এ getTopicsUnderNamespace ডিডুপ্লিকেট করুন</li>
+<li>[উন্নত করুন][client] HttpLookupService (<a href="https://github.com/apache/pulsar/pull/25017">#25017</a>) এর জন্যও ইন-প্রোগ্রেস লুকআপ অনুরোধগুলি ডিডুপ্লিকেট করুন</li>
+<li>[উন্নতি [client] কনফিগারযোগ্য প্রিমম্পটিভ OAuth2 টোকেন রিফ্রেশ সক্ষম করুন (<a href="https://github.com/apache/pulsar/pull/25363">#25363</a>)</li>
+<li>[উন্নত করুন][client] অনুমোদন সার্ভার মেটাডেটা পাথকে প্রমাণীকরণ OAuth2 (<a href="https://github.com/apache/pulsar/pull/25052">#25052</a>) এ কনফিগারযোগ্য করুন</li>
+<li>[উন্নতি [client] PIP-420: স্কিমা আইডি ফর্ম্যাট আপডেট করুন (<a href="https://github.com/apache/pulsar/pull/24798">#24798</a>)</li>
+<li>[উন্নতি [client] সমর্থন প্রোটোবাফ v4 স্কিমা সামঞ্জস্য (<a href="https://github.com/apache/pulsar/pull/25261">#25261</a>)</li>
+<li>[উন্নতি [client] পরীক্ষা বার্তায় অবৈধ যুগের জন্য কোনো ব্যতিক্রম করা যাবে না (<a href="https://github.com/apache/pulsar/pull/25013">#25013</a>)</li>
+<li>[উন্নত করুন][client]Pulsar client ঘড়ি কনফিগারেশনের জন্য নাল চেক যোগ করুন (<a href="https://github.com/apache/pulsar/pull/24848">#24848</a>)</li>
+<li>[উন্নত করুন][client]PIP-436: গ্রাহকে ডিক্রিপ্টফেললিসনার যোগ করুন (<a href="https://github.com/apache/pulsar/pull/24702">#24702</a>)</li>
+<li>[উন্নতি [client]পুনরায় চেষ্টা এবং DLQ বিষয়গুলি ব্যবহার করার সময় অপ্রয়োজনীয় getPartitionedTopicMetadata অনুরোধগুলি হ্রাস করুন৷ (<a href="https://github.com/apache/pulsar/pull/25172">#25172</a>)</li>
+<li>[ক্লিনআপ][client] MultiTopicsConsumerImpl থেকে অপ্রয়োজনীয় পজ/রিজুম লজিক সরান এবং পুটআইফঅ্যাবসেন্ট লজিক পরিষ্কার করুন (<a href="https://github.com/apache/pulsar/pull/25009">#25009</a>)</li>
+<li>[ফিট][client] একাধিক পালসার Client দৃষ্টান্ত জুড়ে থ্রেড পুল এবং DNS সমাধানকারী/ক্যাশে ভাগ করার জন্য PIP-234 প্রয়োগ করুন (<a href="https://github.com/apache/pulsar/pull/24790">#24790</a>)</li>
+<li>[feat][client] oauth2 trustcerts ফাইল এবং টাইমআউট (<a href="https://github.com/apache/pulsar/pull/24944">#24944</a>)</li>
+<li>[ফিট][client] PIP-234: থ্রেড ব্যবহার কমাতে PulsarAdmin-এ শেয়ার করা সম্পদ সমর্থন করুন (<a href="https://github.com/apache/pulsar/pull/24893">#24893</a>)</li>
+<li>[ফিট][client] PIP-446: পালসার জাভা Client (<a href="https://github.com/apache/pulsar/pull/24873">#24873</a>) এ নেটিভ OpenTelemetry ট্রেসিং সমর্থন করে</li>
+<li>[স্থির করুন] SslClosedEngineException এড়াতে TLS close_notify হ্যান্ডেল করুন: SSLEngine ইতিমধ্যেই বন্ধ হয়ে গেছে (<a href="https://github.com/apache/pulsar/pull/24986">#24986</a>)</li>
+</ul>
+<h3>পালসার আইও এবং পালসার ফাংশন</h3>
+<ul>
+<li>ProducerCache-এ CloseAsync-এর আগে [fn] সম্পূর্ণ flushAsync করুন এবং ক্যাশে (<a href="https://github.com/apache/pulsar/pull/25140">#25140</a>) বন্ধ করার জন্য অপেক্ষা করুন</li>
+<li>[স্থির করুন][fn] সুন্দর পালসার ফাংশন শাটডাউন ঠিক করুন যাতে ভোক্তা এবং প্রযোজকরা বন্ধ থাকে (<a href="https://github.com/apache/pulsar/pull/25157">#25157</a>)</li>
+<li>[স্থির করুন][io] কাফকা কানেক্ট সোর্স অফসেট ফ্লাশিং লজিক উন্নত করুন (<a href="https://github.com/apache/pulsar/pull/24654">#24654</a>)</li>
+<li>[স্থির করুন][io][kca] কাফকা শিরোনাম নিঃশব্দে বাদ দেওয়া হয়েছে (<a href="https://github.com/apache/pulsar/pull/25325">#25325</a>)</li>
+<li>[উন্নত করুন] [fn] ByteBufAllocator এর পরিবর্তে PulsarByteBufAllocator.DEFAULT ব্যবহার করুন।DEFAULT (<a href="https://github.com/apache/pulsar/pull/24952">#24952</a>)</li>
+<li>[উন্নত করুন] [io] HttpSink এ PUT পদ্ধতি সমর্থন যোগ করুন (<a href="https://github.com/apache/pulsar/pull/25133">#25133</a>)</li>
+<li>[উন্নতি [io] debezium সংযোগকারীর জন্য ডিফল্ট সংযোগকারী ক্লাস সেট করুন (<a href="https://github.com/apache/pulsar/pull/25215">#25215</a>)</li>
+<li>[উন্নতি [io] কিছু অবস্থানের জন্য সম্পদের সাথে চেষ্টা করে দেখুন (<a href="https://github.com/apache/pulsar/pull/24900">#24900</a>)</li>
+<li>[পরিষ্কার] [io] পালসার আইও ফ্লুম সংযোগকারী সরান (<a href="https://github.com/apache/pulsar/pull/25079">#25079</a>)</li>
+<li>[ক্লিনআপ][io] পালসার আইও টুইটার সংযোগকারী সরান (<a href="https://github.com/apache/pulsar/pull/25080">#25080</a>)</li>
+<li>[ফিট][fn] <code>PulsarMetadataStateStoreProviderImpl.init</code> (<a href="https://github.com/apache/pulsar/pull/24721">#24721</a>) এ <code>STATE_STORAGE_SERVICE_URL</code> ব্যবহার করার জন্য ফলব্যাক</li>
+<li>[ফিট][io] ScyllaDB পরীক্ষা যোগ করুন (<a href="https://github.com/apache/pulsar/pull/24931">#24931</a>)</li>
+<li>[feat][io] jdbc সিঙ্কের জন্য পিপ-297 প্রয়োগ করুন (<a href="https://github.com/apache/pulsar/pull/25195">#25195</a>)</li>
+</ul>
+<h3>অন্যরা</h3>
+<ul>
+<li>[উন্নতি [বিভিন্ন] সার্ভার বিতরণে log4j-layout-template-json যোগ করুন যেমন সক্ষম করতে পালসার সার্ভার উপাদানগুলির জন্য log4j কনফিগারেশনে ECS টেমপ্লেট সমর্থন। (<a href="https://github.com/apache/pulsar/pull/25027">#25027</a>)</li>
+<li>[উন্নতি [বিভিন্ন] লগ4j কনসোল অ্যাপেন্ডার কনসোলJson (<a href="https://github.com/apache/pulsar/pull/25034">#25034</a>) প্রবর্তন করুন</li>
+<li>[fix][proxy] শংসাপত্রের মেয়াদ শেষ হয়ে গেলে অবিলম্বে client সংযোগ বন্ধ করুন এবং অথোরাইজেশন শংসাপত্রগুলি অক্ষম করা হয় (<a href="https://github.com/apache/pulsar/pull/25179">#25179</a>)</li>
+<li>[ফিক্স][প্রক্সি] পার্সারপ্রক্সিহ্যান্ডলারে মেমরি লিক ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/25142">#25142</a>)</li>
+<li>[উন্নতি [প্রক্সি] প্যাকেজ আপলোডের জন্য রিগ্রেশন পরীক্ষা যোগ করুন 'প্রত্যাশিত: 100-চালিয়ে যান' (<a href="https://github.com/apache/pulsar/pull/25211">#25211</a>)</li>
+<li>[সমাধান করুন] [ws] সমস্যাটি সমাধান করুন যেখানে মেটাডেটাস্টোরঅ্যালোরিডঅনলিঅপারেশনসেটিং ওয়েবসকেট সার্ভার দ্বারা উপেক্ষা করা হয়েছে (<a href="https://github.com/apache/pulsar/pull/25281">#25281</a>)</li>
+<li>[স্থির করুন][cli] cli ভোগে --প্রিন্ট-মেটাডেটার আউটপুট ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/25056">#25056</a>)</li>
+<li>[fix][cli] কিছু পালসার-অ্যাডমিন টপিক পলিসি কমান্ডগুলিকে অ্যাসিঙ্ক অপারেশন সম্পূর্ণ করার আগে প্রস্থান করুন ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/25051">#25051</a>)</li>
+<li>[স্থির করুন][বিবিধ] নেমস্পেসবান্ডল স্ট্যাটস, টাইমঅ্যাভারেজ মেসেজডেটা এবং রিসোর্সইউনিটর্যাঙ্কিংয়ের জন্য চুক্তি লঙ্ঘনের তুলনা করুন (<a href="https://github.com/apache/pulsar/pull/24772">#24772</a>)</li>
+<li>[উন্নতি [ডক] ভাগ করা বনাম পৃথক কনফিগারেশন স্টোরের জন্য জিও-প্রতিলিপি ক্লাস্টার অপসারণের আচরণ স্পষ্ট করুন (<a href="https://github.com/apache/pulsar/pull/24687">#24687</a>)</li>
+<li>[উন্নত করুন] [ডক] সাইট রেপোতে ডকুমেন্টেশন সমস্যা উত্থাপন করার পরামর্শ দিন (<a href="https://github.com/apache/pulsar/pull/25162">#25162</a>)</li>
+<li>README (<a href="https://github.com/apache/pulsar/pull/24913">#24913</a>) এ জাভা সংস্করণের সুপারিশগুলিকে [উন্নত করুন] [ডক] আপডেট করুন</li>
+<li>[পরিষ্কার করা][doc]TRACING.md সরান কারণ এটি পালসার-সাইটে সরানো হয়েছে (<a href="https://github.com/apache/pulsar/pull/25213">#25213</a>)</li>
+<li>[পরিষ্কার] PIP-457: NamespaceName.isGlobal() এবং TopicName.isGlobal() (<a href="https://github.com/apache/pulsar/pull/25319">#25319</a>) সরান</li>
+<li>[পরিষ্কার] PIP-457: V1 বিষয়ের নাম এবং V1 অ্যাডমিন API (<a href="https://github.com/apache/pulsar/pull/25275">#25275</a>) এর জন্য সমর্থন সরান</li>
+<li>[পরিষ্কার] PIP-462: Etcd মেটাডেটা স্টোর ব্যাকএন্ড সরান (<a href="https://github.com/apache/pulsar/pull/25329">#25329</a>)</li>
+<li>[পরিষ্কার] রিফ্যাক্টরড ব্যাকঅফ ব্যবহারে আরও সামঞ্জস্যপূর্ণ এবং স্বজ্ঞাত হতে হবে (<a href="https://github.com/apache/pulsar/pull/25278">#25278</a>)</li>
+<li>[ফিট] PIP-454: মেটাডেটা স্টোর মাইগ্রেশন ফ্রেমওয়ার্ক (বাস্তবায়ন) (<a href="https://github.com/apache/pulsar/pull/25219">#25219</a>)</li>
+<li>[ফিট][বুককিপার] শংসাপত্র রিফ্রেশ যোগ করুন (<a href="https://github.com/apache/pulsar/pull/25370">#25370</a>)</li>
+<li>[সমাধান] ক্লাস মেসেজ এবং প্রযোজক (<a href="https://github.com/apache/pulsar/pull/25265">#25265</a>) টাইপ ভুল ঠিক করুন</li>
+<li>[স্থির করুন] PIP-457: V1 বিষয়ের নাম এবং V1 অ্যাডমিন API (বাস্তবায়ন) (<a href="https://github.com/apache/pulsar/pull/25304">#25304</a>) এর জন্য সমর্থন সরান</li>
+<li>অক্সিয়া ভিত্তিক প্রোভাইডার (<a href="https://github.com/apache/pulsar/pull/24863">#24863</a>) এ [স্থির করুন]Fixed getChildren('/')</li>
+<li>[উন্নতি] মেটাডেটাস্টোরে সেকেন্ডারি ইনডেক্স সমর্থন যোগ করুন (<a href="https://github.com/apache/pulsar/pull/25328">#25328</a>)</li>
+</ul>
+<h3>পরীক্ষা এবং সিআই</h3>
+<ul>
+<li>[উন্নতি [বিবিধ] শাখা রক্ষা করুন-4.1 (<a href="https://github.com/apache/pulsar/pull/24715">#24715</a>)</li>
+<li>জাভা 25 (<a href="https://github.com/apache/pulsar/pull/25084">#25084</a>) এ jdk21 এবং jdk24 প্রোফাইল সক্রিয় করুন</li>
+<li>[সমাধান করুন] বিল্ড করুন PR <a href="https://github.com/apache/pulsar/pull/25219">#25219</a> বিরোধপূর্ণ PR <a href="https://github.com/apache/pulsar/pull/25278">#25278</a> (<a href="https://github.com/apache/pulsar/pull/25300">#25300</a>) একত্রিত করার পরে সংকলনের সমস্যাগুলি ঠিক করুন</li>
+<li>[স্থির করুন] [বিল্ড] ম্যাভেন-সোর্স-প্লাগইন 3.3.1 (<a href="https://github.com/apache/pulsar/pull/24811">#24811</a>) দিয়ে ম্যাভেন স্থাপনা ঠিক করুন</li>
+<li>[স্থির করুন] শীর্ষ স্তরের pom.xml (<a href="https://github.com/apache/pulsar/pull/24981">#24981</a>) থেকে কনফ্লুয়েন্ট এবং রিস্টলেট ম্যাভেন রিপোজিটরিগুলি সরান</li>
+<li>[স্থির করুন] settings.xml-এ অবৈধ প্রোফাইল সরান যার ফলে gpg সাইনিং ব্যর্থ হয়েছে (<a href="https://github.com/apache/pulsar/pull/24812">#24812</a>)</li>
+<li>[স্থির করুন] [বিল্ড] প্রকল্প সংস্করণ 4.2.0-SNAPSHOT (<a href="https://github.com/apache/pulsar/pull/24690">#24690</a>) এ সেট করুন</li>
+<li>[স্থির করুন][ci] ট্রিভি-অ্যাকশন অক্ষম করুন (<a href="https://github.com/apache/pulsar/pull/25373">#25373</a>)</li>
+<li>[fix][ci] ফিক্স করুন .github/actions/ssh-access যা ফর্কগুলিতে পালসার CI ডিবাগ করার জন্য ব্যবহৃত হয় (<a href="https://github.com/apache/pulsar/pull/25075">#25075</a>)</li>
+<li>[স্থির করুন][ci] ফ্ল্যাকি অ্যাসিঙ্কমার্কডিলিটব্লকিং পরীক্ষাগুলিকে ফ্ল্যাকি গ্রুপে সরান (<a href="https://github.com/apache/pulsar/pull/25096">#25096</a>)</li>
+<li>[স্থির করুন [পরীক্ষা] রাউন্ডিং ফ্ল্যাকিনেস (<a href="https://github.com/apache/pulsar/pull/24972">#24972</a>) ঠিক করতে ডাবল-প্রিসিসন অ্যাসারসেশনে ডেল্টা টলারেন্স যোগ করুন</li>
+<li>[fix][test] BacklogQuotaManagerTest.backlogsAgeMetricsNoPreciseWithoutBacklogQuota হ্যান্ডেল খালি /মেট্রিক্স স্ক্র্যাপ (<a href="https://github.com/apache/pulsar/pull/24887">#24887</a>)</li>
+<li>[স্থির করুন] পরীক্ষা করুন org.assertj:assertj-core 3.27.5 থেকে 3.27.7 (<a href="https://github.com/apache/pulsar/pull/25186">#25186</a>)</li>
+<li>[স্থির করুন [পরীক্ষা] ল্যাচ গণনা সংশোধন করে ফ্ল্যাকি কানেকশনটাইমআউট টেস্ট ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/25320">#25320</a>)</li>
+<li>[স্থির করুন [পরীক্ষা] ফ্ল্যাকি ConsumedLedgersTrimTest.testAdminTrimLedgers ফিক্স করুন</li>
+<li>[fix][test] ফিক্স ফ্ল্যাকি ConsumedLedgersTrimTest.testAdminTrimLedgers (<a href="https://github.com/apache/pulsar/pull/25360">#25360</a>)</li>
+<li>[স্থির করুন [পরীক্ষা] ফ্ল্যাকি এক্সটেনসিবল লোডম্যানেজার ইমপ্লটেস্ট.টেস্টলোডব্যালেন্সারসার্ভিসইউনিটটেবলভিউসিন্সার (<a href="https://github.com/apache/pulsar/pull/25378">#25378</a>) ঠিক করুন</li>
+<li>[স্থির করুন [পরীক্ষা] ফ্ল্যাকি কী-শেয়ারডসাবস্ক্রিপশনব্রোকারক্যাচেটেস্ট.testReplayQueueReadsGettingCached (<a href="https://github.com/apache/pulsar/pull/24955">#24955</a>) ঠিক করুন</li>
+<li>[স্থির করুন [পরীক্ষা] ফ্ল্যাকি লুকআপপ্রপার্টিজ টেস্ট.টেস্ট কনকারেন্টলুকআপপ্রপার্টিগুলি ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/24854">#24854</a>)</li>
+<li>[স্থির করুন [পরীক্ষা] ফ্ল্যাকি ManagedCursorTest.testSkipEntries ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/25339">#25339</a>)</li>
+<li>[স্থির করুন [পরীক্ষা] ফ্ল্যাকি মেসেজPublishBufferThrottleTest.testBlockByPublishRateLimiting (<a href="https://github.com/apache/pulsar/pull/25365">#25365</a>) ঠিক করুন</li>
+<li>[স্থির করুন [পরীক্ষা] ফ্ল্যাকি মেটাডেটাস্টোরটেস্ট.testThreadSwitchOfZkMetadataStore ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/25347">#25347</a>)</li>
+<li>[fix][test] ফিক্স ফ্ল্যাকি ModularLoadManagerImplTest.testRemoveNonExistBundleData (<a href="https://github.com/apache/pulsar/pull/25143">#25143</a>)</li>
+<li>[স্থির করুন [পরীক্ষা] স্থবির নন-PersistentTopicTest.testProducerRateLimit (<a href="https://github.com/apache/pulsar/pull/24951">#24951</a>) ঠিক করুন</li>
+<li>গ্লোবালজেডকেটেস্ট ক্লিনআপ ব্যবহার করে ফ্ল্যাকি ওয়ানওয়ে রেপ্লিকেটর ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/25313">#25313</a>)</li>
+<li>[fix][test] ফিক্স ফ্ল্যাকি OneWayReplicatorUsingGlobalZKTest.cleanup (<a href="https://github.com/apache/pulsar/pull/25389">#25389</a>)</li>
+<li>[স্থির করুন [পরীক্ষা] ফ্ল্যাকি PersistentStickyKeyDispatcherMultipleConsumersClassicTest.testSkipRedeliverTemporally ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/25385">#25385</a>)</li>
+<li>[স্থির করুন [পরীক্ষা] ফ্ল্যাকি PersistentTopicTerminateTest.testRecoverAfterTerminate (<a href="https://github.com/apache/pulsar/pull/25345">#25345</a>) ঠিক করুন</li>
+<li>[স্থির করুন [পরীক্ষা] ফ্ল্যাকি PersistentTopicTest.testBacklogCursor (<a href="https://github.com/apache/pulsar/pull/25348">#25348</a>) ঠিক করুন</li>
+<li>[স্থির করুন [পরীক্ষা] ফ্ল্যাকি পালসারডিবেজিয়াম ওরাকলসোর্স টেস্ট (<a href="https://github.com/apache/pulsar/pull/25314">#25314</a>) ঠিক করুন</li>
+<li>[স্থির করুন [পরীক্ষা] ফ্ল্যাকি পালসার ফাংশনসকে 8স্টেস্ট ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/25108">#25108</a>)</li>
+<li>[স্থির করুন [পরীক্ষা] ফিক্স ফ্ল্যাকি PulsarFunctionTlsTest.testFunctionsCreation (<a href="https://github.com/apache/pulsar/pull/25341">#25341</a>)</li>
+<li>[fix][test] ফিক্স ফ্ল্যাকি ReplicatorRateLimiterTest.testReplicatorRateLimiterMessageReceivedAllMessages (<a href="https://github.com/apache/pulsar/pull/25340">#25340</a>)</li>
+<li>[fix][test] ফিক্স ফ্ল্যাকি ReplicatorTest.testResumptionAfterBacklogRelaxed (<a href="https://github.com/apache/pulsar/pull/24904">#24904</a>)</li>
+<li>[fix][test] ফিক্স ফ্ল্যাকি ReplicatorTest.testResumptionAfterBacklogRelaxed (<a href="https://github.com/apache/pulsar/pull/25358">#25358</a>)</li>
+<li>[fix][test] ফিক্স ফ্ল্যাকি ResendRequestTest.testFailoverSingleAckedNormalTopic (<a href="https://github.com/apache/pulsar/pull/25343">#25343</a>)</li>
+<li>[স্থির করুন [পরীক্ষা] ফ্ল্যাকি ResendRequestTest.testFailoverSingleAckedNormalTopic (<a href="https://github.com/apache/pulsar/pull/25364">#25364</a>) ঠিক করুন</li>
+<li>[স্থির করুন] পরীক্ষা করুন ফ্ল্যাকি ShadowTopicTest.testConsumeShadowMessageWithoutCache ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/25354">#25354</a>)</li>
+<li>[স্থির করুন [পরীক্ষা] ফ্ল্যাকি SingleThreadNonConcurrentFixedRateSchedulerTest.testPeriodicTask বাতিলকরণ (<a href="https://github.com/apache/pulsar/pull/24823">#24823</a>) ঠিক করুন</li>
+<li>[fix][test] সাবস্ক্রিপশন গণনা করে অস্পষ্ট SubscriptionSeekTest.testSeekWillNotEncounteredFencedError ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/24865">#24865</a>)</li>
+<li>[fix][test] ফিক্স ফ্ল্যাকি TopicListSizeResultCacheTest সমবর্তী অনুরোধ পরীক্ষা (<a href="https://github.com/apache/pulsar/pull/25357">#25357</a>)</li>
+<li>[স্থির করুন][পরীক্ষা] ফ্ল্যাকি টপিকটার্মিনেশনটেস্ট.টেস্ট ক্রিয়েটিং প্রডিউসার টাস্কক্লিনআপ যখন অনটার্মিনেড টপিক (<a href="https://github.com/apache/pulsar/pull/25355">#25355</a>) ঠিক করুন</li>
+<li>[স্থির করুন [পরীক্ষা] ভুল পরীক্ষা ঠিক করুন NonPersistentTopicTest.testProducerRateLimit (<a href="https://github.com/apache/pulsar/pull/24957">#24957</a>)</li>
+<li>[স্থির করুন [পরীক্ষা] পরিচালিত কার্সার টেস্ট এবং ননডিউরেবল কার্সার টেস্ট ফ্ল্যাকি পরীক্ষাগুলি ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/25101">#25101</a>)</li>
+<li>[স্থির করুন][পরীক্ষা] TopicListServiceTest (<a href="https://github.com/apache/pulsar/pull/25227">#25227</a>) এ মকিটো স্টাবিং রেস ঠিক করুন</li>
+<li>[স্থির করুন][পরীক্ষা] রিসোর্সকোটাক্যালকুলেটর ইমপ্লটেস্ট#টেস্টনিডটোরিপোর্টলোকাল ইউসেজ ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/25247">#25247</a>)</li>
+<li>[fix][test] ফিক্স testBatchMetadataStoreMetrics. (<a href="https://github.com/apache/pulsar/pull/25241">#25241</a>)</li>
+<li>[স্থির করুন] পরীক্ষা করুন sendWithCallBack (<a href="https://github.com/apache/pulsar/pull/25150">#25150</a>)
+ClientDeduplicationFailureTest এবং RackAwareTest (<a href="https://github.com/apache/pulsar/pull/25374">#25374</a>) এ থ্রেড ফাঁস ঠিক করুন</li>
+<li>[স্থির করুন [পরীক্ষা] ManagedLedgerTest এবং PulsarMockBookKeeper (<a href="https://github.com/apache/pulsar/pull/25377">#25377</a>) এ থ্রেড ফাঁস ঠিক করুন</li>
+<li>[স্থির করুন [পরীক্ষা] একাধিক পরীক্ষা এবং কাইনেসিসসিঙ্ক (<a href="https://github.com/apache/pulsar/pull/25376">#25376</a>) থ্রেড ফাঁস ঠিক করুন</li>
+<li>[স্থির করুন]পরীক্ষা] পলিসিসডেটাটেস্ট.প্রপার্টি অ্যাডমিন (<a href="https://github.com/apache/pulsar/pull/24871">#24871</a>) এ স্থির নন-গ্যারান্টিড অর্ডার</li>
+<li>কাফকাঅ্যাবস্ট্রাক্টসিঙ্কটেস্টে স্থির ননডিটারমিনিস্টিক অ্যাসার্টেশনস (<a href="https://github.com/apache/pulsar/pull/24877">#24877</a>)</li>
+<li>একাধিক পরীক্ষায় স্থির ননডিটারমিনিস্টিক JSON অর্ডারিং (<a href="https://github.com/apache/pulsar/pull/24821">#24821</a>)</li>
+<li>[স্থির করুন [পরীক্ষা] জেনারেটেড ডক্স টপিক্সে স্থির ননডিটারমিনিস্টিক অর্ডারিং (<a href="https://github.com/apache/pulsar/pull/24973">#24973</a>)</li>
+<li>[স্থির করুন][পরীক্ষা] MongoSourceTest.testWriteBadMessage (<a href="https://github.com/apache/pulsar/pull/24835">#24835</a>) এ স্থির ননডিটারমিনিস্টিক অর্ডারিং</li>
+<li>SchemaInfoTest (<a href="https://github.com/apache/pulsar/pull/24969">#24969</a>) এ [স্থির করুন [পরীক্ষা] স্থির ননডেটারমিনিস্টিক অর্ডারিং</li>
+<li>[fix][test] ফিক্সড রেসপন্সবডি চেক ইন টেস্ট হেল্পার (<a href="https://github.com/apache/pulsar/pull/24872">#24872</a>)</li>
+<li>[স্থির করুন [পরীক্ষা] ফ্ল্যাকি-টেস্ট: BrokerServiceTest.testShutDownWithMaxConcurrentUnload (<a href="https://github.com/apache/pulsar/pull/24769">#24769</a>)</li>
+<li>[স্থির করুন [পরীক্ষা] তৈরি করা প্রোটোবুফনেটিভ স্কেমা টেস্ট।</li>
+<li>[স্থির করুন [পরীক্ষা] তৈরি করা ProtobufSchemaTest.testParsingInfoProperty অর্ডার-স্বাধীন (<a href="https://github.com/apache/pulsar/pull/24807">#24807</a>)</li>
+<li>[স্থির করুন][পরীক্ষা] ClusterMigrationTest.testClusterMigrationWithReplicationBacklog আরও শক্তিশালী করুন (<a href="https://github.com/apache/pulsar/pull/25330">#25330</a>)</li>
+<li>[স্থির করুন] পরীক্ষায় LZ4FastDecompressor প্রতিস্থাপন করুন LZ4SafeDecompressor দিয়ে (<a href="https://github.com/apache/pulsar/pull/25032">#25032</a>)</li>
+<li>কাউন্টডাউনল্যাচ (<a href="https://github.com/apache/pulsar/pull/24875">#24875</a>) এর সাথে মক স্টাবিং সিঙ্ক্রোনাইজ করে FunctionAssignmentTailerTest.testErrorNotifier স্থির করুন</li>
+<li>[স্থির করুন [পরীক্ষা] পরিমাপ সারিবদ্ধ করে এবং সংলগ্ন 2-সেকেন্ড গড় (<a href="https://github.com/apache/pulsar/pull/24864">#24864</a>) ব্যবহার করে PublishRateLimiterOverconsumingTestকে স্থিতিশীল করুন</li>
+<li>[স্থির করুন [পরীক্ষা] খালি-খাতা মুছে ফেলা এড়াতে এবং টাইমআউট পাঠাতে প্রথম প্রকাশের পরে বেড়া দিয়ে সিকোয়েন্সআইডিউইথইররটেস্টকে স্থিতিশীল করুন (<a href="https://github.com/apache/pulsar/pull/24861">#24861</a>)</li>
+<li>[স্থির করুন [পরীক্ষা] নির্ভরযোগ্যভাবে অ-স্থির প্রকাশক ড্রপ ট্রিগার করে testMsgDropStat স্থিতিশীল করুন (<a href="https://github.com/apache/pulsar/pull/24929">#24929</a>)</li>
+<li>[fix][test] testDoIndividualBatchAckNeverAffectIsDuplicate() পদ্ধতিতে পারমাণবিকতার গ্যারান্টি দিতে AtomicBoolean.compareAndSet() ব্যবহার করুন (<a href="https://github.com/apache/pulsar/pull/25217">#25217</a>)</li>
+<li>[স্থির করুন [পরীক্ষা] AdminApiTransactionTest.testAnalyzeSubscriptionBacklogWithTransactionMarker() ফ্ল্যাকি পরীক্ষা (<a href="https://github.com/apache/pulsar/pull/25125">#25125</a>) এড়াতে txn.abort() সম্পূর্ণ হওয়ার জন্য অপেক্ষা করুন</li>
+<li>থ্রেড লিক ডিটেক্টর (<a href="https://github.com/apache/pulsar/pull/25375">#25375</a>) এ শ্বেততালিকা শেয়ার করা পালসারক্লাস্টার থ্রেডগুলি</li>
+<li>[স্থির করুন][পরীক্ষা] ফ্ল্যাকি এক্সটেনসিবল লোডম্যানেজার ইমপ্লটেস্ট_টেস্টগেটমেট্রিক্স ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/25216">#25216</a>)</li>
+<li>[স্থির করুন] পরীক্ষা করুন</li>
+<li>[fix][test] স্থির করুন SimpleProducerConsumerTest.testReceiveAsyncCompletedWhenClosing (<a href="https://github.com/apache/pulsar/pull/24858">#24858</a>)</li>
+<li>[স্থির করুন] অস্পষ্ট OneWayReplicatorTest.testTopicPoliciesReplicationRule (<a href="https://github.com/apache/pulsar/pull/25316">#25316</a>) ঠিক করুন</li>
+<li>[স্থির করুন] ফ্ল্যাকি টেস্ট আনুমানিক সময়ের ভিত্তিক ব্যাকলগ কোটা চেক কখন নেই ব্যাকলগ ঠিক করুন (<a href="https://github.com/apache/pulsar/pull/25307">#25307</a>)</li>
+<li>[উন্নত করুন] [বিল্ড] ইন্টিগ্রেশন পরীক্ষার জন্য Async প্রোফাইলার ইন্টিগ্রেশন যোগ করুন (<a href="https://github.com/apache/pulsar/pull/24688">#24688</a>)</li>
+<li>[উন্নতি [বিল্ড] জাভাডোক বিল্ড ব্যর্থতা অক্ষম করুন (<a href="https://github.com/apache/pulsar/pull/24594">#24594</a>)</li>
+<li>[উন্নতি [বিল্ড] docker: আপ টু ডেট উলফি-বেস অবস্থান ব্যবহার করুন (<a href="https://github.com/apache/pulsar/pull/24708">#24708</a>)</li>
+<li>[উন্নত [বিল্ড] docker ছবিগুলিকে সমর্থন করে যেগুলি ওল্ফি বেস ইমেজ ব্যবহার করে যা glibc ভিত্তিক (<a href="https://github.com/apache/pulsar/pull/24692">#24692</a>)</li>
+<li>[উন্নত করা [ci] পালসার সিআই (<a href="https://github.com/apache/pulsar/pull/24917">#24917</a>) এর নতুন গ্রুপ ব্রোকার গ্রুপ 5-এ প্রতিলিপি পরীক্ষাগুলি সরান</li>
+<li>[উন্নতি [ci] অনুমতি সহ কনফিগার করা GITHUB_TOKEN দিয়ে PULSARBOT_TOKEN প্রতিস্থাপন করুন (<a href="https://github.com/apache/pulsar/pull/24916">#24916</a>)</li>
+<li>github-স্ক্রিপ্ট ভিত্তিক বাস্তবায়ন ব্যবহার করতে পালসারবটকে [উন্নত করুন] [ci] আপডেট করুন (<a href="https://github.com/apache/pulsar/pull/24940">#24940</a>)</li>
+<li>[উন্নত করুন][CI] পালসার জাভা কোডিং কনভেনশনের উপর ভিত্তি করে কপিলট নির্দেশাবলী যোগ করুন (<a href="https://github.com/apache/pulsar/pull/25305">#25305</a>)</li>
+<li>[উন্নতি [পরীক্ষা] সমস্যাটি ঠিক না হওয়া পর্যন্ত ফ্ল্যাকি প্যাটার্ন কনজিউমারব্যাকপ্রেশার টেস্ট অক্ষম করুন (<a href="https://github.com/apache/pulsar/pull/24948">#24948</a>)</li>
+<li>[উন্নত করা [পরীক্ষা] ইন্টিগ্রেশন টেস্টের প্রোফাইলিং পরীক্ষার উদাহরণ উন্নত করুন (<a href="https://github.com/apache/pulsar/pull/24701">#24701</a>)</li>
+<li>[উন্নতি [পরীক্ষা] দ্রুত ইন্টিগ্রেশন পরীক্ষার জন্য শেয়ার্ড পালসার ক্লাস্টার প্রবর্তন করুন (<a href="https://github.com/apache/pulsar/pull/25311">#25311</a>)</li>
+<li>[উন্নতি [পরীক্ষা] k8s পরীক্ষার পুনঃপ্রচারের সংখ্যা 0 এ সেট করুন (<a href="https://github.com/apache/pulsar/pull/25230">#25230</a>)</li>
+<li>[উন্নতি [পরীক্ষা] ইন্টিগ্রেশন পরীক্ষার জন্য অক্সিয়া প্রকল্প docker কন্টেইনার ব্যবহার করুন (<a href="https://github.com/apache/pulsar/pull/24995">#24995</a>)</li>
+<li>[পরিষ্কার] 10টি পরীক্ষার ক্লাসকে SharedPulsarBaseTest এ রূপান্তর করুন (<a href="https://github.com/apache/pulsar/pull/25327">#25327</a>)</li>
+<li>[পরিষ্কার] 10টি পরীক্ষা ক্লাসকে SharedPulsarBaseTest এ রূপান্তর করুন (<a href="https://github.com/apache/pulsar/pull/25338">#25338</a>)</li>
+<li>[পরিষ্কার] SharedPulsarBaseTest (<a href="https://github.com/apache/pulsar/pull/25392">#25392</a>) তে 12টি পরীক্ষার ক্লাস রূপান্তর করুন</li>
+<li>[পরিষ্কার] SharedPulsarBaseTest (<a href="https://github.com/apache/pulsar/pull/25331">#25331</a>) তে 13টি পরীক্ষার ক্লাস রূপান্তর করুন</li>
+<li>[পরিষ্কার] 15টি পরীক্ষা ক্লাসকে SharedPulsarBaseTest এ রূপান্তর করুন (<a href="https://github.com/apache/pulsar/pull/25318">#25318</a>)</li>
+<li>[পরিষ্কার] 30টি পরীক্ষার ক্লাসকে SharedPulsarBaseTest এ রূপান্তর করুন (<a href="https://github.com/apache/pulsar/pull/25381">#25381</a>)
+সম্পূর্ণ তালিকার জন্য, <a href="https://github.com/apache/pulsar/compare/45d71f8...v4.2.0">সম্পূর্ণ changelog</a> চেক করুন।</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>উৎস</strong> <a href="https://github.com/apache/pulsar">apache/pulsar</a> · <code>v4.2.0</code> · 2026-03-31 · <a href="https://github.com/apache/pulsar/releases/tag/v4.2.0">আপস্ট্রিম রিলিজ</a>
+<em>সূচীকরণের জন্য মিরর করা শব্দগুচ্ছ। সমস্ত অধিকার আপস্ট্রিম প্রকল্পের অন্তর্গত।</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release notes আপস্ট্রিম প্রকল্প থেকে আসে এবং নীচে সম্পূর্ণ রাখা হয়। এই পৃষ্ঠায় আপগ্রেডের রায়, চিত্র এবং বিশ্লেষণগুলি STAGS দ্বারা লেখা হয়েছে৷ কপিরাইট আপস্ট্রিম লেখকদের সাথে থাকে। </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/pulsar/3.0.17"> <span class="k">← পরবর্তী</span> <span class="t">v3.0.17</span> </a> <a href="/releases/pulsar/4.1.3"> <span class="k">আগের →</span> <span class="t">v4.1.3</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/apache/pulsar/releases/tag/v4.2.0" target="_blank" rel="noopener"> <span>GitHub-এ আসল</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/apache/pulsar" target="_blank" rel="noopener"> <span>apache/pulsar</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">এই পৃষ্ঠায়</summary> <nav> <a href="#" class="lv3">অনুমোদিত পিআইপি</a><a href="#" class="lv3">লাইব্রেরি আপডেট</a><a href="#" class="lv3">দালাল</a><a href="#" class="lv3">Client</a><a href="#" class="lv3">পালসার আইও এবং পালসার ফাংশন</a><a href="#" class="lv3">অন্যরা</a><a href="#" class="lv3">পরীক্ষা এবং সিআই</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">সংস্করণ ইতিহাস</summary> <ul class="rail-list"> <li> <a href="/releases/pulsar/5.0.1"> <span class="v">v5.0.1</span> <span class="d">26-10-26</span> </a> </li><li> <a href="/releases/pulsar/5.0.0"> <span class="v">v5.0.0</span> <span class="d">26-10-05</span> </a> </li><li> <a href="/releases/pulsar/4.2.5"> <span class="v">v4.2.5</span> <span class="d">26-10-05</span> </a> </li><li> <a href="/releases/pulsar/4.0.14"> <span class="v">v4.0.14</span> <span class="d">26-10-05</span> </a> </li><li> <a href="/releases/pulsar/5.0.0-m2"> <span class="v">v5.0.0-M2</span> <span class="d">26-09-16</span> </a> </li><li> <a href="/releases/pulsar/4.2.4"> <span class="v">v4.2.4</span> <span class="d">26-08-03</span> </a> </li><li> <a href="/releases/pulsar/4.0.13"> <span class="v">v4.0.13</span> <span class="d">26-08-03</span> </a> </li><li> <a href="/releases/pulsar/4.2.3"> <span class="v">v4.2.3</span> <span class="d">26-07-06</span> </a> </li> </ul> <a href="/bn/releases/pulsar" class="mono rail-all"> সমস্ত 100 দেখুন →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/bn/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>ওপেন সোর্স রিলিজ ইন্টেলিজেন্স, প্রতিদিন প্রকাশিত।</p> </div> <div class="footer-col"> <h3>ট্র্যাক</h3> <ul> <li><a href="/bn/releases">মুক্তি দেয়</a></li> <li><a href="/bn/projects">প্রকল্প</a></li> <li><a href="/bn/releases.xml">আরএসএস ফিড</a></li> </ul> </div> <div class="footer-col"> <h3>সংরক্ষণাগার</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">চীনা সংরক্ষণাগার</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">প্রযুক্তিগত নোট</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>মেটা</h3> <ul> <li><a href="/privacy">গোপনীয়তা নীতি</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note তাদের আপস্ট্রিম প্রকল্পের অন্তর্গত।</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="অনুসন্ধান রিলিজ"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="রিলিজ, প্রকল্প, সংস্করণ অনুসন্ধান করুন..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

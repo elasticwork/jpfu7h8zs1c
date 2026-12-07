@@ -1,0 +1,412 @@
+<!DOCTYPE html><html lang="da" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>rocketmq rocketmq-all-5.1.0 — STAGS NextStack</title><meta name="description" content="[ISSUE #5069] polish the startup of proxy; can specify parameters on the command line of proxy · [ISSUE #5097] Fix illegal reflective access · Sync DLedger version in Bazel scripts · Sync commons-lang3 version for Bazel"><meta name="keywords" content="open source release notes, release tracker, changelog aggregator, breaking change, deprecation tracker, Kafka releases, Spring Boot releases, Kubernetes releases"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/da/releases/rocketmq/rocketmq-all-5.1.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/da/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="rocketmq rocketmq-all-5.1.0 — STAGS NextStack"><meta property="og:description" content="[ISSUE #5069] polish the startup of proxy; can specify parameters on the command line of proxy · [ISSUE #5097] Fix illegal reflective access · Sync DLedger version in Bazel scripts · Sync commons-lang3 version for Bazel"><meta property="og:url" content="https://www.stags.cn/da/releases/rocketmq/rocketmq-all-5.1.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="da"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"da","description":"STAGS indekserer release note'er fra infrastruktur- og kunstig intelligens-projekter – brud på ændringer, udfasninger og migreringer – i ét engelsk-første feed.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/da/releases/rocketmq/rocketmq-all-5.1.0/#article","headline":"rocketmq rocketmq-all-5.1.0 release notes","datePublished":"2023-02-20","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/apache/rocketmq"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Gå til indhold</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/da/" class="brand" aria-label="STAGS NextStack — Open source-udgivelsesintelligens"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/da/releases">Udgivelser</a><a href="/da/projects">Projekter</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/da/releases" class="navmenu-item">Udgivelser</a><a href="/da/projects" class="navmenu-item">Projekter</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Søg udgivelser"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Søge</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Sprog"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">DA</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Sprog"> <p class="langmenu-head">Sprog</p> <a class="langmenu-item" href="/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/rocketmq/rocketmq_rocketmq-all-5.1.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="da" lang="da" aria-current="true" data-on="true"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/da/">Hjem</a> <span class="sep">/</span> <a href="/da/releases">Udgivelser</a> <span class="sep">/</span> <a href="/da/releases/rocketmq">rocketmq</a> </nav> <h1 class="detail-title"> <span class="p">rocketmq</span> rocketmq-all-5.1.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Redaktionel</span>  <span class="sep" aria-hidden="true"></span> <span>4119 oe · 19 min læst</span>  <span class="by-mode mode-mirror">Ordret spejl</span> </div> <div class="detail-meta"> <span class="chip chip--release">frigøre</span> <span><span class="k">Udgivet</span>Feb 20, 2023</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/apache/rocketmq" target="_blank" rel="noopener"> <span class="k">Kilde</span>apache/rocketmq </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/rocketmq/rocketmq-all-5.1.0/"> Engelsk original </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/da/releases/rocketmq/rocketmq-all-5.1.0/">Kopiér link</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Denne side er maskinoversat. Den engelske originaltekst er referencen.</p>      <section data-strength="weak" class="prose analysis-body"><h1>rocketmq rocketmq-all-5.1.0</h1>
+<h2>Hvad er ændret</h2>
+<ul>
+<li>[ISSUE #5069] polere opstarten af proxy; kan angive parametre på kommandolinjen for proxy ved @xdkxlk i https://github.com/apache/rocketmq/pull/5083</li>
+<li>[ISSUE #5097] Ret ulovlig reflekterende adgang fra @ShadowySpirits i https://github.com/apache/rocketmq/pull/5098</li>
+<li>Synkroniser DLedger-version i Bazel-scripts af @lizhanhui i https://github.com/apache/rocketmq/pull/5102</li>
+<li>Synkroniser commons-lang3 version til Bazel af @lizhanhui i https://github.com/apache/rocketmq/pull/5103</li>
+<li>[ISSUE #5108] Bump checkstyle til 3.2.0 af @aaron-ai i https://github.com/apache/rocketmq/pull/5109</li>
+<li>Fast sammenblanding af tegnsætningstegn i engelske dokumenter af @zhaowenshuai011 i https://github.com/apache/rocketmq/pull/5086</li>
+<li>[ISSUE #5104] Rens ejendom PROPERTY_TIMER_DELAY_MS, hvis ikke timermeddelelse af @Oliverwqcwrw i https://github.com/apache/rocketmq/pull/5105</li>
+<li>Opdater FileRegionEncoder.java af @lfz757077613 i https://github.com/apache/rocketmq/pull/5111</li>
+<li>[ISSUE #5106]Gør ProxyStartupTest bærbar af @lizhanhui i https://github.com/apache/rocketmq/pull/5107</li>
+<li>Opdater pom.xml af @lfz757077613 i https://github.com/apache/rocketmq/pull/5115</li>
+<li>Opdater deploy_guide.md af @lizhanhui i https://github.com/apache/rocketmq/pull/5099</li>
+<li>Bump snakeyaml fra 1.30 til 1.31 af @dependabot i https://github.com/apache/rocketmq/pull/5084</li>
+<li>[ISSUE #5047]Rediger MessageStoreConfig-attribut maxTopicLength standardværdi med @mxsm i https://github.com/apache/rocketmq/pull/5048</li>
+<li>[ISSUE #5100] Gendan optimeringen af pull request #2885 af @RongtongJin i https://github.com/apache/rocketmq/pull/5101</li>
+<li>[ISSUE #5095] [Remoting-A] Understøtter logning af rpc-distribution i fjernprotokol af @lizhimins i https://github.com/apache/rocketmq/pull/5114</li>
+<li>[ISSUE #5116]Gør PlainAccessControlFlowTest bærbar af @lizhanhui i https://github.com/apache/rocketmq/pull/5117</li>
+<li>[ISSUE #5091] [Store-A] Fremskynd mæglerinitialisering ved samtidig at indlæse ConsumeQueue af @lizhimins i https://github.com/apache/rocketmq/pull/5093</li>
+<li>[ISSUE #5119]Infraforbedringsprojekt: Ret resterende testtilfælde i ACL-modulet af @lizhanhui i https://github.com/apache/rocketmq/pull/5120</li>
+<li>[ISSUE#5039] localHostName() sætter sig fast, når man konstruerer BrokerIdentity-objektet af @TheR1sing3un i https://github.com/apache/rocketmq/pull/5110</li>
+<li>[ISSUE #5124] Gendan signaturer af offentlige metoder i 'org.apache.rocketmq.namesrv.NamesrvStartup' af @caigy i https://github.com/apache/rocketmq/pull/5125</li>
+<li>[ISSUE #5089] Deleger plugin-butikskonfiguration af mægler af @ShadowySpirits i https://github.com/apache/rocketmq/pull/5090</li>
+<li>[ISSUE #5132] Brug StandardCharsets.UTF_8 som standardtegnsæt til at hente bytes, når s... af @renyansongno1 i https://github.com/apache/rocketmq/pull/5140</li>
+<li>[ISSUE #5134] Fjern ubrugelig pull-forbrugereksempel af @azhsmesos i https://github.com/apache/rocketmq/pull/5139</li>
+<li>[ISSUE #5131] Luk producenten efter beskeden er sendt af @totalo i https://github.com/apache/rocketmq/pull/5142</li>
+<li>[ISSUE #5133] Brug StandardCharsets.UTF_8 som standardtegnsæt i envejs-producerdemo af @selectbook i https://github.com/apache/rocketmq/pull/5145</li>
+<li>[ISSUE #5135] Formatér ERROR_MESSAGE-streng af @islongfei i https://github.com/apache/rocketmq/pull/5144</li>
+<li>[ISSUE #5136] fjern unødvendige parametre af @RapperCL i https://github.com/apache/rocketmq/pull/5143</li>
+<li>[ISSUE #5130] Brug den seneste rocketmq-version som eksempel i readme-fil af @security00 i https://github.com/apache/rocketmq/pull/5146</li>
+<li>[ISSUE #5095] [Remoting-C] Understøtter outputtråd undtagelsesoplysninger til fejlloggen af @lizhimins i https://github.com/apache/rocketmq/pull/5129</li>
+<li>[ISSUE #5149] remove:org/apache/rocketmq/example/simple/TestProducer.java af @liyijuan i https://github.com/apache/rocketmq/pull/5155</li>
+<li>[ISSUE #4634] rette kodestil i namesrv-modul af @PansonPanson i https://github.com/apache/rocketmq/pull/5159</li>
+<li>[ISSUE #5163] Opdater beskrivelsen af readme om fjernkommandobaseret SDK af @aaron-ai i https://github.com/apache/rocketmq/pull/5164</li>
+<li>Øg mængden af operationer i Github Action of stale af @aaron-ai i https://github.com/apache/rocketmq/pull/5167</li>
+<li>5.0.0 release midlertidigt åben fletning for at beholde release commitId af @odbozhou i https://github.com/apache/rocketmq/pull/5175</li>
+<li>[ISSUE #5168] Udgivelse 5.0.0 fusionere udgivelse-5.0.0 for at udvikle af @odbozhou i https://github.com/apache/rocketmq/pull/5169</li>
+<li>[ISSUE #5095] [Remoting-D] Håndterer ikke flere anmodninger, når kanal skriveevne ændret til uskrivelig af @lizhimins i https://github.com/apache/rocketmq/pull/5176</li>
+<li>[ISSUE #5151]Reducer redundant for loops af @RapperCL i https://github.com/apache/rocketmq/pull/5154</li>
+<li>[ISSUE #5177] Ret NPE i AclUtils#combineBytes af @zhiliatom i https://github.com/apache/rocketmq/pull/5178</li>
+<li>[ISSUE #5179] Math.abs() metodekald redundant, bedømmelse og gentagen tildeling af @RapperCL i https://github.com/apache/rocketmq/pull/5181</li>
+<li>[ISSUE #5051]Fjern GroupCommitService#kør synkroniseret kodeklump af @mxsm i https://github.com/apache/rocketmq/pull/5052</li>
+<li>[ISSUE #5138] Smid ikke undtagelser for producerdemo af @alexcao2018 i https://github.com/apache/rocketmq/pull/5185</li>
+<li>[ISSUE 4902]fix-warmMappedFile：Placer et sikkerhedspunkt før løkken, behandlingseffekten har forrang over dvale af @isysc1 i https://github.com/apache/rocketmq/pull/4903</li>
+<li>[ISSUE #5126]Få alle test i ACL-modulet til at bestå på Windows af @lizhanhui i https://github.com/apache/rocketmq/pull/5127</li>
+<li>[ISSUE #5180] Understøtter domæneopløsning for at få navneserveradressen af @lizhimins i https://github.com/apache/rocketmq/pull/5189</li>
+<li>[ISSUE #5191] Opdater badge af @aaron-ai i https://github.com/apache/rocketmq/pull/5192</li>
+<li>Deaktiver fletteknap af @aaron-ai i https://github.com/apache/rocketmq/pull/5190</li>
+<li>[ISSUE #5095] [Remoting-B] Understøtter strømper proxy i fjernbetjening af client af @lizhimins i https://github.com/apache/rocketmq/pull/5123</li>
+<li>[ISSUE #5198] Ret NPE i ClusterList SubCommand af @lizhimins i https://github.com/apache/rocketmq/pull/5199</li>
+<li>[ISSUE #5122] Aktiver checkstyle for testkode (rocketmq-broker-modul) af @nowkeyy i https://github.com/apache/rocketmq/pull/5193</li>
+<li>[ISSUE #5195] skriv data direkte, når der ikke er nogen emner Liste over udgivelse af @xdkxlk i https://github.com/apache/rocketmq/pull/5196</li>
+<li>[ISSUE #5201]Brug pull request til at erstatte pull request target af @lizhanhui i https://github.com/apache/rocketmq/pull/5202</li>
+<li>[ISSUE #5121]Tilføj GitHub Action Pipeline for at automatisere udgivelsen af RocketMQ Snapshots af @tsunghanjacktsai i https://github.com/apache/rocketmq/pull/5118</li>
+<li>[ISSUE #5152] Skift fejllogniveauet til fejl ved @Oliverwqcwrw i https://github.com/apache/rocketmq/pull/5153</li>
+<li>[ISSUE #5206] Aktiver checkstyle for testkode （rocketmq-client） af @nowkeyy i https://github.com/apache/rocketmq/pull/5211</li>
+<li>[ISSUE #5212] Aktiver checkstyle for testkode （rocketmq-common） af @nowkeyy i https://github.com/apache/rocketmq/pull/5215</li>
+<li>[ISSUE #5210]Ret controller-hurtigstartdokument, en eller anden kommandofejl af @mxsm i https://github.com/apache/rocketmq/pull/5217</li>
+<li>[ISSUE #5216] Aktiver checkstyle for testkode (rocketmq-controller, rocketmq-remoting og rocketmq-proxy) af @nowkeyy i https://github.com/apache/rocketmq/pull/5218</li>
+<li>[ISSUE #5219] Aktiver checkstyle for testkode (rocketmq-acl og rocketmq-tools) af @nowkeyy i https://github.com/apache/rocketmq/pull/5220</li>
+<li>[ISSUE #5214] kompatibel rocketmq-mqtt lagring udlignet af @DongyuanPan i https://github.com/apache/rocketmq/pull/5208</li>
+<li>[ISSUE #5221] Aktiver checkstyle for testkode (rocketmq-store) af @nowkeyy i https://github.com/apache/rocketmq/pull/5222</li>
+<li>[ISSUE #5223] Aktiver checkstyle for testkode (rocketmq-test) af @nowkeyy i https://github.com/apache/rocketmq/pull/5224</li>
+<li>[ISSUE #5162] Ret fejl om DefaultMessageStore maxFilterMessageCount-beregning af @Knowden i https://github.com/apache/rocketmq/pull/5171</li>
+<li>[UDGAVE #5231] Optimer omdømmemeddelelseskode. af @echooymxq i https://github.com/apache/rocketmq/pull/5229</li>
+<li>[ISSUE #5236] fiks ServiceProvider-indlæsningsklassen af @RapperCL i https://github.com/apache/rocketmq/pull/5237</li>
+<li>[ISSUE #5238] Løs problemet med forkert tps-statistik for slaveknuden under BCQ af @RongtongJin i https://github.com/apache/rocketmq/pull/5239</li>
+<li>[ISSUE #4658] fjern redundant logik af @zhiliatom i https://github.com/apache/rocketmq/pull/5245</li>
+<li>[ISSUE #5254] Stream tæt optimering af @RapperCL i https://github.com/apache/rocketmq/pull/5255</li>
+<li>[ISSUE #5095] Tilføj en fjerntest af @lizhimins i https://github.com/apache/rocketmq/pull/5251</li>
+<li>[ISSUE #5020] Føj find_java_home-funktionen til værktøjsscript af @Slideee i https://github.com/apache/rocketmq/pull/5024</li>
+<li>[ISSUE #5205] Aktiver checkstyle for testkode (rocketmq-logging) af @byj520-lang i https://github.com/apache/rocketmq/pull/5258</li>
+<li>[ISSUE #5265] Juster indlejret logik for at reducere antallet af kontrolforespørgsler Besked af @zhiliatom i https://github.com/apache/rocketmq/pull/5266</li>
+<li>[ISSUE #5267] ret kommandolinjeargumenter parse fejl i mqbroker af @xdkxlk i https://github.com/apache/rocketmq/pull/5269</li>
+<li>rettelse(sek): opgrader org.yaml:snakeyaml til 1.32 af @vvsd i https://github.com/apache/rocketmq/pull/5264</li>
+<li>[ISSUE #5272]Ret NPE i CI af @lizhanhui i https://github.com/apache/rocketmq/pull/5273</li>
+<li>[ISSUE #5274] Løs problemet med, at AutoSwitchRoleIntegrationTest er flaky af @RongtongJin i https://github.com/apache/rocketmq/pull/5277</li>
+<li>[ISSUE #5270] afslut med 1, når der ikke er nogen proces til nedlukning af @xdkxlk i https://github.com/apache/rocketmq/pull/5271</li>
+<li>Tilføj en etiket til hacktoberfest af @ShannonDing i https://github.com/apache/rocketmq/pull/5249</li>
+<li>[ISSUE #5276] Brug OS afhentningsport af @lizhanhui i https://github.com/apache/rocketmq/pull/5280</li>
+<li>[ISSUE #5285] Understøtter vm-argumenter til at indstille useTLS-værdi. af @echooymxq i https://github.com/apache/rocketmq/pull/5286</li>
+<li>[ISSUE #5278]Rediger MessageStoreConfig#isTransientStorePoolEnable-metodekommentardokument af @mxsm i https://github.com/apache/rocketmq/pull/5284</li>
+<li>[ISSUE #5281]Forenet kommandolinjeinputparametrene i alle tryktestprogrammer af @zhangjidi2016 i https://github.com/apache/rocketmq/pull/5283</li>
+<li>[ISSUE #5204] Aktiver checkstyle for testkode (alt modul) af @nowkeyy i https://github.com/apache/rocketmq/pull/5297</li>
+<li>[ISSUE #5305] ret proxy TopicRouteService cache-fejl af @fuyou001 i https://github.com/apache/rocketmq/pull/5306</li>
+<li>[ISSUE #5298]Polsk kodestil til jdk8+ af @mxsm i https://github.com/apache/rocketmq/pull/5308</li>
+<li>[ISSUE #5291] Optimer NettyRemotingServer. af @echooymxq i https://github.com/apache/rocketmq/pull/5299</li>
+<li>[ISSUE #5292] [RIP-48] Support reset offset på serversiden for at forbedre succesraten af @lizhimins i https://github.com/apache/rocketmq/pull/5293</li>
+<li>[ISSUE #5288] Ret standardindlæsningsmekanismen for AccessValidator af @caigy i https://github.com/apache/rocketmq/pull/5289</li>
+<li>[ISSUE #5311] Tilføj preShutdown for grace shutdown af @drpmma i https://github.com/apache/rocketmq/pull/5194</li>
+<li>[ISSUE 3799] tilføje komprimeringssletningspolitik af @ltamber i https://github.com/apache/rocketmq/pull/5260</li>
+<li>[ISSUE #5313] Optimize ReceiptHandleProcessor og GrpcChannelManager af @drpmma i https://github.com/apache/rocketmq/pull/5275</li>
+<li>[5315]deaktiver commit offset, hvis ikke aktiver autocommit af @lizhiboo i https://github.com/apache/rocketmq/pull/5316</li>
+<li>[ISSUE #5322] forbedrer SDK emnerute tilgængelighed af @fuyou001 i https://github.com/apache/rocketmq/pull/5323</li>
+<li>[ISSUE #3905] Understøtter bname i protokollen til 5.0 client af @drpmma i https://github.com/apache/rocketmq/pull/5334</li>
+<li>[ISSUE #5227] Direkte github-meddelelser til commit-mailingliste af @zhouxinyu i https://github.com/apache/rocketmq/pull/5341</li>
+<li>[ISSUE #5339] Ret BrokerContainer dokumentfejl af @RongtongJin i https://github.com/apache/rocketmq/pull/5340</li>
+<li>Opgrader protoversion til 2.0.1, og tilpas til at analysere dlq-information. af @lollipopjin i https://github.com/apache/rocketmq/pull/5343</li>
+<li>[ISSUE #5332]Fjern DefaultMessageStores private felt printTimes, der aldrig bruges af @mxsm i https://github.com/apache/rocketmq/pull/5336</li>
+<li>Tilføj enhedstest til ConsumerProcessor af @drpmma i https://github.com/apache/rocketmq/pull/5352</li>
+<li>[ISSUE #5324]Erstat den forældede klasse PosixParser med DefaultParser for CLI af @mxsm i https://github.com/apache/rocketmq/pull/5325</li>
+<li>[ISSUE ##5354] Implementer mæglermetrik-ramme af @ShadowySpirits i https://github.com/apache/rocketmq/pull/5355</li>
+<li>[ISSUE #5348] [RIP-48] Understøtter serverside offset-styring i broadcast-forbrugstilstand af @lizhimins i https://github.com/apache/rocketmq/pull/5349</li>
+<li>[ISSUE #5370]Opgrader commons-cli:commons-cli til 1.5.0 af @mxsm i https://github.com/apache/rocketmq/pull/5371</li>
+<li>[ISSUE #5376] Ret brug af broker config timerMaxDelaySec af @SSS-K i https://github.com/apache/rocketmq/pull/5377</li>
+<li>[ISSUE #5374]Ret afregistrering, fordi den nye master blev fjernet. af @echooymxq i https://github.com/apache/rocketmq/pull/5375</li>
+<li>[ISSUE #5372] fjern andet opkald på fileWatchServices nedlukningsmetode af @thezp i https://github.com/apache/rocketmq/pull/5379</li>
+<li>[ISSUE #5364] [RIP 51] Understøtter changeInvisibleTime for pop ordnede af @xdkxlk i https://github.com/apache/rocketmq/pull/5367</li>
+<li>[ISSUE #5012] understøtter escaping transaktionsmeddelelser af @caigy i https://github.com/apache/rocketmq/pull/5062</li>
+<li>[ISSUE #3799]hovedkomprimeringsproces af @ltamber i https://github.com/apache/rocketmq/pull/5351</li>
+<li>[ISSUE #5381]Optimer merge_rocketmq_pr.py-kommentarer i develop-gren af @pipi18 i https://github.com/apache/rocketmq/pull/5389</li>
+<li>[ISSUE #5373]output navnerv bindeadresse ved start af @xiaoyifang i https://github.com/apache/rocketmq/pull/5369</li>
+<li>[ISSUE #5393] Løs problemet med, at TransactionMessageIT ikke kan passere CI af @RongtongJin i https://github.com/apache/rocketmq/pull/5394</li>
+<li>[ISSUE #5390] ikke at udskrive noget ubrugeligt log i PopReviveService af @xdkxlk i https://github.com/apache/rocketmq/pull/5391</li>
+<li>[ISSUE #5356] [RIP 48] Introducerer konceptet med klar- og inflight-beskeder af @lizhimins i https://github.com/apache/rocketmq/pull/5357</li>
+<li>[ISSUE #5402] ikke at dekomprimere messageBody, når du får genforsøgsmeddelelser i PopReviveService af @xdkxlk i https://github.com/apache/rocketmq/pull/5403</li>
+<li>[ISSUE #5331]Ret ConsumeQueueTest stabil søvn forårsager NPE. af @echooymxq i https://github.com/apache/rocketmq/pull/5397</li>
+<li>[ISSUE #5386][RIP-50]RocketMQ Transaction Message Improvement Of Batch OP Message by @Focus-rth in https://github.com/apache/rocketmq/pull/5386</li>
+<li>[ISSUE #5307] Fjern overflødige hvis udsagn af @nowkeyy i https://github.com/apache/rocketmq/pull/5314</li>
+<li>[ISSUE #5408] kan springe ack over, når der ikke kan findes matchende ck i lang tid af @xdkxlk i https://github.com/apache/rocketmq/pull/5409</li>
+<li>[ISSUE #5354] [RIP-46] Implementer proxy-metrics-ramme fra @ShadowySpirits i https://github.com/apache/rocketmq/pull/5407</li>
+<li>[ISSUE #5310]Forespørgsel efter administratorværktøj Beskedsignaturkontrol mislykkedes af @zhangjidi2016 i https://github.com/apache/rocketmq/pull/5319</li>
+<li>[ISSUE #5424]Ret null-undtagelse og array-overløbsfejl findes i getHalfMsg-metoden af @RapperCL i https://github.com/apache/rocketmq/pull/5425</li>
+<li>[ISSUE #5426] Rette mqadmin updateTopic CLI resultat udskriftsformatproblem af @mxsm i https://github.com/apache/rocketmq/pull/5427</li>
+<li>[ISSUE #5415]Ret dubletposter af @RapperCL i https://github.com/apache/rocketmq/pull/5416</li>
+<li>[ISSUE #5413] Rediger AutoSwitchHAClient currentReceivedEpoch-attribut lang type til int af @mxsm i https://github.com/apache/rocketmq/pull/5414</li>
+<li>[ISSUE #5365] [RIP 51] Tilføj notifikationsmekanisme for pop-ordre af @xdkxlk i https://github.com/apache/rocketmq/pull/5387</li>
+<li>[ISSUE #5452] Ret etiket '@maven//:com_google_guava_guava' er duplikeret i 'deps'-attributten for regel 'tests' for at bestå CI af @RongtongJin i https://github.com/apache/rocketmq/pull/5451</li>
+<li>[ISSUE #5443] Ret ServiceProvider-rapport NPE, der vildleder brugere, når der ikke findes nogen ressourcefil af @RongtongJin i https://github.com/apache/rocketmq/pull/5450</li>
+<li>implementer mæglerstatistikker og anmod om metrics af @ShadowySpirits i https://github.com/apache/rocketmq/pull/5449</li>
+<li>[ISSUE #5453]Kombiner parseDelayLevel fejllogoplysninger af @mxsm i https://github.com/apache/rocketmq/pull/5454</li>
+<li>[ISSUE #5344] Reparer Windows og Mac CI pipelines af @lizhanhui i https://github.com/apache/rocketmq/pull/5345</li>
+<li>[ISSUE#5331] Fix windows kan ikke flytte filen, når den er mmappet. af @echooymxq i https://github.com/apache/rocketmq/pull/5434</li>
+<li>[ISSUE #5458] Aktiver kontrol på Windows og MacOS af @lizhanhui i https://github.com/apache/rocketmq/pull/5459</li>
+<li>[ISSUE #5430] Fjern redundant nullcheck af @fndejan i https://github.com/apache/rocketmq/pull/5467</li>
+<li>[ISSUE #5437] Tilføj logoplysninger for push-forbruger, når execution hook mislykkedes af @humkum i https://github.com/apache/rocketmq/pull/5468</li>
+<li>[RIP-48] Understøtter nulstillingsforskydning på serversiden til pop-besked af @lizhimins i https://github.com/apache/rocketmq/pull/5457</li>
+<li>[ISSUE #5446]Rediger ScheduleMessageServices lognavn RocketmqStore til RocketmqBroker af @mxsm i https://github.com/apache/rocketmq/pull/5447</li>
+<li>[ISSUE#5404] rediger variabelnavn whichItemWorst til randomItem for at løse tvetydighed af @jasonjavaYY i https://github.com/apache/rocketmq/pull/5436</li>
+<li>Erklær afhængighedsversion i maven-ejendomme af @aaron-ai i https://github.com/apache/rocketmq/pull/5489</li>
+<li>[ISSUE #5493] rettelse: npe forårsaget af get item by logic offset hvis target logicQueueMappingItem var forældet af @humkum i https://github.com/apache/rocketmq/pull/5494</li>
+<li>[ISSUE #5490] tilføj metrics view &amp; fix unit test by @ShadowySpirits i https://github.com/apache/rocketmq/pull/5491</li>
+<li>[ISSUE #5358]Ret fejlens kernekoncept-url af @GOODBOY008 i https://github.com/apache/rocketmq/pull/5253</li>
+<li>[ISSUE #5281]Optimer outputtet af trykresultater ved @zhangjidi2016 i https://github.com/apache/rocketmq/pull/5282</li>
+<li>[ISSUE #5482] Fjern ClientRequestProcessor#getRouteInfoByTopic metode ugyldig logisk bedømmelse af @mxsm i https://github.com/apache/rocketmq/pull/5488</li>
+<li>[ISSUE #5449] [RIP-46] implementer fjernstatistikmetrikker af @ShadowySpirits i https://github.com/apache/rocketmq/pull/5487</li>
+<li>[ISSUE #5481] Reducer sandsynligheden for gentaget forbrug for udløbet besked fra @aaron-ai i https://github.com/apache/rocketmq/pull/5483</li>
+<li>Fjern unødvendige genforsøg i sendMessageBack af @aaron-ai i https://github.com/apache/rocketmq/pull/5501</li>
+<li>[ISSUE #5449] [RIP-46] tilføj client-forbindelse og forbrug lag-metrics af @ShadowySpirits i https://github.com/apache/rocketmq/pull/5505</li>
+<li>Inverter afhængighed mellem fjernbetjening og fælles modul af @ShadowySpirits i https://github.com/apache/rocketmq/pull/5503</li>
+<li>[ISSUE #5509]Brug Mockito til direkte at kaste TimeoutException gennem opsætning af @lizhanhui i https://github.com/apache/rocketmq/pull/5510</li>
+<li>[ISSUE #5512] Spring de unødvendige netværksgrænseflader over. af @echooymxq i https://github.com/apache/rocketmq/pull/5513</li>
+<li>[ISSUE #5499]Fjern BrokerHousekeepingService ubrugt statisk attributlog af @mxsm i https://github.com/apache/rocketmq/pull/5500</li>
+<li>[ISSUE #5294]Ret ClassLoad-stioptimering af @RapperCL i https://github.com/apache/rocketmq/pull/5295</li>
+<li>[ISSUE #5506] Tilføj opret emne i dokumenter af @drpmma i https://github.com/apache/rocketmq/pull/5522</li>
+<li>[ISSUE #5511]Ret Proxy opstart, smid NullPointerException af @mxsm i https://github.com/apache/rocketmq/pull/5514</li>
+<li>[Udgave #5448] [RIP-46] Implementer metrics for standardbeskedlager af @ShadowySpirits i https://github.com/apache/rocketmq/pull/5528</li>
+<li>[ISSUE #5526] Fix: topic-attributten vil blive erstattet af null af @humkum i https://github.com/apache/rocketmq/pull/5527</li>
+<li>[ISSUE #5484] Erstat logningsmodul med skyggelagt logback af @aaron-ai i https://github.com/apache/rocketmq/pull/5524</li>
+<li>[ISSUE #5532] rettelse: StandardMQAdminExt indstilling socksProxy har ingen effekt af @supercym i https://github.com/apache/rocketmq/pull/5533</li>
+<li>InterruptedException bør ikke ignoreres af @asia-zengtao i https://github.com/apache/rocketmq/pull/5515</li>
+<li>Gendan &quot;[ISSUE #5484] Erstat logningsmodul med skyggelagt logback (#55… af @zhouxinyu i https://github.com/apache/rocketmq/pull/5537</li>
+<li>[ISSUE #5157]Optimer AutoSwitchHAConnection HandShakes dataprotokol af @mxsm i https://github.com/apache/rocketmq/pull/5182</li>
+<li>[ISSUE #5534]Slap af timeout for BatchConsumeQueueTest af @lizhanhui i https://github.com/apache/rocketmq/pull/5535</li>
+<li>[Udgave #4330]Ret nogle kommentarer i DefaultElectPolicy af @hzh0425 i https://github.com/apache/rocketmq/pull/5546</li>
+<li>[ISSUE #5536] rettelse: ny versionsnavneserver skal være kompatibel med gammel versionsmægler af @humkum i https://github.com/apache/rocketmq/pull/5539</li>
+<li>[ISSUE #5544]Erstat DLedgerServer#getdLedgerLeaderElector forældet metode med @mxsm i https://github.com/apache/rocketmq/pull/5545</li>
+<li>[ISSUE #5549] Flyt controllerens header til det øverste lag af @RongtongJin i https://github.com/apache/rocketmq/pull/5550</li>
+<li>[ISSUE #5542] Ret ConsumerProcessor lockBatchMQ fremtidig alleOf data race problem af @drpmma i https://github.com/apache/rocketmq/pull/5543</li>
+<li>[UDGAVE #5484] Udskift logningsmodulet med det skraverede logback af @aaron-ai i https://github.com/apache/rocketmq/pull/5540</li>
+<li>rettelse (sek): opgrader com.alibaba:fastjson til 1.2.83 af @pen4 i https://github.com/apache/rocketmq/pull/5547</li>
+<li>[ISSUE #5471] Fix AutoSwitchRoleIntegrationTest oplever stadig tilfældige fejl af @RongtongJin i https://github.com/apache/rocketmq/pull/5475</li>
+<li>Opdater gruppe-id for rocketmq-logning af @aaron-ai i https://github.com/apache/rocketmq/pull/5564</li>
+<li>[Udgave #5558] Ret stavefejl i DLedgerController af @hzh0425 i https://github.com/apache/rocketmq/pull/5559</li>
+<li>[ISSUE #5566] Ret flaky test af AutoSwitchHATest af @RongtongJin i https://github.com/apache/rocketmq/pull/5567</li>
+<li>[ISSUE #5560]Metodeparametre sendes i den forkerte rækkefølge af @zhangjidi2016 i https://github.com/apache/rocketmq/pull/5561</li>
+<li>[Udgave #5572]Fjern ubrugelig introduktion i BrokerInfo af @hzh0425 i https://github.com/apache/rocketmq/pull/5573</li>
+<li>[ISSUE #5448] optimer metrics i pop-processor af @ShadowySpirits i https://github.com/apache/rocketmq/pull/5580</li>
+<li>[ISSUE #5576]Optimer UtilAll#getPid-metoden ved @mxsm i https://github.com/apache/rocketmq/pull/5582</li>
+<li>[ISSUE #5577] Optimer opbygningen af sendMessageContext og undgå unødvendig gentagen anmodningsparsing af @RongtongJin i https://github.com/apache/rocketmq/pull/5578</li>
+<li>[ISSUE #5562]Nulstil consumeOffset eksekveringslogik I en catch-blok, og udføres ikke under normale omstændigheder af @zhangjidi2016 i https://github.com/apache/rocketmq/pull/5563</li>
+<li>[Udgave #5569]Støt mæglerprioritetsvalg for controller-tilstand af @hzh0425 i https://github.com/apache/rocketmq/pull/5548</li>
+<li>[ISSUE #5531] Anvend MDC i mæglercontainertilstand af @aaron-ai i https://github.com/apache/rocketmq/pull/5587</li>
+<li>[ISSUE #5309] fix flaky test NormalMsgDelayIT af @ShadowySpirits i https://github.com/apache/rocketmq/pull/5591</li>
+<li>[ISSUE #5593] Aktiver AbortProcessException for at afbryde RPCHook af @RongtongJin i https://github.com/apache/rocketmq/pull/5594</li>
+<li>[ISSUE #5602] Fjern ubrugelig log-attribut fra BrokerConfig af @mxsm i https://github.com/apache/rocketmq/pull/5603</li>
+<li>Løs problemet med dleger-logning af @aaron-ai i https://github.com/apache/rocketmq/pull/5607</li>
+<li>[ISSUE #4487] TrackTypen er forkert, når forbrugeren er i et broadcast-abonnement. af @zhangjidi2016 i https://github.com/apache/rocketmq/pull/5609</li>
+<li>Fix TimerMessageStoreTest testTimerFlowControl test af @drpmma i https://github.com/apache/rocketmq/pull/5610</li>
+<li>[ISSUE #5605]Introducer tag-estimering til forsinkelsesberegning af @ShadowySpirits i https://github.com/apache/rocketmq/pull/5606</li>
+<li>[ISSUE #5303]Løste det ugyldige godkendelsesproblem med at sende batchmeddelelser af @zhangjidi2016 i https://github.com/apache/rocketmq/pull/5608</li>
+<li>[ISSUE #5595] Tilføj validateSystemTopicWhenUpdateTopic af @drpmma i https://github.com/apache/rocketmq/pull/5596</li>
+<li>[ISSUE #5616] Ret POP-checkpoint record accessor-tastefejl af @francisoliverlee i https://github.com/apache/rocketmq/pull/5597</li>
+<li>[ISSUE #5623]Retningen kan ikke indlæse org.sfl4j.LoggerFactory, når du bruger mqnamesrv start med @mxsm i https://github.com/apache/rocketmq/pull/5624</li>
+<li>[ISSUE #5621] Bazel: Aktiver alle test i butiksmodulet af @lizhanhui i https://github.com/apache/rocketmq/pull/5622</li>
+<li>[ISSUE #5617] Ret Bazel-advarsel og afhængighed af @lizhanhui i https://github.com/apache/rocketmq/pull/5618</li>
+<li>Optimer proxy-grænseflade og metode ved @drpmma i https://github.com/apache/rocketmq/pull/5628</li>
+<li>Tilføj et andet håndtag for meddelelse fra @drpmma i https://github.com/apache/rocketmq/pull/5629</li>
+<li>[ISSUE #5634] Vedvarende forbrugeroffset bør ikke deaktiveres, når automatisk commit er slået fra af @RongtongJin i https://github.com/apache/rocketmq/pull/5635</li>
+<li>[ISSUE #5626] Optimize DefaultMessageStore#getEarliestMessageTime og DefaultMessag… af @ShadowySpirits i https://github.com/apache/rocketmq/pull/5627</li>
+<li>[ISSUE #5637] Prøv at gøre AutoSwitchRoleIntegrationTest mere stabil af @RongtongJin i https://github.com/apache/rocketmq/pull/5638</li>
+<li>[ISSUE #5639] Afviste de tvetydige metoder for lite pull-forbruger af @RongtongJin i https://github.com/apache/rocketmq/pull/5640</li>
+<li>Optimer håndtag json i pop-besked af @lizhimins i https://github.com/apache/rocketmq/pull/5643</li>
+<li>[ISSUE #5647]Polsk PullMessageService nogle metoders parameternavn ved @mxsm i https://github.com/apache/rocketmq/pull/5650</li>
+<li>[ISSUE #5568] Understøtter lang længde gruppe og emne til pop mode forbrug af @lizhimins i https://github.com/apache/rocketmq/pull/5611</li>
+<li>[ISSUE #5644] Ret fejl, der gør, at statiske emne-IT'er ikke kan passere @RongtongJin i https://github.com/apache/rocketmq/pull/5645</li>
+<li>[ISSUE #5583] fix test ReceiptHandleProcessorTest#testRenewReceiptHandleWhenTimeout af @xdkxlk i https://github.com/apache/rocketmq/pull/5652</li>
+<li>[ISSUE #5654] beregne beskeder ombord til pop af @xdkxlk i https://github.com/apache/rocketmq/pull/5655</li>
+<li>[ISSUSE #5589] registrere abonnement efter anmodning fra @ShadowySpirits i https://github.com/apache/rocketmq/pull/5590</li>
+<li>[ISSUE #5659] Fjern redundant fejllogoutput af @Oliverwqcwrw i https://github.com/apache/rocketmq/pull/5662</li>
+<li>[ISSUE #5644] Lav statiske emne-IT'er til at gå forbi @RongtongJin i https://github.com/apache/rocketmq/pull/5666</li>
+<li>[ISSUE #5651]Fix kan ikke sende beskeder normalt på grund af HA-afbrydelse af @mxsm i https://github.com/apache/rocketmq/pull/5667</li>
+<li>[ISSUE #5670]Føj en note til eksemplet med TimerMessage-eksemplet af @mxsm i https://github.com/apache/rocketmq/pull/5671</li>
+<li>[ISSUE #5668]Polsk AutoSwitchHAClient og AutoSwitchHAConnection Kommentarer af @mxsm i https://github.com/apache/rocketmq/pull/5669</li>
+<li>[ISSUE #5660] optimer LagCalculationIT af @ShadowySpirits i https://github.com/apache/rocketmq/pull/5661</li>
+<li>[ISSUE #5392] [RIP-55] Understøtter fjernprotokol i rocketmq proxy-modul af @drpmma i https://github.com/apache/rocketmq/pull/5575</li>
+<li>[ISSUE #5631]optimer ReplicasInfoManager#registerBroker-logik af @mxsm i https://github.com/apache/rocketmq/pull/5633</li>
+<li>[ISSUE #5676]Understøttelse af dynamisk login-proxy- og controllermoduler af @mxsm i https://github.com/apache/rocketmq/pull/5677</li>
+<li>[ISSUE #5673]Tilføj Windows-platformsscriptet som controller-hurtigstart af @mxsm i https://github.com/apache/rocketmq/pull/5674</li>
+<li>[ISSUE #5686]Polsk ReplicasInfoManager-kommentar og statisk log-attribut af @mxsm i https://github.com/apache/rocketmq/pull/5687</li>
+<li>[ISSUE #5692]Polske controller-overskrifter til String af @mxsm i https://github.com/apache/rocketmq/pull/5693</li>
+<li>[ISSUE #5695] Optimer mæglerstart af @lizhimins i https://github.com/apache/rocketmq/pull/5696</li>
+<li>[ISSUE #5688]Tilføj log xml-konfigurationsfil til distributionskonfigurationsmappen af @mxsm i https://github.com/apache/rocketmq/pull/5689</li>
+<li>[ISSUE #5701] [RIP-46] Introducer genforsøgs-emne og forsinkelsesvurdering til forsinkelsesberegning. af @ShadowySpirits i https://github.com/apache/rocketmq/pull/5702</li>
+<li>[ISSUE #5726] verifyDelay skulle bryde løkken, når den matchede den forsinkede besked fra @xiaoyifang i https://github.com/apache/rocketmq/pull/5727</li>
+<li>[ISSUE #5730]Oversæt kinesisk til engelsk på API_Reference_DefaultMQProducer.md dokument af @mxsm på https://github.com/apache/rocketmq/pull/5731</li>
+<li>[ISSUE #5732]Ret StaticTopic-link ikke fundet i cn README.md af @mxsm i https://github.com/apache/rocketmq/pull/5733</li>
+<li>[ISSUE #5724]Tilføj proxy-modullog-xml til distributionsbiblioteket af @mxsm i https://github.com/apache/rocketmq/pull/5725</li>
+<li>Angiv logback-konfigurationsfil i opstartsscript af @aaron-ai i https://github.com/apache/rocketmq/pull/5735</li>
+<li>[ISSUE #5712] Ret ugyldigheden af hjerteslagsdetektion efter controller-skift af @RongtongJin i https://github.com/apache/rocketmq/pull/5711</li>
+<li>[ISSUE #5754] [RIP-57] Tilføj asynkrone grænseflader til MessageStore af @ShadowySpirits i https://github.com/apache/rocketmq/pull/5755</li>
+<li>[ISSUE #5778] ret fejl i compensateSubscribeData af @yuz10 i https://github.com/apache/rocketmq/pull/5777</li>
+<li>[ISSUE #5763] tilføj standardsubscribe * tag-metoden af @lybuestc i https://github.com/apache/rocketmq/pull/5764</li>
+<li>[ISSUE #5699] fjern dubletkodedefinition af UtilAll.isBlank af @xiaoyifang i https://github.com/apache/rocketmq/pull/5700</li>
+<li>[ISSUE #5783] Ret kompileringsadvarsel af @lizhanhui i https://github.com/apache/rocketmq/pull/5784</li>
+<li>[ISSUE #5780]Erstat DLedgerServers forældede getdLedgerLeaderElector-metode med getDLedgerLeaderElector af @mxsm i https://github.com/apache/rocketmq/pull/5781</li>
+<li>[ISSUE #5785]Oversættelsescontroller deploy.md kinesisk dokument til engelsk dokument af @mxsm i https://github.com/apache/rocketmq/pull/5786</li>
+<li>[ISSUE #5776] Fjern dobbelte tomme strengchecks af @yx9o i https://github.com/apache/rocketmq/pull/5775</li>
+<li>Understøtter lang polling i rocketmq proxy i protokollen af @drpmma i https://github.com/apache/rocketmq/pull/5788</li>
+<li>[ISSUE #5770]Oversættelsescontroller quick_start.md kinesisk dokument til engelsk dokument af @mxsm i https://github.com/apache/rocketmq/pull/5771</li>
+<li>[ISSUE #5793]Oversættelse QuorumACK.md kinesisk dokument til engelsk dokument og polsk cn dokument af @mxsm i https://github.com/apache/rocketmq/pull/5794</li>
+<li>[ISSUE #5791]Ret controller deploy.md og quick_start.md-linket er ikke korrekt af @mxsm i https://github.com/apache/rocketmq/pull/5792</li>
+<li>[ISSUE #5789]Oversættelsescontroller design.md kinesisk dokument til engelsk dokument af @mxsm i https://github.com/apache/rocketmq/pull/5790</li>
+<li>[ISSUE #5741]Specificer logback-konfigurationsfil i cmd-kommandolinje til Windows-platform af @mxsm i https://github.com/apache/rocketmq/pull/5744</li>
+<li>[ISSUE #5714] Løs problemet med, at mægleren ikke kan fungere normalt, når transientStorePool=true i controller-tilstand af @RongtongJin i https://github.com/apache/rocketmq/pull/5722</li>
+<li>[ISSUE #5802]Optimer HashMap og HashSet påberåber resize-metoden af @mxsm i https://github.com/apache/rocketmq/pull/5803</li>
+<li>[ISSUE #5809]Erstat synkroniseret med ReentrantReadWriteLock i AutoSwitchHAService af @mxsm i https://github.com/apache/rocketmq/pull/5810</li>
+<li>[ISSUE #5813] Ret emnekølås, der ikke låses op i popforbrugstilstand af @ShadowySpirits i https://github.com/apache/rocketmq/pull/5815</li>
+<li>[ISSUE #5812] Løs problemet med, at statisk emne ikke kan forbruges normalt af @RongtongJin i https://github.com/apache/rocketmq/pull/5811</li>
+<li>[ISSUE #5766] Ret mulig NPE i client ren udløbet besked af @xiaoyifang i https://github.com/apache/rocketmq/pull/5769</li>
+<li>[ISSUE #5821] Fjern unødvendig kinesisk i QuorumACK.md-dokumentet. af @yx9o i https://github.com/apache/rocketmq/pull/5822</li>
+<li>[ISSUE #5819] ret flaky test PullRequestHoldServiceTest af @ShadowySpirits i https://github.com/apache/rocketmq/pull/5820</li>
+<li>[ISSUE #5823] Tilføj slet emne i beskedlagergrænsefladen af @lizhimins i https://github.com/apache/rocketmq/pull/5824</li>
+<li>[ISSUE #5823] Ret slet emne i beskedlagergrænsefladen af @lizhimins i https://github.com/apache/rocketmq/pull/5828</li>
+<li>[ISSUE #5830] ret fejl i GetMessageResult#getMessageCount af @ShadowySpirits i https://github.com/apache/rocketmq/pull/5831</li>
+<li>Fjern bazel-compile fra krævede statustjek midlertidigt af @RongtongJin i https://github.com/apache/rocketmq/pull/5765</li>
+<li>[ISSUE #5829] ret codecov url i README af @mahaitao617 i https://github.com/apache/rocketmq/pull/5833</li>
+<li>[ISSUE #5704]Optimer navneserverstart, når enableControllerInNamesrv af NamesrvConfig er falsk af @mxsm i https://github.com/apache/rocketmq/pull/5707</li>
+<li>[ISSUE #5837] Udfase MessageStore#checkInDiskByConsumeOffset af @ShadowySpirits i https://github.com/apache/rocketmq/pull/5840</li>
+<li>Ret restNum-beregning i popforbrugstilstand af @ShadowySpirits i https://github.com/apache/rocketmq/pull/5843</li>
+<li>[ISSUE #5839] Code.ILLEGAL_POLLING_TIME er ikke kompatibel med gRPC Client &lt;=5.0.2 af @aaron-ai i https://github.com/apache/rocketmq/pull/5841</li>
+<li>[ISSUE #5816] løs problemet med, at der ikke returneres noget svar, når ingen parameter er konfigureret til brokerStatus-kommandoen af @frinda i https://github.com/apache/rocketmq/pull/5818</li>
+<li>[ISSUE #5832] Ret consumerCount stigende rapidly uden at sende besked af @Oliverwqcwrw i https://github.com/apache/rocketmq/pull/5834</li>
+<li>[ISSUE #5847] Ret wake up i NotificationProcessor af @drpmma i https://github.com/apache/rocketmq/pull/5848</li>
+<li>[ISSUE #5869] Fjern unødvendig verifikationslogik i consumerSendMsgBack-metoden af @RongtongJin i https://github.com/apache/rocketmq/pull/5868</li>
+<li>[ISSUE #5862] fjern offline producergruppe i Proxy af @xdkxlk i https://github.com/apache/rocketmq/pull/5865</li>
+<li>[ISSUE #5507]Forbedre hastigheden af AttributeParser#parseToMap-parsing af @mxsm i https://github.com/apache/rocketmq/pull/5508</li>
+<li>[ISSUE #5804]Optimize BrokerStatsManager#incTopicPutLatency opret statistikKey af @mxsm i https://github.com/apache/rocketmq/pull/5805</li>
+<li>[ISSUE #5708]Fix NamesrvStartup kan ikke udskrive config, når du bruger -p kommando af @mxsm i https://github.com/apache/rocketmq/pull/5709</li>
+<li>[ISSUE #5863] implementer tiered butiksmetadata af @ShadowySpirits i https://github.com/apache/rocketmq/pull/5864</li>
+<li>[ISSUE #5872] Ignorer testChangeRoleManyTimes i AutoSwitchHATest util det er stabilt af @RongtongJin i https://github.com/apache/rocketmq/pull/5871</li>
+<li>[ISSUE #5852] Opret ikke PlainAccessValidator, når enable proxy og aclEnable er falsk af @Oliverwqcwrw i https://github.com/apache/rocketmq/pull/5854</li>
+<li>[RIP-48] Ikke begå offset, når mægler har server-side offset i ack-meddelelse fra @lizhimins i https://github.com/apache/rocketmq/pull/5878</li>
+<li>[ISSUE #5740] Reparer util.getIP vælger nogle gange localhost over LAN ip. af @RagingSpud i https://github.com/apache/rocketmq/pull/5856</li>
+<li>[ISSUE #5880]Fjern den ubrugelige attribut TOPIC_KEY_SPLITTER i MessageClientIDSetter-klassen af @mxsm i https://github.com/apache/rocketmq/pull/5881</li>
+<li>[ISSUE #5874] implementer filkøen til trindelt lagring af @ShadowySpirits i https://github.com/apache/rocketmq/pull/5875</li>
+<li>[ISSUE #5847] Refektorlogik i NotificationProcessor af @drpmma i https://github.com/apache/rocketmq/pull/5888</li>
+<li>[ISSUE #5885]Ret FAQurls klasse FAQ url forkert af @mxsm i https://github.com/apache/rocketmq/pull/5886</li>
+<li>[ISSUE #5897] Polsk undtagelsesoplysninger, når mægler allerede er blevet tilføjet til mæglerbeholder af @Oliverwqcwrw i https://github.com/apache/rocketmq/pull/5898</li>
+<li>[Udgave #5891] Implementer MessageStore-grænsefladen til lager med niveauer af @ShadowySpirits i https://github.com/apache/rocketmq/pull/5892</li>
+<li>[ISSUE #5859]Optimer String#-format i DefaultMQProducerImpl af @mxsm i https://github.com/apache/rocketmq/pull/5870</li>
+<li>[ISSUE #5900] Løs problemet med, at mægleren ikke kan fjernes med succes, når en nedlukningsfejl af @Oliverwqcwrw i https://github.com/apache/rocketmq/pull/5901</li>
+<li>[ISSUE #5902] Ret logback-advarsel fra @aaron-ai i https://github.com/apache/rocketmq/pull/5903</li>
+<li>[ISSUE #5905] rettelseskonfigurationsfil forsvinder efter vm-nedbrud af @yuz10 i https://github.com/apache/rocketmq/pull/5906</li>
+<li>[ISSUE #5876] ret ressourcelæk i DefaultLitePullConsumerTest af @ShadowySpirits i https://github.com/apache/rocketmq/pull/5877</li>
+<li>[ISSUE #5921] Support domæneopløsning for at få controlleradressen af @RongtongJin i https://github.com/apache/rocketmq/pull/5922</li>
+<li>[ISSUE #5916] Fix availableNamesrvAddrMap kan ikke fjerne gammel navneserveradresse af @RongtongJin i https://github.com/apache/rocketmq/pull/5917</li>
+<li>[ISSUE #5913] GetSyncStateSetSubCommand kan også udskrive, at mægleren ikke er i SyncStateSet af @RongtongJin i https://github.com/apache/rocketmq/pull/5935</li>
+<li>Opdater rocketmq-logging til 1.0.1 af @aaron-ai i https://github.com/apache/rocketmq/pull/5946</li>
+<li>[ISSUE #5949]Fjern TopicQueueMappingInfo-klasse duplikatlicenser af @mxsm i https://github.com/apache/rocketmq/pull/5950</li>
+<li>Opgrader maven assembly plugin version til 3.4.2 af @lizhimins i https://github.com/apache/rocketmq/pull/5951</li>
+<li>[ISSUE #5929] Løs problemet med, at mægleren sender hjerteslag til controlleren, hvilket ofte forårsager trådblokering, når netværkspartitionen af @RongtongJin i https://github.com/apache/rocketmq/pull/5930</li>
+<li>[ISSUE #5953] beregne genforsøg meddelelsesgennemstrømning i popforbrugstilstand af @ShadowySpirits i https://github.com/apache/rocketmq/pull/5954</li>
+<li>[ISSUE #5961]refaktor: forenkle getPID af @xdshent i https://github.com/apache/rocketmq/pull/5962</li>
+<li>[ISSUE #5923] Tilføj et eksempel på niveaudelt lager backend-tjenesteudbyder af @ShadowySpirits i https://github.com/apache/rocketmq/pull/5926</li>
+<li>[ISSUE #5963] Fjern den ubrugelige undtagelsesklasse: MQRedirectException af @socutes i https://github.com/apache/rocketmq/pull/5964</li>
+<li>Ret lmqTopicQueueTable-initialisering af @pingww i https://github.com/apache/rocketmq/pull/5968</li>
+<li>Ret dling-logning af @aaron-ai i https://github.com/apache/rocketmq/pull/5959</li>
+<li>[ISSUE #5860] indstille værdien af ordre, når du opretter eller opdaterer emne af @Slideee i https://github.com/apache/rocketmq/pull/5861</li>
+<li>[ISSUE #5939]Juster MQClientInstance#sendHeartbeatToAllBroker fangstkodebloklogudskriftsniveau fra info til advarsel af @mxsm i https://github.com/apache/rocketmq/pull/5940</li>
+<li>[ISSUE #5924]Optimer UtilAll#sleep-metoden ved @mxsm i https://github.com/apache/rocketmq/pull/5925</li>
+<li>[ISSUE #5986] optimer BrokerOuterAPITest klassekoden af @hardyfish i https://github.com/apache/rocketmq/pull/5988</li>
+<li>[UDGAVE #5971] Få de interne logfiler, der er relateret til fæsteren i controlleren, til at udskrives til en fil separat af @RongtongJin i https://github.com/apache/rocketmq/pull/5972</li>
+<li>[ISSUE #5969] Fjern duplikat deleteUnusedStats i admin processor af @zhiliatom i https://github.com/apache/rocketmq/pull/5973</li>
+<li>[ISSUE #5847] Tilføj checkBlock for hasMsgFromQueue af @drpmma i https://github.com/apache/rocketmq/pull/5981</li>
+<li>[ISSUE #5983] Gør forbrugersupport flowkontrolkode bedre af @RongtongJin i https://github.com/apache/rocketmq/pull/5984</li>
+<li>[ISSUE #5896] feat:add pop forbruger eksempel af @mahaitao617 i https://github.com/apache/rocketmq/pull/5991</li>
+<li>[ISSUE #5942]Ret produktantallet, inklusive mængden af systememnet af @Oliverwqcwrw i https://github.com/apache/rocketmq/pull/5943</li>
+<li>[ISSUE #5999]Ret TopicQueueMappingUtils-kommentarstavefejlen af @mxsm i https://github.com/apache/rocketmq/pull/6000</li>
+<li>[ISSUE #5996] optimer RemotingSerializable-klassekoden af @hardyfish i https://github.com/apache/rocketmq/pull/5998</li>
+<li>[ISSUE #5994] [RIP-46] tilføj pop- og timer-metrics af @ShadowySpirits i https://github.com/apache/rocketmq/pull/5995</li>
+<li>[ISSUE #6012] ændre typen af queueId til int af PopCheckPoint af @xdkxlk i https://github.com/apache/rocketmq/pull/6013</li>
+<li>[ISSUE #5941] Løs problemet med, at acl ikke indlæses, når proxyen starter med @zzjcool i https://github.com/apache/rocketmq/pull/5944</li>
+<li>[ISSUE #5975] Fix getUserTopicConfig Impl indeholder systememne af @dingshuangxi888 i https://github.com/apache/rocketmq/pull/5976</li>
+<li>[ISSUE #6021] Ret navneserver logback-konfigurationsadvarsel af @aaron-ai i https://github.com/apache/rocketmq/pull/6022</li>
+<li>Ret readme til lager med niveauer af @ShadowySpirits i https://github.com/apache/rocketmq/pull/6018</li>
+<li>[ISSUE #6010]refaktor: undgå redundant tilstandsvurdering i løkke af @xdshent i https://github.com/apache/rocketmq/pull/6011</li>
+<li>[ISSUE #6007]Fjern ubrugelig hvis bedømmelse af @coderbruis i https://github.com/apache/rocketmq/pull/6008</li>
+<li>[ISSUE #6019] forenklede PlainAccessResource-parsemetoden af @hardyfish i https://github.com/apache/rocketmq/pull/6020</li>
+<li>[ISSUE #5907]optimer try catch for at forhindre ConcurrentHashMapUtils init mislykkedes af @mxsm i https://github.com/apache/rocketmq/pull/5908</li>
+<li>[ISSUE #6033] ændre TraceContext toString-metoden af @hardyfish i https://github.com/apache/rocketmq/pull/6034</li>
+<li>[ISSUE #5979]Ret FAQ-webadressen forkert i FAQUrl-klassen af @mxsm i https://github.com/apache/rocketmq/pull/6035</li>
+<li>[ISSUE #6043] optimer DefaultLitePullConsumerImpl isSetEqual-metodekoden af @hardyfish i https://github.com/apache/rocketmq/pull/6044</li>
+<li>[ISSUE #6055]refaktor: Erstat sløjfe med <code>putAll</code> og rettelse af tastefejl af @xdshent i https://github.com/apache/rocketmq/pull/6056</li>
+<li>[ISSUE #6051] fjern redundante variabeldefinitioner af @hardyfish i https://github.com/apache/rocketmq/pull/6052</li>
+<li>[ISSUE #6045] Løs problemet med, at slutoffset for indtastning opnået af getBrokerEpoch er forkert af @RongtongJin i https://github.com/apache/rocketmq/pull/6049</li>
+<li>[ISSUE #5927]Tilføj proxy-implementeringsvejledning cn-dokument af @mxsm i https://github.com/apache/rocketmq/pull/5928</li>
+<li>[ISSUE #6036]Optimer PULL_REQUEST_TEMPLATE.md af @mxsm i https://github.com/apache/rocketmq/pull/6037</li>
+<li>[ISSUE #5884] Samtidig kontrol af CommitLog-meddelelser af @nowkeyy i https://github.com/apache/rocketmq/pull/5887</li>
+<li>[ISSUE #6063] Implementer dokument i polsk controllertilstand af @RongtongJin i https://github.com/apache/rocketmq/pull/6064</li>
+<li>[ISSUE #6030] Forbered dig på at frigive Apache RocketMQ 5.0.1 af @drpmma i https://github.com/apache/rocketmq/pull/6065</li>
+<li>[RIP-41] Tilføj E2E-test til CI af @deepsola i https://github.com/apache/rocketmq/pull/6004</li>
+<li>[ISSUE #6047] Understøtter TLS tilladelig tilstand for 5.x client af @xdkxlk i https://github.com/apache/rocketmq/pull/6048</li>
+<li>[ISSUE #6069]Ret README.md DLedger Controller-link-url forkert af @mxsm i https://github.com/apache/rocketmq/pull/6070</li>
+<li>[ISSUE #6030] Forbered dig på at frigive Apache RocketMQ 5.1.0 af @drpmma i https://github.com/apache/rocketmq/pull/6072</li>
+<li>Mindre forbedring af logfiler og metrics af @ShadowySpirits i https://github.com/apache/rocketmq/pull/6066</li>
+<li>[ISSUE #6073] fjern statisk reference fra @hardyfish i https://github.com/apache/rocketmq/pull/6074</li>
+<li>[ISSUE #6077] løser problemer, som messageStore kunne være nul af @hardyfish i https://github.com/apache/rocketmq/pull/6078</li>
+<li>[ISSUE #6080] slet MQAdminImpl meningsløs nulkontrol af @hardyfish i https://github.com/apache/rocketmq/pull/6081</li>
+<li>[ISSUE #6082] forenkle MQClientAPIImpl-processenSendResponse-kode af @hardyfish i https://github.com/apache/rocketmq/pull/6083</li>
+<li>[ISSUE #6084] rettede en tastefejl af @WSYwsy22 i https://github.com/apache/rocketmq/pull/6075</li>
+<li>[ISSUE #6085] Ret en tastefejl af @agoodjuice i https://github.com/apache/rocketmq/pull/6067</li>
+<li>[ISSUE #5941] Tilføj proxyConfig enableAclRpcHookForClusterMode af @drpmma i https://github.com/apache/rocketmq/pull/6079</li>
+<li>[ISSUE #5947]Optimize RouteInfoManager#pickupTopicRouteData opret BrokerData-kode af @mxsm i https://github.com/apache/rocketmq/pull/5948</li>
+</ul>
+<h2>Nye bidragydere</h2>
+<ul>
+<li>@renyansongno1 gav deres første bidrag i https://github.com/apache/rocketmq/pull/5140</li>
+<li>@azhsmesos gav deres første bidrag i https://github.com/apache/rocketmq/pull/5139</li>
+<li>@selectbook gav deres første bidrag i https://github.com/apache/rocketmq/pull/5145</li>
+<li>@islongfei gav deres første bidrag i https://github.com/apache/rocketmq/pull/5144</li>
+<li>@RapperCL lavede deres første bidrag i https://github.com/apache/rocketmq/pull/5143</li>
+<li>@security00 gav deres første bidrag i https://github.com/apache/rocketmq/pull/5146</li>
+<li>@liyijuan gav deres første bidrag i https://github.com/apache/rocketmq/pull/5155</li>
+<li>@alexcao2018 gav deres første bidrag i https://github.com/apache/rocketmq/pull/5185</li>
+<li>@isysc1 gav deres første bidrag i https://github.com/apache/rocketmq/pull/4903</li>
+<li>@nowkeyy gav deres første bidrag i https://github.com/apache/rocketmq/pull/5193</li>
+<li>@DongyuanPan gav deres første bidrag i https://github.com/apache/rocketmq/pull/5208</li>
+<li>@Knowden gav deres første bidrag i https://github.com/apache/rocketmq/pull/5171</li>
+<li>@Slideee lavede deres første bidrag i https://github.com/apache/rocketmq/pull/5024</li>
+<li>@byj520-lang lavede deres første bidrag i https://github.com/apache/rocketmq/pull/5258</li>
+<li>@vvsd gav deres første bidrag i https://github.com/apache/rocketmq/pull/5264</li>
+<li>@SSS-K lavede deres første bidrag i https://github.com/apache/rocketmq/pull/5377</li>
+<li>@xiaoyifang gav deres første bidrag i https://github.com/apache/rocketmq/pull/5369</li>
+<li>@Focus-rth lavede deres første bidrag i https://github.com/apache/rocketmq/pull/5386</li>
+<li>@fndejan gav deres første bidrag i https://github.com/apache/rocketmq/pull/5467</li>
+<li>@jasonjavaYY gav deres første bidrag i https://github.com/apache/rocketmq/pull/5436</li>
+<li>@GOODBOY008 gav deres første bidrag i https://github.com/apache/rocketmq/pull/5253</li>
+<li>@asia-zengtao lavede deres første bidrag i https://github.com/apache/rocketmq/pull/5515</li>
+<li>@pen4 gav deres første bidrag i https://github.com/apache/rocketmq/pull/5547</li>
+<li>@lybuestc lavede deres første bidrag i https://github.com/apache/rocketmq/pull/5764</li>
+<li>@yx9o lavede deres første bidrag i https://github.com/apache/rocketmq/pull/5775</li>
+<li>@mahaitao617 gav deres første bidrag i https://github.com/apache/rocketmq/pull/5833</li>
+<li>@frinda gav deres første bidrag i https://github.com/apache/rocketmq/pull/5818</li>
+<li>@RagingSpud lavede deres første bidrag i https://github.com/apache/rocketmq/pull/5856</li>
+<li>@socutes gav deres første bidrag i https://github.com/apache/rocketmq/pull/5964</li>
+<li>@zzjcool lavede deres første bidrag i https://github.com/apache/rocketmq/pull/5944</li>
+<li>@deepsola lavede deres første bidrag i https://github.com/apache/rocketmq/pull/6004</li>
+<li>@WSYwsy22 gav deres første bidrag i https://github.com/apache/rocketmq/pull/6075</li>
+<li>@agoodjuice gav deres første bidrag i https://github.com/apache/rocketmq/pull/6067
+<strong>Fuld Changelog</strong>: https://github.com/apache/rocketmq/compare/rocketmq-all-5.0.0...rocketmq-all-5.1.0</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Kilde</strong> <a href="https://github.com/apache/rocketmq">apache/rocketmq</a> · <code>rocketmq-all-5.1.0</code> · 2023-02-20 · <a href="https://github.com/apache/rocketmq/releases/tag/rocketmq-all-5.1.0">upstream release</a>
+<em>Ordret spejlet til indeksering. Alle rettigheder tilhører upstream-projektet.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note&#39;er kommer fra opstrømsprojektet og opbevares i sin helhed nedenfor. Opgraderingsdommen, diagrammet og analysen på denne side er skrevet af STAGS. Ophavsretten forbliver hos upstream-forfatterne. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/rocketmq/rocketmq-all-4.9.5"> <span class="k">← Næste</span> <span class="t">rocketmq-all-4.9.5</span> </a> <a href="/releases/rocketmq/rocketmq-all-5.0.0"> <span class="k">Tidligere →</span> <span class="t">rocketmq-all-5.0.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/apache/rocketmq/releases/tag/rocketmq-all-5.1.0" target="_blank" rel="noopener"> <span>Original på GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/apache/rocketmq" target="_blank" rel="noopener"> <span>apache/rocketmq</span> <span class="d">↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Versionshistorik</summary> <ul class="rail-list"> <li> <a href="/releases/rocketmq/rocketmq-all-5.5.1"> <span class="v">rocketmq-all-5.5.1</span> <span class="d">26-08-20</span> </a> </li><li> <a href="/releases/rocketmq/rocketmq-all-5.5.0"> <span class="v">rocketmq-all-5.5.0</span> <span class="d">26-04-10</span> </a> </li><li> <a href="/releases/rocketmq/rocketmq-all-5.4.0"> <span class="v">rocketmq-all-5.4.0</span> <span class="d">25-12-24</span> </a> </li><li> <a href="/releases/rocketmq/rocketmq-all-5.3.4"> <span class="v">rocketmq-all-5.3.4</span> <span class="d">25-11-27</span> </a> </li><li> <a href="/releases/rocketmq/rocketmq-all-5.3.3"> <span class="v">rocketmq-all-5.3.3</span> <span class="d">25-05-07</span> </a> </li><li> <a href="/releases/rocketmq/rocketmq-all-5.3.2"> <span class="v">rocketmq-all-5.3.2</span> <span class="d">25-03-08</span> </a> </li><li> <a href="/releases/rocketmq/rocketmq-all-5.3.1"> <span class="v">rocketmq-all-5.3.1</span> <span class="d">24-09-25</span> </a> </li><li> <a href="/releases/rocketmq/rocketmq-all-5.3.0"> <span class="v">rocketmq-all-5.3.0</span> <span class="d">24-07-17</span> </a> </li> </ul> <a href="/da/releases/rocketmq" class="mono rail-all"> Se alle 23 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/da/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Open-source release intelligence, udgivet dagligt.</p> </div> <div class="footer-col"> <h3>Se</h3> <ul> <li><a href="/da/releases">Udgivelser</a></li> <li><a href="/da/projects">Projekter</a></li> <li><a href="/da/releases.xml">RSS feed</a></li> </ul> </div> <div class="footer-col"> <h3>Arkiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">kinesisk arkiv</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Tekniske noter</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Privatlivspolitik</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note&#39;er tilhører deres upstream-projekter.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Søg udgivelser"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Søg efter udgivelser, projekter, versioner..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

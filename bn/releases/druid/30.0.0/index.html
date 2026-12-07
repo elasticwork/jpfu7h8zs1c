@@ -1,0 +1,604 @@
+<!DOCTYPE html><html lang="bn" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>druid 30.0.0 — STAGS NextStack</title><meta name="description" content="Apache Druid 30.0.0 contains over 407 new features, bug fixes, performance enhancements, documentation improvements, and additional test coverage from 50 contributors."><meta name="keywords" content="ওপেন সোর্স release note, রিলিজ ট্র্যাকার, changelog অ্যাগ্রিগেটর, ব্রেকিং চেঞ্জ, অবচয় ট্র্যাকার, কাফকা রিলিজ, Spring Boot রিলিজ, Kubernetes রিলিজ"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/bn/releases/druid/30.0.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/bn/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="druid 30.0.0 — STAGS NextStack"><meta property="og:description" content="Apache Druid 30.0.0 contains over 407 new features, bug fixes, performance enhancements, documentation improvements, and additional test coverage from 50 contributors."><meta property="og:url" content="https://www.stags.cn/bn/releases/druid/30.0.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="bn"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"bn","description":"STAGS ইনফ্রাস্ট্রাকচার এবং AI প্রকল্পগুলি থেকে release noteগুলিকে সূচী করে — ব্রেকিং পরিবর্তন, অবচয় এবং মাইগ্রেশন — একটি ইংরেজি-প্রথম ফিডে৷","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/bn/releases/druid/30.0.0/#article","headline":"druid 30.0.0 release notes","datePublished":"2024-06-17","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/apache/druid"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">বিষয়বস্তু এড়িয়ে যান</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/bn/" class="brand" aria-label="STAGS NextStack — ওপেন সোর্স রিলিজ ইন্টেলিজেন্স"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/bn/releases">মুক্তি দেয়</a><a href="/bn/projects">প্রকল্প</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/bn/releases" class="navmenu-item">মুক্তি দেয়</a><a href="/bn/projects" class="navmenu-item">প্রকল্প</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="অনুসন্ধান রিলিজ"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">অনুসন্ধান করুন</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="ভাষা"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">BN</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="ভাষা"> <p class="langmenu-head">ভাষা</p> <a class="langmenu-item" href="/releases/druid/30.0.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/druid/druid_druid-30.0.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/druid/30.0.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/druid/30.0.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/druid/30.0.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/druid/30.0.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/druid/30.0.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/druid/30.0.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/druid/30.0.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/druid/30.0.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/druid/30.0.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/druid/30.0.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/druid/30.0.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/druid/30.0.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/druid/30.0.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/druid/30.0.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/druid/30.0.0/" hreflang="bn" lang="bn" aria-current="true" data-on="true"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/druid/30.0.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/druid/30.0.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/druid/30.0.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/druid/30.0.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/druid/30.0.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/druid/30.0.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/druid/30.0.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/druid/30.0.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/druid/30.0.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/druid/30.0.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/druid/30.0.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/druid/30.0.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/druid/30.0.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/druid/30.0.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/druid/30.0.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/druid/30.0.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/druid/30.0.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/druid/30.0.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/bn/">বাড়ি</a> <span class="sep">/</span> <a href="/bn/releases">মুক্তি দেয়</a> <span class="sep">/</span> <a href="/bn/releases/druid">druid</a> </nav> <h1 class="detail-title"> <span class="p">druid</span> 30.0.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">সম্পাদকীয়</span>  <span class="sep" aria-hidden="true"></span> <span>5935 শব্দ · 27 মিনিট পড়া</span>  <span class="by-mode mode-mirror">শব্দগুচ্ছ আয়না</span> </div> <div class="detail-meta"> <span class="chip chip--major">প্রধান</span> <span><span class="k">প্রকাশিত হয়েছে</span>Jun 17, 2024</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/apache/druid" target="_blank" rel="noopener"> <span class="k">Source</span>apache/druid </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/druid/30.0.0/"> ইংরেজি মূল </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/bn/releases/druid/30.0.0/">লিঙ্ক কপি করুন</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">এই পৃষ্ঠাটি যান্ত্রিকভাবে অনূদিত। ইংরেজি মূল পাঠই নির্ভরযোগ্য।</p>      <section data-strength="weak" class="prose analysis-body"><h1>druid druid-30.0.0</h1>
+<h2>হাইলাইট</h2>
+<ul>
+<li><strong>ব্রেকিং — ZooKeeper-ভিত্তিক সেগমেন্ট লোডিং সরানো হয়েছে</strong> — <a href="https://github.com/apache/druid/pull/15705">#15705</a> পরিচিত সমস্যা এবং আরও দ্রুত HTTP-ভিত্তিক কোঅর্ডিনেটর লোডিং উল্লেখ করে বেশ কয়েকটি অবচয় প্রকাশের পরে সরাসরি ZooKeeper-ভিত্তিক সেগমেন্ট লোডিং মুছে দেয়৷ যদি আপনার কোনো নোড এখনও ZK সেগমেন্ট লোডিং-এর উপর নির্ভর করে, তাহলে HTTP-ভিত্তিক লোডিং-এ স্থানান্তর করুন <em>আপগ্রেড করার আগে</em> বা বিভাগগুলি খুঁজে পাওয়া যাবে না। এটি একাই 30.0.0 একটি পরিকল্পিত আপগ্রেড করে তোলে, ড্রপ-ইন প্যাচ নয়।</li>
+<li>**SQL-কমপ্লায়েন্স টাইমার শুরু হয় — 32.0.0 এ অপসারণের জন্য নির্ধারিত লিগ্যাসি আচরণ ** — নন-SQL কমপ্লায়েন্ট নাল হ্যান্ডলিং, নন-কঠোর বুলিয়ান হ্যান্ডলিং (<code>true</code>/<code>false</code> বনাম <code>1</code>/<code>0</code>), এবং এখন দ্বি-মূল্যের সাথে প্ল্যান করা হয়েছে। 32.0.0। এসকিউএল-অনুশীলন ডিফল্ট (খালি স্ট্রিং ≠ <code>NULL</code>, কঠোর <code>1</code>/<code>0</code> বুলিয়ানস, তিন-মূল্যযুক্ত যুক্তি, <code>True &amp;&amp; NULL</code>-এর মতো জিনিসগুলির জন্য শূন্য ফলাফল) ইতিমধ্যেই বলবৎ আছে, তাই 30.0.0-এর কোনো তাত্ক্ষণিক পদক্ষেপের প্রয়োজন নেই — কিন্তু আপনি যদি log3 ব্যবহার করতে পারেন। বাতিলযোগ্য কলাম এবং <code>0</code>/খালি-স্ট্রিং জবরদস্তির উপর নির্ভর করে এমন কোনও client-এর উপরে নয়।</li>
+<li><strong>ইনজেশন কনকারেন্সি এবং ক্যোয়ারী পারফরম্যান্স</strong> — স্ট্রিমিং সুপারভাইজাররা কনটেক্সট <code>&quot;useConcurrentLocks&quot;: true</code> সহ সমসাময়িক যোগ লাভ করে, কোন ল্যাগ বা টাস্ক ব্যর্থতা ছাড়াই নির্বিঘ্নে ট্রানজিশন করে <a href="https://github.com/apache/druid/pull/16369">#16369</a>, বাসি পেন্ডিং সেগমেন্টগুলির সক্রিয় ক্লিনআপ দ্বারা সমর্থিত যা শুধুমাত্র একটি ন্যূনতম সেট-মেটাডা সেট আপগ্রেড করে <a href="https://github.com/apache/druid/pull/16144">#16144</a>। এবং ফিল্টারগুলি এখন অভিযোজিত &quot;ফিল্টার পার্টিশনিং&quot; ব্যবহার করে: ব্যয়বহুল সূচক গণনা <a href="https://github.com/apache/druid/pull/15838">#15838</a> এড়িয়ে যাওয়ার জন্য সস্তা, নির্বাচনী ধারাগুলি (<code>IS NULL</code>, <code>=</code>, তুলনা) সামনের দিকে পুনরায় সাজান — যদি আপনি সেগুলিকে যেমন রেখে দেন তবে কোনও রিগ্রেশন নেই৷ দ্রষ্টব্য <code>query/segment/time</code> এখন রিয়েলটাইম সেগমেন্টের পরিবর্তে প্রতি স্পিল ফাইলের রিপোর্ট করে <a href="https://github.com/apache/druid/pull/15757">#15757</a>, তাই সেই মেট্রিকের উপর নজরদারি/সতর্কতা আকৃতি পরিবর্তন করতে পারে। নেটিভ কোয়েরি এবং MSQ জটিল কলাম এবং নেস্টেড অ্যারেতেও গ্রুপ করতে পারে <a href="https://github.com/apache/druid/pull/16068">#16068</a>, <a href="https://github.com/apache/druid/pull/16322">#16322</a>।</li>
+<li><strong>নতুন ইঞ্জিন এবং স্থাপনার ক্ষমতা</strong> — MSQ কনটেক্সট ফ্ল্যাগ <code>enableWindowing:true</code> এর মাধ্যমে উইন্ডো ফাংশন লাভ করে, নেটিভ ইঞ্জিনের গ্রুপ বাই প্রয়োজনীয়তা <a href="https://github.com/apache/druid/pull/15470">#15470</a>, <a href="https://github.com/apache/druid/pull/16229">#16229</a>, এবং Z<code>enableWindowing:true</code>PH1 এর সাথে GCS-এ ফলাফল রপ্তানি করতে পারে <a href="https://github.com/apache/druid/pull/16051">#16051</a>। একটি নতুন আলফা &quot;কেন্দ্রীভূত ডেটাসোর্স স্কিমা&quot; দ্রুত ব্রোকার স্টার্টআপের জন্য সমন্বয়কারীকে নিজস্ব স্কিমা করতে দেয় — <code>druid.centralizedDatasourceSchema.enabled</code>, প্লাস <code>druid.indexer.fork.property.druid.centralizedDatasourceSchema.enabled</code> মিডলম্যানেজারগুলিতে <a href="https://github.com/apache/druid/pull/15817">#15817</a> সক্ষম করে৷ সম্প্রদায়ের অবদান <code>druid-rabbit-indexing-service</code> রাবিটএমকিউ সুপার স্ট্রিমগুলিকে ঠিক-একবার, বিভাজিত ইনজেশনের জন্য ব্যবহার করে, তবে বার্তাগুলিকে আগে থেকেই সুপার স্ট্রিমে থাকতে হবে, প্রচলিত বিনিময় নয় <a href="https://github.com/apache/druid/pull/14137">#14137</a>৷</li>
+<li><strong>আপগ্রেড রায়</strong> — এটি একটি উল্লেখযোগ্য রিলিজ (407+ পরিবর্তন, 50 জন অবদানকারী), কোনো নো-অপ বা মেটাডেটা-শুধু রি-ট্যাগ নয়। আপগ্রেড করুন যদি আপনার সমসাময়িক সংযোজন/প্রতিস্থাপন, জটিল-কলাম গ্রুপিং, MSQ উইন্ডো ফাংশন/GCS এক্সপোর্ট, বা দ্রুত AND-ফিল্টার প্রশ্নগুলির প্রয়োজন হয় — এবং আপনি যদি ZK-ভিত্তিক সেগমেন্ট লোডিংয়ে থাকেন তবে আপনাকে *আপগ্রেড করতে হবে। আপনার ক্লাস্টার HTTP-ভিত্তিক লোডিং-এ স্থিতিশীল থাকলে আপনি এড়িয়ে যেতে পারেন এবং এই বৈশিষ্ট্যগুলির কোনোটিই বর্তমান সমস্যার সমাধান করে না; আপনি শেষ পর্যন্ত সরানোর আগে <code>query/segment/time</code> মেট্রিক পরিবর্তন এবং 32.0.0 অবচয়কে ফ্যাক্টর করুন।</li>
+</ul>
+&lt;!--
+  ~ Apache সফটওয়্যার ফাউন্ডেশন (ASF) এর একটির অধীনে লাইসেন্সপ্রাপ্ত
+  ~ বা আরও বেশি অবদানকারী লাইসেন্স চুক্তি।  NOTICE ফাইলটি দেখুন
+  ~ অতিরিক্ত তথ্যের জন্য এই কাজের সাথে বিতরণ করা হয়েছে
+  ~ কপিরাইট মালিকানা সংক্রান্ত।  ASF এই ফাইলটি লাইসেন্স করে
+~ Apache লাইসেন্সের অধীনে আপনার কাছে, সংস্করণ 2.0 (
+  ~ &quot;লাইসেন্স&quot;); আপনি সম্মতি ছাড়া এই ফাইলটি ব্যবহার করতে পারবেন না
+  ~ লাইসেন্স সহ।  আপনি এখানে লাইসেন্সের একটি অনুলিপি পেতে পারেন
+  ~
+  ~ http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ প্রযোজ্য আইন দ্বারা প্রয়োজন না হলে বা লিখিতভাবে সম্মত না হলে,
+  ~ লাইসেন্সের অধীনে বিতরণ করা সফ্টওয়্যার একটিতে বিতরণ করা হয়
+  ~ &quot;যেমন আছে&quot; বেসিস, কোনো ওয়্যারেন্টি বা শর্ত ছাড়াই
+  ~ KIND, হয় প্রকাশ বা নিহিত।  জন্য লাইসেন্স দেখুন
+  ~ নির্দিষ্ট ভাষা পরিচালনার অনুমতি এবং সীমাবদ্ধতা
+  ~ লাইসেন্সের অধীনে।
+  --&gt;
+&lt;!--সঠিক Druid সংস্করণ দিয়ে {{DRUIDVERSION}} প্রতিস্থাপন করুন।--&gt;
+<p>Apache Druid 30.0.0 407 টিরও বেশি নতুন বৈশিষ্ট্য, বাগ সংশোধন, কর্মক্ষমতা বর্ধিতকরণ, ডকুমেন্টেশন উন্নতি, এবং 50 জন অবদানকারীদের কাছ থেকে অতিরিক্ত পরীক্ষার কভারেজ রয়েছে।</p>
+&lt;!--
+সঠিক মাইলফলক নম্বর দিয়ে {{MILESTONE}} প্রতিস্থাপন করুন। যেমন: https://github.com/apache/druid/issues?q=is%3Aclosed+milestone%3A28.0+sort%3Aupdated-desc+
+--&gt;
+<p>বাগ ফিক্স সহ অতিরিক্ত বিবরণের জন্য <a href="https://github.com/apache/druid/issues?q=is%3Aclosed+milestone%3A30.0.0+sort%3Aupdated-desc+">পরিবর্তনের সম্পূর্ণ সেট</a> দেখুন।
+আপনি Druid 30.0.0 এ আপগ্রেড করার আগে <a href="#%E0%A6%86%E0%A6%AA%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%87%E0%A6%A1-%E0%A6%A8%E0%A7%8B%E0%A6%9F">আপগ্রেড নোট</a> এবং <a href="#%E0%A6%85%E0%A6%B8%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%A4-%E0%A6%AA%E0%A6%B0%E0%A6%BF%E0%A6%AC%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A6%A8">অসঙ্গতিপূর্ণ পরিবর্তন</a> পর্যালোচনা করুন।
+আপনি যদি একাধিক সংস্করণ জুড়ে আপগ্রেড করছেন, <a href="upgrade-notes.md">আপগ্রেড নোট</a> পৃষ্ঠাটি দেখুন, যা সাম্প্রতিকতম Druid সংস্করণগুলির জন্য আপগ্রেড নোটগুলি তালিকাভুক্ত করে।</p>
+&lt;!-- 
+এই ফাইলটি প্রক্রিয়াধীন একটি সহযোগী কাজ। এই ফাইলটিতে একটি release note যোগ করা পরবর্তী রিলিজে এর উপস্থিতির গ্যারান্টি দেয় না যতক্ষণ না রিলিজ শাখাটি কাটা হয় এবং release note চূড়ান্ত না হয়।
+এই ফাইলটিতে নিম্নলিখিত বিভাগগুলি রয়েছে:
+- গুরুত্বপূর্ণ বৈশিষ্ট্য, পরিবর্তন, এবং অবচয়
+- কার্যকরী এলাকা এবং সম্পর্কিত পরিবর্তন
+- আপগ্রেড নোট এবং বেমানান পরিবর্তন
+অনুগ্রহ করে উপযুক্ত বিভাগে আপনার release note যোগ করুন এবং নিম্নলিখিতগুলি অন্তর্ভুক্ত করুন:
+- বিস্তারিত শিরোনাম
+- Druid ব্যবহারকারীদের লক্ষ্য করে পরিবর্তনের সারাংশ (কয়েকটি বাক্য)
+- সংশ্লিষ্ট পিআর লিঙ্ক
+যদি আপনার release note-এ ছবি থাকে, ছবিগুলিকে রিলিজ-তথ্য/সম্পদ ফোল্ডারে রাখুন।
+কিভাবে একটি ভাল release note লিখতে হয় সে সম্পর্কে টিপসের জন্য, [Release notes](https://github.com/apache/druid/blob/master/CONTRIBUTING.md#release-notes) দেখুন।
+--&gt;
+<h2>&lt;a name=&quot;30.0.0-upcoming-removals&quot; href=&quot;#30.0.0-upcoming-removals&quot;&gt;#&lt;/a&gt; আসন্ন অপসারণ</h2>
+<p>ড্রুইডের ক্রমাগত উন্নতির অংশ হিসাবে, আমরা কিছু বৈশিষ্ট্য এবং আচরণকে বর্জন করছি নতুন পুনরাবৃত্তির পক্ষে যা আরও শক্তিশালী বৈশিষ্ট্য অফার করে এবং স্ট্যান্ডার্ড ANSI SQL এর সাথে আরও সারিবদ্ধ। এই নতুন বৈশিষ্ট্যগুলির মধ্যে অনেকগুলি বেশ কয়েকটি রিলিজের জন্য নতুন স্থাপনার জন্য ডিফল্ট হয়েছে।
+নিম্নলিখিত বৈশিষ্ট্যগুলি অবমূল্যায়িত করা হয়েছে, এবং আমরা বর্তমানে Druid 32.0.0-এ সমর্থন সরানোর পরিকল্পনা করছি:</p>
+<ul>
+<li><strong>নন-এসকিউএল কমপ্লায়েন্ট নাল হ্যান্ডলিং</strong>: ডিফল্টরূপে, ড্রুড এখন একটি খালি স্ট্রিং এবং ডেটা ছাড়াই একটি রেকর্ডের পাশাপাশি একটি খালি সংখ্যাসূচক রেকর্ড এবং <code>0</code> এর মধ্যে পার্থক্য করে। আরও তথ্যের জন্য, <a href="../querying/sql-data-types.md#null-values">NULL মান</a> দেখুন। SQL-compliant লজিকের একটি টিউটোরিয়ালের জন্য, <a href="../tutorials/tutorial-sql-null.md">Null handling tutorial</a> দেখুন।</li>
+<li><strong>অ-কঠোর বুলিয়ান হ্যান্ডলিং</strong>: ড্রুড এখন কঠোরভাবে <code>1</code> (সত্য) বা <code>0</code> (মিথ্যা) ব্যবহার করে। পূর্বে, সত্য এবং মিথ্যা যথাক্রমে <code>true</code> এবং <code>false</code> বা <code>1</code> এবং <code>0</code> হিসাবে উপস্থাপন করা যেতে পারে। উপরন্তু, Druid এখন <code>True &amp;&amp; NULL</code> মত বুলিয়ান তুলনার জন্য একটি শূন্য মান প্রদান করে। আরও তথ্যের জন্য, <a href="../querying/sql-data-types.md#boolean-logic">বুলিয়ান লজিক</a> দেখুন। এসকিউএল-সম্মত যুক্তি ব্যবহার করে এমন ফিল্টারের উদাহরণের জন্য, <a href="../querying/filters.md">কোয়েরি ফিল্টার</a> দেখুন।</li>
+<li><strong>দুই-মূল্যের যুক্তি</strong>: ডিফল্টরূপে, ড্রুইড এখন ইনজেশন এবং অনুসন্ধান উভয়ের জন্যই তিন-মূল্যের যুক্তি ব্যবহার করে। এটি প্রাথমিকভাবে NULL মান সহ কলামগুলিতে লজিক্যাল নয় অপারেশন ব্যবহার করে ফিল্টারগুলিকে প্রভাবিত করে। আরও তথ্যের জন্য, <a href="../querying/sql-data-types.md#boolean-logic">বুলিয়ান লজিক</a> দেখুন। এসকিউএল-সম্মত যুক্তি ব্যবহার করে এমন ফিল্টারের উদাহরণের জন্য, <a href="../querying/filters.md">কোয়েরি ফিল্টার</a> দেখুন।</li>
+</ul>
+<h2>&lt;a name=&quot;30.0.0-important-features%2C-changes%2C-and-deprecations&quot; href=&quot;#30.0.0-important-features%2C-changes%2C-and-deprecations&quot;&gt;#&lt;/a&gt; গুরুত্বপূর্ণ বৈশিষ্ট্য, পরিবর্তন এবং অবচয়</h2>
+<p>এই বিভাগে নতুন এবং বিদ্যমান বৈশিষ্ট্য সম্পর্কে গুরুত্বপূর্ণ তথ্য রয়েছে।</p>
+<h3>&lt;a name=&quot;30.0.0-important-features%2C-changes%2C-and-deprecations-concurrent-append-and-replace-improvements&quot; href=&quot;#30.0.0-important-features%2C-changes%2C-and-deprecations-concurrent-append-and-replace-improvements&quot;&gt;# প্রতিস্থাপন এবং উন্নতি&lt;/b&gt;অ্যাপ্লিকেশান</h3>
+<p>স্ট্রিমিং ইনজেশন সুপারভাইজাররা এখন কনকারেন্ট অ্যাপেন্ডকে সমর্থন করে, অর্থাৎ স্ট্রিমিং টাস্কগুলি একই সাথে রিপ্লেস টাস্ক (কম্প্যাকশন বা রি-ইনডেক্সিং) এর সাথে চলতে পারে যদি একই সাথে লক ব্যবহার করা হয়। সমবর্তী সংযোজন সক্ষম করতে প্রসঙ্গ প্যারামিটার <code>useConcurrentLocks</code> সত্যে সেট করুন।
+একবার আপনি সুপারভাইজারকে <code>&quot;useConcurrentLocks&quot;: true</code>-এর জন্য আপডেট করলে, সমবর্তী সংযোজনে রূপান্তরটি কোনও ইনজেশন ল্যাগ বা টাস্ক ব্যর্থতার কারণ না করেই নির্বিঘ্নে ঘটে।
+<a href="https://github.com/apache/druid/pull/16369">#16369</a>
+Druid এখন এই ধরনের মুলতুবি থাকা অংশগুলি ব্যবহার করে কাজের সেটগুলি ট্র্যাক করার মাধ্যমে পুরানো মুলতুবি থাকা অংশগুলিকে সক্রিয়ভাবে পরিষ্কার করে।
+এটি মুলতুবি থাকা অংশগুলির একটি ন্যূনতম সেট আপগ্রেড করতে এবং এইভাবে কর্মক্ষমতা উন্নত করতে এবং ত্রুটিগুলি দূর করতে সমসাময়িক যুক্ত এবং প্রতিস্থাপনের অনুমতি দেয়।
+উপরন্তু, এটি মেটাডেটা স্টোরের লোড কমাতে সাহায্য করে।
+<a href="https://github.com/apache/druid/pull/16144">#16144</a></p>
+<h3>&lt;a name=&quot;30.0.0-important-features%2C-changes%2C-and-deprecations-grouping-on-complex-columns&quot; href=&quot;#30.0.0-important-features%2C-changes%2C-and-deprecations-grouping-on-complex-columns&quot;&gt;#&lt;/a&gt; কলামে জটিল গ্রুপিং</h3>
+<p>Druid এখন জটিল কলাম এবং নেস্টেড অ্যারেতে গ্রুপিং সমর্থন করে।
+এর মানে হল যে নেটিভ কোয়েরি এবং MSQ টাস্ক ইঞ্জিন উভয়ই ফলাফল ফেরানোর সময় জটিল কলাম এবং নেস্টেড অ্যারেতে গ্রুপ করতে পারে।
+অতিরিক্তভাবে, MSQ টাস্ক ইঞ্জিন ইনজেশনের সময় সমর্থিত জটিল কলাম, যেমন JSON কলামগুলিতে রোল আপ এবং সাজাতে পারে।
+<a href="https://github.com/apache/druid/pull/16068">#16068</a>
+<a href="https://github.com/apache/druid/pull/16322">#16322</a></p>
+<h4>&lt;a name=&quot;30.0.0-important-features%2C-changes%2C-and-deprecations-grouping-on-complex-columns-removed-zookeeper-ভিত্তিক-সেগমেন্ট-লোডিং&quot; href=&quot;#30.0.0-important-features%2C-changes%2C-and-deprecations-grouping-on-complex-columns-removed-zookeeper-based-segment-loading&quot;&gt;#&lt;/a&gt; ZooKeeper-ভিত্তিক সেগমেন্ট লোডিং সরানো হয়েছে</h4>
+<p>পরিচিত সমস্যার কারণে ZooKeeper-ভিত্তিক সেগমেন্ট লোডিং সরানো হচ্ছে।
+এটি বেশ কয়েকটি রিলিজের জন্য অবমূল্যায়ন করা হয়েছে।
+ড্রুড কোঅর্ডিনেটরের সাম্প্রতিক উন্নতিগুলি HTTP-ভিত্তিক সেগমেন্ট লোডিংয়ের সাথে উল্লেখযোগ্যভাবে কর্মক্ষমতা বাড়িয়েছে।
+<a href="https://github.com/apache/druid/pull/15705">#15705</a></p>
+<h3>&lt;a name=&quot;30.0.0-important-features%2C-changes%2C-and-deprecations-improved-groupby-queries&quot; href=&quot;#30.0.0-important-features%2C-changes%2C-and-deprecations-improved-groupby-queries&quot;&gt;#&lt;/a&gt; ক্যোয়ারী দ্বারা উন্নত গ্রুপ</h3>
+<p>Druid রিয়েলটাইম সেগমেন্টগুলিকে গভীর সঞ্চয়স্থানে ঠেলে দেওয়ার আগে, সেগমেন্টে স্পিল ফাইল থাকে।
+সেগমেন্ট মেট্রিক্স যেমন <code>query/segment/time</code> এখন সম্পূর্ণ সেগমেন্টের পরিবর্তে একটি রিয়েলটাইম সেগমেন্টের জন্য প্রতিটি স্পিল ফাইলে রিপোর্ট করে।
+এই পরিবর্তনটি হিপে ফলাফলগুলি বাস্তবায়িত করার প্রয়োজনীয়তা দূর করে, যা groupBy প্রশ্নের কর্মক্ষমতা উন্নত করে।
+<a href="https://github.com/apache/druid/pull/15757">#15757</a></p>
+<h3>&lt;a name=&quot;30.0.0-important-features%2C-changes%2C-and-deprecations-improved-and-filter-performance&quot; href=&quot;#30.0.0-important-features%2C-changes%2C-and-deprecations-improved-and-filter-performance&quot;&gt;#&lt;/a&gt; উন্নত কর্মক্ষমতা এবং ফিল</h3>
+<p>Druid ক্যোয়ারী প্রসেসিং এখন অভিযোজিতভাবে নির্ধারণ করে যে কখন AND ফিল্টারের বাচ্চাদের সূচী গণনা করা উচিত এবং কখন অন্যান্য ফিল্টারের নির্বাচনের উপর ভিত্তি করে স্ক্যান করার সময় সারিগুলিকে সহজভাবে মেলাতে হবে।
+ফিল্টার বিভাজন হিসাবে পরিচিত, এটি ক্যোয়ারীতে ফিল্টারগুলির ক্রম অনুসারে নাটকীয় কর্মক্ষমতা বৃদ্ধি করতে পারে।
+উদাহরণস্বরূপ, <code>SELECT SUM(longColumn) FROM druid.table WHERE stringColumn1 = '1000' AND stringColumn2 LIKE '%1%'</code> এর মতো একটি প্রশ্ন নিন। পূর্বে, Druid সূচী ব্যবহার করত যখন ফিল্টারগুলি উপলব্ধ থাকলে প্রক্রিয়াকরণ করত।
+যে সবসময় আদর্শ নয়; কল্পনা করুন যদি <code>stringColumn1 = '1000'</code> 100 সারির সাথে মেলে। সূচীগুলির সাথে, আমাদের <code>stringColumn2 LIKE '%1%'</code>-এর প্রতিটি মান খুঁজে বের করতে হবে যা ফিল্টারের জন্য সূচকগুলি গণনা করার জন্য সত্য। যদি <code>stringColumn2</code>-এর 100টির বেশি মান থাকে, তাহলে এটি সেই 100টি অবশিষ্ট সারিতে একটি ম্যাচ পরীক্ষা করার চেয়েও খারাপ হবে।
+নতুন যুক্তির সাহায্যে, Druid এখন সূচকের নির্বাচনীতা পরীক্ষা করে কারণ এটি AND ফিল্টারের প্রতিটি ধারা প্রক্রিয়া করে।
+যদি এটি নির্ধারণ করে যে বাকি সারিগুলির সাথে মেলে সূচকটি গণনা করতে আরও বেশি কাজ করতে হবে, ড্রুড সূচক গণনা করা এড়িয়ে যায়।
+আপনি যে ক্রমটি একটি প্রশ্নের WHERE ক্লজে ফিল্টার লিখবেন তা আপনার প্রশ্নের কর্মক্ষমতা উন্নত করতে পারে।
+আরও উন্নতি আসছে, কিন্তু আপনি একটি ক্যোয়ারী পুনঃক্রম করে বিদ্যমান উন্নতিগুলি চেষ্টা করে দেখতে পারেন।
+<code>IS NULL</code>, <code>=</code>, এবং তুলনা (<code>&gt;</code>, <code>&gt;=,</code> <code>&lt;</code>, এবং <code>&lt;=</code>) AND ফিল্টারের শুরুর কাছাকাছি কম্পিউট করার জন্য কম নিবিড় সূচীগুলি রাখুন যাতে ড্রুড আপনার প্রশ্নগুলিকে আরও দক্ষতার সাথে প্রক্রিয়া করে।
+এইভাবে আপনার ফিল্টার অর্ডার না করা পূর্ববর্তী রিলিজ থেকে কর্মক্ষমতা হ্রাস করবে না কারণ ফলব্যাক আচরণটি ড্রুড পূর্বে করেছিল।
+<a href="https://github.com/apache/druid/pull/15838">#15838</a></p>
+<h3>&lt;a name=&quot;30.0.0-important-features%2C-changes%2C-and-deprecations-centralized-datasource-schema-%28alpha%29&quot; href=&quot;#30.0.0-important-features%2C-changes%2C-and-deprecations-centralized-datasource-schema-%28&gt; Centralized datasource-schema-%28alpha%28al</h3>
+<p>আপনি এখন কোঅর্ডিনেটরে কেন্দ্রীয়ভাবে ডেটাসোর্স স্কিমা পরিচালনা করতে ড্রুড কনফিগার করতে পারেন।
+পূর্বে, ব্রোকারদের সেগমেন্ট স্কিমাগুলির জন্য ডেটা নোড এবং কাজগুলি জিজ্ঞাসা করতে হত।
+কেন্দ্রীভূত ডেটাসোর্স স্কিমাগুলি ব্রোকারদের জন্য শুরুর সময় এবং আপনার স্থাপনার দক্ষতা উন্নত করতে পারে।
+এই বৈশিষ্ট্যটি সক্ষম করতে, নিম্নলিখিত কনফিগারগুলি সেট করুন:</p>
+<ul>
+<li>আপনার সাধারণ রানটাইম বৈশিষ্ট্যে, <code>druid.centralizedDatasourceSchema.enabled</code> সত্যে সেট করুন।</li>
+<li>আপনি যদি MiddleManagers ব্যবহার করেন, তাহলে আপনাকে <code>druid.indexer.fork.property.druid.centralizedDatasourceSchema.enabled</code> আপনার মিডলম্যানেজার রানটাইম বৈশিষ্ট্যে সত্য হিসেবে সেট করতে হবে।
+<a href="https://github.com/apache/druid/pull/15817">#15817</a></li>
+</ul>
+<h3>&lt;a name=&quot;30.0.0-important-features%2C-changes%2C-and-deprecations-msq-support-for-window-functions&quot; href=&quot;#30.0.0-important-features%2C-changes%2C-and-deprecations-msq-support-for-window-functions&quot;&gt;#&lt;/a&gt;উইন্ডো ফাংশনের জন্য সমর্থন</h3>
+<p>আপনি এখন প্রসঙ্গ ফ্ল্যাগ <code>enableWindowing:true</code> ব্যবহার করে MSQ টাস্ক ইঞ্জিনে উইন্ডো ফাংশন চালাতে পারেন।
+নেটিভ ইঞ্জিনে, উইন্ডো ফাংশন সক্ষম করতে আপনাকে অবশ্যই ক্লজ দ্বারা একটি গ্রুপ ব্যবহার করতে হবে। এই প্রয়োজনীয়তা MSQ টাস্ক ইঞ্জিনে সরানো হয়েছে।
+<a href="https://github.com/apache/druid/pull/15470">#15470</a>
+<a href="https://github.com/apache/druid/pull/16229">#16229</a></p>
+<h3>&lt;a name=&quot;30.0.0-important-features%2C-changes%2C-and-deprecations-msq-support-for-google-cloud-storage&quot; href=&quot;#30.0.0-important-features%2C-changes%2C-and-deprecations-msq-support-for-google-cloud-storage&quot;&gt;#&lt;/a&gt;GoogleQ-এর জন্য ক্লাউড সমর্থন</h3>
+<p>আপনি এখন <code>EXTERN</code> ফাংশনের আর্গুমেন্ট হিসাবে <code>google()</code> ফাংশনটি পাস করে Google ক্লাউড স্টোরেজ (GCS) পাথে MSQ ফলাফল রপ্তানি করতে পারেন।
+<a href="https://github.com/apache/druid/pull/16051">#16051</a></p>
+<h3>&lt;a name=&quot;30.0.0-important-features%2C-changes%2C-and-deprecations-rabbitmq-extension&quot; href=&quot;#30.0.0-important-features%2C-changes%2C-and-deprecations-rabbitmq-extension&quot;&gt;#&lt;/a&gt; RabbitMQ এক্সটেনশন</h3>
+<p>সম্প্রদায়ের অবদান হিসাবে একটি নতুন RabbitMQ এক্সটেনশন উপলব্ধ।
+RabbitMQ এক্সটেনশন (<code>druid-rabbit-indexing-service</code>) আপনাকে খরগোশের সূচীকরণের কাজগুলির সৃষ্টি এবং জীবনকাল পরিচালনা করতে দেয়। এই ইন্ডেক্সিং টাস্কগুলি <a href="https://www.rabbitmq.com">RabbitMQ</a> থেকে <a href="https://www.rabbitmq.com/docs/streams#super-streams">সুপার স্ট্রিম</a> এর মাধ্যমে ইভেন্ট পড়ে।
+যেহেতু সুপার স্ট্রীমগুলি পার্টিশনের জন্য সম্পূর্ণ সমর্থন সহ ঠিক একবার ডেলিভারির অনুমতি দেয়, সেগুলি পূর্বের RabbitMQ ফায়ারহোজের ডাউনসাইড ছাড়াই ড্রুডের আধুনিক ইনজেশন অ্যালগরিদমের সাথে সামঞ্জস্যপূর্ণ।
+মনে রাখবেন যে এটি RabbitMQ স্ট্রিম বৈশিষ্ট্য ব্যবহার করে এবং একটি প্রচলিত বিনিময় নয়। আপনাকে নিশ্চিত করতে হবে যে আপনার বার্তাগুলি ব্যবহারের আগে একটি সুপার স্ট্রীমে রয়েছে৷ আরও তথ্যের জন্য, <a href="https://www.rabbitmq.com/docs">RabbitMQ ডকুমেন্টেশন</a> দেখুন।
+<a href="https://github.com/apache/druid/pull/14137">#14137</a></p>
+<h2>&lt;a name=&quot;30.0.0-functional-area-and-related-changes&quot; href=&quot;#30.0.0-functional-area-and-related-changes&quot;&gt;#&lt;/a&gt; কার্যকরী এলাকা এবং সম্পর্কিত পরিবর্তন</h2>
+<p>এই বিভাগে বিশদ release note এলাকা দ্বারা পৃথক করা আছে।</p>
+<h3>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-web-console&quot; href=&quot;#30.0.0-functional-area-and-related-changes-web-console&quot;&gt;#&lt;/a&gt; ওয়েব কনসোল</h3>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-web-console-improved-the-supervisors-view&quot; href=&quot;#30.0.0-functional-area-and-related-changes-web-console-improved-the-supervisors-view&quot;&gt;#&lt;/a&gt; সুপারভাইজারদের ভিউ উন্নত করা হয়েছে</h4>
+<p>আপনি এখন <strong>সুপারভাইজার</strong> ভিউ ব্যবহার করে সুপারভাইজারদের গতিশীলভাবে জিজ্ঞাসা করতে পারেন এবং নতুন যোগ করা কলামগুলিতে অতিরিক্ত তথ্য প্রদর্শন করতে পারেন।
+সুপারভাইজার ভিউ এর উপর আরো তথ্য সারফেস
+<a href="https://github.com/apache/druid/pull/16318">#16318</a></p>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-web-console-search-in-tables-and-columns&quot; href=&quot;#30.0.0-functional-area-and-related-changes-web-console-search-in-tables-and-columns&quot;&gt;#&lt;/a&gt; টেবিল এবং কলামে অনুসন্ধান করুন</h4>
+<p>আপনি এখন টেবিল এবং কলাম অনুসন্ধান করতে <strong>কোয়েরি</strong> ভিউ ব্যবহার করতে পারেন।
+ক্যোয়ারী ভিউতে টেবিল এবং কলাম অনুসন্ধান করতে সাইডবার ব্যবহার করুন
+<a href="https://github.com/apache/druid/pull/15990">#15990</a></p>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-web-console-kafka-input-format&quot; href=&quot;#30.0.0-functional-area-and-related-changes-web-console-kafka-input-format&quot;&gt;#&lt;/a&gt; কাফকা ইনপুট ফর্ম্যাট</h4>
+<p>কাফকা উৎসের জন্য ওয়েব কনসোল কীভাবে ইনপুট বিন্যাস নির্ধারণ করে তা উন্নত করা হয়েছে।
+কাফকা উৎসের জন্য কাফকা ইনপুট বিন্যাসে ডিফল্ট করার পরিবর্তে, ওয়েব কনসোল এখন শুধুমাত্র কাফকা ইনপুট বিন্যাসটি বেছে নেয় যদি এটি কাফকা নমুনায় নিম্নলিখিতগুলির মধ্যে কোনোটি সনাক্ত করে: একটি কী, শিরোনাম, বা একাধিক বিষয়।
+<a href="https://github.com/apache/druid/pull/16180">#16180</a></p>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-web-console-improved-handling-of-lookups-during-sampling&quot; href=&quot;#30.0.0-functional-area-and-related-changes-web-console-improved-handling-of-lookups-during-sampling&quot;&gt;#&lt;/a&gt; নমুনা নেওয়ার সময় লুকআপের উন্নত পরিচালনা</h4>
+<p>স্যাম্পলারে লুকআপ সম্বলিত ট্রান্সফর্ম এক্সপ্রেশন পাঠানোর পরিবর্তে, Druid এখন ট্রান্সফর্ম এক্সপ্রেশনটিকে একটি স্থানধারক দিয়ে প্রতিস্থাপন করে।
+এটি প্রবাহকে ব্লক করা থেকে অভিব্যক্তিকে বাধা দেয়।
+একটি স্থানধারক রূপান্তর অভিব্যক্তি পরিবর্তন
+<a href="https://github.com/apache/druid/pull/16234">#16234</a></p>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-web-console-other-web-console-improvements&quot; href=&quot;#30.0.0-functional-area-and-related-changes-web-console-other-web-console-improvements&quot;&gt;#&lt;/a&gt; অন্যান্য ওয়েব কনসোল উন্নতি</h4>
+<ul>
+<li>তাদের ইনপুট ফরম্যাটের জন্য <strong>অভ্র বাইট ডিকোডার</strong> এবং <strong>প্রোটো বাইট ডিকোডার</strong> ক্ষেত্র যোগ করা হয়েছে <a href="https://github.com/apache/druid/pull/15950">#15950</a></li>
+<li><a href="https://druid.apache.org/docs/latest/operations/web-console#tasks">টাস্ক</a> দৃশ্যের সাথে একটি সমস্যা সমাধান করা হয়েছে যা ওভারলর্ড পুনরায় চালু হওয়ার পরে <strong>তৈরি করা সময়</strong> এবং <strong>সময়কাল</strong> ফিল্ডের জন্য ভুল মান ফিরিয়ে দিয়েছে <a href="https://github.com/apache/druid/pull/16228">#16228</a></li>
+<li>ওয়েব কনসোলে রেন্ডার না হওয়া Azure আইকনটি ঠিক করা হয়েছে <a href="https://github.com/apache/druid/pull/16173">#16173</a></li>
+<li>ওয়েব কনসোলে সুপারভাইজার অফসেট রিসেট ডায়ালগ স্থির করা হয়েছে <a href="https://github.com/apache/druid/pull/16298">#16298</a></li>
+<li>যখন ওয়েব কনসোল ম্যানুয়াল ক্ষমতা মোডে কাজ করে তখন ব্যবহারকারীর অভিজ্ঞতা উন্নত হয় <a href="https://github.com/apache/druid/pull/16191">#16191</a></li>
+<li>নিম্নরূপ ক্যোয়ারী টাইমার উন্নত করা হয়েছে:
+<ul>
+<li>কোনো ত্রুটি ঘটলে টাইমার দেখানো হয় না</li>
+<li>ক্যোয়ারী চলাকালীন ট্যাব পরিবর্তন করলে টাইমার রিসেট হয়</li>
+<li>ট্যাবটি দুবার স্যুইচ করলে ত্রুটির অবস্থা হারিয়ে যায়
+<a href="https://github.com/apache/druid/pull/16235">#16235</a></li>
+</ul>
+</li>
+<li>ওয়েব কনসোল এখন <code>azure</code> স্টোরেজ টাইপের পরিবর্তে <code>azureStorage</code> ইনপুট প্রকারের পরামর্শ দেয় <a href="https://github.com/apache/druid/pull/15820">#15820</a></li>
+<li>বিস্তারিত সংরক্ষণাগারটি অসম্পূর্ণ থাকলে ডাউনলোড ক্যোয়ারী বিশদ সংরক্ষণাগার বিকল্পটি এখন আরও স্থিতিস্থাপক হয় <a href="https://github.com/apache/druid/pull/16071">#16071</a></li>
+<li>আপনি এখন কমপ্যাকশন কাজ বন্ধ করতে <code>maxCompactionTaskSlots</code> শূন্য সেট করতে পারেন <a href="https://github.com/apache/druid/pull/15877">#15877</a></li>
+</ul>
+<h3>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-general-ingestion&quot; href=&quot;#30.0.0-functional-area-and-related-changes-general-ingestion&quot;&gt;#&lt;/a&gt; সাধারণ ইনজেশন</h3>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-general-ingestion-improved-azure-input-source&quot; href=&quot;#30.0.0-functional-area-and-related-changes-general-ingestion-improved-azure-input-source&quot;&gt;#&lt;/a&gt; উন্নত Azure ইনপুট উৎস</h4>
+<p>আপনি এখন নতুন <code>azureStorage</code> ইনপুট সোর্স স্কিমা ব্যবহার করে একাধিক স্টোরেজ অ্যাকাউন্ট থেকে ডেটা ইনজেস্ট করতে পারেন৷ যেমন:</p>
+<pre><code class="language-json">...
+    &quot;ioConfig&quot;: {
+      &quot;type&quot;: &quot;index_parallel&quot;,
+      &quot;inputSource&quot;: {
+        &quot;type&quot;: &quot;azureStorage&quot;,
+        &quot;objectGlob&quot;: &quot;**.json&quot;,
+        &quot;uris&quot;: [&quot;azureStorage://storageAccount/container/prefix1/file.json&quot;, &quot;azureStorage://storageAccount/container/prefix2/file2.json&quot;]
+      },
+      &quot;inputFormat&quot;: {
+        &quot;type&quot;: &quot;json&quot;
+      },
+      ...
+    },
+...
+</code></pre>
+<p><a href="https://github.com/apache/druid/pull/15630">#15630</a></p>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-general-ingestion-added-a-new-config-to-%60azureaccountconfig%60&quot; href=&quot;#30.0.0-functional-area-and-related-changes-general-ingestion-added-a-new-config-to-%60azureaccountconfig%60&quot;&gt;#&lt;/a&gt; <code>AzureAccountConfig</code> এ একটি নতুন কনফিগারেশন যোগ করা হয়েছে</h4>
+<p>নতুন কনফিগারেশন <code>storageAccountEndpointSuffix</code> আপনাকে এন্ডপয়েন্ট প্রত্যয় কনফিগার করতে দেয় যাতে আপনি ডিফল্ট ওভাররাইড করতে পারেন এবং Azure গভর্নমেন্টের মতো অন্যান্য এন্ডপয়েন্টের সাথে সংযোগ করতে পারেন।
+<a href="https://github.com/apache/druid/pull/16016">#16016</a></p>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-general-ingestion-data-management-api-improvements&quot; href=&quot;#30.0.0-functional-area-and-related-changes-general-ingestion-data-management-api-improvements&quot;&gt;#&lt;/a&gt; ডেটা ব্যবস্থাপনা API উন্নতি</h4>
+<p>নিম্নরূপ <a href="https://druid.apache.org/docs/latest/api-reference/data-management-api">ডেটা ব্যবস্থাপনা API</a> উন্নত করা হয়েছে:</p>
+<ul>
+<li><code>markUsed</code> এবং <code>markUnused</code> APIs-এ একটি বাগ সংশোধন করা হয়েছে যেখানে সেগমেন্ট আইডিগুলির একটি খালি সেটকে বিভিন্ন পরিস্থিতিতে নাল বা নন-নাল হিসাবে গণ্য করা হবে <a href="https://github.com/apache/druid/pull/16145">#16145</a></li>
+<li>সেগমেন্ট সংস্করণের একটি খালি তালিকা পরিচালনা করতে <code>markUnused</code> API এন্ডপয়েন্ট উন্নত করা হয়েছে <a href="https://github.com/apache/druid/pull/16198">#16198</a></li>
+<li>ডেটা ম্যানেজমেন্টের <code>segmentIds</code> ফিল্টার API পেলোড এখন ডাটাবেস ক্যোয়ারীতে প্যারামিটারাইজ করা হয়েছে <a href="https://github.com/apache/druid/pull/16174">#16174</a></li>
+<li>আপনি এখন সংস্করণগুলির একটি ঐচ্ছিক তালিকা ব্যবহার করে নির্দিষ্ট ব্যবধানের মধ্যে সেগমেন্টগুলিকে ব্যবহৃত বা অব্যবহৃত হিসাবে চিহ্নিত করতে পারেন।
+যেমন: <code>(interval, [versions])</code>। যখন <code>versions</code> অনির্দিষ্ট থাকে, <code>interval</code>-এর সমস্ত সংস্করণগুলিকে ব্যবহৃত বা অব্যবহৃত হিসাবে চিহ্নিত করা হয়, পুরানো আচরণ সংরক্ষণ করে <a href="https://github.com/apache/druid/pull/16141">#16141</a></li>
+</ul>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-general-ingestion-nested-columns-performance-improvement&quot; href=&quot;#30.0.0-functional-area-and-related-changes-general-ingestion-nested-columns-performance-improvement&quot;&gt;#&lt;/a&gt; নেস্টেড কলামের কর্মক্ষমতা উন্নতি</h4>
+<p>নেস্টেড কলাম সিরিয়ালাইজেশন এখন নেস্টেড ফিল্ড সিরিয়ালাইজেশন সম্পূর্ণ হওয়ার সাথে সাথে নেস্টেড ফিল্ড কম্প্রেশন বাফার রিলিজ করে, যেখানে অনেক নেস্টেড ক্ষেত্র উপস্থিত থাকলে সেগমেন্ট সিরিয়ালাইজেশনের সময় উল্লেখযোগ্যভাবে কম সরাসরি মেমরির প্রয়োজন হয়।
+<a href="https://github.com/apache/druid/pull/16076">#16076</a></p>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-general-ingestion-improved-task-context-reporting&quot; href=&quot;#30.0.0-functional-area-and-related-changes-general-ingestion-improved-task-context-reporting&quot;&gt;#&lt;/a&gt; উন্নত টাস্ক প্রসঙ্গ রিপোর্টিং</h4>
+<p>নন-MSQ টাস্কের টাস্ক রিপোর্টে একটি নতুন ক্ষেত্র <code>taskContext</code> যোগ করা হয়েছে। পরিবর্তনটি পশ্চাদমুখী সামঞ্জস্যপূর্ণ। এই ফিল্ডের পেলোডে টাস্কের রানটাইম চলাকালীন ব্যবহৃত সম্পূর্ণ প্রসঙ্গ থাকে।
+একটি নতুন পরীক্ষামূলক ইন্টারফেস <code>TaskContextEnricher</code> ব্যবহারের ক্ষেত্রে নির্দিষ্ট যুক্তির সাথে প্রসঙ্গ সমৃদ্ধ করতে যোগ করা হয়েছে৷
+<a href="https://github.com/apache/druid/pull/16041">#16041</a></p>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-general-ingestion-other-ingestion-improvements&quot; href=&quot;#30.0.0-functional-area-and-related-changes-general-ingestion-other-ingestion-improvements&quot;&gt;#&lt;/a&gt; অন্যান্য ইনজেশন উন্নতি</h4>
+<ul>
+<li>টাস্ক ডিস্ট্রিবিউশনে আরও দৃশ্যমানতা প্রদানের জন্য ইনডেক্সার লেভেল টাস্ক মেট্রিক্স যোগ করা হয়েছে <a href="https://github.com/apache/druid/pull/15991">#15991</a></li>
+<li>S3 <code>RetryableS3OutputStream</code>-এর জন্য আরও লগিং বিশদ যোগ করা হয়েছে—এটি খণ্ডের আকার সামঞ্জস্য করতে হবে কিনা তা নির্ধারণ করতে সাহায্য করতে পারে <a href="https://github.com/apache/druid/pull/16117">#16117</a></li>
+<li>ব্যর্থতা টাইপ <code>InternalServerError</code> <a href="https://github.com/apache/druid/pull/16186">#16186</a> এ ত্রুটি কোড যোগ করা হয়েছে</li>
+<li>ডেটাসোর্স এবং <code>task_allocator_id</code> কলামগুলির জন্য মুলতুবি সেগমেন্ট টেবিলের জন্য একটি নতুন সূচক যোগ করা হয়েছে <a href="https://github.com/apache/druid/pull/16355">#16355</a></li>
+<li><code>MarkOvershadowedSegmentsAsUnused</code> কোঅর্ডিনেটর ডিউটিতে একটি বাগ সংশোধন করা হয়েছে যাতে সেগমেন্টগুলিকেও বিবেচনা করা হয় যেগুলিকে এমন একটি অংশ দ্বারা ছাপানো হয় যার জন্য শূন্য প্রতিলিপি প্রয়োজন <a href="https://github.com/apache/druid/pull/16181">#16181</a></li>
+<li>একটি বাগ সংশোধন করা হয়েছে যেখানে <code>numSegmentsKilled</code> ভুলভাবে রিপোর্ট করা হয়েছে <a href="https://github.com/apache/druid/pull/16103">#16103</a></li>
+<li>একটি বাগ সংশোধন করা হয়েছে যেখানে <code>index_parallel</code> টাস্কগুলিতে সমাপ্তি টাস্ক রিপোর্ট তৈরি করা হচ্ছে না <a href="https://github.com/apache/druid/pull/16042">#16042</a></li>
+<li>একটি সমস্যা সমাধান করা হয়েছে যেখানে কম্প্যাকশনের সময় অ্যাপেন্ড লক দ্বারা লক করা সমসাময়িক প্রতিস্থাপন বাদ দেওয়া বিরতিগুলি <a href="https://github.com/apache/druid/pull/16316">#16316</a></li>
+<li>তত্ত্বাবধায়কের চেকপয়েন্ট অবস্থা অবৈধ হলে উন্নত ত্রুটি বার্তা <a href="https://github.com/apache/druid/pull/16208">#16208</a></li>
+<li><code>TaskReportMap</code> <a href="https://github.com/apache/druid/pull/16217">#16217</a> এর উন্নত সিরিয়ালাইজেশন</li>
+<li>অনুক্রমিক কমপ্যাকশন কাজগুলি অন্তর্ভুক্ত করতে উন্নত কমপ্যাকশন সেগমেন্ট পড়া এবং প্রকাশিত ক্ষেত্রগুলি <a href="https://github.com/apache/druid/pull/16171">#16171</a></li>
+<li>উন্নত কিল টাস্ক যাতে এটি এখন মুছে ফেলার জন্য অব্যবহৃত সেগমেন্ট সংস্করণগুলির একটি ঐচ্ছিক তালিকা গ্রহণ করে <a href="https://github.com/apache/druid/pull/15994">#15994</a></li>
+<li>ইনজেশন টাস্কগুলি যখন স্টার্টআপে সমন্বয়কারীর কাছ থেকে সন্ধান পাওয়ার চেষ্টা করে তখন উন্নত লগিং <a href="https://github.com/apache/druid/pull/16287">#16287</a></li>
+<li>একটি ইনপুট স্ট্রীমকে স্ট্রিং-এ রূপান্তরিত করার পরিবর্তে সরাসরি পার্স করে এবং JSON <a href="https://github.com/apache/druid/pull/15693">#15693</a> হিসাবে স্ট্রিং পার্স করে ইনজেশন কর্মক্ষমতা উন্নত করা হয়েছে</li>
+<li>বিভিন্ন ব্যাচের কাজগুলিতে ইনপুট সারি ফিল্টার প্রিডিকেট তৈরির উন্নতি করা হয়েছে <a href="https://github.com/apache/druid/pull/16196">#16196</a></li>
+<li>শংসাপত্রগুলি সংশোধন করার জন্য ড্রুড কীভাবে ওভারলর্ডের কাছ থেকে কাজগুলি নিয়ে আসে তা উন্নত করা হয়েছে <a href="https://github.com/apache/druid/pull/16182">#16182</a></li>
+<li>অপ্টিমাইজ করা <code>isOvershadowed</code> যখন একটি ব্যবধানের জন্য একটি অনন্য ছোট সংস্করণ থাকে <a href="https://github.com/apache/druid/pull/15952">#15952</a></li>
+<li>মেটাডেটা স্টোরে একটি ডুপ্লিকেট টাস্ক সন্নিবেশ করার চেষ্টা করার সময় <code>EntryExistsException</code> ছুঁড়ে ফেলা হয়েছে—ড্রুইড এখন একটি <code>DruidException</code> ত্রুটি কোড <code>entryAlreadyExists</code> <a href="https://github.com/apache/druid/pull/14448">#14448</a></li>
+<li>একটি ব্যর্থ কাজের জন্য টাস্ক স্ট্যাটাস আউটপুটে এখন ব্যতিক্রম বার্তা অন্তর্ভুক্ত রয়েছে <a href="https://github.com/apache/druid/pull/16286">#16286</a></li>
+</ul>
+<h3>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-sql-based-ingestion&quot; href=&quot;#30.0.0-functional-area-and-related-changes-sql-based-ingestion&quot;&gt;#&lt;/a&gt; SQL-ভিত্তিক ইনজেশন</h3>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-sql-based-ingestion-manifest-files-for-msq-task-engine-exports&quot; href=&quot;#30.0.0-functional-area-and-related-changes-sql-based-ingestion-manifest-files-for-msq-task-engine-exports&quot;&gt;#&lt;/a&gt; MSQ টাস্ক ইঞ্জিন রপ্তানির জন্য ম্যানিফেস্ট ফাইল</h4>
+<p>MSQ টাস্ক ইঞ্জিন ব্যবহার করে এক্সপোর্ট কোয়েরিগুলি এখন গন্তব্যে একটি ম্যানিফেস্ট ফাইল তৈরি করে, যা ক্যোয়ারী দ্বারা তৈরি করা ফাইলগুলির তালিকা করে।
+একটি রোলিং আপডেটের সময়, কর্মীদের পুরানো সংস্করণগুলি রপ্তানি করা ফাইলগুলির একটি তালিকা ফেরত দেয় না এবং পুরানো কন্ট্রোলাররা একটি ম্যানিফেস্ট ফাইল তৈরি করে না।
+তাই, এই সময়ের মধ্যে চালানো রপ্তানি প্রশ্নে অসম্পূর্ণ ম্যানিফেস্ট থাকতে পারে।
+<a href="https://github.com/apache/druid/pull/15953">#15953</a></p>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-sql-based-ingestion-%60sortmerge%60-join-support&quot; href=&quot;#30.0.0-functional-area-and-related-changes-sql-based-ingestion-%60sortmerge%60-join-support&quot;&gt;#&lt;/a&gt; <code>SortMerge</code> সমর্থন যোগদান</h4>
+<p>Druid এখন <code>IS NOT DISTINCT FROM</code> অপারেশনের জন্য <code>SortMerge</code> যোগদান সমর্থন করে।
+<a href="https://github.com/apache/druid/pull/16003">#16003</a></p>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-sql-based-ingestion-state-of-compaction-context-parameter&quot; href=&quot;#30.0.0-functional-area-and-related-changes-sql-based-ingestion-state-of-compaction-context-parameter&quot;&gt;#&lt;/a&gt; কম্প্যাকশন প্রসঙ্গ প্যারামিটারের অবস্থা</h4>
+<p>একটি নতুন প্রসঙ্গ প্যারামিটার <code>storeCompactionState</code> যোগ করা হয়েছে৷
+<code>true</code> এ সেট করা হলে, ড্রুড <code>lastCompactionState</code> সেগমেন্ট ক্ষেত্রের প্রতিটি সেগমেন্টের জন্য কম্প্যাকশনের অবস্থা রেকর্ড করে।
+<a href="https://github.com/apache/druid/pull/15965">#15965</a></p>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-sql-based-ingestion-selective-loading-of-lookups&quot; href=&quot;#30.0.0-functional-area-and-related-changes-sql-based-ingestion-selective-loading-of-lookups&quot;&gt;#&lt;/a&gt; লুকআপের নির্বাচনী লোডিং</h4>
+<p>আমরা নির্বাচনী লুকআপ লোডিংয়ের ভিত্তি তৈরি করেছি। এই উন্নতির অংশ হিসাবে, <code>KillUnusedSegmentsTask</code> আর লুকআপ লোড করে না।
+<a href="https://github.com/apache/druid/pull/16328">#16328</a></p>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-sql-based-ingestion-msq-task-report-improvements&quot; href=&quot;#30.0.0-functional-area-and-related-changes-sql-based-ingestion-msq-task-report-improvements&quot;&gt;#&lt;/a&gt; MSQ টাস্ক রিপোর্টের উন্নতি</h4>
+<p>নিম্নরূপ MSQ টাস্ক ইঞ্জিনের জন্য টাস্ক রিপোর্ট উন্নত করা হয়েছে:</p>
+<ul>
+<li>MSQ টাস্ক রিপোর্টের একটি নতুন ক্ষেত্র কর্মী টাস্কটি প্রথম অনুরোধ করা হয়েছিল এবং কখন এটি সম্পূর্ণরূপে চলতে শুরু করেছিল তার মধ্যে অতিবাহিত মিলিসেকেন্ডগুলি ক্যাপচার করে৷ <code>actualWorkTimeMS = durationMs - pendingMs</code> <a href="https://github.com/apache/druid/pull/15966">#15966</a> ব্যবহার করে প্রকৃত কাজের সময় গণনা করা যেতে পারে</li>
+<li>একটি নতুন ক্ষেত্র <code>segmentReport</code> তৈরি করা সেগমেন্টের ধরন এবং নির্বাচনের পিছনে কারণ লগ করে <a href="https://github.com/apache/druid/pull/16175">#16175</a></li>
+</ul>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-sql-based-ingestion-other-sql-based-ingestion-improvements&quot; href=&quot;#30.0.0-functional-area-and-related-changes-sql-based-ingestion-other-sql-based-ingestion-improvements&quot;&gt;#&lt;/a&gt; অন্যান্য SQL-ভিত্তিক ইনজেশন উন্নতি</h4>
+<ul>
+<li>শুধুমাত্র বন্ধের জন্য পরীক্ষা করার জন্য MSQ টাস্ক ইঞ্জিনের জন্য কন্ট্রোলার চেকার পরিবর্তন করা হয়েছে <a href="https://github.com/apache/druid/pull/16161">#16161</a></li>
+<li>MSQ টাস্ক ইঞ্জিন ত্রুটি রিপোর্ট তৈরি করার সময় একটি ভুল চেক সংশোধন করা হয়েছে <a href="https://github.com/apache/druid/pull/16273">#16273</a></li>
+<li>MSQ টাস্ক ইঞ্জিন যখন একটি সাজানোর-মার্জ থেকে সম্প্রচার যোগে ফিরে আসে তখন আপনি যে বার্তাটি পান তা উন্নত করে <a href="https://github.com/apache/druid/pull/16002">#16002</a></li>
+<li>কন্ট্রোলারের সাথে অপ্রয়োজনীয় যোগাযোগ বাইপাস করে কর্মী বাতিলকরণের গতি উন্নত করা হয়েছে <a href="https://github.com/apache/druid/pull/16158">#16158</a></li>
+<li>আপনার পার্টিশনড বাই ক্লজ <a href="https://github.com/apache/druid/pull/15961">#15961</a> নিয়ে কোনো সমস্যা হলে আপনি যে ত্রুটি বার্তাটি পান তা উন্নত করা হয়েছে</li>
+<li>ফ্রেম লেখার সময় রানটাইম ব্যতিক্রমগুলি এখন কলামের নাম অন্তর্ভুক্ত করে যেখানে সেগুলি ঘটেছে <a href="https://github.com/apache/druid/pull/16130">#16130</a></li>
+</ul>
+<h3>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-streaming-ingestion&quot; href=&quot;#30.0.0-functional-area-and-related-changes-streaming-ingestion&quot;&gt;#&lt;/a&gt; স্ট্রিমিং ইনজেশন</h3>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-streaming-ingestion-streaming-completion-reports&quot; href=&quot;#30.0.0-functional-area-and-related-changes-streaming-ingestion-streaming-completion-reports&quot;&gt;#&lt;/a&gt; স্ট্রিমিং সমাপ্তির প্রতিবেদন</h4>
+<p>স্ট্রিমিং টাস্ক কমপ্লিশন রিপোর্টে এখন একটি অতিরিক্ত ক্ষেত্র <code>recordsProcessed</code> আছে, যা সেই টাস্ক দ্বারা প্রক্রিয়াকৃত সমস্ত পার্টিশন এবং প্রতিটি পার্টিশনের জন্য রেকর্ডের সংখ্যা তালিকাভুক্ত করে।
+কাজের প্রকৃত থ্রুপুট দেখতে এই ক্ষেত্রটি ব্যবহার করুন এবং আপনার কর্মীদের উল্লম্বভাবে বা অনুভূমিকভাবে স্কেল করা উচিত কিনা তা সিদ্ধান্ত নিন।
+<a href="https://github.com/apache/druid/pull/15930">#15930</a></p>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-streaming-ingestion-improved-memory-management-for-kinesis-&quot; href=&quot;#30.0.0-functional-area-and-related-changes-streaming-ingestion-improved-memory-management-for-kinesis-&quot;&gt;#&lt;/a&gt; কাইনেসিসের জন্য উন্নত মেমরি ব্যবস্থাপনা</h4>
+<p>Kinesis ইনজেশন মেমরি টিউনিং কনফিগারেশন এখন সহজ:</p>
+<ul>
+<li>আপনাকে আর <code>recordsPerFetch</code> এবং <code>deaggregate</code> কনফিগারেশন সেট করতে হবে না।</li>
+<li><code>fetchThreads</code> আর হিপের বাজেটের পরিমাণ (100 MB বা 5%) অতিক্রম করতে পারবে না।</li>
+<li>Kinesis ফেচ থ্রেড এবং প্রধান ইনজেশন থ্রেডের জন্য রেকর্ড-ভিত্তিক সীমার পরিবর্তে একটি বাইট-ভিত্তিক সীমা সেট করতে <code>recordBufferSizeBytes</code> ব্যবহার করুন। আমরা এটিকে 100 MB বা 10% হিপে সেট করার পরামর্শ দিই, যেটি ছোট।</li>
+<li><code>maxBytesPerPoll</code> ব্যবহার করুন একটি বাইট-ভিত্তিক সীমা নির্ধারণ করতে ড্রুইড শেয়ার করা বাফার থেকে একবারে কত ডেটা পোল করে। ডিফল্ট হল 1,000,000 বাইট।
+এই পরিবর্তনের অংশ হিসাবে, নিম্নলিখিত বৈশিষ্ট্যগুলিকে অবমূল্যায়ন করা হয়েছে:</li>
+<li><code>recordBufferSize</code>, পরিবর্তে <code>recordBufferSizeBytes</code> ব্যবহার করুন</li>
+<li><code>maxRecordsPerPoll</code>, পরিবর্তে <code>maxBytesPerPoll</code> ব্যবহার করুন
+<a href="https://github.com/apache/druid/pull/15360">#15360</a></li>
+</ul>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-streaming-ingestion-improved-autoscaling-for-kinesis-streams&quot; href=&quot;#30.0.0-functional-area-and-related-changes-streaming-ingestion-improved-autoscaling-for-kinesis-streams&quot;&gt;#&lt;/a&gt; কাইনেসিস স্ট্রিমগুলির জন্য উন্নত অটোস্কেলিং</h4>
+<p>কাইনেসিস অটোস্কেলার এখন মোট ল্যাগের পরিবর্তে মিনিটে সর্বোচ্চ ল্যাগ বিবেচনা করে।
+পিছনের সামঞ্জস্য বজায় রাখতে, এই পরিবর্তনটি বিদ্যমান কাইনেসিস সংযোগগুলির জন্য অপ্ট-ইন করা হয়েছে।
+অপ্ট ইন করতে, আপনার সুপারভাইজার স্পেকে <code>lagBased.lagAggregate</code> সেট করুন <code>MAX</code>।
+নতুন সংযোগগুলি ডিফল্টরূপে সর্বাধিক ল্যাগ ব্যবহার করে৷
+<a href="https://github.com/apache/druid/pull/16284">#16284</a>
+<a href="https://github.com/apache/druid/pull/16314">#16314</a></p>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-streaming-ingestion-parallelized-incremental-segment-creation&quot; href=&quot;#30.0.0-functional-area-and-related-changes-streaming-ingestion-parallelized-incremental-segment-creation&quot;&gt;#&lt;/a&gt; সমান্তরাল বৃদ্ধিমূলক সেগমেন্ট তৈরি</h4>
+<p>আপনি এখন <code>numPersistThreads</code> প্রপার্টি ব্যবহার করে ডিস্কে ক্রমবর্ধমান সেগমেন্ট তৈরি এবং বজায় রাখতে ব্যবহৃত থ্রেডের সংখ্যা কনফিগার করতে পারেন।
+যতক্ষণ পর্যাপ্ত CPU সংস্থান পাওয়া যায় ততক্ষণ ঘন ঘন স্থগিত বা বিরতি থেকে ইনজেশন প্রতিরোধ করতে সেগমেন্ট তৈরির সমান্তরাল করতে অতিরিক্ত থ্রেড ব্যবহার করুন।
+<a href="https://github.com/apache/druid/pull/13982/files">#13982</a></p>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-streaming-ingestion-kafka-steaming-supervisor-topic-improvement&quot; href=&quot;#30.0.0-functional-area-and-related-changes-streaming-ingestion-kafka-steaming-supervisor-topic-improvement&quot;&gt;#&lt;/a&gt; কাফকা স্টিমিং সুপারভাইজার বিষয়ের উন্নতি</h4>
+<p>Druid এখন পূর্বে পাওয়া পার্টিশন অফসেটগুলি সঠিকভাবে পরিচালনা করে।
+এই পরিবর্তনের আগে, একটি কাফকা স্ট্রিমিং সুপারভাইজার বিষয়কে একক থেকে মাল্টি-টপিক (প্যাটার্ন) তে আপডেট করা বা এর বিপরীতে, পুরানো অফসেটগুলিকে অযৌক্তিকভাবে উপেক্ষা করা হতে পারে।
+<a href="https://github.com/apache/druid/pull/16190">#16190</a></p>
+<h3>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-querying&quot; href=&quot;#30.0.0-functional-area-and-related-changes-querying&quot;&gt;#&lt;/a&gt; প্রশ্ন করা হচ্ছে</h3>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-querying-dynamic-table-append&quot; href=&quot;#30.0.0-functional-area-and-related-changes-querying-dynamic-table-append&quot;&gt;#&lt;/a&gt; ডায়নামিক টেবিল যুক্ত</h4>
+<p>আপনি এখন <code>TABLE(APPEND(...))</code> ফাংশনটি টেবিল স্কিমার উপর ভিত্তি করে অন্তর্নিহিতভাবে ইউনিয়ন তৈরি করতে ব্যবহার করতে পারেন।
+উদাহরণস্বরূপ, নিম্নলিখিত প্রশ্নগুলি সমতুল্য:</p>
+<pre><code class="language-sql">SELECT * FROM TABLE(APPEND('table1','table2','table3'))
+</code></pre>
+<p>এবং</p>
+<pre><code class="language-sql">SELECT column1,NULL AS column2,NULL AS column3 FROM table1
+UNION ALL
+SELECT NULL AS column1,column2,NULL AS column3 FROM table2
+UNION ALL
+SELECT column1,column2,column3 FROM table3
+</code></pre>
+<p>মনে রাখবেন যে একই কলামগুলি যদি বিভিন্ন ইনপুট প্রকারের সাথে সংজ্ঞায়িত করা হয় তবে ড্রুইড সর্বনিম্ন সীমাবদ্ধ কলামের প্রকার ব্যবহার করে।
+<a href="https://github.com/apache/druid/pull/15897">#15897</a></p>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-querying-added-scalar_in_array-function&quot; href=&quot;#30.0.0-functional-area-and-related-changes-querying-added-scalar_in_array-function&quot;&gt;#&lt;/a&gt; SCALAR_IN_ARRAY ফাংশন যোগ করা হয়েছে</h4>
+<p>একটি অ্যারেতে একটি স্কেলার এক্সপ্রেশন উপস্থিত হয় কিনা তা পরীক্ষা করার জন্য <code>SCALAR_IN_ARRAY</code> ফাংশন যোগ করা হয়েছে:
+<code>SCALAR_IN_ARRAY(expr, arr)</code>
+<a href="https://github.com/apache/druid/pull/16306">#16306</a></p>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-querying-improved-partitioned-by&quot; href=&quot;#30.0.0-functional-area-and-related-changes-querying-improved-partitioned-by&quot;&gt;#&lt;/a&gt; দ্বারা বিভক্ত করা হয়েছে</h4>
+<p>আপনি যদি প্রশ্নগুলি চালানোর জন্য MSQ টাস্ক ইঞ্জিন ব্যবহার করেন, তাহলে আপনি এখন সমর্থিত ISO 8601 পিরিয়ডগুলি ছাড়াও নিম্নলিখিত স্ট্রিংগুলি ব্যবহার করতে পারেন:</p>
+<ul>
+<li><code>HOUR</code> - <code>'PT1H'</code> এর মতোই</li>
+<li><code>DAY</code> - <code>'P1D'</code> এর মতোই</li>
+<li><code>MONTH</code> - <code>'P1M'</code> এর মতো</li>
+<li><code>YEAR</code> - <code>'P1Y'</code> এর মতো</li>
+<li><code>ALL TIME</code></li>
+<li><code>ALL</code> - <code>ALL TIME</code> এর উপনাম
+<a href="https://github.com/apache/druid/pull/15836/">#15836</a></li>
+</ul>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-querying-improved-catalog-tables&quot; href=&quot;#30.0.0-functional-area-and-related-changes-querying-improved-catalog-tables&quot;&gt;#&lt;/a&gt; উন্নত ক্যাটালগ টেবিল</h4>
+<p>আপনি DML INSERT/REPLACE অপারেশনের সময় সোর্স ইনপুট এক্সপ্রেশনের বিপরীতে জটিল টার্গেট কলামের ধরন যাচাই করতে পারেন।
+<a href="https://github.com/apache/druid/pull/16223">#16223</a>
+আপনি এখন স্পষ্ট সেগমেন্ট গ্রানুলারিটি ছাড়াই ক্যাটালগ টেবিল সংজ্ঞায়িত করতে পারেন।
+এই জাতীয় টেবিলের ডিএমএল প্রশ্নগুলির জন্য ধারা দ্বারা বিভক্ত হওয়া প্রয়োজন।
+বিকল্পভাবে, আপনি DML কোয়েরি সঠিকভাবে যাচাই করার জন্য একটি সংজ্ঞায়িত সেগমেন্ট গ্রানুলারিটি অন্তর্ভুক্ত করতে টেবিলটি আপডেট করতে পারেন।
+<a href="https://github.com/apache/druid/pull/16278">#16278</a></p>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-querying-double-and-null-values-in-sql-type-array&quot; href=&quot;#30.0.0-functional-area-and-related-changes-querying-double-and-null-values-in-sql-type-array&quot;&gt;#&lt;/a&gt; এসকিউএল টাইপ ARRAY-এ ডবল এবং নাল মান</h4>
+<p>আপনি এখন ডাইনামিক প্যারামিটারের মাধ্যমে SQL টাইপ ARRAY-তে ডবল এবং নাল মান পাস করতে পারেন।
+যেমন:</p>
+<pre><code class="language-json">&quot;parameters&quot;: [
+  {
+    &quot;type&quot;: &quot;ARRAY&quot;,
+    &quot;value&quot;: [d1, d2, null]
+  }
+]
+</code></pre>
+<p><a href="https://github.com/apache/druid/pull/16274">#16274</a></p>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-querying-%60typedinfilter%60-filter&quot; href=&quot;#30.0.0-functional-area-and-related-changes-querying-%60typedinfilter%60-filter&quot;&gt;#&lt;/a&gt; <code>TypedInFilter</code> ফিল্টার</h4>
+<p><code>InDimFilter</code> প্রতিস্থাপন করার জন্য একটি নতুন <code>TypedInFilter</code> ফিল্টার যোগ করা হয়েছে—সাংখ্যিক কলামগুলি মেলে কর্মক্ষমতা উন্নত করতে।
+<a href="https://github.com/apache/druid/pull/16039">#16039</a>
+<code>TypedInFilter</code> প্রতিস্থাপন-সহ-ডিফল্ট মোডে চলতে পারে।
+<a href="https://github.com/apache/druid/pull/16233">#16233</a></p>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-querying-heap-dictionaries-clear-out&quot; href=&quot;#30.0.0-functional-area-and-related-changes-querying-heap-dictionaries-clear-out&quot;&gt;#&lt;/a&gt; স্তূপ অভিধান সাফ</h4>
+<p>উচ্চ কার্ডিনালিটি ডেটাতে গ্রুপ বাই ক্যোয়ারী দিয়ে মেমরি ফুরিয়ে যাওয়ার সম্ভাবনা কমাতে উন্নত অবজেক্ট হ্যান্ডলিং।
+<a href="https://github.com/apache/druid/pull/16114">#16114</a></p>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-querying-other-querying-improvements&quot; href=&quot;#30.0.0-functional-area-and-related-changes-querying-other-querying-improvements&quot;&gt;#&lt;/a&gt; অন্যান্য অনুসন্ধানের উন্নতি</h4>
+<ul>
+<li>উইন্ডো ফাংশন এবং সাবকোয়েরি বস্তুগতকরণে সংখ্যাসূচক অ্যারেগুলির জন্য সমর্থন যোগ করা হয়েছে <a href="https://github.com/apache/druid/pull/15917">#15917</a></li>
+<li>স্কেলারের জন্য একক মান সমষ্টিগত গোষ্ঠীর জন্য সমর্থন যোগ করা হয়েছে <a href="https://github.com/apache/druid/pull/15700">#15700</a></li>
+<li>স্ক্যান এবং বাছাই শৈলী প্রশ্নগুলির সাথে কলাম পুনঃক্রমের জন্য সমর্থন যোগ করা হয়েছে <a href="https://github.com/apache/druid/pull/15815">#15815</a></li>
+<li>একটি অ-আক্ষরিক যুক্তি সহ MV_FILTER_ONLY এবং MV_FILTER_NONE ফাংশন ব্যবহার করার জন্য সমর্থন যোগ করা হয়েছে <a href="https://github.com/apache/druid/pull/16113">#16113</a></li>
+<li><code>radius</code> আবদ্ধ <a href="https://github.com/apache/druid/pull/16029">#16029</a> এ <code>radiusUnit</code> উপাদান যোগ করা হয়েছে</li>
+<li>IPV4_PARSE ফাংশনের জন্য রিটার্ন টাইপ ঠিক করা হয়েছে। স্ট্রিং লিটারেলকে IPv4 অ্যাড্রেস <a href="https://github.com/apache/druid/pull/15916">#15916</a> হিসাবে উপস্থাপন করা না গেলে ফাংশনটি এখন সঠিকভাবে শূন্য দেয়</li>
+<li>একটি সমস্যা সমাধান করা হয়েছে যেখানে বেশ কয়েকটি অ্যাগ্রিগেটর তাদের এসকিউএল টাইপ ইনফারেন্স হিসাবে অজানা বা অন্যদের ফিরিয়ে দিয়েছে <a href="https://github.com/apache/druid/pull/16216">#16216</a></li>
+<li>একটি সমস্যা সমাধান করা হয়েছে যেখানে একটি সেগমেন্টে একটি গণিত এক্সপ্রেশন প্রসেসরকে ট্রিগার করার ফলে একটি নির্দিষ্ট কলামের অভাবের ফলে একটি <code>Unable to vectorize expression</code> ব্যতিক্রম <a href="https://github.com/apache/druid/pull/16128">#16128</a></li>
+<li>একটি খালি JDBC উৎস থেকে লুকআপ লোড করার সময় স্থির ত্রুটি <a href="https://github.com/apache/druid/pull/16307">#16307</a></li>
+<li>নেস্টেড অ্যারেগুলির জন্য <code>ColumnType</code> থেকে <code>RelDataType</code> রূপান্তর <a href="https://github.com/apache/druid/pull/16138">#16138</a></li>
+<li>যোগদানের উপরে স্থির <code>WindowingscanAndSort</code> ক্যোয়ারী সমস্যা <a href="https://github.com/apache/druid/pull/15996">#15996</a></li>
+<li>স্থির <code>REGEXP_LIKE</code>, <code>CONTAINS_STRING</code>, এবং <code>ICONTAINS_STRING</code> যাতে তারা ANSI SQL সামঞ্জস্যপূর্ণ নাল হ্যান্ডলিং মোড (ডিফল্ট কনফিগারেশন) নাল মান ইনপুটগুলির জন্য সঠিকভাবে নাল ফেরত দেয়। পূর্বে, তারা মিথ্যা ফেরত দিয়েছে <a href="https://github.com/apache/druid/pull/15963">#15963</a></li>
+<li><code>ARRAY_CONTAINS</code> এবং <code>ARRAY_OVERLAP</code> এর সাথে নাল বাম দিকের আর্গুমেন্টের পাশাপাশি <code>MV_CONTAINS</code> এবং <code>MV_OVERLAP</code> <a href="https://github.com/apache/druid/pull/15974">#15974</a> এর সাথে সমস্যার সমাধান করা হয়েছে</li>
+<li>অ্যারে এবং স্কেলার মানের মিশ্রণ সহ কলামে স্কিমা অটো-ডিসকভারি ব্যবহার করার সময় এবং স্ক্যান কোয়েরিগুলির সাথে অনুসন্ধান করার সময় একটি সমস্যা সমাধান করা হয়েছে <a href="https://github.com/apache/druid/pull/16105">#16105</a></li>
+<li>স্থির উইন্ডোযুক্ত সমষ্টি যাতে তারা চূড়ান্ত গণনার উপর ভিত্তি করে একত্রিত মান আপডেট করে <a href="https://github.com/apache/druid/pull/16244">#16244</a></li>
+<li>প্রথম/শেষ ভেক্টর অ্যাগ্রিগেটরগুলির সাথে সমাধান করা সমস্যা <a href="https://github.com/apache/druid/pull/16230">#16230</a></li>
+<li>একটি সমস্যা সমাধান করা হয়েছে যেখানে <code>bit_xor() is null</code> আছে এমন GroupBy প্রশ্নগুলি ভুল ফলাফল দেয় <a href="https://github.com/apache/druid/pull/16237">#16237</a></li>
+<li>একটি সমস্যা সমাধান করা হয়েছে যেখানে ব্রোকার মার্জ বাফারগুলি একটি অচলাবস্থার মধ্যে পড়ে যখন একাধিক একযোগে প্রশ্নগুলি ব্যবহার করে <a href="https://github.com/apache/druid/pull/15420">#15420</a></li>
+<li>উইন্ডো ফাংশনে একটি ম্যাপিং সমস্যা সমাধান করা হয়েছে যেখানে দুটি নোড একই রেফারেন্স পায় <a href="https://github.com/apache/druid/pull/16301">#16301</a></li>
+<li>ইন্ডেক্স ব্যাকড বা এক্সপ্রেশনের উন্নত প্রক্রিয়াকরণ <a href="https://github.com/apache/druid/pull/16300">#16300</a></li>
+<li>MSQ টাস্ক ইঞ্জিন ব্যবহার করে রিয়েল-টাইম প্রশ্নের জন্য উন্নত কর্মক্ষমতা। একই সার্ভার দ্বারা পরিবেশিত বিভাগগুলি এখন একসাথে গোষ্ঠীভুক্ত করা হয়েছে, যার ফলে আরও দক্ষ ক্যোয়ারী হ্যান্ডলিং <a href="https://github.com/apache/druid/pull/15399">#15399</a></li>
+<li>উন্নত কঠোর নন-নাল রিটার্ন টাইপ চেক <a href="https://github.com/apache/druid/pull/16279">#16279</a></li>
+<li><code>select array[true, false] from datasource</code> <a href="https://github.com/apache/druid/pull/16093">#16093</a> এর মতো প্রশ্নের অ্যাকাউন্টে বুলিয়ানদের জন্য উন্নত অ্যারে হ্যান্ডলিং</li>
+<li>অ্যারেতে কীভাবে স্কেলার কাজ করে তা উন্নত করা হয়েছে <a href="https://github.com/apache/druid/pull/16311">#16311</a></li>
+<li><code>%</code> <a href="https://github.com/apache/druid/pull/16153">#16153</a> এর সাথে মেলে <code>java.util.regex.Pattern</code> ব্যবহার না করে একাধিক ওয়াইল্ডকার্ডের সাথে LIKE ফিল্টারিং কর্মক্ষমতা উন্নত করা হয়েছে</li>
+<li>জটিল প্রকারগুলিতে যোগদান রোধ করতে জটিল প্রকারগুলিতে সূচক তৈরি করতে অস্বীকার করতে <code>IndexedTable</code> সংশোধন করা হয়েছে <a href="https://github.com/apache/druid/pull/16349">#16349</a></li>
+<li>উইন্ডো ফাংশনগুলির জন্য <code>enableWindowing</code> কনটেক্সট প্যারামিটার পুনরুদ্ধার করা হয়েছে <a href="https://github.com/apache/druid/pull/16229">#16229</a></li>
+</ul>
+<h3>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-cluster-management&quot; href=&quot;#30.0.0-functional-area-and-related-changes-cluster-management&quot;&gt;#&lt;/a&gt; ক্লাস্টার ব্যবস্থাপনা</h3>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-cluster-management-improved-retrieving-active-task-status&quot; href=&quot;#30.0.0-functional-area-and-related-changes-cluster-management-improved-retrieving-active-task-status&quot;&gt;#&lt;/a&gt; সক্রিয় টাস্ক স্থিতি পুনরুদ্ধার উন্নত করা হয়েছে</h4>
+<p>ওভারলর্ড API <code>/indexer/v1/taskStatus</code> মেটাডেটা জিজ্ঞাসা করার পরিবর্তে মেমরি থেকে সক্রিয় কাজের স্থিতি পরিবেশন করে উন্নত কর্মক্ষমতা।
+<a href="https://github.com/apache/druid/pull/15724">#15724</a></p>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-cluster-management-other-cluster-management-improvements&quot; href=&quot;#30.0.0-functional-area-and-related-changes-cluster-management-other-cluster-management-improvements&quot;&gt;#&lt;/a&gt; ক্লাস্টার পরিচালনার অন্যান্য উন্নতি</h4>
+<ul>
+<li><code>Pac4jSessionStore</code> থেকে 128 বিটের জন্য লবণের আকার সামঞ্জস্য করা হয়েছে, যা FIPS সঙ্গতিপূর্ণ <a href="https://github.com/apache/druid/pull/15758">#15758</a></li>
+<li>ধীর সংযোগের অনুরোধগুলির জন্য অ্যাকাউন্টের জন্য উন্নত সংযোগ গণনা সার্ভার নির্বাচন কৌশল <a href="https://github.com/apache/druid/pull/15975">#15975</a></li>
+</ul>
+<h3>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-data-management&quot; href=&quot;#30.0.0-functional-area-and-related-changes-data-management&quot;&gt;#&lt;/a&gt; ডেটা ব্যবস্থাপনা</h3>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-data-management-changes-to-coordinator-default-values&quot; href=&quot;#30.0.0-functional-area-and-related-changes-data-management-changes-to-coordinator-default-values&quot;&gt;#&lt;/a&gt; সমন্বয়কারীর ডিফল্ট মানগুলিতে পরিবর্তন</h4>
+<p>নিম্নরূপ সমন্বয়কারী পরিষেবার জন্য ডিফল্ট মান পরিবর্তন করা হয়েছে:</p>
+<ul>
+<li><code>druid.coordinator.kill.period</code> এর ডিফল্ট মান <code>P1D</code> থেকে <code>druid.coordinator.period.indexingPeriod</code> এর রানটাইম মানতে পরিবর্তন করা হয়েছে। সমন্বয়কারী রানটাইম বৈশিষ্ট্যে স্পষ্টভাবে <code>druid.coordinator.kill.period</code> উল্লেখ করে এই ডিফল্ট মানটি ওভাররাইড করা যেতে পারে।</li>
+<li>ডায়নামিক কনফিগারেশন বৈশিষ্ট্য <code>killTaskSlotRatio</code>-এর ডিফল্ট মান <code>1.0</code> থেকে <code>0.1</code>-এ আপডেট করা হয়েছে। এটি নিশ্চিত করে যে কিল টাস্কগুলি কমপক্ষে একটি টাস্ক স্লট নেয় এবং ডিফল্টরূপে উপলব্ধ সমস্ত টাস্ক স্লটের সর্বাধিক 10%।
+<a href="https://github.com/apache/druid/pull/16247">#16247</a></li>
+</ul>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-data-management-compaction-completion-reports&quot; href=&quot;#30.0.0-functional-area-and-related-changes-data-management-compaction-completion-reports&quot;&gt;#&lt;/a&gt; কমপ্যাকশন কমপ্লিশন রিপোর্ট</h4>
+<p>সমান্তরাল কম্প্যাকশন টাস্ক কমপ্লিশন রিপোর্টে এখন <code>segmentsRead</code> এবং <code>segmentsPublished</code> ক্ষেত্র রয়েছে যাতে দেখা যায় একটি কমপ্যাকশন টাস্ক কতটা কার্যকর।
+<a href="https://github.com/apache/druid/pull/15947">#15947</a></p>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-data-management-%60googletasklogs%60-upload-buffer-size&quot; href=&quot;#30.0.0-functional-area-and-related-changes-data-management-%60googletasklogs%60-upload-buffer-size&quot;&gt;#&lt;/a&gt; <code>GoogleTaskLogs</code> আপলোড বাফার আকার</h4>
+<p><code>GoogleTaskLogs</code>-এ আপলোড বাফারের আকার 15 MB-এর পরিবর্তে 1 MB করা হয়েছে যাতে সমান্তরালে আরও আপলোড করা যায় এবং মিডলম্যানেজার পরিষেবার মেমরি ফুরিয়ে যাওয়া রোধ করা যায়৷
+<a href="https://github.com/apache/druid/pull/16236">#16236</a></p>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-data-management-other-data-management-improvements&quot; href=&quot;#30.0.0-functional-area-and-related-changes-data-management-other-data-management-improvements&quot;&gt;#&lt;/a&gt; অন্যান্য ডেটা ব্যবস্থাপনা উন্নতি</h4>
+<ul>
+<li>উন্নত কম্প্যাকশন টাস্ক রিপোর্ট। তারা এখন আগের প্রতিবেদনগুলি ওভাররাইট করার পরিবর্তে সেগমেন্ট আউটপুট রিপোর্টের একাধিক সেট ধারণ করতে পারে <a href="https://github.com/apache/druid/pull/15981/">#15981</a></li>
+<li>Azure-এ উন্নত সেগমেন্ট হত্যা দ্রুত হবে <a href="https://github.com/apache/druid/pull/15770">#15770</a></li>
+<li>গভীর স্টোরেজ সংযোগের জন্য পুনরায় চেষ্টা করার আচরণ উন্নত করা হয়েছে <a href="https://github.com/apache/druid/pull/15938">#15938</a></li>
+<li>উন্নত সেগমেন্ট তৈরি যাতে একটি ব্যাচে তৈরি করা সমস্ত সেগমেন্টে একই <code>created_date</code> এন্ট্রি থাকে, যা ইনজেশন সংক্রান্ত সমস্যা সমাধানে সাহায্য করতে পারে <a href="https://github.com/apache/druid/pull/15977">#15977</a></li>
+<li><code>charsetFix</code> <a href="https://github.com/apache/druid/pull/16212">#16212</a> ব্যবহার করে ড্রুড কীভাবে JSON পার্স করে তা উন্নত করা হয়েছে</li>
+</ul>
+<h3>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-metrics-and-monitoring&quot; href=&quot;#30.0.0-functional-area-and-related-changes-metrics-and-monitoring&quot;&gt;#&lt;/a&gt; মেট্রিক্স এবং পর্যবেক্ষণ</h3>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-metrics-and-monitoring-new-unused-segment-metric&quot; href=&quot;#30.0.0-functional-area-and-related-changes-metrics-and-monitoring-new-unused-segment-metric&quot;&gt;#&lt;/a&gt; নতুন অব্যবহৃত সেগমেন্ট মেট্রিক</h4>
+<p>আপনি এখন <code>kill/eligibleUnusedSegments/count</code> মেট্রিক ব্যবহার করতে পারেন একটি ডেটাসোর্সের অব্যবহৃত সেগমেন্টের সংখ্যা খুঁজে পেতে যা সমন্বয়কারীর দ্বারা মেটাডেটা স্টোর থেকে মুছে ফেলার জন্য যোগ্য হিসাবে চিহ্নিত করা হয়েছে।
+<a href="https://github.com/apache/druid/pull/15941">#15941</a> <a href="https://github.com/apache/druid/pull/15977">#15977</a></p>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-metrics-and-monitoring-kafka-emitter-improvements&quot; href=&quot;#30.0.0-functional-area-and-related-changes-metrics-and-monitoring-kafka-emitter-improvements&quot;&gt;#&lt;/a&gt; কাফকা ইমিটার উন্নতি</h4>
+<p>আপনি এখন <code>druid.emitter.kafka.extra.dimensions</code> সম্পত্তির জন্য JSON মানচিত্র হিসাবে কাফকা ইমিটার দ্বারা নির্গত ইভেন্টগুলির জন্য কাস্টম মাত্রা সেট করতে পারেন।
+উদাহরণস্বরূপ, <code>druid.emitter.kafka.extra.dimensions={&quot;region&quot;:&quot;us-east-1&quot;,&quot;environment&quot;:&quot;preProd&quot;}</code>।
+<a href="https://github.com/apache/druid/pull/15845">#15845</a></p>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-metrics-and-monitoring-prometheus-emitter-improvements&quot; href=&quot;#30.0.0-functional-area-and-related-changes-metrics-and-monitoring-prometheus-emitter-improvements&quot;&gt;#&lt;/a&gt; Prometheus ইমিটার উন্নতি</h4>
+<p>Prometheus ইমিটার এক্সটেনশন এখন <code>service/heartbeat</code> এবং <code>zk-connected</code> মেট্রিক্স নির্গত করে।
+<a href="https://github.com/apache/druid/pull/16209">#16209</a>
+এছাড়াও ডিফল্ট Prometheus ইমিটার ম্যাপিং-এ নিম্নলিখিত অনুপস্থিত মেট্রিকগুলি যোগ করা হয়েছে: <code>query/timeout/count</code>, <code>mergeBuffer/pendingRequests</code>, <code>ingest/events/processedWithError</code>, <code>ingest/notices/queueSize</code> এবং <code>segment/count</code>৷
+<a href="https://github.com/apache/druid/pull/16329">#16329</a></p>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-metrics-and-monitoring-statsd-emitter-improvements&quot; href=&quot;#30.0.0-functional-area-and-related-changes-metrics-and-monitoring-statsd-emitter-improvements&quot;&gt;#&lt;/a&gt; স্ট্যাটসডি ইমিটার উন্নতি</h4>
+<p>আপনি এখন <code>queueSize</code>,<code>poolSize</code>,<code>processorWorkers</code>, এবং <code>senderWorkers</code> প্যারামিটারগুলি স্ট্যাটসডি ইমিটারের জন্য কনফিগার করতে পারেন।
+StatsD client এর সারির আকার পূর্ণ হলে এর ক্ষমতা বাড়াতে এই পরামিতিগুলি ব্যবহার করুন৷
+<a href="https://github.com/apache/druid/pull/16283">#16283</a></p>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-metrics-and-monitoring-improved-%60segment%2Funavailable%2Fcount%60-metric&quot; href=&quot;#30.0.0-functional-area-and-related-changes-metrics-and-monitoring-improved-%60segment%2Funavailable%2Fcount%60-metric&quot;&gt;#&lt;/a&gt; উন্নত <code>segment/unavailable/count</code> মেট্রিক</h4>
+<p><code>segment/unavailable/count</code> মেট্রিক এখন সেগমেন্টগুলির জন্য অ্যাকাউন্ট করে যেগুলি গভীর স্টোরেজ (<code>replicaCount=0</code>) থেকে জিজ্ঞাসা করা যেতে পারে।
+<a href="https://github.com/apache/druid/pull/16020">#16020</a>
+গভীর সঞ্চয়স্থান বৈশিষ্ট্য থেকে প্রশ্ন সমর্থন করার জন্য একটি নতুন মেট্রিক <code>segment/deepStorage/count</code> যোগ করা হয়েছে৷
+<a href="https://github.com/apache/druid/pull/16072">#16072</a></p>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-metrics-and-monitoring-other-metrics-and-monitoring-improvements&quot; href=&quot;#30.0.0-functional-area-and-related-changes-metrics-and-monitoring-other-metrics-and-monitoring-improvements&quot;&gt;#&lt;/a&gt; অন্যান্য মেট্রিক্স এবং পর্যবেক্ষণের উন্নতি</h4>
+<ul>
+<li>একটি নতুন <code>task/autoScaler/requiredCount</code> মেট্রিক যোগ করা হয়েছে যা <code>lagBased</code> অটোস্ক্যালারের গণনার উপর ভিত্তি করে প্রয়োজনীয় কাজের একটি গণনা প্রদান করে। বর্তমান এবং কাঙ্ক্ষিত টাস্ক গণনার মধ্যে পার্থক্য আবিষ্কার করতে <code>task/running/count</code>-এর সাথে সেই মানটির তুলনা করুন <a href="https://github.com/apache/druid/pull/16199">#16199</a></li>
+<li><code>JvmMonitor</code> মডিউলে <code>jvmVersion</code> মাত্রা যোগ করা হয়েছে <a href="https://github.com/apache/druid/pull/16262">#16262</a></li>
+<li>সতর্কতায় ব্যবহারের জন্য প্রকাশ করা কাইনেসিস ল্যাগ মেট্রিক্স <a href="https://github.com/apache/druid/pull/16172">#16172</a></li>
+<li>সেগমেন্ট জেনারেশন ফেজে মেট্রিক নির্গমনের একটি সমস্যা সমাধান করা হয়েছে <a href="https://github.com/apache/druid/pull/16146">#16146</a></li>
+</ul>
+<h3>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-extensions&quot; href=&quot;#30.0.0-functional-area-and-related-changes-extensions&quot;&gt;#&lt;/a&gt; এক্সটেনশন</h3>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-extensions-microsoft-azure-improvements&quot; href=&quot;#30.0.0-functional-area-and-related-changes-extensions-microsoft-azure-improvements&quot;&gt;#&lt;/a&gt; Microsoft Azure উন্নতি</h4>
+<p>আপনি এখন Azure এর জন্য 1 MB এর থেকে বড় ইনজেশন পেলোড ব্যবহার করতে পারেন৷
+<a href="https://github.com/apache/druid/pull/15695">#15695</a></p>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-extensions-kubernetes-improvements&quot; href=&quot;#30.0.0-functional-area-and-related-changes-extensions-kubernetes-improvements&quot;&gt;#&lt;/a&gt; Kubernetes উন্নতি</h4>
+<p>আপনি এখন ওভারলর্ড প্রপার্টি <code>druid.indexer.runner.cpuCoreInMicro</code> ব্যবহার করে পিয়নদের (Kubernetes চাকরি) জন্য CPU কোর কনফিগার করতে পারেন।
+<a href="https://github.com/apache/druid/pull/16008">#16008</a></p>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-extensions-delta-lake-improvements&quot; href=&quot;#30.0.0-functional-area-and-related-changes-extensions-delta-lake-improvements&quot;&gt;#&lt;/a&gt; ডেল্টা লেকের উন্নতি</h4>
+<p>আপনি একটি স্ন্যাপশট থেকে ডেটা ফাইলগুলি ফিল্টার করতে এই ফিল্টারগুলি ব্যবহার করতে পারেন, একটি ডেল্টা টেবিল থেকে ড্রুইডকে যে ফাইলগুলি গ্রহণ করতে হয় তার সংখ্যা হ্রাস করে৷
+আরও তথ্যের জন্য, <a href="../ingestion/input-sources.md#delta-filter-object">ডেল্টা ফিল্টার অবজেক্ট</a> দেখুন।
+<a href="https://github.com/apache/druid/pull/16288">#16288</a>
+এছাড়াও ওয়েব কনসোলে ডেল্টা লেক ফিল্টারের জন্য একটি পাঠ্য বাক্স যোগ করা হয়েছে।
+পাঠ্য বাক্সটি একটি ঐচ্ছিক JSON অবজেক্ট গ্রহণ করে যা ডেল্টা ইনপুট উত্সে <code>filter</code> হিসাবে পাস করা হয়।
+<a href="https://github.com/apache/druid/pull/16379">#16379</a></p>
+<h4>&lt;a name=&quot;30.0.0-functional-area-and-related-changes-extensions-improve-performance-of-ldap-credentials-validator&quot; href=&quot;#30.0.0-functional-area-and-related-changes-extensions-improve-performance-of-ldap-credentials-validator&quot;&gt;#&lt;/a&gt; LDAP শংসাপত্র যাচাইকারীর কর্মক্ষমতা উন্নত করুন</h4>
+<p>একটি ইন-মেমরি ক্যাশে পাসওয়ার্ড হ্যাশ রেখে LDAP শংসাপত্র যাচাইকারীর উন্নত কর্মক্ষমতা। এটি পাসওয়ার্ড হ্যাশের পুনরায় গণনা এড়াতে সাহায্য করে, এইভাবে LDAP-ভিত্তিক ড্রুইড প্রমাণীকরণের প্রক্রিয়াটিকে দ্রুততর করে।
+<a href="https://github.com/apache/druid/pull/15993">#15993</a></p>
+<h2>&lt;a name=&quot;30.0.0-upgrade-notes-and-incompatible-changes&quot; href=&quot;#30.0.0-upgrade-notes-and-incompatible-changes&quot;&gt;#&lt;/a&gt; আপগ্রেড নোট এবং বেমানান পরিবর্তন</h2>
+<h3>&lt;a name=&quot;30.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes&quot; href=&quot;#30.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes&quot;&gt;#&lt;/a&gt; নোট আপগ্রেড করুন</h3>
+<h4>&lt;a name=&quot;30.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-append-jsonpath-function&quot; href=&quot;#30.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-append-jsonpath-function&quot;&gt;#&lt;/a&gt; JsonPath ফাংশন যোগ করুন</h4>
+<p>ORC বিন্যাসের জন্য JsonPath-এর জন্য <code>append</code> ফাংশন এখন ব্যতিক্রম সহ ব্যর্থ হয়। পূর্বে, এটি চালানো হবে কিন্তু কিছু যোগ করা হবে না।
+<a href="https://github.com/apache/druid/pull/15772">#15772</a></p>
+<h4>&lt;a name=&quot;30.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-kinesis-ingestion-tuning&quot; href=&quot;#30.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-kinesis-ingestion-tuning&quot;&gt;#&lt;/a&gt; কাইনেসিস ইনজেশন টিউনিং</h4>
+<p>কাইনেসিস ইনজেশনের জন্য মেমরি টিউনিং সহজ করার অংশ হিসাবে নিম্নলিখিত বৈশিষ্ট্যগুলিকে অবমূল্যায়ন করা হয়েছে:</p>
+<ul>
+<li><code>recordBufferSize</code>, পরিবর্তে <code>recordBufferSizeBytes</code> ব্যবহার করুন</li>
+<li><code>maxRecordsPerPoll</code>, পরিবর্তে <code>maxBytesPerPoll</code> ব্যবহার করুন
+<a href="https://github.com/apache/druid/pull/15360">#15360</a></li>
+</ul>
+<h4>&lt;a name=&quot;30.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-improved-supervisor-rolling-restarts&quot; href=&quot;#30.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-improved-supervisor-rolling-restarts&quot;&gt;#&lt;/a&gt; উন্নত সুপারভাইজার রোলিং পুনরায় চালু হচ্ছে</h4>
+<p><code>stopTaskCount</code> কনফিগারেশন এখন পুরোনো কাজগুলি প্রথমে বন্ধ করাকে অগ্রাধিকার দেয়। এই পরিবর্তনের অংশ হিসাবে, আপনাকে অবশ্যই <code>stopTaskCount</code>-এর জন্য স্পষ্টভাবে একটি মান সেট করতে হবে। এটি আর <code>taskCount</code> এর মতো একই মানের ডিফল্ট নয়।
+<a href="https://github.com/apache/druid/pull/15859">#15859</a></p>
+<h4>&lt;a name=&quot;30.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-changes-to-coordinator-default-values&quot; href=&quot;#30.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-changes-to-coordinator-default-values&quot;&gt;#&lt;/a&gt; সমন্বয়কারীর ডিফল্ট মানগুলিতে পরিবর্তন</h4>
+<p>সমন্বয়কারী পরিষেবার জন্য নিম্নলিখিত ডিফল্ট মান পরিবর্তন করা হয়েছে:</p>
+<ul>
+<li><code>druid.coordinator.kill.period</code> (যদি অনির্দিষ্ট না থাকে) এর ডিফল্ট মান <code>P1D</code> থেকে <code>druid.coordinator.period.indexingPeriod</code>-এর মানতে পরিবর্তিত হয়েছে। অপারেটররা <code>druid.coordinator.kill.period</code> ওভাররাইড করতে বেছে নিতে পারে এবং এটি ডিফল্ট আচরণের উপর অগ্রাধিকার নেয়।</li>
+<li>ডায়নামিক কনফিগারেশন প্রপার্টির জন্য ডিফল্ট মান <code>killTaskSlotRatio</code> <code>1.0</code> থেকে <code>0.1</code> এ আপডেট করা হয়েছে। এটি নিশ্চিত করে যে কিল টাস্কগুলি সমস্ত উপলব্ধ টাস্ক স্লট গ্রহণ করার পরিবর্তে ডিফল্টরূপে শুধুমাত্র একটি টাস্ক স্লট গ্রহণ করে।
+<a href="https://github.com/apache/druid/pull/16247">#16247</a></li>
+</ul>
+<h4>&lt;a name=&quot;30.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-%60googletasklogs%60-upload-buffer-size&quot; href=&quot;#30.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-%60googletasklogs%60-upload-buffer-size&quot;&gt;#&lt;/a&gt; <code>GoogleTaskLogs</code> আপলোড বাফার আকার</h4>
+<p><code>GoogleTaskLogs</code>-এ আপলোড বাফারের আকার 15 MB-এর পরিবর্তে 1 MB করা হয়েছে যাতে সমান্তরালে আরও আপলোড করা যায় এবং মিডলম্যানেজার পরিষেবার মেমরি ফুরিয়ে যাওয়া রোধ করা যায়৷
+<a href="https://github.com/apache/druid/pull/16236">#16236</a></p>
+<h3>&lt;a name=&quot;30.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes&quot; href=&quot;#30.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes&quot;&gt;#&lt;/a&gt; অসঙ্গত পরিবর্তন</h3>
+<h4>&lt;a name=&quot;30.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes-changes-to-%60targetdatasource%60-in-explain-queries&quot; href=&quot;#30.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes-changes-to-%60targetdatasource%60-in-explain-queries&quot;&gt;#&lt;/a&gt; EXPLAIN প্রশ্নে <code>targetDataSource</code>-এ পরিবর্তন</h4>
+<p>Druid 30.0.0 একটি ব্রেকিং পরিবর্তন অন্তর্ভুক্ত করে যা <code>targetDataSource</code>-এর আচরণকে তার 28.0.0 এবং আগের অবস্থায় ফিরিয়ে আনে, Druid 29.0.0 এবং শুধুমাত্র 29.0.0 থেকে আলাদা। 29.0.0-এ, <code>targetDataSource</code> একটি JSON অবজেক্ট প্রদান করে যাতে ডেটাসোর্সের নাম অন্তর্ভুক্ত থাকে। অন্য সব সংস্করণে, <code>targetDataSource</code> ডেটাসোর্সের নাম সম্বলিত একটি স্ট্রিং প্রদান করে।
+আপনি যদি 29.0.0 ব্যতীত অন্য কোনো সংস্করণ থেকে আপগ্রেড করেন তবে আচরণে কোনো পরিবর্তন নেই৷
+আপনি যদি 29.0.0 থেকে আপগ্রেড করছেন, এটি একটি বেমানান পরিবর্তন৷
+<a href="https://github.com/apache/druid/pull/16004">#16004</a></p>
+<h4>&lt;a name=&quot;30.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes-removed-zookeeper-based-segment-loading&quot; href=&quot;#30.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes-removed-zookeeper-based-segment-loading&quot;&gt;#&lt;/a&gt; ZooKeeper-ভিত্তিক সেগমেন্ট লোডিং সরানো হয়েছে</h4>
+<p>পরিচিত সমস্যার কারণে ZooKeeper-ভিত্তিক সেগমেন্ট লোডিং সরানো হচ্ছে।
+এটি বেশ কয়েকটি রিলিজের জন্য অবমূল্যায়ন করা হয়েছে।
+ড্রুড কোঅর্ডিনেটরের সাম্প্রতিক উন্নতিগুলি HTTP-ভিত্তিক সেগমেন্ট লোডিংয়ের সাথে উল্লেখযোগ্যভাবে কর্মক্ষমতা বাড়িয়েছে।
+<a href="https://github.com/apache/druid/pull/15705">#15705</a></p>
+<h4>&lt;a name=&quot;30.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes-removed-coordinator-configs&quot; href=&quot;#30.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes-removed-coordinator-configs&quot;&gt;#&lt;/a&gt; সমন্বয়কারী কনফিগারগুলি সরানো হয়েছে</h4>
+<p>নিম্নলিখিত সমন্বয়কারী কনফিগারগুলি সরানো হয়েছে:</p>
+<ul>
+<li><code>druid.coordinator.load.timeout</code>: এই প্যারামিটারের ডিফল্ট মান (15 মিনিট) সমস্ত ক্লাস্টারের জন্য ভালভাবে কাজ করে বলে পরিচিত।</li>
+<li><code>druid.coordinator.loadqueuepeon.type</code>: প্রয়োজন নেই কারণ এই মান সবসময় <code>http</code> হয়।</li>
+<li><code>druid.coordinator.curator.loadqueuepeon.numCallbackThreads</code>: ZooKeeper(কিউরেটর)-ভিত্তিক সেগমেন্ট লোডিং এখন আর কোনো বিকল্প নয় বলে প্রয়োজন নেই।
+নিষ্ক্রিয় ডেটাসোর্সের কমপ্যাকশন কনফিগারেশনের স্বয়ংক্রিয়-ক্লিনআপ এখন ডিফল্টরূপে সক্রিয় করা হয়েছে।
+<a href="https://github.com/apache/druid/pull/15705">#15705</a></li>
+</ul>
+<h3>&lt;a name=&quot;30.0.0-upgrade-notes-and-incompatible-changes-developer-notes&quot; href=&quot;#30.0.0-upgrade-notes-and-incompatible-changes-developer-notes&quot;&gt;#&lt;/a&gt; বিকাশকারী নোট</h3>
+<h4>&lt;a name=&quot;30.0.0-upgrade-notes-and-incompatible-changes-developer-notes-dependency-updates&quot; href=&quot;#30.0.0-upgrade-notes-and-incompatible-changes-developer-notes-dependency-updates&quot;&gt;#&lt;/a&gt; নির্ভরতা আপডেট</h4>
+<p>নিম্নলিখিত নির্ভরতাগুলি তাদের সংস্করণগুলিকে বাম্প করেছে:</p>
+<ul>
+<li><code>CVE-2023-52428</code> <a href="https://github.com/apache/druid/pull/16374">#16374</a> ঠিকানার জন্য ট্রানজিটিভ নির্ভরতা <code>nimbus-jose-jwt</code> আপডেট করতে 1.2.19 থেকে 1.2.23 তে Azure POM আপডেট করা হয়েছে</li>
+<li><code>CVE-2024-29131</code> এবং <code>CVE-2024-29133</code> <a href="https://github.com/apache/druid/pull/16374">#16374</a> ঠিকানার জন্য <code>commons-configuration2</code> 2.8.0 থেকে 2.10.1 তে আপডেট করা হয়েছে</li>
+<li><code>CVE-2024-30172</code>, <code>CVE-2024-30171</code>, এবং <code>CVE-2024-29857</code> <a href="https://github.com/apache/druid/pull/16374">#16374</a> ঠিকানার জন্য <code>bcpkix-jdk18on</code> 1.76 থেকে 1.78.1 তে আপডেট করা হয়েছে</li>
+<li><code>nimbus-jose-jwt</code> 8.22.1 থেকে 9.37.2 <a href="https://github.com/apache/druid/pull/16320">#16320</a> এ আপডেট করা হয়েছে</li>
+<li><code>rewrite-maven-plugin</code> 5.23.1 থেকে 5.27.0 <a href="https://github.com/apache/druid/pull/16238">#16238</a> এ আপডেট করা হয়েছে</li>
+<li><code>rewrite-testing-frameworks</code> 2.4.1 থেকে 2.6.0 <a href="https://github.com/apache/druid/pull/16238">#16238</a> এ আপডেট করা হয়েছে</li>
+<li><code>json-path</code> 2.3.0 থেকে 2.9.0 এ আপডেট করা হয়েছে</li>
+<li>3.0.0 থেকে 3.1.0 এ অ্যাপাচি ডেল্টা লেক আপডেট করা হয়েছে</li>
+<li><code>CVE-2024-29025</code> <a href="https://github.com/apache/druid/pull/16267">#16267</a> ঠিকানার জন্য Netty <code>4.1.108.Final</code> তে আপডেট করা হয়েছে</li>
+<li><code>CVE-2024-23944</code> <a href="https://github.com/apache/druid/pull/16267">#16267</a> ঠিকানার জন্য Apache ZooKeeper 3.8.4 তে আপডেট করা হয়েছে</li>
+<li><code>log4j.version</code> 2.18.0 থেকে 2.22.1 <a href="https://github.com/apache/druid/pull/15934">#15934</a> এ আপডেট করা হয়েছে</li>
+<li><code>org.apache.commons.commons-compress</code> 1.24.0 থেকে 1.26.0 <a href="https://github.com/apache/druid/pull/16009">#16009</a> এ আপডেট করা হয়েছে</li>
+<li><code>org.apache.commons.commons-codec</code> 1.16.0 থেকে 1.16.1 <a href="https://github.com/apache/druid/pull/16009">#16009</a> এ আপডেট করা হয়েছে</li>
+<li><code>org.bitbucket.b_c:jose4j</code> 0.9.3 থেকে 0.9.6 <a href="https://github.com/apache/druid/pull/16078">#16078</a> এ আপডেট করা হয়েছে</li>
+<li><code>redis.clients:jedis</code> 5.0.2 থেকে 5.1.2 <a href="https://github.com/apache/druid/pull/16074">#16074</a> এ আপডেট করা হয়েছে</li>
+<li><code>9.4.53.v20231009</code> থেকে <code>9.4.54.v20240208</code> <a href="https://github.com/apache/druid/pull/16000">#16000</a> জেটি আপডেট করা হয়েছে</li>
+<li>ওয়েব কনসোলে <code>webpackdevmiddleware</code> 5.3.3 থেকে 5.3.4 এ আপডেট করা হয়েছে <a href="https://github.com/apache/druid/pull/16195">#16195</a></li>
+<li>ওয়েব কনসোলে <code>express</code> 4.18.2 থেকে 4.19.2 এ আপডেট করা হয়েছে <a href="https://github.com/apache/druid/pull/16204">#16204</a></li>
+<li>ওয়েব কনসোলে <code>druid-toolkit/query</code> 0.21.9 থেকে 0.22.11 এ আপডেট করা হয়েছে <a href="https://github.com/apache/druid/pull/16213">#16213</a></li>
+<li>ওয়েব কনসোলে <code>follow-redirects</code> 1.15.1 থেকে 1.15.4 এ আপডেট করা হয়েছে <a href="https://github.com/apache/druid/pull/16134">#16134</a></li>
+<li>ওয়েব কনসোলে 0.26.1 থেকে 0.28.0 এ Axios আপডেট করা হয়েছে <a href="https://github.com/apache/druid/pull/16087">#16087</a></li>
+<li>সংকলিত রেঞ্জার এক্সটেনশনের আকার কমাতে <code>aws-sdk</code> ট্রানজিটিভ নির্ভরতা সরানো হয়েছে <a href="https://github.com/apache/druid/pull/16011">#16011</a></li>
+<li>জীবনের শেষ <code>log4j v1</code> নির্ভরতাগুলি সরানো হয়েছে <a href="https://github.com/apache/druid/pull/15984">#15984</a></li>
+<li>নিম্নলিখিত CVEগুলির জন্য চাপা ত্রুটিগুলি: <code>CVE-2023-52428(7.5)</code>, <code>CVE-2023-50291(7.5)</code>, <code>CVE-2023-50298(7.5)</code>, <code>CVE-2023-50386(8.8)</code>, এবং <code>CVE-2023-50292(7.5)</code> <a href="https://github.com/apache/druid/pull/16147">#16147</a></li>
+</ul>
+<h2>&lt;a name=&quot;credits&quot; href=&quot;#credits&quot;&gt;#&lt;/a&gt; ক্রেডিট</h2>
+<h2>@317ব্রিয়ান
+@অভিষেকগারওয়াল87
+@অভিশেকরব19
+@আদর্শসঞ্জীব
+@আদিথ্যাচাকিলাম
+@aho135
+@ অক্ষত-জৈন
+@আলবেরিকবাইট
+@আলেক্স-প্লেখানভ
+@amaechler
+@অমাত্য অবধানুলা
+@অরুণরামানি
+@আরুরাঘুবংশী
+@asdf2014
+@বার্টমিকি
+@বেনহপ
+@বেনক্রুগ
+@clintropolis
+@ক্রিপ্টো
+@dependabot[বট]
+@একট্রাভেল
+@ফেক্টরেইন
+@ফাইন্ডিংগ্রিশ
+@গর্গবিশেশ
+@georgew5656
+@গিয়ানম
+@gzhao9
+@হার্দিকবাজ
+@jamiechapmanbrn
+@জাঞ্জওয়ার্নার-সঙ্গম
+@jgoz
+@কফরাজ
+@kgyrtkirk
+@লক্ষসিংলা
+@lkm
+@nrao57
+@পাগরওয়াল10
+@পিটারমার্শালিও
+@pjain1
+@প্রমোদিন
+@প্রানভভোল
+@rash67
+@rbankar7
+@স্যামহুইটিং
+@সারজিওফেরাগুট
+@somu-ইঙ্গিত
+@শ্রীমানমালা
+@সুলিস
+@সুনীত-এস
+@tapojit047
+@টেকডক্সমিথ
+@টিএসফেনউইক
+@টুইলিয়ামসন
+@ভোগিভেটস্কি
+@লেখক-জিল
+@ইয়ংগ্যাং
+@zachjsh
+@ztzxt</h2>
+<blockquote>
+<p><strong>উৎস</strong> <a href="https://github.com/apache/druid">apache/druid</a> · <code>druid-30.0.0</code> · 2024-06-17 · <a href="https://github.com/apache/druid/releases/tag/druid-30.0.0">আপস্ট্রিম রিলিজ</a>
+<em>সূচীকরণের জন্য মিরর করা শব্দগুচ্ছ। সমস্ত অধিকার আপস্ট্রিম প্রকল্পের অন্তর্গত।</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release notes আপস্ট্রিম প্রকল্প থেকে আসে এবং নীচে সম্পূর্ণ রাখা হয়। এই পৃষ্ঠায় আপগ্রেডের রায়, চিত্র এবং বিশ্লেষণগুলি STAGS দ্বারা লেখা হয়েছে৷ কপিরাইট আপস্ট্রিম লেখকদের সাথে থাকে। </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/druid/30.0.1"> <span class="k">← পরবর্তী</span> <span class="t">30.0.1</span> </a> <a href="/releases/druid/29.0.1"> <span class="k">আগের →</span> <span class="t">29.0.1</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/apache/druid/releases/tag/30.0.0" target="_blank" rel="noopener"> <span>GitHub-এ আসল</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/apache/druid" target="_blank" rel="noopener"> <span>apache/druid</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">এই পৃষ্ঠায়</summary> <nav> <a href="#" class>হাইলাইট</a><a href="#" class>&lt;a name=&quot;30.0.0-upcoming-removals&quot; href=&quot;#30.0.0-upcoming-removals&quot;&gt;#&lt;/a&gt; আসন্ন অপসারণ</a><a href="#" class>&lt;a name=&quot;30.0.0-important-features%2C-changes%2C-and-deprecations&quot; href=&quot;#30.0.0-important-features%2C-changes%2C-and-deprecations&quot;&gt;#&lt;/a&gt; গুরুত্বপূর্ণ বৈশিষ্ট্য, পরিবর্তন এবং অবচয়</a><a href="#" class="lv3">&lt;a name=&quot;30.0.0-important-features%2C-changes%2C-and-deprecations-concurrent-append-and-replace-improvements&quot; href=&quot;#30.0.0-important-features%2C-changes%2C-and-deprecations-concurrent-append-and-replace-improvements&quot;&gt;# প্রতিস্থাপন এবং উন্নতি&lt;/b&gt;অ্যাপ্লিকেশান</a><a href="#" class="lv3">&lt;a name=&quot;30.0.0-important-features%2C-changes%2C-and-deprecations-grouping-on-complex-columns&quot; href=&quot;#30.0.0-important-features%2C-changes%2C-and-deprecations-grouping-on-complex-columns&quot;&gt;#&lt;/a&gt; কলামে জটিল গ্রুপিং</a><a href="#" class="lv3">&lt;a name=&quot;30.0.0-important-features%2C-changes%2C-and-deprecations-improved-groupby-queries&quot; href=&quot;#30.0.0-important-features%2C-changes%2C-and-deprecations-improved-groupby-queries&quot;&gt;#&lt;/a&gt; ক্যোয়ারী দ্বারা উন্নত গ্রুপ</a><a href="#" class="lv3">&lt;a name=&quot;30.0.0-important-features%2C-changes%2C-and-deprecations-improved-and-filter-performance&quot; href=&quot;#30.0.0-important-features%2C-changes%2C-and-deprecations-improved-and-filter-performance&quot;&gt;#&lt;/a&gt; উন্নত কর্মক্ষমতা এবং ফিল</a><a href="#" class="lv3">&lt;a name=&quot;30.0.0-important-features%2C-changes%2C-and-deprecations-centralized-datasource-schema-%28alpha%29&quot; href=&quot;#30.0.0-important-features%2C-changes%2C-and-deprecations-centralized-datasource-schema-%28&gt; Centralized datasource-schema-%28alpha%28al</a><a href="#" class="lv3">&lt;a name=&quot;30.0.0-important-features%2C-changes%2C-and-deprecations-msq-support-for-window-functions&quot; href=&quot;#30.0.0-important-features%2C-changes%2C-and-deprecations-msq-support-for-window-functions&quot;&gt;#&lt;/a&gt;উইন্ডো ফাংশনের জন্য সমর্থন</a><a href="#" class="lv3">&lt;a name=&quot;30.0.0-important-features%2C-changes%2C-and-deprecations-msq-support-for-google-cloud-storage&quot; href=&quot;#30.0.0-important-features%2C-changes%2C-and-deprecations-msq-support-for-google-cloud-storage&quot;&gt;#&lt;/a&gt;GoogleQ-এর জন্য ক্লাউড সমর্থন</a><a href="#" class="lv3">&lt;a name=&quot;30.0.0-important-features%2C-changes%2C-and-deprecations-rabbitmq-extension&quot; href=&quot;#30.0.0-important-features%2C-changes%2C-and-deprecations-rabbitmq-extension&quot;&gt;#&lt;/a&gt; RabbitMQ এক্সটেনশন</a><a href="#" class>&lt;a name=&quot;30.0.0-functional-area-and-related-changes&quot; href=&quot;#30.0.0-functional-area-and-related-changes&quot;&gt;#&lt;/a&gt; কার্যকরী এলাকা এবং সম্পর্কিত পরিবর্তন</a><a href="#" class="lv3">&lt;a name=&quot;30.0.0-functional-area-and-related-changes-web-console&quot; href=&quot;#30.0.0-functional-area-and-related-changes-web-console&quot;&gt;#&lt;/a&gt; ওয়েব কনসোল</a><a href="#" class="lv3">&lt;a name=&quot;30.0.0-functional-area-and-related-changes-general-ingestion&quot; href=&quot;#30.0.0-functional-area-and-related-changes-general-ingestion&quot;&gt;#&lt;/a&gt; সাধারণ ইনজেশন</a><a href="#" class="lv3">&lt;a name=&quot;30.0.0-functional-area-and-related-changes-sql-based-ingestion&quot; href=&quot;#30.0.0-functional-area-and-related-changes-sql-based-ingestion&quot;&gt;#&lt;/a&gt; SQL-ভিত্তিক ইনজেশন</a><a href="#" class="lv3">&lt;a name=&quot;30.0.0-functional-area-and-related-changes-streaming-ingestion&quot; href=&quot;#30.0.0-functional-area-and-related-changes-streaming-ingestion&quot;&gt;#&lt;/a&gt; স্ট্রিমিং ইনজেশন</a><a href="#" class="lv3">&lt;a name=&quot;30.0.0-functional-area-and-related-changes-querying&quot; href=&quot;#30.0.0-functional-area-and-related-changes-querying&quot;&gt;#&lt;/a&gt; প্রশ্ন করা হচ্ছে</a><a href="#" class="lv3">&lt;a name=&quot;30.0.0-functional-area-and-related-changes-cluster-management&quot; href=&quot;#30.0.0-functional-area-and-related-changes-cluster-management&quot;&gt;#&lt;/a&gt; ক্লাস্টার ব্যবস্থাপনা</a><a href="#" class="lv3">&lt;a name=&quot;30.0.0-functional-area-and-related-changes-data-management&quot; href=&quot;#30.0.0-functional-area-and-related-changes-data-management&quot;&gt;#&lt;/a&gt; ডেটা ব্যবস্থাপনা</a><a href="#" class="lv3">&lt;a name=&quot;30.0.0-functional-area-and-related-changes-metrics-and-monitoring&quot; href=&quot;#30.0.0-functional-area-and-related-changes-metrics-and-monitoring&quot;&gt;#&lt;/a&gt; মেট্রিক্স এবং পর্যবেক্ষণ</a><a href="#" class="lv3">&lt;a name=&quot;30.0.0-functional-area-and-related-changes-extensions&quot; href=&quot;#30.0.0-functional-area-and-related-changes-extensions&quot;&gt;#&lt;/a&gt; এক্সটেনশন</a><a href="#" class>&lt;a name=&quot;30.0.0-upgrade-notes-and-incompatible-changes&quot; href=&quot;#30.0.0-upgrade-notes-and-incompatible-changes&quot;&gt;#&lt;/a&gt; আপগ্রেড নোট এবং বেমানান পরিবর্তন</a><a href="#" class="lv3">&lt;a name=&quot;30.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes&quot; href=&quot;#30.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes&quot;&gt;#&lt;/a&gt; নোট আপগ্রেড করুন</a><a href="#" class="lv3">&lt;a name=&quot;30.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes&quot; href=&quot;#30.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes&quot;&gt;#&lt;/a&gt; অসঙ্গত পরিবর্তন</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">সংস্করণ ইতিহাস</summary> <ul class="rail-list"> <li> <a href="/releases/druid/39.0.0"> <span class="v">39.0.0</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/druid/38.0.0"> <span class="v">38.0.0</span> <span class="d">26-10-01</span> </a> </li><li> <a href="/releases/druid/37.0.0"> <span class="v">37.0.0</span> <span class="d">26-05-08</span> </a> </li><li> <a href="/releases/druid/36.0.0"> <span class="v">36.0.0</span> <span class="d">26-02-09</span> </a> </li><li> <a href="/releases/druid/35.0.1"> <span class="v">35.0.1</span> <span class="d">25-12-15</span> </a> </li><li> <a href="/releases/druid/35.0.0"> <span class="v">35.0.0</span> <span class="d">25-11-18</span> </a> </li><li> <a href="/releases/druid/34.0.0"> <span class="v">34.0.0</span> <span class="d">25-08-11</span> </a> </li><li> <a href="/releases/druid/33.0.0"> <span class="v">33.0.0</span> <span class="d">25-04-29</span> </a> </li> </ul> <a href="/bn/releases/druid" class="mono rail-all"> সমস্ত 71 দেখুন →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/bn/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>ওপেন সোর্স রিলিজ ইন্টেলিজেন্স, প্রতিদিন প্রকাশিত।</p> </div> <div class="footer-col"> <h3>ট্র্যাক</h3> <ul> <li><a href="/bn/releases">মুক্তি দেয়</a></li> <li><a href="/bn/projects">প্রকল্প</a></li> <li><a href="/bn/releases.xml">আরএসএস ফিড</a></li> </ul> </div> <div class="footer-col"> <h3>সংরক্ষণাগার</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">চীনা সংরক্ষণাগার</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">প্রযুক্তিগত নোট</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>মেটা</h3> <ul> <li><a href="/privacy">গোপনীয়তা নীতি</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note তাদের আপস্ট্রিম প্রকল্পের অন্তর্গত।</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="অনুসন্ধান রিলিজ"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="রিলিজ, প্রকল্প, সংস্করণ অনুসন্ধান করুন..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

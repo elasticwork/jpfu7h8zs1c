@@ -1,0 +1,253 @@
+<!DOCTYPE html><html lang="da" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>openclaw v2026.10.8 — STAGS NextStack</title><meta name="description" content="Updates that finish and recover: an ordinary post-update Doctor failure restarts the Gateway instead of leaving it stopped, an orphaned maintenance worker no longer blocks every CLI command and Gateway start, and…"><meta name="keywords" content="open source release notes, release tracker, changelog aggregator, breaking change, deprecation tracker, Kafka releases, Spring Boot releases, Kubernetes releases"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/da/releases/openclaw/2026.10.8/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/da/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="openclaw v2026.10.8 — STAGS NextStack"><meta property="og:description" content="Updates that finish and recover: an ordinary post-update Doctor failure restarts the Gateway instead of leaving it stopped, an orphaned maintenance worker no longer blocks every CLI command and Gateway start, and…"><meta property="og:url" content="https://www.stags.cn/da/releases/openclaw/2026.10.8/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="da"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"da","description":"STAGS indekserer release note'er fra infrastruktur- og kunstig intelligens-projekter – brud på ændringer, udfasninger og migreringer – i ét engelsk-første feed.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/da/releases/openclaw/2026.10.8/#article","headline":"openclaw v2026.10.8 release notes","datePublished":"2026-10-27","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/openclaw/openclaw"},"opinion":"网关或多提供程序用户可升修弹性；其余可等"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Gå til indhold</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/da/" class="brand" aria-label="STAGS NextStack — Open source-udgivelsesintelligens"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/da/releases">Udgivelser</a><a href="/da/projects">Projekter</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/da/releases" class="navmenu-item">Udgivelser</a><a href="/da/projects" class="navmenu-item">Projekter</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Søg udgivelser"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Søge</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Sprog"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">DA</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Sprog"> <p class="langmenu-head">Sprog</p> <a class="langmenu-item" href="/releases/openclaw/2026.10.8/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/openclaw/openclaw_v2026.10.8" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/openclaw/2026.10.8/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/openclaw/2026.10.8/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/openclaw/2026.10.8/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/openclaw/2026.10.8/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/openclaw/2026.10.8/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/openclaw/2026.10.8/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/openclaw/2026.10.8/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/openclaw/2026.10.8/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/openclaw/2026.10.8/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/openclaw/2026.10.8/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/openclaw/2026.10.8/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/openclaw/2026.10.8/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/openclaw/2026.10.8/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/openclaw/2026.10.8/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/openclaw/2026.10.8/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/openclaw/2026.10.8/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/openclaw/2026.10.8/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/openclaw/2026.10.8/" hreflang="da" lang="da" aria-current="true" data-on="true"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/openclaw/2026.10.8/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/openclaw/2026.10.8/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/openclaw/2026.10.8/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/openclaw/2026.10.8/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/openclaw/2026.10.8/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/openclaw/2026.10.8/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/openclaw/2026.10.8/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/openclaw/2026.10.8/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/openclaw/2026.10.8/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/openclaw/2026.10.8/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/openclaw/2026.10.8/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/openclaw/2026.10.8/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/openclaw/2026.10.8/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/openclaw/2026.10.8/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/openclaw/2026.10.8/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/da/">Hjem</a> <span class="sep">/</span> <a href="/da/releases">Udgivelser</a> <span class="sep">/</span> <a href="/da/releases/openclaw">openclaw</a> </nav> <h1 class="detail-title"> <span class="p">openclaw</span> v2026.10.8 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Redaktionel</span>  <span class="sep" aria-hidden="true"></span> <span>2475 oe · 12 min læst</span>  <span class="by-mode mode-analysis">STAGS analyse</span> </div> <div class="detail-meta"> <span class="chip chip--patch">le</span> <span><span class="k">Udgivet</span>Oct 27, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener"> <span class="k">Kilde</span>openclaw/openclaw </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/openclaw/2026.10.8/"> Engelsk original </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/da/releases/openclaw/2026.10.8/">Kopiér link</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Denne side er maskinoversat. Den engelske originaltekst er referencen.</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">STAGS ANALYSE</p> <div class="verdict-hd"> <h2 id="verdict-h">Opgrader dom</h2> <span class="verdict-level level-upgrade">Anbefalet opgradering</span> </div> <p class="verdict-text">网关或多提供程序用户可升修弹性；其余可等</p> <div class="verdict-row"> <span class="verdict-k">Hvem skal bekymre sig</span> <span class="verdict-tags"> <span class="tag">网关弹性</span><span class="tag">更新恢复</span><span class="tag">数据库</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">Risikonotat</span> <span>无破坏性变更</span> </div>  </section>    <section data-strength="strong" class="prose analysis-body"><h1>openclaw v2026.10.8</h1>
+<h2>2026.10.8</h2>
+<h3>Højdepunkter</h3>
+<ul>
+<li><strong>Opdateringer, der afslutter og genopretter:</strong> en almindelig lægefejl efter opdatering genstarter gatewayen i stedet for at lade den være standset, en forældreløs vedligeholdelsesmedarbejder blokerer ikke længere hver CLI-kommando og gateway-start, og opdateringer afbrydes ikke længere på ACL-filsystemer, Windows pnpm valgfri afhængighedslinks, pnpm 10, der fejler globale installationer, logning af konsoller eller fejlfinding af OA-konsoller. bibliotek. (#180668, #181695, #181141, #181596, #181456, #182850, #180174) Tak @hannesrudolph, @SMF12138, @rayluo88, @PonySlayer28, og @VN7.</li>
+<li><strong>Gateway-tjenesten installeres på alle skriveborde:</strong> macOS gendanner en indlæst lanceret registrering, hvis plist blev slettet, Linux-installationer under Ubuntus standard umask opretter en privat tilstandsmappe i stedet for at blive afvist, og macOS-opdateringsprogrammet venter på, at den betjenende Gateway frigiver sine databaser, før Doctor kører. (#180390, #179538, #182055) Tak @avnishkirnalli og @XiaoPengYouCode.</li>
+<li><strong>Samtaler bliver ved med at acceptere beskeder:</strong> dræbte kørsler frigiver deres genstart-gendannelses-hegn, afbrudte og netop accepterede underordnede sessioner genoprettes efter en gateway-genstart, indgående beskeder stopper med at prøve igen for evigt, når svar-runtimen ikke kan publiceres, og kontrol-UI'et glemt-send-genforsøg leverer svaret i stedet for en forfatterfejl. (#181992, #178888, #181871, #181300, #182219) Tak @najef1979-code, @handcraftrc-pixel, @sukhdeepjohar og @teddashh.</li>
+<li><strong>Opstarts- og databaseresiliens:</strong> opstartsarbejde arver ikke længere et lukket SQLite-læseromfang, så modeller, chatmetadata og kanalsvar forbliver tilgængelige; forbigående låsekonflikt under opstart af agentdatabase forsøges igen; og modelkataloger forbliver tilgængelige under færdighedsløb. (#182615, #182446, #182385)</li>
+<li><strong>Sikkerhedshærdning:</strong> exec tilladelsesliste-tilstand kræver godkendelse for <code>test -v</code> operandudvidelse, generisk nodeankaldelse afviser browser proxy-kommandoer, sandboxed spawned børn kan ikke køre host CLI backends, den hemmelige egress proxy afviser distrusted eMudhra eMudhra Z kæder ikke længere Fish2 Audio og Gradium Z Z kæder, nøgler og dybt indlejret Tlon-indhold kan ikke længere stoppe kanalen. (#180880, #179880, #178742, #179249, #178877, #177536) Tak @eleqtrizit og @joshavant.</li>
+<li><strong>Windows exec og plugins:</strong> agent exec arbejder under S4U planlagte opgaver, mens Store PowerShell er installeret, native plugins indlæses på maskiner med Endpoint DLP, og Doctor gendanner dinglende afhængighedsforbindelser og plugins på et andet filsystem. (#182898, #179949, #179549, #179445) Rettelser #182652 Tak @RomneyDa, @tre1d, @coaiMax, @paulcam206, @JIRBOY og @ceckert.</li>
+<li><strong>Udbyder- og modelkontinuitet:</strong> Codex-vendinger beholder deres budget med ældre runtime-plugins i stedet for lydløst at falde tilbage, Codex-native child-inferens virker efter opstart, OpenAI OAuth arbejder med forældede kataloger, Antropisk PDF-analyse arbejder med setup-token OAuth, en timeout MCP-session lukker ikke længere fejler ikke længere historikken, og ZZPH2Z skifter igen, og ZZPH2Z skifter igen, og ZZPH2Z skifter igen. hos en anden udbyder. (#182995, #176311, #181356, #178420, #182189, #180075) Rettelser #181619 Tak @RomneyDa, @kip-claw, @enki, @sasan1200, @sunlitkransth, @gosklenths,,,, @wr-web og @teddashh.</li>
+</ul>
+<h3>Ændringer</h3>
+<ul>
+<li><strong>Frisk OpenAI-opsætning:</strong> førstegangsmodelmetadata begrænser ikke længere modelvælgeren til én model. (#175945) Tak @matthematics1137 og @jb-dev1.</li>
+</ul>
+<h3>Rettelser</h3>
+<ul>
+<li><strong>Kanalkonti:</strong> standard Slack-, Google Chat-, X-, Nextcloud Talk- og Zalo-konti bliver ved med at starte og beholder deres hemmeligheder, efter at en navngivet konto er tilføjet. (#176267, #180450, #182608) Tak @555aaditya, @progerjkd og @masatohoshino.</li>
+<li><strong>Slack:</strong> en isoleret <code>invalid_auth</code> prøves igen, før en socket-mode kanal deaktiveres, og det stille relænetværk afbryder forbindelsen igen. (#181056, #182368) Tak @mushuiyu886 og @marns.</li>
+<li><strong>Matrix-, Twitch-, Zalo-, iMessage- og Feishu-levering:</strong> almindelige Matrix-beskeder behandles ikke længere som tekstkommandoer, Twitch sender normaliserede kanalmål, Zalo DM'er med URL'er håndteres, iMessage genoprettes efter Messages-broen dør, og Feishu quick-action-kort sendes igen. (#179506, #178480, #178938, #180900, #79832) Tak @xiaopan-xydt, @doomy, @HeZ2z, @Takhoffman, @zzrs-xxxr, @namchamvinhcuu og @xiabee.</li>
+<li><strong>Agent kører og udbydere:</strong> hjerteslagsløkker stopper, når baggrundskommandoer slutter, midlertidige Codex-sondearbejdere akkumuleres ikke længere, Codex native-sving forbliver i live under værtsarbejde, Claude CLI-svingninger går ikke længere i stå 15 minutter, når streamoutput når sin grænse, udbyder-streamfejl dukker op med det samme, og sessionsudløser-optagelsesmodellen falder ikke tilbage. (#179060, #167390, #181839, #159931, #117397, #179347) Rettelser #178937, #181805 og #178000 Tak @maxdjohnson, @sunlit-deng, @bertCHORmsale og @TerCHORmsale @davidcittadini.</li>
+<li><strong>Stemme og møder:</strong> Discord-stemmekonsultationer i realtid initialiserer deres kørselstid, taleopkald bruger den konfigurerede agentmodel, og lange samtalesvar fra møder bevarer deres lyd. (#179462, #181451, #178254) Tak @shoaibulhaque, @yagizkus, @potoior, @BeyonceBot og @sukhdeepjohar.</li>
+<li><strong>Fjernadgang og historik:</strong> Tailscale Serve and Funnel gendannes efter tailscaled genstart, og cron-historikken forbliver læsbar efter udbyderskift. (#180081, #181311) Tak @enki, @saariuslystoned og @xtimor.</li>
+<li><strong>Lægerreparationer:</strong> bevarede udskrifter bekræfter efter overskriftsreparationer, og reparation beholder Codex-værtskomprimeringsmodellen. (#179089, #179914) Tak @mrsavingsblogspot-rgb og @LiuwqGit.</li>
+<li><strong>Plugins og noder:</strong> Ældre plugin-debounce-tilbagekald fortsætter med at fungere, computerbrug accepterer inputresultater fra ældre Mac-noder, og Memory Wiki gemmer brugernoter, når OKF-koncepter forsvinder. (#118011, #137755, #179657)</li>
+<li><strong>Hemmeligheder og hooks:</strong> 1Password-hemmelighedsudbyderen accepterer gruppeskrivbare OpenClaw-filer, og samtidige sessionshukommelsesfangster overskriver ikke længere hinanden. (#181127, #181081) Tak @jalehman, @jason-allen-oneal og @yetval.</li>
+<li><strong>Meddelelser om lægegendannelse:</strong> Når Doctor ikke kan gendanne en gateway, stoppede den, udskriver den fejlen og hvordan man starter gatewayen. (#181941)</li>
+<li><strong>Codex indfødte børn og svar:</strong> fuldførte eller ikke-leverbare børneafslutninger afspilles ikke længere eller kiler forældre, svar ophæves, efter at indfødte børn er færdige, er afbrudt, eller fuldfører opfølgninger, endelige svar overlever forbigående genforsøg, afgjorte vendinger uden en spejlet prompt afslutter, indfødte værktøjserklæringer efter indsendte plugs genindlæses, genindlæser, genindlæser pluggen, begår før terminalfrigivelse, og Codex accepterer managed loopback proxy-standarder. (#173018, #175246, #177577, #179099, #179050, #183286, #181779, #183077, #182104, #184062, #183232) Tak @Strancgene, @9quqi15c9, @wtfichigo, @mmartoccia, @Marvinthebored, @sukhdeepjohar, @jjjhenriksen, @aatreya, @ermaxinc og @RomneyDa.</li>
+<li><strong>Claude CLI-sessioner:</strong> ikke-relaterede indbyggede opgaver holder ikke længere det endelige svar, forældresvar slutter efter indlejrede baggrundsagenter, en stoppet første tur beholder sin samtale, rumbegivenheder nulstiller ikke længere sessioner, operatører kan beholde oprindelige agent- og arbejdsflowværktøjer, genoptaget sessioner se samtaleopdateringer, og Claude ZZPH32Z saveZ-modeller forbliver tilgængelige. (#170322, #182267, #181966, #182273, #183765, #183059, #179203) Tak @cassthebandit, @VACInc, @goslingmanagment, @holgergruenhagen, @xiaopan-carbordt, @xiaopan-carbordt,, @atomsmasher81, @josh-cornelius og @teddashh.</li>
+<li><strong>Subagenter og agentvendinger:</strong> modeltilbagefald stopper efter lokale kørselsfejl, gendannede underordnede resultater leveres efter genbrug af session, kvitteringer for private færdiggørelser afstemmes efter en genstart, forældre bliver ved med at vente på aktive samlere, batch-værktøjsopkald afvikles før <code>sessions_yield</code>, forsinkede <code>sessions_send</code>-svar er ikke længere afsluttet med værktøjet 09 efter genstart, 09-besked, 09-besked, sendt under transskriptionsgenopbygninger gendannes, og afsluttede forsøg på tilbagekald frigives. (#180042, #184069, #184041, #172959, #184021, #178271, #175685, #182666, #164843, #183884) Tak @sunlit-deng, @johansie-eilert @seniel,jamert @rjdotdev, @wr-web, @seriouslysean, @MSNexploder og @PollyBot13.</li>
+<li><strong>Gateway-stabilitet og streaming:</strong> lange HTML- og JSX-svar, lavet Teams HTML og svar, der ligner værktøjsopkald, stopper ikke længere gatewayen; ræsonnement tags tilbageholdes før streaming; stille drejninger sender ikke længere rige nyttelast; kanalgenstarter overlever annullering af afsluttet kørsel; Gatewayen lukker efter tvungen plugin-pensionering; plugin-tjenesteplaner overlever det omfang, der skabte dem; og kolde værktøjsopgørelser vokser ikke længere hukommelsen. (#175472, #183438, #183252, #182454, #129244, #182433, #181270, #182207, #178596) Tak @JasonBuildAI, @LeizhenZhang, @zaxOcYrz, @zaxOcYrz, @xtOcYrz, @,0bguliano, @Jbguliano, @0bguliano @obviyus og @wuqxuan.</li>
+<li><strong>Opdateringer, installationer og Doctor:</strong> Windows-administrerede opdateringer låser sig ikke længere på TEMP-aliasser, Windows-installationsprogrammet kører gennem <code>iex</code>, opdateringer fuldføres under kanalafbrydelser og beholder accepterede policy-pins, stoppede databasesikkerhedskopieringer tillader læsere, Doctor gendanner gatewayen efter SIGHUP, beholder gyldige genindsatte konfigurationer, der er genindlæst og genindlæst. agenter efter sletning af journaltab, gendanner plugin-værtslinks, håndterer meget store bevarede historier og bruger mindre hukommelse på store flåder. (#183622, #183145, #179471, #180505, #180827, #182901, #183703, #179726, #181618, #181804, #181140, #180414, #5, #180414, #5, #5, @ryandle, @duyufansh2008, @waynegault, @csabatatrai, @samueltardieu, @4140leal-cw, @rybing7, @RomneyDa, @LiuwqGit, @sukhdeepjohar og @teddashh.</li>
+<li><strong>Sessioner og lagring:</strong> Relative sessionslagre løser mod tilstandsbiblioteket, sessioner arkiveres gennem symlinkede tilstandsstier, uaktuelle genstarts-gendannelseskilder kiler ikke længere sessioner, cron-oprydning holder live underordnede sessioner, arkiverede Discord skråstreg-kommandosessioner gendannes på plads, arbejde i baggrunden til plugin-læsere, og SQLite-sletnings-læseren holder varme. (#182444, #181554, #180853, #179057, #168596, #179031, #171156, #175091, #183410) Tak @erickj92, @Cloud-Ocean, @OldrichBot, og @Oldrich333t og @Polly333t og @Polly333.</li>
+<li><strong>Auth og udbydere:</strong> hastighedsbegrænsede profiler afkøles kun, så længe udbyderen spørger, delt OAuth opdaterer tidligere slettede peers, samtidige agenter beholder MCP-værktøjsadgang, mens en OAuth-legitimationsoplysninger er leaset, brugsmodeller returnerer ikke længere kun tænkende svar, brugerdefinerede GLM-udbydere genererer sessionstitler, Bed1 Kimi og K3 Pro-kontroller, Bed1 Kimi og K3. Mantle GPT-modeller ruter gennem Responses, Google-streams gendannes, og indfødte samtaler overlever en komprimeringsmodel. (#180280, #179205, #179997, #169920, #172580, #181923, #182437, #117194, #183282) Tak @fuller-stack-dev, @WG-Mojo, @danalivomb2,,,son @TommyLei666, @obviyus, @rayvader og @pstarkgit.</li>
+<li><strong>Kanaler:</strong> Telegram- og Mattermost-standardkonti beholder deres tokens, efter at en navngivet konto er tilføjet, X-konti med capi-taliserede nøgler kan administreres og synkroniseres, iMessage holder op med at besvare sine egne selv-chat-svar, Feishu beholder streamet tekst på tværs af værktøjsopkald, Google Chat leverer fjernadgangsvedhæftede filer som links vedhæftede netværksleveringer som links, T-falske vedhæftede filer, falder, og kanalbilleder, som en tur ikke kunne læse, prøves igen. (#183618, #182706, #183263, #183461, #183383, #182438, #182416, #177654, #178358, #183390) Mange tak @nxmxbbd, @sukhdeepjohar, @felirami, @kentuscn, @jailbirt, @HootRock, @masatohoshino, @yetval og @teddashh.</li>
+<li><strong>Voice, apps og browser:</strong> Realtime Talk overlever tidligt output og korte Gateway-standsning, GPT-Live Talk og Bun-realtime-stemme bruger den administrerede proxy, overdimensioneret macOS-optagelsesfejl i stedet for at afbryde noden, Android-chat binder sig til en tilladt agent, Tauri-appen går ikke længere ned, før dashboardet er klar, FaceTime aUI accepterer nye links, og detekterer gateway-links, browserkontrol omskriver ikke længere trusted-proxy Gateway-godkendelse eller holder profilleasingkontrakter efter timeouts. (#182919, #180572, #175886, #176567, #182593, #182767, #183841, #154230, #179101, #181620, #154246) Tak @anmol0b,cores @anmol0b,core @MertBasar0, @jalehman, @CheatosBu, @xiaopan-xydt, @dawidkulpa, @Solvely-Colin, @fuller-stack-dev og @LLagoon3.</li>
+<li><strong>Config, cron og workspaces:</strong> Control UI-gemmer accepterer fuldt maskerede SecretRefs, korte sessions-URL'er med navigationstip indlæses, cron-jobs kører fortsat efter afsendelse til deres eget mål, og efter at et hook-plugin er udskiftet, provisionerede arbejdsområder fungerer uden skabeloner, synkronisering af Windows-arbejdsområde mislykkes ikke længere før leasing-anskaffelse, t succinesed-ZZZZ proxy videresendte overskrifter og meddelelser om genstart-gendannelse gør ikke længere krav på en gateway-genstart. (#183571, #183148, #177518, #177825, #120943, #183064, #182823, #172843) Tak @lonexreb, @Valkster70, @xiaopan-xydt, @2915149, @2915149 @shakkernerd, @ericcaiwx-star, @treez-admin og @obviyus.</li>
+</ul>
+<h3>Komplet bidragsrekord</h3>
+<p>Denne reviderede registrering dækker hele v2026.10.7..fdd5997b8fa1c0b69159adcadd1d6ca191416e09-historien: 162 inden for rækkevidde PR'er + 0 bevarede seed-only PR'er = 162 unikke PR'er. Generationsmanifestet leverer også direkte tilsagn som redaktionelt input; de grupperede noter ovenfor prioriterer brugerpåvirkning.
+Sendte basislinjeekskluderinger: v2026.10.7 (5 PR'er: #147085, #164823, #165982, #167459, #181801).</p>
+<h4>Træk anmodninger</h4>
+<ul>
+<li><strong>PR #181465</strong> Tak @RomneyDa.</li>
+<li><strong>PR #182898</strong> Relateret #182652. Tak @RomneyDa og @tre1d.</li>
+<li><strong>PR #178480</strong> Tak @HeZ2z og @Takhoffman.</li>
+<li><strong>PR #179506</strong> Relateret #179441. Tak @xiaopan-xydt og @doomy.</li>
+<li><strong>PR #180174</strong> Relateret #179769. Tak @VN77-77VN.</li>
+<li><strong>PR #179949</strong> Relateret #179923. Tak @coaiMax og @paulcam206.</li>
+<li><strong>PR #180880</strong> Tak @eleqtrizit.</li>
+<li><strong>PR #181456</strong> Relateret #180688. Tak @rayluo88.</li>
+<li><strong>PR #181056</strong> Relateret #180942. Tak @mushuiyu886 og @marns.</li>
+<li><strong>PR #181127</strong> Relateret #181115. Tak @jalehman.</li>
+<li><strong>PR #176311</strong> Tak @enki.</li>
+<li><strong>PR #181356</strong> Relateret #181353. Tak @sasan1200.</li>
+<li><strong>PR #178420</strong> Relateret #178387. Tak @sunlit-deng og @khensthoth.</li>
+<li><strong>PR #182189</strong> Relateret #182174. Tak @aniketkrs og @goslingmanagment.</li>
+<li><strong>PR #182446</strong></li>
+<li><strong>PR #179089</strong> Relateret #178960. Tak @LiuwqGit og @mrsavingsblogspot-rgb.</li>
+<li><strong>PR #182055</strong></li>
+<li><strong>PR #179445</strong> Tak @ceckert.</li>
+<li><strong>PR #179914</strong></li>
+<li><strong>PR #137755</strong></li>
+<li><strong>PR #179657</strong></li>
+<li><strong>PR #179462</strong> Relateret #179398. Tak @shoaibulhaque og @yagizkus.</li>
+<li><strong>PR #181451</strong> Relateret #181345. Tak @potoior og @BeyonceBot.</li>
+<li><strong>PR #79832</strong> Relateret #79824. Tak @xiabee.</li>
+<li><strong>PR #178254</strong> Relateret #178275. Tak @sukhdeepjohar.</li>
+<li><strong>PR #179549</strong> Relateret #179404. Tak @JIRBOY.</li>
+<li><strong>PR #181300</strong> Relateret #181152. Tak @handcraftrc-pixel.</li>
+<li><strong>PR #181695</strong> Relateret #181649. Tak @PonySlayer28.</li>
+<li><strong>PR #181596</strong> Relateret #181577. Tak @SMF12138.</li>
+<li><strong>PR #181141</strong> Relateret #181050. Tak @hannesrudolph.</li>
+<li><strong>PR #182995</strong> Relateret #181619. Tak @RomneyDa og @kip-klo.</li>
+<li><strong>PR #179880</strong> Tak @eleqtrizit.</li>
+<li><strong>PR #178742</strong> Tak @eleqtrizit.</li>
+<li><strong>PR #181081</strong> Relateret #159826. Tak @jason-allen-oneal og @yetval.</li>
+<li><strong>PR #175945</strong> Relateret #175533. Tak @mathematics1137 og @jb-dev1.</li>
+<li><strong>PR #181311</strong> Relateret #180920. Tak @xtimor.</li>
+<li><strong>PR #180081</strong> Relateret #148308. Tak @enki og @saariuslystoned.</li>
+<li><strong>PR #180900</strong></li>
+<li><strong>PR #180075</strong> Tak @wr-web.</li>
+<li><strong>PR #181992</strong> Relateret #181952. Tak @najef1979-kode.</li>
+<li><strong>PR #182615</strong></li>
+<li><strong>PR #178888</strong></li>
+<li><strong>PR #181871</strong></li>
+<li><strong>PR #182385</strong></li>
+<li><strong>PR #182219</strong> Relateret #182206. Tak @sukhdeepjohar.</li>
+<li><strong>PR #180668</strong></li>
+<li><strong>PR #180390</strong> Relateret #180301. Tak @avnishkirnalli.</li>
+<li><strong>PR #179538</strong> Relateret #179493. Tak @XiaoPengYouCode.</li>
+<li><strong>PR #182850</strong></li>
+<li><strong>PR #181941</strong></li>
+<li><strong>PR #177536</strong> Tak @eleqtrizit.</li>
+<li><strong>PR #179249</strong> Tak @joshawant.</li>
+<li><strong>PR #178877</strong></li>
+<li><strong>PR #178938</strong> Relateret #175421. Tak @zzrs-xxxr og @namchamvinhcuu.</li>
+<li><strong>PR #118011</strong></li>
+<li><strong>PR #176267</strong> Relateret #121446. Tak @555aaditya og @progerjkd.</li>
+<li><strong>PR #180450</strong> Tak @555aaditya.</li>
+<li><strong>PR #182608</strong> Relateret #179472. Tak @555aaditya og @masatohoshino.</li>
+<li><strong>PR #182368</strong></li>
+<li><strong>PR #179060</strong> Relateret #178937. Tak @AINCHORS.</li>
+<li><strong>PR #167390</strong> Tak @maxdjohnson.</li>
+<li><strong>PR #159931</strong> Tak @Terwox.</li>
+<li><strong>PR #117397</strong></li>
+<li><strong>PR #181839</strong> Relateret #181805. Tak @sunlit-deng og @robertmsale.</li>
+<li><strong>PR #179347</strong> Relateret #178000. Tak @davidcittadini.</li>
+<li><strong>PR #180042</strong> Relateret #179979. Tak @sunlit-deng og @danielsiemers.</li>
+<li><strong>PR #171156</strong></li>
+<li><strong>PR #175091</strong></li>
+<li><strong>PR #183410</strong></li>
+<li><strong>PR #169920</strong> Tak @jacobtomlinson.</li>
+<li><strong>PR #172580</strong> Relateret #171068. Tak @TommyLei666.</li>
+<li><strong>PR #173018</strong> Tak @quqi1599 og @Stronggenetics.</li>
+<li><strong>PR #175246</strong> Tak @quqi1599 og @Stronggenetics.</li>
+<li><strong>PR #179050</strong> Relateret #178395. Tak @mmartoccia.</li>
+<li><strong>PR #179099</strong> Tak @wtfichigo.</li>
+<li><strong>PR #170322</strong> Tak @cassthebandit og @VACInc.</li>
+<li><strong>PR #182267</strong> Relateret #182175. Tak @goslingmanagement.</li>
+<li><strong>PR #181966</strong> Relateret #181945. Tak @holgergruenhagen.</li>
+<li><strong>PR #182273</strong> Relateret #182177. Tak @xiaopan-xydt og @goslingmanagment.</li>
+<li><strong>PR #183765</strong> Relateret #183638. Tak @VACInc og @holgergruenhagen.</li>
+<li><strong>PR #179726</strong> Tak @sukhdeepjohar.</li>
+<li><strong>PR #179471</strong> Tak @duyufansh2008.</li>
+<li><strong>PR #180827</strong></li>
+<li><strong>PR #182444</strong> Relateret #181660. Tak @erickj92.</li>
+<li><strong>PR #179031</strong></li>
+<li><strong>PR #181270</strong> Relateret #181106. Tak @0xtc23.</li>
+<li><strong>PR #179997</strong> Relateret #179980. Tak @maliev2 og @danielsiemers.</li>
+<li><strong>PR #179205</strong> Relateret #178908. Tak @WG-Mojo.</li>
+<li><strong>PR #179203</strong> Relateret #178549. Tak @josh-cornelius.</li>
+<li><strong>PR #175472</strong> Relateret #175439. Tak @JasonBuildAI og @obviyus.</li>
+<li><strong>PR #129244</strong></li>
+<li><strong>PR #182454</strong> Relateret #89473. Tak @zax0rz.</li>
+<li><strong>PR #182433</strong> Relateret #109659. Tak @wuqxuan og @JOY.</li>
+<li><strong>PR #181620</strong> Tak @fuller-stack-dev.</li>
+<li><strong>PR #180505</strong> Relateret #180474. Tak @waynegault.</li>
+<li><strong>PR #180792</strong></li>
+<li><strong>PR #177518</strong> Tak @masatohoshino og @obviyus.</li>
+<li><strong>PR #177825</strong> Tak @jlapenna.</li>
+<li><strong>PR #178271</strong> Relateret #175597. Tak @rjdotdev og @wr-web og @seriouslysean.</li>
+<li><strong>PR #175685</strong> Tak @wr-web og @rjdotdev.</li>
+<li><strong>PR #120943</strong></li>
+<li><strong>PR #182207</strong></li>
+<li><strong>PR #177654</strong> Tak @HootRock.</li>
+<li><strong>PR #178358</strong> Relateret #178357. Tak @rodricksz4h5.</li>
+<li><strong>PR #117194</strong></li>
+<li><strong>PR #154246</strong> Tak @LLagoon3.</li>
+<li><strong>PR #175886</strong> Relateret #175794. Tak @MertBasar0 og @jalehman og @CheatosBu.</li>
+<li><strong>PR #180572</strong> Relateret #180426. Tak @kybrcore.</li>
+<li><strong>PR #179101</strong></li>
+<li><strong>PR #183622</strong></li>
+<li><strong>PR #183703</strong> Relateret #183641. Tak @csabatatrai.</li>
+<li><strong>PR #172959</strong> Tak @johan-eilertsen.</li>
+<li><strong>PR #182438</strong> Relateret #84486. Tak @felirami og @kentuscn.</li>
+<li><strong>PR #164843</strong> Tak @PollyBot13.</li>
+<li><strong>PR #183145</strong> Relateret #183088. Tak @LiuwqGit og @ryandle.</li>
+<li><strong>PR #182823</strong> Relateret #182798. Tak @ericcaiwx-star og @treez-admin.</li>
+<li><strong>PR #182901</strong></li>
+<li><strong>PR #182706</strong> Tak @wangmiao0668000666 og @555aaditya.</li>
+<li><strong>PR #182416</strong> Relateret #89430. Tak @jailbirt.</li>
+<li><strong>PR #182437</strong> Relateret #108216. Tak @rayvader.</li>
+<li><strong>PR #182593</strong> Relateret #127569. Tak @anmol0b.</li>
+<li><strong>PR #182767</strong> Relateret #182638. Tak @xiaopan-xydt og @dawidkulpa.</li>
+<li><strong>PR #183064</strong> Tak @shakkernerd.</li>
+<li><strong>PR #183841</strong></li>
+<li><strong>PR #182919</strong> Relateret #134798. Tak @anmol0b og @StatsR4Losers.</li>
+<li><strong>PR #183618</strong> Relateret #179369. Tak @555aaditya og @rodricksz4h5.</li>
+<li><strong>PR #183263</strong> Relateret #183262. Tak @nxmxbbd.</li>
+<li><strong>PR #183461</strong> Tak @nxmxbbd.</li>
+<li><strong>PR #183282</strong> Relateret #183273. Tak @pstarkgit.</li>
+<li><strong>PR #183571</strong> Relateret #183562. Tak @lonexreb og @Valkster70.</li>
+<li><strong>PR #183148</strong> Relateret #183056. Tak @xiaopan-xydt og @2991495215.</li>
+<li><strong>PR #183390</strong> Relateret #127968. Tak @masatohoshino og @yetval.</li>
+<li><strong>PR #183438</strong> Tak @LeizhenZhang.</li>
+<li><strong>PR #183252</strong> Tak @LeizhenZhang.</li>
+<li><strong>PR #184021</strong> Relateret #128416. Tak @jailbirt.</li>
+<li><strong>PR #184062</strong> Relateret #181385. Tak @aatreya.</li>
+<li><strong>PR #183884</strong></li>
+<li><strong>PR #182104</strong> Tak @jjjhenriksen og @RomneyDa.</li>
+<li><strong>PR #172843</strong></li>
+<li><strong>PR #177577</strong> Tak @linancn.</li>
+<li><strong>PR #183286</strong> Tak @Marvinthebored.</li>
+<li><strong>PR #183059</strong> Relateret #182649, #182711. Tak @Marvinthebored og @scarabone og @atomsmasher81.</li>
+<li><strong>PR #181779</strong> Tak @sukhdeepjohar.</li>
+<li><strong>PR #183077</strong></li>
+<li><strong>PR #182666</strong> Tak @MSNexploder.</li>
+<li><strong>PR #183232</strong> Relateret #180719. Tak @ermaxinc.</li>
+<li><strong>PR #176567</strong> Tak @MertBasar0.</li>
+<li><strong>PR #183383</strong> Tak @sukhdeepjohar.</li>
+<li><strong>PR #184069</strong></li>
+<li><strong>PR #184041</strong></li>
+<li><strong>PR #154230</strong> Relateret #154228. Tak @Solvely-Colin.</li>
+<li><strong>PR #181923</strong> Tak @obviyus.</li>
+<li><strong>PR #181140</strong> Relateret #180903. Tak @rybing7.</li>
+<li><strong>PR #181618</strong> Relateret #181611. Tak @samueltardieu.</li>
+<li><strong>PR #181804</strong> Relateret #181765. Tak @4140leal-cw.</li>
+<li><strong>PR #180414</strong></li>
+<li><strong>PR #180853</strong> Relateret #180802. Tak @Cloud-Ocean.</li>
+<li><strong>PR #179057</strong> Relateret #178180. Tak @Oldrich333.</li>
+<li><strong>PR #181554</strong></li>
+<li><strong>PR #178596</strong> Relateret #178548. Tak @bguliano.</li>
+<li><strong>PR #168596</strong> Relateret #168540. Tak @PollyBot13.</li>
+<li><strong>PR #180280</strong> Tak @fuller-stack-dev.</li>
+</ul>
+<h3>Frigiv bekræftelse</h3>
+<ul>
+<li>npm-pakke: https://www.npmjs.com/package/openclaw/v/2026.10.8</li>
+<li>registreringsdatabasen: https://registry.npmjs.org/openclaw/-/openclaw-2026.10.8.tgz</li>
+<li>integritet: <code>sha512-fWOIOOyddIBqeuPz82DBCdY5kNl1yD51qebAHnxlTN7SmVoH5/WSIudR/N1zDhcIIksgJXe6ZgGy5ngSRxZOrQ==</code></li>
+<li>frigiv SHA: <code>dc2523e5a5c7a309517fd7fa834add938231d526</code></li>
+<li>fuld udgivelse CI-rapport: https://github.com/openclaw/releases/blob/main/evidence/2026.10.8/release-evidence.md</li>
+<li>frigive publicering: https://github.com/openclaw/openclaw/actions/runs/40496801542</li>
+<li>npm preflight: https://github.com/openclaw/openclaw/actions/runs/40454683479</li>
+<li>fuld udgivelsesvalidering: https://github.com/openclaw/openclaw/actions/runs/40454025021</li>
+<li>plugin npm publicerer: https://github.com/openclaw/openclaw/actions/runs/40498130762</li>
+<li>plugin ClawHub indsendelse: https://github.com/openclaw/openclaw/actions/runs/40498135406; offentlig færdiggørelse og nøjagtig artefaktverifikation følger terminalfrigivelse-forælderafslutning</li>
+<li>plugin ClawHub bootstrap: ikke nødvendig</li>
+<li>OpenClaw npm publicerer: https://github.com/openclaw/openclaw/actions/runs/40491275202/attempts/1</li>
+<li>npm Telegram beta E2E: medfølger ikke</li>
+<li>Android APK: sprunget over — apps/android/version.json er 2026.8.2, udgivelsestoget er 2026.10.8; kør pnpm android:version:pin -- --from-gateway før næste tag.</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Kilde</strong> <a href="https://github.com/openclaw/openclaw">openclaw/openclaw</a> · <code>v2026.10.8</code> · 27-10-2026 · <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.10.8">upstream release</a>
+<em>Ordret spejlet til indeksering. Alle rettigheder tilhører upstream-projektet.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note&#39;er kommer fra opstrømsprojektet og opbevares i sin helhed nedenfor. Opgraderingsdommen, diagrammet og analysen på denne side er skrevet af STAGS. Ophavsretten forbliver hos upstream-forfatterne. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/openclaw/2026.9.35"> <span class="k">← Næste</span> <span class="t">v2026.9.35</span> </a> <a href="/releases/openclaw/2026.9.34"> <span class="k">Tidligere →</span> <span class="t">v2026.9.34</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.10.8" target="_blank" rel="noopener"> <span>Original på GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener"> <span>openclaw/openclaw</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">På denne side</summary> <nav> <a href="#" class>2026.10.8</a><a href="#" class="lv3">Højdepunkter</a><a href="#" class="lv3">Ændringer</a><a href="#" class="lv3">Rettelser</a><a href="#" class="lv3">Komplet bidragsrekord</a><a href="#" class="lv3">Frigiv bekræftelse</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Versionshistorik</summary> <ul class="rail-list"> <li> <a href="/releases/openclaw/2026.11.7"> <span class="v">v2026.11.7</span> <span class="d">26-11-23</span> </a> </li><li> <a href="/releases/openclaw/2026.11.6"> <span class="v">v2026.11.6</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/openclaw/2026.10.33"> <span class="v">v2026.10.33</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/openclaw/2026.11.5"> <span class="v">v2026.11.5</span> <span class="d">26-11-17</span> </a> </li><li> <a href="/releases/openclaw/2026.11.4"> <span class="v">v2026.11.4</span> <span class="d">26-11-16</span> </a> </li><li> <a href="/releases/openclaw/2026.9.37"> <span class="v">v2026.9.37</span> <span class="d">26-11-10</span> </a> </li><li> <a href="/releases/openclaw/2026.11.3"> <span class="v">v2026.11.3</span> <span class="d">26-11-10</span> </a> </li><li> <a href="/releases/openclaw/2026.11.2"> <span class="v">v2026.11.2</span> <span class="d">26-11-08</span> </a> </li> </ul> <a href="/da/releases/openclaw" class="mono rail-all"> Se alle 20 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/da/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Open-source release intelligence, udgivet dagligt.</p> </div> <div class="footer-col"> <h3>Se</h3> <ul> <li><a href="/da/releases">Udgivelser</a></li> <li><a href="/da/projects">Projekter</a></li> <li><a href="/da/releases.xml">RSS feed</a></li> </ul> </div> <div class="footer-col"> <h3>Arkiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">kinesisk arkiv</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Tekniske noter</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Privatlivspolitik</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note&#39;er tilhører deres upstream-projekter.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Søg udgivelser"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Søg efter udgivelser, projekter, versioner..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

@@ -1,0 +1,518 @@
+<!DOCTYPE html><html lang="bn" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>vllm v0.34.0 — STAGS NextStack</title><meta name="description" content="1,061 commits from 412 contributors (120 new). Thank you!"><meta name="keywords" content="ওপেন সোর্স release note, রিলিজ ট্র্যাকার, changelog অ্যাগ্রিগেটর, ব্রেকিং চেঞ্জ, অবচয় ট্র্যাকার, কাফকা রিলিজ, Spring Boot রিলিজ, Kubernetes রিলিজ"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/bn/releases/vllm/0.34.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/bn/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="vllm v0.34.0 — STAGS NextStack"><meta property="og:description" content="1,061 commits from 412 contributors (120 new). Thank you!"><meta property="og:url" content="https://www.stags.cn/bn/releases/vllm/0.34.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="bn"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"bn","description":"STAGS ইনফ্রাস্ট্রাকচার এবং AI প্রকল্পগুলি থেকে release noteগুলিকে সূচী করে — ব্রেকিং পরিবর্তন, অবচয় এবং মাইগ্রেশন — একটি ইংরেজি-প্রথম ফিডে৷","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/bn/releases/vllm/0.34.0/#article","headline":"vllm v0.34.0 release notes","datePublished":"2026-11-16","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/vllm-project/vllm"},"opinion":"高并发用户可升获 KV 吞吐提升但须关注 TPOT；其余可等"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">বিষয়বস্তু এড়িয়ে যান</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/bn/" class="brand" aria-label="STAGS NextStack — ওপেন সোর্স রিলিজ ইন্টেলিজেন্স"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/bn/releases">মুক্তি দেয়</a><a href="/bn/projects">প্রকল্প</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/bn/releases" class="navmenu-item">মুক্তি দেয়</a><a href="/bn/projects" class="navmenu-item">প্রকল্প</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="অনুসন্ধান রিলিজ"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">অনুসন্ধান করুন</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="ভাষা"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">BN</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="ভাষা"> <p class="langmenu-head">ভাষা</p> <a class="langmenu-item" href="/releases/vllm/0.34.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/vllm/vllm_v0.34.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/vllm/0.34.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/vllm/0.34.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/vllm/0.34.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/vllm/0.34.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/vllm/0.34.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/vllm/0.34.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/vllm/0.34.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/vllm/0.34.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/vllm/0.34.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/vllm/0.34.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/vllm/0.34.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/vllm/0.34.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/vllm/0.34.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/vllm/0.34.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/vllm/0.34.0/" hreflang="bn" lang="bn" aria-current="true" data-on="true"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/vllm/0.34.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/vllm/0.34.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/vllm/0.34.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/vllm/0.34.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/vllm/0.34.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/vllm/0.34.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/vllm/0.34.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/vllm/0.34.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/vllm/0.34.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/vllm/0.34.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/vllm/0.34.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/vllm/0.34.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/vllm/0.34.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/vllm/0.34.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/vllm/0.34.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/vllm/0.34.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/vllm/0.34.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/vllm/0.34.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/bn/">বাড়ি</a> <span class="sep">/</span> <a href="/bn/releases">মুক্তি দেয়</a> <span class="sep">/</span> <a href="/bn/releases/vllm">vllm</a> </nav> <h1 class="detail-title"> <span class="p">vllm</span> v0.34.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">সম্পাদকীয়</span>  <span class="sep" aria-hidden="true"></span> <span>5393 শব্দ · 25 মিনিট পড়া</span>  <span class="by-mode mode-analysis">STAGS analysis</span> </div> <div class="detail-meta"> <span class="chip chip--minor">নাবালক</span> <span><span class="k">প্রকাশিত হয়েছে</span>Nov 16, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener"> <span class="k">Source</span>vllm-project/vllm </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/vllm/0.34.0/"> ইংরেজি মূল </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/bn/releases/vllm/0.34.0/">লিঙ্ক কপি করুন</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">এই পৃষ্ঠাটি যান্ত্রিকভাবে অনূদিত। ইংরেজি মূল পাঠই নির্ভরযোগ্য।</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">স্ট্যাগস বিশ্লেষণ</p> <div class="verdict-hd"> <h2 id="verdict-h">আপগ্রেড রায়</h2> <span class="verdict-level level-upgrade">প্রস্তাবিত আপগ্রেড</span> </div> <p class="verdict-text">高并发用户可升获 KV 吞吐提升但须关注 TPOT；其余可等</p> <div class="verdict-row"> <span class="verdict-k">কে যত্ন করা উচিত</span> <span class="verdict-tags"> <span class="tag">可扩展KV缓存</span><span class="tag">Model Runner V1移除</span><span class="tag">高并发</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">ঝুঁকি নোট</span> <span>移除 Model Runner V1 且默认启用可扩展 KV 缓存，注意 TPOT 代价</span> </div>  </section>    <section data-strength="strong" class="prose analysis-body"><h1>vllm v0.34.0</h1>
+<p>#v0.34.0
+<strong>412 জন অবদানকারীদের কাছ থেকে 1,061 কমিট (120 নতুন)।</strong> আপনাকে ধন্যবাদ!</p>
+<h2>টিএল; ডিআর</h2>
+<ul>
+<li><strong>১০টি নতুন মডেল</strong> (Mistral Large 4, MiniMax-M3.1-Flash, Nemotron-3.5-Transcribe, এবং আরও অনেক কিছু!)</li>
+<li><strong>এক্সটেনসিবল কেভি ক্যাশে ডিফল্টরূপে চালু থাকে:</strong> vLLM মেমরি থেকে KV ক্যাশেকে আকার দেয় ওয়ার্মআপের পরে আসলে বিনামূল্যে, তাই বেশিরভাগ মডেল একটি বড় ক্যাশে এবং আরও থ্রুপুট পায়।</li>
+<li><strong>মডেল রানার V1 চলে গেছে।</strong> মডেল রানার V2 এখন একমাত্র GPU রানার।</li>
+<li>ব্ল্যাকওয়েল এবং MI355X-এ <strong>বিগ স্পিডআপ</strong>: 1.95× ডিকোড পর্যন্ত (GB200-এ ধাপ5), 1.6× থ্রুপুট (GLM-5.3-Flash), 1.24–1.40× দ্রুত লং-প্রম্পট (1.40X দ্রুত লং-প্রম্পট)।</li>
+<li><strong>আপগ্রেড চেক:</strong> ডিফল্ট ব্লকের আকার এখন 64, ROCm 7.2 ছবিগুলি চলে গেছে এবং <code>huggingface_hub &gt;= 2.0.0</code> প্রয়োজন৷ [আপগ্রেড করার আগে] (#আপগ্রেড-আপগ্রেড করার আগে) দেখুন।</li>
+</ul>
+<h2>আপগ্রেড করার আগে</h2>
+<blockquote>
+<p>[!গুরুত্বপূর্ণ]
+এই পরিবর্তনগুলি বিদ্যমান সেটআপগুলিকে ভেঙে দিতে পারে৷
+| পরিবর্তন | কি করতে হবে | জনসংযোগ |
+|---|---|---|
+| মডেল রানার V1 সরানো | <code>VLLM_USE_V2_MODEL_RUNNER=0</code> সরান; এটি এখন শুরুতে ব্যর্থ হয়। পোর্ট V1 প্রসেসরকে <code>vllm.v1.worker.gpu.sample.logits_processor</code> এ লগ করে। | #63373 |
+| ডিফল্ট <code>--block-size</code> হল 64 (16 ছিল) | পুরানো আচরণ রাখতে <code>--block-size 16</code> পাস করুন। ROCm পৃষ্ঠাযুক্ত মনোযোগ এখনও 16 ব্যবহার করে। | #63231 |
+| ডিফল্টরূপে এক্সটেনসিবল কেভি ক্যাশে চালু; <code>gpu_memory_utilization</code> ডিফল্ট 1.0 | পুরানো সাইজিং রাখতে, <code>--gpu-memory-utilization 0.9</code> বা <code>--no-enable-extensible-kv-cache</code> পাস করুন। | #56492 |
+| ROCm 7.2 আর্টিফ্যাক্ট বাদ দেওয়া হয়েছে | ROCm 10.0 চাকা এবং ছবি ব্যবহার করুন। <code>-rocm72</code> আর প্রকাশিত হয় না। | #61939 |
+| <code>huggingface_hub &gt;= 2.0.0</code> আবশ্যক | এছাড়াও <code>tokenizers &gt;= 0.23.3</code> এবং <code>timm &gt;= 1.0.30</code> প্রয়োজন। | #64779 |
+| QuTLASS / <code>fp_quant</code> সরানো | <code>fp_quant</code> চেকপয়েন্ট আর লোড হয় না। | #65230 |
+| মার্লিন W4A8 সরানো | <code>VLLM_MARLIN_INPUT_DTYPE</code> এর পরিবর্তে <code>VLLM_HUMMING_INPUT_QUANT_CONFIG</code> এর সাথে <code>--quantization humming</code> ব্যবহার করুন। | #65542 |
+| Keye-VL এবং Keye-VL-1.5 সরানো | — | #64287 |
+সমস্ত ব্রেকিং পরিবর্তন, অবচয় এবং নতুন ডিফল্ট <a href="#full-changelog">সম্পূর্ণ changelog</a> এ তালিকাভুক্ত করা হয়েছে।</p>
+</blockquote>
+<h2>নতুন মডেল</h2>
+<p>| মডেল | নোট | জনসংযোগ |
+|---|---|---|
+| <strong>মিস্ট্রাল বড় 4</strong> | 1T মোট / 52B সক্রিয়, FP8 এবং NVFP4। NVIDIA Blackwell/Hopper এবং AMD MI350 এ চলে। | #64534 |
+| MiniMax-M3.1-ফ্ল্যাশ | ব্ল্যাকওয়েল NVFP4 এবং ROCm কার্নেল, DSpark খসড়া | #64111 |
+| NVIDIA Nemotron-3.5-Transcribe | 30B-A4B স্পিচ মডেল: অডিও চ্যাট এবং <code>/v1/audio/transcriptions</code> | #64282 |
+| Ricursive Ripple-65B প্রিভিউ | BF16 এবং NVFP4, <code>ripple</code> যুক্তি এবং টুল পার্সার | #65745 |
+| Zyphra ZAYA1 | ZAYA1-8B, ZAYA1-74B-প্রিভিউ | #65302 |
+| Baidu Unlimited-OCR-2 | DASH স্পার্স মনোযোগ | #64016 |
+| লিকুইড AI LFM3, LFM3-VL, LFM3-অডিও | | #65826, #65827, #65828 |
+| NVIDIA Canary-1B-v2 | ASR এবং X↔En অনুবাদ | #64215 |
+| Ming3-ASR | | #63585 |
+| NVIDIA প্যারাকিট TDT | vllm-parakeet-plugin এর মাধ্যমে | #65005 |</p>
+<h2>হাইলাইট</h2>
+<h3>এক্সটেনসিবল কেভি ক্যাশে, ডিফল্টরূপে চালু</h3>
+<ul>
+<li>CUDA এবং ROCm-এ, KV ক্যাশে প্রকৃতপক্ষে মেমরি থেকে মাপ করা হয় <strong>পর</strong> CUDA গ্রাফ ক্যাপচার এবং ওয়ার্মআপের পরে, একটি অনুমান (#56492) থেকে নয়।</li>
+<li><strong>ফলাফল:</strong> একটি বৃহত্তর ক্যাশে (যেমন H200: 433k → 672k টোকেনগুলিতে MiniMax-M3), তাই থ্রুপুট বেশি এবং TTFT উচ্চ সঙ্গতিতে কম৷</li>
+<li><strong>ট্রেড-অফ:</strong> প্রতি-টোকেন ডিকোড লেটেন্সি কিছু মডেলে বাড়তে পারে (একসঙ্গে 128-এ কিছু H200 মডেলে TPOT +6–18%)। <code>--gpu-memory-utilization 0.9</code> বা <code>--no-enable-extensible-kv-cache</code> দিয়ে অপ্ট আউট করুন।</li>
+<li>অ্যালোকেটর ফ্র্যাগমেন্টেশন, স্টার্টআপ ওওএম এবং কেভি সংযোগকারীর জন্য সংশোধন করা হয়েছে (#67296, #67485, #66731, #66523, #66197, #65137, #66605, #66674)।</li>
+</ul>
+<h3>শুধুমাত্র মডেল রানার V2</h3>
+<ul>
+<li>মডেল রানার V1 সরানো হয়েছে (#63373)।</li>
+<li>ডুয়াল-ব্যাচ ওভারল্যাপ এখন MRV2 এ চলে, যার মধ্যে রয়েছে অনুমানমূলক ডিকোডিং এবং DCP (#61464)।</li>
+</ul>
+<h3>অনুমানমূলক ডিকোডিং</h3>
+<ul>
+<li><strong>প্রত্যয় ডিকোডিং</strong> একটি GPU স্পেকুলেটর সহ MRV2 এ চলে; আর্কটিক ইনফারেন্সের আর প্রয়োজন নেই (#60339)।</li>
+<li><strong>কাস্টম ফটকাবাজ:</strong> ঘোষণামূলক কনফিগারেশন এবং একটি <code>register_speculative_method</code> প্লাগইন API (#63205)।</li>
+<li><strong>CUDA গ্রাফ</strong> MRV2 খসড়া-মডেল স্পেকুলেটরদের জন্য (#60989)।</li>
+<li><strong>অ্যাডাপ্টিভ ভেরিফিকেশন</strong> এক্সপ্রেস (#65175) এর সাথে কাজ করে।</li>
+<li><strong>ড্রাফট কেভি ক্যাশে টার্গেটের টাইপের সাথে মিলে যায়</strong>, তাই একটি FP8 টার্গেট একটি FP8 ড্রাফ্ট ক্যাশে পায় (#65198)।</li>
+</ul>
+<h3>পারফরম্যান্স</h3>
+<p>| উন্নতি | হার্ডওয়্যার | লাভ | জনসংযোগ |
+|---|---|---|---|
+| ধাপ5 NVFP4 MoE on TRTLLM-Gen | 4×GB200 | <strong>1.95×</strong> ডিকোড পর্যন্ত | #65152 |
+| GLM-5.3-Flash DeepGEMM FP8 MegaMoE | NVIDIA | <strong>1.6×</strong> আউটপুট থ্রুপুট বনাম DEP4 | #60895 |
+| মিউজ স্পার্ক ওপেন বিশেষায়িত ডিকোড (অপ্ট-ইন) | GB300 | <strong>1.5×</strong> একক-স্ট্রিম ডিকোড | #64077 |
+| টোকেন-শার্ডড স্পার্স-এমএলএ প্রিফিল TP এর অধীনে (ডিফল্ট) | GB200 | GLM-5.3 TTFT <strong>1.24–1.40×</strong> দ্রুত 32K–128K | #63956 |
+| Kimi-K3 (অপ্ট-ইন) এর জন্য KV-সুষম এমএলএ ডিকোড | GB300 | <strong>1.34–1.59×</strong> মনোযোগ ডিকোড করুন | #63638 |
+| ব্রেকযোগ্য CUDA গ্রাফে Qwen3.5 (কোন টর্চ. কম্পাইল নেই) | NVIDIA | <strong>3.0–8.8%</strong> নিম্ন ডিকোড ITL | #51012 |
+| FlyDSL ডিকোড monokernel, Muse Spark Open DSpark | 8×MI355X | <strong>+35–57%</strong> কনক এ ইন্টারঅ্যাক্টিভিটি। 1-8 | #63440 |</p>
+<h3>AMD ROCm</h3>
+<ul>
+<li>রিলিজ ছবি এবং চাকা <strong>ROCm 10.0 শুধুমাত্র</strong> (#61939)।</li>
+<li><code>--all2all-backend mori</code> (#61361) এর মাধ্যমে MoRI EPv2।</li>
+<li>MI355X-এ Kimi-K3 বিশেষায়িত ডিকোড, অপ্ট-ইন (#61435)৷</li>
+<li>TRITON_ATTN হল RDNA3 এবং RDNA4 (#60418) এর ডিফল্ট অ্যাটেনশন ব্যাকএন্ড।</li>
+</ul>
+<h3>পরিবেশন এবং অপারেশন</h3>
+<ul>
+<li><strong>চেকপয়েন্ট/রিস্টোর</strong> (CRIU + <code>cuda-checkpoint</code>) <code>/checkpoint/prepare</code>, <code>/checkpoint/status</code> এবং <code>/checkpoint/restore</code>, উভয় Python এবং Rust ফ্রন্টেন্ডে (#62570)।</li>
+<li><strong>ফল্ট-সহনশীল DP+EP স্কেল-ডাউন:</strong> মৃত র‌্যাঙ্কগুলি সরানো হয়েছে এবং তাদের বিশেষজ্ঞরা redis রিস্টার্ট ছাড়াই (#46370)।</li>
+<li>সর্বোত্তম প্রচেষ্টা <strong>NUMA বাইন্ডিং</strong> ডিফল্টরূপে (#61258)।</li>
+<li>অপ্ট-ইন <strong>ক্যাশে-সচেতন ভর্তি</strong> অর্ডারিং (#54625)।</li>
+<li>Rust ফ্রন্টএন্ড: রাষ্ট্রহীন <strong>প্রতিক্রিয়া API</strong> (#63902) এবং <strong><code>n &gt; 1</code></strong> (#65625)।</li>
+</ul>
+<h2>ইন্সটল করুন</h2>
+<p><strong>Python চাকা</strong>
+| প্ল্যাটফর্ম | ইনস্টল করুন |
+|---|---|
+| CUDA 13.0 (PyPI) | <code>pip install vllm</code> |
+| CUDA 13.0 (uv) | <code>uv pip install vllm --torch-backend=auto</code> |
+| ROCm 10.0 | <code>pip install vllm --extra-index-url https://wheels.vllm.ai/rocm/0.34.0/rocm100</code> |
+| XPU | <code>uv pip install vllm --extra-index-url https://wheels.vllm.ai/0.34.0/xpu --extra-index-url https://download.pytorch.org/whl/xpu --index-strategy unsafe-best-match</code> |</p>
+&lt;!-- TODO(পর্যালোচক): নিশ্চিত করুন যে XPU ইনস্টল লাইনটি এখনও সমাধান করে যে vllm_xpu_kernels==0.1.17 https://vllm-project.github.io/vllm-xpu-kernels/whl (#64633, #60609); রিলিজ সূচকের জন্য সেই অতিরিক্ত সূচকেরও প্রয়োজন হতে পারে। --&gt;
+<p><strong>Docker ছবি</strong>
+| প্ল্যাটফর্ম | ছবি | সংক্ষিপ্ত উপনাম |
+|---|---|---|
+| CUDA 13.0 (ডিফল্ট) | <code>vllm/vllm-openai:v0.34.0</code> | <code>vllm/vllm:v0.34.0</code> |
+| CUDA 13.0 + DeepEP ওভার AWS EFA | <code>vllm/vllm-openai:v0.34.0-efa</code> | <code>vllm/vllm:v0.34.0-efa</code> |
+| ROCm 10.0 | <code>vllm/vllm-openai-rocm:v0.34.0</code> | <code>vllm/vllm:v0.34.0-rocm</code> |
+| CPU | <code>vllm/vllm-openai-cpu:v0.34.0</code> | <code>vllm/vllm:v0.34.0-cpu</code> |
+| XPU | <code>vllm/vllm-openai-xpu:v0.34.0</code> | <code>vllm/vllm:v0.34.0-xpu</code> |
+<code>latest</code> ট্যাগ একইভাবে কাজ করে (যেমন <code>vllm/vllm:latest-rocm</code>)। ডিফল্ট CUDA ছবিতে এখন AWS EFA ব্যবহারকারীর স্থান (libfabric, aws-ofi-nccl) অন্তর্ভুক্ত রয়েছে। <code>-efa</code> ইমেজটি EFA-এর জন্য তৈরি DeepEP যোগ করে এবং ডিফল্টরূপে NCCL-কে EFA-এর উপরে রুট করে (#65576)।
+নীচের <strong>সম্পদ</strong> বিভাগে সোর্স টারবল এবং CUDA 13.0 (x86_64, arm64), CPU (x86_64, arm64, macOS) এবং XPU (x86_64) চাকা রয়েছে।</p>
+<h2>সম্পূর্ণ changelog</h2>
+<p>&lt;বিস্তারিত&gt;</p>
+&lt;summary&gt;&lt;b&gt;মডেল সমর্থন&lt;/b&gt;&lt;/summary&gt;
+- **মিস্ট্রাল লার্জ 4** (#64534) MRV2 এর সাথে চলে:
+  - স্পার্স এমএলএ প্লাস ডিএসএ ইনডেক্সার এবং ক্রস-লেয়ার কেভি শেয়ারিং;
+  - DSpark, DCP/PCP, NIXL P/D এবং HiSparse.
+- **অন্যান্য নতুন মডেল:**
+  - MiniMax-M3.1-ফ্ল্যাশ (#64111), প্লাস P/D বিভিন্ন প্রিফিল এবং ডিকোড TP (#64475) জুড়ে।
+- MTP এবং DFlash2 সহ Nemotron-3.5-Transcribe (#64282, #64944)।
+- **DeepSeek-V4 / V4.1**
+  - প্রিফিল প্রতি কেভি-সোর্স গ্রুপে একবার সংকুচিত কেভি সংগ্রহ করে: প্রতি ধাপে 38 → 4টি সংগ্রহ করে (#59131)।
+  - ডিকোডার রিপ্লে গ্রাফগুলি মডেল গ্রাফ পুল ভাগ করে: প্রিফিল গ্রাফ মেমরি 15.52 → 9.88 GiB GB200 (#63155) প্রতি র‍্যাঙ্কে।
+  - `fused_inv_rope_fp8_quant` 3.5× দ্রুত, প্রিফিল 6% দ্রুত (#63540)।
+  - DSpark/MTP মেমরি সঞ্চয় প্রায় 512 MiB প্রতি GPU (#63996)।
+  - Engram হোস্ট টেবিল ডিপি র‌্যাঙ্ক জুড়ে শেয়ার করা হয়েছে (#62359)।
+  - ডিপজিইএমএম স্পার্স এমকিউএ এফপি8 ইনডেক্সার ক্যাশে (#62011) লগইট করে।
+  - প্যাকড মাল্টি-ইমেজ ভিশন এনকোডিং, 1.6–2.6× (#65030)।
+  - ভাষা মডেল, কম্প্রেসার এবং `wo_a` স্তরগুলিতে LoRA (#57245, #64880)।
+  - পিসিপি সহ ডিএসপার্ক (#61994); PP বা DP সহ PCP (#63098)।
+  - ফিক্স: ফুল CUDA গ্রাফে স্পার্স প্রিফিল (#59986), প্রিফিল মেমরি বাজেটিং (#63047), PP এর অধীনে MTP এম্বেডিং (#65816), DeepSeek-V3.2 PP (#59961)।
+- **জিএলএম**
+  - GLM-5.3-Flash: DeepGEMM FP8 MegaMoE (#60895), অভিযোজিত যাচাইকরণ (#60229), FlashKDA (#61614) এ সারি-স্ট্রাইডেড QKV।
+  - GLM-5.3 FP8 MoE সাজানো-A TMA-এ H200, 6.0–7.6% E2E থ্রুপুট (#64760)।
+  - DSpark এবং DFlash ড্রাফ্টের জন্য FP8 KV ক্যাশে (#63841, #64612, #65553)।
+  - নতুন `--attention-config.indexer_logits_dtype` (#64580) সহ GLM-5/GLM-5.3/HY-V4-এর জন্য FP32 সূচক MQA লগিট পুনরুদ্ধার করা হয়েছে।
+  - ফিউজড কেডিএ রূপান্তরগুলি RL রিফিটের পরে বাসি ওজন ঠিক করে (#60991)।
+- **মিউজ স্পার্ক**
+  - GB300 (#64077)-এ অপ্ট-ইন মিউজ স্পার্ক ওপেন বিশেষায়িত ডিকোড।
+  - একটি RoPE ক্যাশে স্তর জুড়ে ভাগ করা হয়েছে: 11.5 GiB প্রতি GPU সংরক্ষণ করা হয়েছে, 14.5% বেশি KV ক্যাশে 8×B200 (#65206)।
+  - GEMM এবং যোগাযোগ + আদর্শ ফিউশন (#65438, #64638); NVFP4 (#64525) এর জন্য হাইব্রিড DeepGEMM MegaMoE / TRT-LLM।
+  - CUDA রাউটিং কার্নেল (#64553), MegaMoE JIT ওয়ার্মআপ (#63920), DSpark ড্রাফ্ট লোডিং ফিক্স (#65125)।
+- **MiniMax-M3 / M3.1**
+  - TP + MegaMoE এর জন্য সিকোয়েন্স সমান্তরালতা এবং GEMM-RS, 14-20% কম P50 TTFT (#64659), পিপি (#65537) সহ।
+  - ফিউজড নর্ম + MXFP8 কোয়ান্ট, 1.39–1.60× (#64852)।
+  - হপারে ট্রাইটন কোয়েরি-টাইলড স্পার্স প্রিফিল (#57420); SM90 স্প্লিট-কে ইনডেক্সার (#64037)।
+  - প্রিফিল মেটাডেটাতে কোনো হোস্ট সিঙ্ক নেই (#65883); NVFP4 MegaMoE ওয়ার্মআপ (#66227); fmha_sm100 ইনডেক্সার আপডেট (#66228)।
+  - ফিক্স: M3.1 প্রিফিল ওয়ার্কস্পেস (#64856), সিকোয়েন্স প্যারালেলিজম (#65496), এনকোডার CUDA গ্রাফ (#65226)।
+- **কিমি**
+  - Blackwell (#63638) এ এজেন্টিক কাজের চাপের জন্য `--attention-backend KIMI_K3_KV_BALANCED_MLA` অপ্ট-ইন করুন।
+  - Kimi-K3 MegaMoE সিমেট্রিক বাফার 10.73 → 2.50 GiB প্রতি GPU তে TP8 EP (#63541)।
+  - FlashInfer ফিউজড FP8 খণ্ডিত-প্রসঙ্গ K/V প্যাক (#61527)।
+  - সমাধান: KDA প্রিফিল OOM (#63989), NaNs এর মাধ্যমে FlashKDA/FlashMLA পিন (#64759), স্লিপ মোড (#64583, #66273)।
+  - Kimi K3.1 গ্রাউন্ডওয়ার্ক ল্যান্ড করেছে (#66030, #66028), কিন্তু **K3.1 এই রিলিজে পরিবেশনযোগ্য নয়**।
+- **কুয়েন**
+  - Qwen3.5: torch.compile (#51012) এর পরিবর্তে ভাঙাযোগ্য CUDA গ্রাফ; ফিউজড নর্ম/গেট + কোয়ান্ট (#64509) এবং AR + আদর্শ + কোয়ান্ট (#64723); GDN `in_proj` ওভারল্যাপ (#64425, #64999)।
+  - Qwen3-Next/Qwen3.5 এবং Kimi KDA, 1.16–1.50× (#66064) এর জন্য GDN প্রিফিল স্টেট গ্যাদার/স্ক্যাটার ফিউজড।
+  - Qwen3.8-Flash-Next: `--engram-config '{&quot;disk_offload&quot;: true}'` এর মাধ্যমে PLE ডিস্ক অফলোড (DGX Spark, #59958-এ 27 GiB কম), PP (#60234), শেয়ার করা QSA টপ-কে বাফার (#65619), লোডিং ফিক্স (#62318, #658120, #658120, #65820)।
+  - ফিক্স: দীর্ঘ-প্রসঙ্গ int32 ওভারফ্লো (#63761), মাল্টি-লেয়ার MTP (#62111)।
+- **অন্যান্য মডেল**
+  - PP (#65504) এবং KV ব্লক সাইজিং (#65153) সহ ধাপ5 MegaMoE।
+- জেমা 4: মাল্টিমোডাল এনকোডার DP (#60314), PP (#65989), FA4 FP8 MMA অন SM90 (#60372)।
+  - ট্রান্সফরমার মডেলিং ব্যাকএন্ডে সরানো হয়েছে: OLMoE (#63384), Gemma v1 এবং StableLM (#66393), Aria (#59767; অস্থায়ীভাবে প্রায় 11% কম কেভি ক্যাশে এবং 25% কম ইমেজ থ্রুপুট)।
+  - এমবেডিং গেমা 2 (#64885, #60978) এর জন্য ম্যাট্রিওশকা মাত্রা; রেডিও সি-রেডিও v2/v3/v4 (#58468)।
+  - আপস্ট্রিম ট্রান্সফরমার কনফিগারেশনে Qwen3-ASR; ForceAligner (#66097, #63274) এর জন্য কোন `--hf-overrides` প্রয়োজন নেই।
+  - ফিক্স: GPT-OSS MXFP4 LoRA (#65825), PLaMo3 GPTQ (#62836), Ling3 (#65088), DomynEdge (#66819)।
+- **মাল্টিমোডাল**
+  - Pixtral/Mistral3 (#56277) এর জন্য এনকোডার CUDA গ্রাফ, শেয়ার্ড ক্যাপচার বাফার (#65084), `encoder_cudagraph_max_token_budget` (#65227) পর্যন্ত প্রতি ব্যাচে একটি রিপ্লে।
+  - Nemotron VL (#57924), Gemma 3 (#64487), Gemma 4 (#65577) এর জন্য অন-ডিভাইস ইনপুট স্বাভাবিককরণ।
+  - MiMo-V2.6 (#64179) এর জন্য `--mm-encoder-tp-mode data`।
+  - সমাধান: GLM-4.1V/GLM-OCR/GLM-5.3-Flash (#65778), Qwen3-Omni এবং Qwen2.5-Omni ভিডিও বাজেট (#66017, #66190), ডটস_ocr-এ TP-এর সাথে ফ্ল্যাশইনফার ভিআইটি মনোযোগ (#3-4-এ শুরু করা) (#65689), মিডিয়া ক্যাশে উচ্ছেদ (#65363)।
+&lt;/বিস্তারিত&gt;
+&lt;বিস্তারিত&gt;
+&lt;summary&gt;&lt;b&gt;ইঞ্জিন কোর&lt;/b&gt;&lt;/summary&gt;
+- **এক্সটেনসিবল কেভি ক্যাশে**
+  - CUDA এবং ROCm-এ ডিফল্টরূপে চালু (#56492)।
+  - 8×H200 (#67296) তে TP8+EP-তে Qwen3.5-397B-A17B-FP8-তে মাপা বরাদ্দকারী ফ্র্যাগমেন্টেশনের জন্য হেডরুম।
+  - ফিক্স: সাইজিং এবং স্টার্টআপ OOMs (#67485, #66523, #66731, #66197, #65554), কানেক্টর যেগুলি শুরু হতে ব্যর্থ হয়েছে (#65225), DGX স্পার্ক (#65413), ZZPH54Z4Z3 (##65413) এ 84% পর্যন্ত কম আকারের ক্যাশে।
+  - স্টার্টআপ সতর্কতা যখন একটি স্পষ্ট `gpu_memory_utilization` এটি থেকে মেমরি আটকে রাখে (#66704); কখন এটি সেট করতে হবে তার ডক্স (#67071)।
+- **মডেল রানার V2**
+  - MRV1 অপসারণের পর একমাত্র রানার (#63373); স্পেক ডিকোড এবং DCP (#61464) সহ DBO।
+  - পৃথক প্রিফিল (টোকেন) এবং ডিকোড (অনুরোধ) CUDA গ্রাফ ক্যাপচার মাপ (#63406)।
+  - স্টেজড লেখা সরাসরি UVA (#63633) তে কপি করা হয়েছে; নিষ্ক্রিয় নমুনা লেখেন স্কিপড, প্রায় 10-11% দ্রুত ছোট-ব্যাচ ডিকোড (#62748)।
+  - লোডের অধীনে মেমরি বৃদ্ধি বন্ধ করতে গ্রাফ ক্যাপচারের পরে স্যাম্পলার উষ্ণ হয় (#62560)।
+  - খণ্ডিত প্রম্পট লগপ্রবসের জন্য লোয়ার পিক মেমরি (#64841, #64914); Triton ReplaySSM (#65033)।
+  - NVIDIA গোপনীয় কম্পিউটিং ডিকোড সংশোধন (#59981)।
+- **অনুমানমূলক ডিকোডিং**
+  - MRV2-তে সাফিক্স ডিকোডিং (#60339) এবং কাস্টম স্পেকুলেটর (#63205); খসড়া-মডেল CUDA গ্রাফ (#60989)।
+  - অভিযোজিত যাচাইকরণ সহ এক্সপ্রেস (#65175); ট্রাইটন কার্নেলে অভিযোজিত যাচাইকরণের খসড়া বাজেট (#63421)।
+  - ব্যাচ-শার্ডড ড্রাফ্ট লগিট (#63554); DSpark অনুক্রমিক ব্লক (#63886)।
+  - ডিএসপার্ক স্লাইডিং-উইন্ডো এমএলএ ড্রাফ্ট স্তরগুলি (#63795) ডিসিপি (#63796) এর অধীনে; ফিউজড মার্কভ স্যাম্পলিং, 42-50% কম নমুনা নেওয়ার সময় (#64476); `draft_lm_head_quantization` (#64368)।
+  - ড্রাফ্ট কেভি ক্যাশে dtype টার্গেটের সাথে সারিবদ্ধ (#65198)।
+  - ngram/EAGLE3/MTP, 1.47–2.03× (#63275); 3× দ্রুত রিস্যাম্পল কার্নেল (#65100)।
+  - ফিক্সগুলি: সম্পূর্ণ CUDA গ্রাফ (#64059), একটি পুনরায় নমুনা রেস (#66048), গ্রহণযোগ্যতা-আনুমানিক বাতিলকরণ (#65229), সম্পূর্ণ গ্রাফের অধীনে স্বতন্ত্র খসড়া প্রিফিল (#65804), ব্যাকরণ-অবৈধ (#657) সহ 0-এর ডিফ্ল্যাশ গ্রহণযোগ্যতা।
+- **শিডিউলার এবং ইঞ্জিন ওভারহেড**
+  - প্রম্পট টোকেন আইডিগুলি int32 বাফার হিসাবে রাখা হয়েছে: একটি 128K প্রম্পটে (#62702) প্রতি অনুরোধ সিপিইউ 40× কম।
+  - প্রতি অনুরোধ আইডি তালিকা cyclic GC (#65300) এর বাইরে রাখা হয়েছে; 45-50% কম KV ব্লক বরাদ্দ CPU (#65831)।
+- একটি সস্তা অপেক্ষা লুপ (#65773) সহ মডেল আউটপুট (#65466) এর জন্য অপেক্ষা করার সময় নতুন অনুরোধ এবং বাতিল করা হয়।
+  - `--cache-aware-admission-window` (#54625) এর মাধ্যমে ক্যাশে-সচেতন ভর্তি অপ্ট-ইন করুন।
+  - `--max-num-inflight-kv-loads` অ্যাসিঙ্ক KV লোড শুরু করে যখন ব্যাচটি পূর্ণ থাকে (#65319), ক্যাশে করা সংরক্ষণের সাথে: 47.2 → 5.4 ms প্রতি সময়সূচী (#65285)।
+  - একটি মাল্টিমোডাল আইটেম আর একটি প্রিফিক্স হিট (#65271) দ্বারা বিভক্ত হয় না।
+- **স্টার্টআপ এবং কম্পাইল**
+  - ইঞ্জিনকোর এবং কর্মীদের মধ্যে কোন openai/fastapi আমদানি নেই (#65423, #65589)।
+  - CUDA গ্রাফ মেমরি প্রোফাইল এড়িয়ে গেছে যখন এর অনুমান নিষ্ক্রিয় করা হয় (#64622)।
+  - `VLLM_COMPILE_ON_ONE_RANK` এর মাধ্যমে ডিভাইস-নিরপেক্ষ কম্পাইল ক্যাশে, ডিফল্টরূপে চালু (#63247); সমস্ত গ্রাফ প্রভাবিত কনফিগার ক্ষেত্র কম্পাইল ক্যাশে কী (#65652) এ হ্যাশ করা হয়েছে।
+  - বড় ইপি স্টার্টআপের জন্য `--shuffle-safetensors-files` (#42837)।
+  - `BasevLLMParameter` এর Python `__torch_function__` বাদ পড়েছে: GB300 (#63785) এ GLM-5.2-FP8 TTFT −6.1%।
+- **জীবনচক্র**
+  - HTTP (#62570) এর উপর চেকপয়েন্ট/পুনরুদ্ধার প্রক্রিয়া করুন; অপ্ট-ইন মাল্টি-ওয়ার্কার CUDA চেকপয়েন্ট স্লিপ (#64186)।
+  - সর্বোত্তম-প্রচেষ্টা NUMA ডিফল্টরূপে বাইন্ডিং; নিষ্ক্রিয় করতে `--no-numa-bind` (#61258)।
+  - মিস্ট্রাল লার্জ 4 TP8 (#64630) তে প্রতি নোডে প্রায় 578 GiB কম হোস্ট মেমরি পর্যন্ত সঠিক-আকারের পিনযুক্ত ব্যাকআপ সহ স্লিপ মোড; স্তর 2 শুধুমাত্র পরামিতিগুলি বাতিল করে (#66010, #66165, #59994)।
+  - অনলাইনে FP8/MXFP8, ModelOpt CUTLASS FP8/NVFP4/block-FP8 এবং AWQ/GPTQ Marlin (#63672, #63754, #64119, #64182), প্লাগেবল শেয়ার্ড ওয়ার্মআপ-ক্যাশ স্টোর (#68156 স্টোর) সহ দ্রুত স্টার্ট ওজন-ক্যাশে পুনরায় চালু হয়।
+  - `WatermarkConfig.enforce` (#62966)।
+- **আরএল এবং ওজন লোড হচ্ছে**
+  - `VLLM_RELOAD_MODE=direct` সরাসরি লাইভ মডেলে চেকপয়েন্ট টেনসর লেখে (#64336, #64352, #65281)।
+  - প্রতিটি লোড এবং আপডেট `finalize_model_weights` (#65914, #64357, #64692, #57678) এর মাধ্যমে শেষ হয়।
+  - ওজন-স্থানান্তর ইঞ্জিনের জন্য লোড পরিকল্পনা (#65235); পিপি প্রশিক্ষকদের (#62557) জন্য প্রতি-আপডেট NCCL সোর্স র‍্যাঙ্ক।
+  - স্পার্স ওয়েট প্যাচ এক পাসে বৈধ, 40-48% ছোট বিরতি (#66021)।
+  - অফলোড করা কেভি টিয়ার বিরতি/ঘুম থেকে বাঁচে (#57810); আংশিক স্ট্যাক করা ওজন প্রত্যাখ্যান (#63752)।
+- **লোরা**
+  - MoE-LoRA 64 টোকেন পর্যন্ত কার্নেল সঙ্কুচিত/প্রসারিত করুন (#64653); `embed_scale` (#62470) দ্বারা স্কেল করা LoRA এম্বেড করা।
+  - প্রত্যাখ্যান: আনর্যাপড মডিউলগুলিতে অ্যাডাপ্টার (#63489), EP (#62797) সহ নন-লিনিয়ার এক্সপার্ট প্লেসমেন্ট।
+  - ফিক্স: ফ্লাইটে রিকোয়েস্টের সাথে রিলোড (#64616), KV-শেয়ারিং ফাস্ট প্রিফিল (#61162), SEQ_CLS হেডস (#63286), ফিউজড MoE এক্সপেন্ড রাউন্ডিং (#63894), Mamba-1 (#64681)।
+- **ব্যাচ ইনভেরিয়েন্স:** LFM2 ShortConv (#62367), FlashInfer FP8 bmm এবং W4A16 NVFP4 (#62192), GPTQ (#60479), FA স্লাইডিং উইন্ডো (#65627), `aten::mm` out_dtype06 overloads (#47)।
+&lt;/বিস্তারিত&gt;
+&lt;বিস্তারিত&gt;
+&lt;summary&gt;&lt;b&gt;বড় মাপের পরিবেশন&lt;/b&gt;&lt;/summary&gt;
+- **বিশেষজ্ঞ সমান্তরালতা এবং দোষ সহনশীলতা**
+  - DP+EP স্কেল-ডাউন `POST /v1/fault_tolerance/apply` (#46370); MoRI EPv2 (#61361)।
+  - অপ্ট-ইন `symm_mem` EPLB ওজন-মাইগ্রেশন ব্যাকএন্ড (#62009)।
+  - EPLB সহ `--enable-ep-weight-filter`: DeepSeek-R1 NVFP4 DEP8 385 GiB (#64187) এর পরিবর্তে প্রতি র্যাঙ্কে 105 GiB পড়ে।
+  - `num_redundant_experts` ডিফল্ট ন্যূনতম বৈধ মান (#30614)।
+  - `flashinfer_nvlink_one_sided` (#65498) এ কম্বাইন স্টেজিং কপি বাদ দেওয়া হয়েছে; DeepEP V2 প্যাডেড সারি (#54109)।
+- **প্রসঙ্গ সমান্তরালতা এবং বিক্ষিপ্ত মনোযোগ**
+  - টোকেন-শার্ডেড স্পারস-এমএলএ প্রিফিল TP (#63956); FlashMLA sparse bf16 KV পাথে DCP (#61609)।
+  - `--dcp-comm-backend a2a` (#64994); দ্রুততর DCP স্পার্স-ইনডেক্সার টপ-কে (#65178, #64129)।
+  - এমএলএ লেয়ারের জন্য ক্রস-লেয়ার কেভি ক্যাশে শেয়ারিং (#64095)।
+  - সংশোধন: PCP (#65539), FlashInfer MLA DCP ডিকোড (#59392) এর অধীনে PP র‌্যাঙ্ক ডেরিভেশন।
+- **কেভি সংযোগকারী**
+  - NIXL: `transfer_mode` (#64230) এর মাধ্যমে পুশ মোড; `ucx_backend_params` (MI355X-এ rocm_ipc: 3.4 → 483.7 Gbps, #62905); 38% কম হাইব্রিড SSM ট্রান্সফার বাইট (#62317); বিভিন্ন P/D ব্লক মাপ জুড়ে ব্লক পেয়ারিং (#59746), অমিল পুশ হ্যান্ডশেক প্রত্যাখ্যান (#59747); এক্সটেনসিবল কেভি ক্যাশে সহ একই-হোস্ট NVLink (#65137)।
+  - মুনকেক: নির্বাচনী ইজারা (#63420), স্বয়ংক্রিয় `cache_prefix` (#65160), প্রতি-GPU RDMA ডিভাইস (#65076), ভিন্নধর্মী-টিপি হাইব্রিড শেয়ারিং (#54307), স্লিপ মোড (#59934), ইজারা পুনর্নবীকরণ (#64193)।
+  - NIXL, মুনকেক এবং অফলোডিং সংযোগকারীতে লুকহেড ব্লক হ্যাশ (#64096); UMBP স্বতন্ত্র মোড (#61795, #61793)।
+  - এক্সটেনসিবল কেভি ক্যাশে (#66605, #66674) সহ আউট-অফ-ট্রি এবং LMCache MP সংযোগকারী।
+- **কেভি অফলোড**
+  - প্রতি র‍্যাঙ্কে একটি হোস্ট বাফার সহ সিম্পলসিপিইউ অফলোড এবং অপ্ট-ইন HugeTLB পৃষ্ঠাগুলি (#60130); কোনো শূন্য-ভরা পুল নেই (#64345)।
+  - KVCR v0.2.0 (#64224, #63889); অনুরোধ গ্রুপ প্রতি প্রকাশিত async লুকআপ (#57474); মাল্টি-নোড ইঞ্জিনে (#62930) সেকেন্ডারি টিয়ার প্রত্যাখ্যান করা হয়েছে।
+  - শক্ত করা P2P স্তর (#63781, #64250, #64256, #64251, #64501, #63618, #64300, #63988) এবং সঠিকতা সংশোধন (#64229, #63566, #65279, #360, #360, #360, #365 #65640)।
+- **HiSparse**
+  - ডিফল্টরূপে এক্সটেনসিবল কেভি ক্যাশে ব্যবহার করে: 16% বেশি GPU+হোস্ট কেভি ক্ষমতা (#65214)।
+  - GLM-5.3-NVFP4 (#60103) তে 1.8% কম TPOT পর্যন্ত ফিউজড স্লট অবৈধকরণ; কম হ্যাশ প্রোব (#61263); স্পেকুলেটিভ-গ্রুপ প্রিফেচ (#63801)।
+  - হার্ডওয়্যার প্লাগইনগুলির জন্য প্ল্যাটফর্ম ব্যাকএন্ড (#62592); শিডিউলার ডেডলক ফিক্স (#62979)।
+- **EPD এবং বিতরণ করা**
+  - GLM-5.3-Flash এবং DeepSeek-V4.1 (#64071, #62802) এর জন্য শুধুমাত্র মেটাডেটা ইমেজ এবং ভিডিও ইনপুট।
+  - বিটওয়াইজ-অভিন্ন 1-পর্যায় এবং 2-পর্যায়ের কাস্টম অল-রিডুস (#57042); FlashInfer অল-রিডুস গেটেড 16-বাইট সারি (#63123)।
+  - ক্রস-নোড MNNVL গ্রুপগুলি CUDA IPC অল-রিডুস (#55835) বন্ধ রেখেছে।
+&lt;/বিস্তারিত&gt;
+&lt;বিস্তারিত&gt;
+&lt;summary&gt;&lt;b&gt;হার্ডওয়্যার&lt;/b&gt;&lt;/summary&gt;
+- **এনভিডিয়া**
+  - ধাপ5 NVFP4 TRTLLM-Gen MoE (#65152)।
+  - DeepSeek-V4.1: lateency_specialized decode প্রসারিত, 5.9–17% দ্রুত ডিকোড ধাপ GB300 (#63921); TP2/TP4, 1.4–2.15× (#62633) এর জন্য swap-AB CuTe DSL ডিকোড মনোযোগ অপ্ট-ইন ফিউজড ডিএসপার্ক মার্কভ স্যাম্পলিং, 1.6–3.9× (#64442)।
+  - স্পারস-ইনডেক্সার টপ-কে সরাসরি BF16 লগিট পড়ে (#62172, #64138); একক-লঞ্চ ফিউজড প্রিফিল টপ-কে (#60618)।
+  - H200 এবং SM100-এ GLM-5.3 TMA MoE অনুমান (#63820, #65746); SM90 নেটিভ স্মল-হেড স্পারস FlashMLA, +10% GLM-5.3-Flash TP4 (#64510) এ।
+  - Hopper (#61903) এ fp32 রাউটারের জন্য CuTe DSL BF16x3 রাউটার GEMM; DSpark K=8 এর জন্য ফিউজড GDN MTP ডিকোড, B300 এ +18% (#65874)।
+  - GLM-5.3-Flash 2× DGX স্পার্ক, 15% কম TPOT (#62956); ইন্টিগ্রেটেড জিপিইউতে দ্রুত ওজন লোড হচ্ছে (#58868)।
+  - রুবিন লোকেলিটি-ডোমেইন NVFP4 MoE (#61685); Jetson Thor (SM110) ফিক্স করে (#62133, #65050, #62275)।
+- **AMD ROCm**
+  - ROCm 10.0 শুধুমাত্র (#61939); AITER v0.1.28.post1 (#63774, #65937); MoRI EPv2 (#61361)।
+  - Muse Spark Open DSpark verify (#63440), DeepSeek-V4.1-Tp8 (#64101) এবং MiniMax-M3.1 DSpark ড্রাফটার, +10% P90 ইন্টারঅ্যাক্টিভিটি (#65386) এর জন্য MonoKernel ডিকোড।
+  - Kimi-K3 বিশেষায়িত ডিকোড (#61435), AITER-টিউন করা প্রিফিল GEMMs: মানে TTFT 5.35 → 4.05 s (#63730), অপ্ট-ইন FlyDSL FP8 MLA প্রিফিল (#59124)৷
+  - DeepSeek-V4-Pro P/D ওভার MoRIIO (#48989); ধাপ-5-প্রিভিউ (#61837) এবং রিফ্লেকশন বিম 1.0 (#62057) ROCm-এ।
+- RDNA: ডিফল্টরূপে TRITON_ATTN (#60418), RDNA3 (#52970) এ AITER ট্রাইটন কার্নেল, gfx1151 (#56307) এর জন্য HIP GDN প্রিফিল ব্যাকএন্ড, W4A16 ঘন প্রিফিল ক্যাশে অপ্ট-ইন করুন: TTFT-এ %22222 TTFT (#60710)।
+  - ফিক্স: Triton 3.8 (#62565), MI355 এক্সটেনসিবল কেভি ক্যাশে OOMs (#65418) এ Kimi-K2.6 int4 প্রিফিল রিগ্রেশন।
+- **ইন্টেল এক্সপিইউ**
+  - PyTorch 2.15 (#63977) এবং vllm_xpu_kernels 0.1.17 নতুন MoE/MLA ইন্টারফেস সহ (#60609)।
+  - প্রতি-টোকেন গতিশীল FP8 সক্রিয়করণ (#61362); দ্রুত ব্যাচড Triton MoE (#51605); MRoPE কার্নেল (#59938); GDN মেটাডেটা পুনঃব্যবহার (#64479); DeepSeek-V4 অভিযোজিত যাচাইকরণ (#62309)।
+- **CPU**
+  - Triton ছাড়া CPU ব্যাকএন্ডে MRV2: আর্ম, IBM Z, PowerPC, RISC-V (#61995)।
+  - জেনটর্চ 2.14.0.2 (#65669) এবং জেন (#63711) এ লেগুনা এমওই।
+  - দ্রুত GDN স্পেক-ডিকোড আপডেট (#64829); Gemma 4 MoE জেলু_তানহ (#61593); দ্বিমুখী এনকোডার-শুধু মনোযোগ (#63738)।
+- **অন্যান্য:** গাছের বাইরের স্তর `vllm.model_executor.hw_agnostic.resolve` (#60218) এর মাধ্যমে ওভাররাইড করে; শেয়ার্ড রাউটেড-এক্সপার্ট সারি রিস্টোরার (#64689); অ্যাসেন্ড ট্রাইটন ফিক্স (#64013)।
+&lt;/বিস্তারিত&gt;
+&lt;বিস্তারিত&gt;
+&lt;summary&gt;&lt;b&gt;কোয়ান্টাইজেশন&lt;/b&gt;&lt;/summary&gt;
+- নতুন `--quantization lut_b_moe`: MXFP8 অ্যাক্টিভেশন সহ 3.14-bit MoE বিশেষজ্ঞ, রুবিনে নেটিভ (#62759)।
+- W4A8 FP8 MoE পাথে `w4afp8` চেকপয়েন্ট (#64410)।
+- অনলাইন `mxfp4_hadamard32` এবং কোয়ার্ক অনলাইন-রোটেশন চেকপয়েন্ট (#62750) সহ হাদামার্ড ইনপুট রোটেশন ব্লক করুন।
+- মডেলঅপ্টে CSF-সংকুচিত NVFP4 ব্লক স্কেল (#64312); অনলাইন MXFP4 (#51808) এর জন্য সক্রিয়করণ কোয়ান্ট ওভাররাইড করে।
+- DeepSeek-V4.1 MXFP8 cuBLASLt (#64815); 3× দ্রুত MXFP4 অ্যাক্টিভেশন কোয়ান্ট (#63101); SM100+ (#61641) এ দ্রুত FP8 কোয়ান্ট।
+- QuIP NVFP4 অন হামিং (#65230)।
+- ফিক্স: NVFP4 NaN লজিট (#63382, #61755), Humming FP8 (#60163, #56606), hadacore (#63514)।
+&lt;/বিস্তারিত&gt;
+&lt;বিস্তারিত&gt;
+&lt;summary&gt;&lt;b&gt;API এবং ফ্রন্টএন্ড&lt;/b&gt;&lt;/summary&gt;
+- **নতুন শেষ পয়েন্ট এবং বিকল্প**
+  - `/checkpoint/prepare`, `/checkpoint/status`, `/checkpoint/restore` (#62570)।
+  - `thinking_token_budget` on `/v1/responses` (#63896); `/v1/completions`-এ `vllm run-batch` (#64097)।
+  - `/inference/v1/generate` (#63103) এ স্ট্রিমিং ডেরেন্ডার।
+  - নৃতাত্ত্বিক বার্তা API: `min_tokens` (#65459) এবং `thinking.type=between_tools` (#65954)।
+  - `vllm:request_render_duration_seconds` হিস্টোগ্রাম (#60213)।
+- ** টুল কলিং এবং যুক্তি**
+  - গ্রানাইট 4.2 (#65216) এর জন্য নতুন `granite_toolcall_parser`; llama3_json পার্সার ইঞ্জিনে (#63569) সরানো হয়েছে।
+  - Kimi K3 (#62203), `tool_choice=&quot;required&quot;` (#60882), DeepSeek V4/V3.2 (#58780), GLM-4.7 (#64535), Qwen3 (#64675) এর জন্য বর্ধিত স্ট্রিমিং।
+  - সমাধানগুলি: DeepSeek V4.1 (#62517, #64971, #62729, #62647), GLM-4.7 (#64615), ধাপ3 (#65274), ফাংশনজেমা (#63992), ইউনিয়ন/এনাম স্ট্রিং প্যারামিটার (#63992)।
+- **আচরণ**
+  - দূষিত বা বড় আকারের ছবি এবং অক্ষম স্থানীয় মিডিয়া 500 এর পরিবর্তে 400 ফেরত দেয় (#63433, #60308, #64032)।
+  - প্রতিক্রিয়াগুলি অসম্পূর্ণ সহকারী/যুক্তি ইতিহাস গ্রহণ করে, যেমন কোডেক্স থেকে (#35508)।
+  - মাল্টি-টেমপ্লেট প্রসেসর ডিফল্ট টেমপ্লেট ব্যবহার করে (#63606); একটি খালি `tools` অ্যারে OpenAI (#65547) এর মত গ্রহণ করা হয়।
+  - প্রথম প্রবাহিত ব্যবহারের রিপোর্ট ক্যাশে প্রম্পট টোকেন (#65036); প্লেইন কমপ্লিশন স্ট্রিম ফ্রেম প্রায় 9× দ্রুত রেন্ডার করে (#52875)।
+- **Rust ফ্রন্টএন্ড**
+  - রাষ্ট্রহীন প্রতিক্রিয়া API (#63902) নামস্থান সরঞ্জাম সহ (#65853); `n &gt; 1` (#65625); `--skip-tokenizer-init` (#64697)।
+  - হাইব্রিড এবং এক্সটার্নাল ডিপি লোড ব্যালেন্সিং (#64451, #64450); নেটিভ GLM-5.3 চ্যাট রেন্ডারিং (#62424)।
+  - ইঞ্জিনের জিআইএল (#63842) বন্ধ করে প্রম্পট ব্লক হ্যাশ করা; `--reasoning-effort-map` (#62312)।
+  - `--enable-log-outputs`, `--max-log-len`, `--root-path`, `--log-error-stack` (#63769, #64223, #64222, #65001)।
+- Python (#65293, #65294, #65623, #65624, #64218, #64526, #63964, #65636) সহ আরও অনুরোধ, প্রতিক্রিয়া এবং মেট্রিক সমতা।
+&lt;/বিস্তারিত&gt;
+&lt;বিস্তারিত&gt;
+&lt;summary&gt;&lt;b&gt;নিরাপত্তা, নির্ভরতা এবং বিল্ড&lt;/b&gt;&lt;/summary&gt;
+- **নিরাপত্তা**
+  - বৈধকরণ-ত্রুটি স্যানিটাইজার সংশোধন করা হয়েছে (#52120)।
+  - FunAudioChat অডিও প্রোফাইল করা সময়কালের (#57411) সাথে আবদ্ধ।
+  - `/v1/systemone` সম্মান `--trust-request-chat-template` (#64503)।
+  - ফাইললক, OpenTelemetry, graphql-কোর এবং অন্যান্য (#63574) এর জন্য মেঝে উত্থাপিত।
+- **নির্ভরতা**
+  - PyTorch 2.14.0 এ থাকে। FlashInfer 0.7.3 (#65930)।
+  - `huggingface_hub &gt;= 2.0.0`, `tokenizers &gt;= 0.23.3`, `timm &gt;= 1.0.30` (#64779); `transformers &gt;= 5.16.1, &lt; 5.23.0` (#64049, #64529); `mistral-common &gt;= 1.13.0` (#64169)।
+  - DeepEP 2.1 (#59844); DeepGEMM পিন আপডেট (#64411, #64580, #65494); FlashMLA এবং FlashKDA পিন (#61971, #64759)।
+  - NIXL 1.5.2 (#64579, #64585); মুনকেক-ট্রান্সফার-ইঞ্জিন 0.3.14 (#65576); রান:এআই মডেল স্ট্রীমার 0.17.1 (#63174); `VLLM_USE_FASTOKENS` (#65679) এর জন্য `fastokens &gt;= 0.3.5`।
+  - ROCm: AITER v0.1.27 → v0.1.28.post1 (#63774, #65937)। XPU: PyTorch 2.15 (#63977), triton-xpu 3.9.0 (#65047), vllm_xpu_kernels 0.1.17 (#60609)। CPU: zentorch 2.14.0.2 (#65669)।
+- **নির্মাণ**
+  - x86_64 CUDA চাকা প্রায় 82 MB (প্রায় 25%) ছোট, কার্নেল অপরিবর্তিত (#65518)।
+  - ডিফল্ট CUDA ইমেজ AWS EFA ইউজারস্পেস ইনস্টল করে; `-efa` চিত্রটি এখন শুধুমাত্র EFA (#65576) এর জন্য DeepEP যোগ করে; `vllm/vllm-openai:efa-nightly` (#64028) হিসাবে রাতের EFA ছবি।
+  - একটি ROCm নির্মাণ এবং মুক্তি পাইপলাইন, ROCm 10.0 শুধুমাত্র (#61939)।
+  - সোর্স তৈরি করে একটি টারবল (#65162) থেকে `triton_kernels` আনয়ন করে এবং চাকাতে কার্নেল কনফিগারেশন টিউন করে (#64063)।
+  - CUDA `x.yf` খিলানগুলি আর নীচের অপ্রাপ্তবয়স্ক (#66016) এ পড়ে না।
+&lt;/বিস্তারিত&gt;
+&lt;বিস্তারিত&gt;
+&lt;সারসংক্ষেপ&gt;&gt;
+- **মডেল রানার V1 সরানো হয়েছে** (#63373)।
+  - `VLLM_USE_V2_MODEL_RUNNER` এবং `VllmConfig.use_v2_model_runner` চলে গেছে; যেকোন কিছুতে env var সেট করা কিন্তু `1` স্টার্টআপে ব্যর্থ হয়।
+  - এটির সাথে বাদ দেওয়া হয়েছে: V1 লজিট-প্রসেসর API (`vllm.v1.worker.gpu.sample.logits_processor` একমাত্র ইন্টারফেস), `custom_class` অনুমানমূলক পদ্ধতি, `use_heterogeneous_vocab`, `disable_padded_drafter_batch`, DFlash/DSpark এর বাইরে `parallel_drafting`, Z2ZPHZ5, Z2ZPHZ5 এবং Z2ZPHZ5 এর বাইরে ট্রাইটন ছাড়া সিপিইউ।
+  - বন্ধ করা হয়েছে: `parallel_drafting`, `capture_torch_profiler`, `enable_layerwise_nvtx_tracing`।
+- **ডিফল্ট `--block-size` হল 16 (#63231) এর পরিবর্তে 64**। একটি পছন্দের ব্লক আকারের ব্যাকএন্ডগুলি এখনও এটিকে ওভাররাইড করে (ROCm পৃষ্ঠাযুক্ত মনোযোগ 16 রাখে), এবং একটি স্পষ্ট `--block-size` এখনও জয়ী হয়।
+- **`gpu_memory_utilization` ডিফল্ট 1.0** যখন এক্সটেনসিবল কেভি ক্যাশে অন (#56492) দিয়ে আনসেট করা হয়। (0.8, 1.0) এ একটি স্পষ্ট মান যা 1 GiB বা তার বেশি লগ একটি সতর্কতা (#66704) আটকে রাখে।
+- **ROCm 7.2** চাকা এবং `-rocm72` ছবিগুলি আর প্রকাশিত হয় না (#61939)৷
+- **সরানো হয়েছে:**
+  - QuTLASS এবং `fp_quant` পদ্ধতি (#65230)।
+  - মার্লিন INT8/FP8-অ্যাক্টিভেশন (W4A8) পাথ এবং `VLLM_MARLIN_INPUT_DTYPE`; `VLLM_HUMMING_INPUT_QUANT_CONFIG` (#65542) এর সাথে `--quantization humming` ব্যবহার করুন।
+  - Keye-VL এবং Keye-VL-1.5 (#64287); `disable_mtp_completeness_check` (#49459); `refresh_derived_weights` হুক (#65914)।
+- **নির্ভরতা:** `huggingface_hub &gt;= 2.0.0` (#64779); `mistral-common &gt;= 1.13.0` (#64169); XPU-এর প্রয়োজন vllm_xpu_kernels 0.1.17 (#60609)।
+- **মডেল এবং প্লাগইন কোড:** সমস্ত `process_weights_after_loading` হুক একটি স্বাক্ষর শেয়ার করে এবং লোডার প্রতিটি মডিউলের হুক চালায় (#57678); config `compute_hash()` `compile_factors()` / `hash_config()` (#65652) দ্বারা প্রতিস্থাপিত হয়েছে।
+- **API আচরণ:**
+  - llama3_json আর টুল আর্গুমেন্ট ক্রমবর্ধমানভাবে স্ট্রিম করে না (#63569)।
+  - `language` ছাড়া ক্যানারি ট্রান্সক্রিপশন 400 (#65445) ফেরত দেয়।
+  - একটি খালি `tools` অ্যারে উভয় ফ্রন্টেন্ডে গৃহীত হয় (#65547, #65854)।
+- `/v1/systemone` `--trust-request-chat-template` (#64503) ছাড়াই অনুরোধ-প্রদানকৃত চ্যাট টেমপ্লেট প্রত্যাখ্যান করে।
+  - মডিউল vLLM মোড়ানো হয় না LoRA অ্যাডাপ্টার প্রত্যাখ্যান করা হয় (#63489); ভুল কনফিগার করা NCCL ওজন স্থানান্তর বাড়ায় (#57022)।
+  - `vllm-rs serve` আর `VLLM_DP_RANK` (#65369) থেকে `--data-parallel-rank` পড়ে না।
+  - AITER মিনিম্যাক্স M3 এবং DeepSeek V4-এর সাথে শেয়ার করা বিশেষজ্ঞদের `VLLM_ROCM_USE_AITER=1` (#61457) প্রয়োজন৷
+- **এখনও অবহেলিত:** `--mamba-cache-mode` এর কোনো প্রভাব নেই; এর অপসারণ স্থগিত করা হয়েছে (#64838)।
+- **নতুন ডিফল্ট:**
+  - এক্সটেনসিবল কেভি ক্যাশে (#56492); ব্লকের আকার 64 (#63231); সর্বোত্তম প্রচেষ্টা NUMA বাঁধাই (#61258)।
+  - টোকেন-শার্ডেড স্পার্স-এমএলএ প্রিফিল 1024 বা তার বেশি প্রিফিল টোকেন (#63956); A2A একত্রিত হওয়ার আগে এমএলএ ডিকোড আপ-প্রজেকশন (#64994)।
+  - `VLLM_COMPILE_ON_ONE_RANK` (#63247); ন্যূনতম বৈধ EPLB `num_redundant_experts` (#30614)।
+  - এক্সটেনসিবল কেভি ক্যাশে হাইস্পার্স (#65214); এনকোডার CUDA `encoder_cudagraph_max_token_budget=5120` পর্যন্ত গ্রাফ, উপরে (#65227)।
+  - RDNA3/RDNA4 তে TRITON_ATTN (#60418); MRV2 নন-ট্রাইটন সিপিইউতে (#61995); নেমোট্রন ওমনি (#63218) এর জন্য `float32` Mamba SSM ক্যাশে; `vllm bench forward` (#64167) এ Zipf রাউটিং।
+&lt;!-- TODO(পর্যালোচক): `--mamba-cache-mode` এবং `--ir-op-priority` এখনও &quot;v0.34.0-এ সরানো হবে&quot; সতর্কতা সহ v0.34.0-এ বিদ্যমান, এবং LM ফরম্যাট এনফোর্সার ব্যাকএন্ড এখনও v0.33.0 হিসাবে অপ্ট-ইন করার পরিবর্তে বাতিল করা হয়েছে (#346, #346, #346, #336)। এই নোটগুলিকে কি একটি নতুন অপসারণের সংস্করণের নাম দেওয়া উচিত, নাকি টাইমলাইনটি ছেড়ে দেওয়া উচিত? --&gt;
+&lt;/বিস্তারিত&gt;
+## অবদানকারী
+&lt;বিস্তারিত&gt;
+&lt;summary&gt;&lt;b&gt;120 নতুন অবদানকারী&lt;/b&gt;: স্বাগতম!&lt;/summary&gt;
+* @0xDexe https://github.com/vllm-project/vllm/pull/65274-এ তাদের প্রথম অবদান রেখেছে
+* @akote123 https://github.com/vllm-project/vllm/pull/61593-এ তাদের প্রথম অবদান রেখেছে
+* @অক্ষয়-বাব্বর https://github.com/vllm-project/vllm/pull/57990-এ তাদের প্রথম অবদান রেখেছেন
+* @aleksandr-inherent https://github.com/vllm-project/vllm/pull/64583-এ তাদের প্রথম অবদান রেখেছে
+* @amenomori https://github.com/vllm-project/vllm/pull/63973-এ তাদের প্রথম অবদান
+* @Anchen798 https://github.com/vllm-project/vllm/pull/60252-এ তাদের প্রথম অবদান রেখেছে
+* @Anieca https://github.com/vllm-project/vllm/pull/65271-এ তাদের প্রথম অবদান রেখেছে
+* @AnvitDevadiga https://github.com/vllm-project/vllm/pull/59198-এ তাদের প্রথম অবদান রেখেছে
+* @asm582 https://github.com/vllm-project/vllm/pull/66165-এ তাদের প্রথম অবদান রেখেছে
+* @বন্ধম-মণিকান্ত https://github.com/vllm-project/vllm/pull/63614-এ তাদের প্রথম অবদান রেখেছে
+* @bantianyue https://github.com/vllm-project/vllm/pull/64170-এ তাদের প্রথম অবদান রেখেছে
+* @bavinainuganti9 https://github.com/vllm-project/vllm/pull/60314-এ তাদের প্রথম অবদান
+* @bogdan-petkovic তাদের প্রথম অবদান https://github.com/vllm-project/vllm/pull/64734
+* @chao-xu-spec https://github.com/vllm-project/vllm/pull/65087-এ তাদের প্রথম অবদান রেখেছে
+* @ChengYM5685 https://github.com/vllm-project/vllm/pull/61361-এ তাদের প্রথম অবদান রেখেছে
+* @chennyiiis https://github.com/vllm-project/vllm/pull/63076-এ তাদের প্রথম অবদান রেখেছে
+* @chf003 https://github.com/vllm-project/vllm/pull/63348-এ তাদের প্রথম অবদান রেখেছে
+* @CJJ1008 https://github.com/vllm-project/vllm/pull/62478-এ তাদের প্রথম অবদান রেখেছে
+* @coderfeli https://github.com/vllm-project/vllm/pull/64008-এ তাদের প্রথম অবদান রেখেছে
+* @CodersAcademy006 https://github.com/vllm-project/vllm/pull/38741-এ তাদের প্রথম অবদান রেখেছে
+* @DemisEom https://github.com/vllm-project/vllm/pull/65423-এ তাদের প্রথম অবদান রেখেছে
+* @DongjiGao https://github.com/vllm-project/vllm/pull/64282-এ তাদের প্রথম অবদান রেখেছে
+* @drago1234 https://github.com/vllm-project/vllm/pull/64013-এ তাদের প্রথম অবদান
+* @dudilester https://github.com/vllm-project/vllm/pull/62881-এ তাদের প্রথম অবদান রেখেছে
+* @ekintel https://github.com/vllm-project/vllm/pull/64829-এ তাদের প্রথম অবদান রেখেছে
+* @emmericp https://github.com/vllm-project/vllm/pull/64622-এ তাদের প্রথম অবদান রেখেছে
+* @engint-cerebras https://github.com/vllm-project/vllm/pull/60487-এ তাদের প্রথম অবদান রেখেছে
+* @erezzarum https://github.com/vllm-project/vllm/pull/64579-এ তাদের প্রথম অবদান রেখেছে
+* @ericschreiber https://github.com/vllm-project/vllm/pull/64279-এ তাদের প্রথম অবদান রেখেছে
+* @eugr https://github.com/vllm-project/vllm/pull/64782-এ তাদের প্রথম অবদান রেখেছে
+* @G-haoyu https://github.com/vllm-project/vllm/pull/57662-এ তাদের প্রথম অবদান রেখেছে
+* @GCSimba https://github.com/vllm-project/vllm/pull/64935-এ তাদের প্রথম অবদান রেখেছে
+* @giannis2two https://github.com/vllm-project/vllm/pull/62557-এ তাদের প্রথম অবদান রেখেছে
+* @জিন-সিন https://github.com/vllm-project/vllm/pull/64898-এ তাদের প্রথম অবদান রেখেছে
+* @glenmessenger https://github.com/vllm-project/vllm/pull/60899-এ তাদের প্রথম অবদান রেখেছে
+* @guanzheh https://github.com/vllm-project/vllm/pull/63540-এ তাদের প্রথম অবদান রেখেছে
+* @GuSangmo https://github.com/vllm-project/vllm/pull/63738-এ তাদের প্রথম অবদান রেখেছে
+* @হেচেংকাই https://github.com/vllm-project/vllm/pull/64188-এ তাদের প্রথম অবদান রেখেছেন
+* @hellozmz https://github.com/vllm-project/vllm/pull/64037-এ তাদের প্রথম অবদান রেখেছে
+* @hemuku90 https://github.com/vllm-project/vllm/pull/64032-এ তাদের প্রথম অবদান রেখেছে
+* @heyemlee তাদের প্রথম অবদান https://github.com/vllm-project/vllm/pull/64616 এ
+* @Hiro208 https://github.com/vllm-project/vllm/pull/56508-এ তাদের প্রথম অবদান রেখেছে
+* @হোজুনা https://github.com/vllm-project/vllm/pull/64986-এ তাদের প্রথম অবদান রেখেছে
+* @Hritik003 https://github.com/vllm-project/vllm/pull/64020-এ তাদের প্রথম অবদান
+* @Hrushikesh-ramilla https://github.com/vllm-project/vllm/pull/66012-এ তাদের প্রথম অবদান রেখেছে
+* @hyunnnchoi https://github.com/vllm-project/vllm/pull/59999-এ তাদের প্রথম অবদান রেখেছে
+* @ইলিয়াস-মাল্লা https://github.com/vllm-project/vllm/pull/60438-এ তাদের প্রথম অবদান রেখেছেন
+* @isztldav https://github.com/vllm-project/vllm/pull/61609-এ তাদের প্রথম অবদান রেখেছে
+* @Jackmeson1 https://github.com/vllm-project/vllm/pull/64757-এ তাদের প্রথম অবদান রেখেছে
+* @jackyYang6 https://github.com/vllm-project/vllm/pull/65817-এ তাদের প্রথম অবদান
+* @Jaeyeong-CHOI https://github.com/vllm-project/vllm/pull/60177-এ তাদের প্রথম অবদান রেখেছে
+* @jbelofamd https://github.com/vllm-project/vllm/pull/62905-এ তাদের প্রথম অবদান রেখেছে
+* @jbottleson-nvidia https://github.com/vllm-project/vllm/pull/63218-এ তাদের প্রথম অবদান রেখেছে
+* @jh-nv https://github.com/vllm-project/vllm/pull/63817-এ তাদের প্রথম অবদান রেখেছে
+* @JimmyToluene https://github.com/vllm-project/vllm/pull/65692-এ তাদের প্রথম অবদান রেখেছে
+* @jiuyueQ https://github.com/vllm-project/vllm/pull/64300-এ তাদের প্রথম অবদান রেখেছে
+* @JohnZhao01 https://github.com/vllm-project/vllm/pull/62729-এ তাদের প্রথম অবদান রেখেছে
+* @jonahsamost https://github.com/vllm-project/vllm/pull/60229-এ তাদের প্রথম অবদান রেখেছে
+* @KaloyanNaumov https://github.com/vllm-project/vllm/pull/63566-এ তাদের প্রথম অবদান
+* @karverma-amd তাদের প্রথম অবদান https://github.com/vllm-project/vllm/pull/64094 এ
+* @kazutoiris https://github.com/vllm-project/vllm/pull/65174-এ তাদের প্রথম অবদান রেখেছে
+* @kbenkhaled https://github.com/vllm-project/vllm/pull/56102-এ তাদের প্রথম অবদান
+* @lance5890 https://github.com/vllm-project/vllm/pull/65557-এ তাদের প্রথম অবদান রেখেছে
+* @lHrHenry233 https://github.com/vllm-project/vllm/pull/65812-এ তাদের প্রথম অবদান রেখেছে
+* @Liamup777 https://github.com/vllm-project/vllm/pull/65834-এ তাদের প্রথম অবদান রেখেছে
+* @ltllt1 https://github.com/vllm-project/vllm/pull/62647-এ তাদের প্রথম অবদান রেখেছে
+* @luckyq https://github.com/vllm-project/vllm/pull/62613-এ তাদের প্রথম অবদান
+* @lvvgang https://github.com/vllm-project/vllm/pull/42837-এ তাদের প্রথম অবদান রেখেছে
+* @majq92 https://github.com/vllm-project/vllm/pull/64543-এ তাদের প্রথম অবদান রেখেছে
+* @Manfredss তাদের প্রথম অবদান https://github.com/vllm-project/vllm/pull/60163 এ
+* @MayaJShetty https://github.com/vllm-project/vllm/pull/64551-এ তাদের প্রথম অবদান রেখেছেন
+* @Medhavin38 https://github.com/vllm-project/vllm/pull/65001-এ তাদের প্রথম অবদান রেখেছে
+* @mirza-halilcevic https://github.com/vllm-project/vllm/pull/65428-এ তাদের প্রথম অবদান রেখেছে
+* @MrGeva https://github.com/vllm-project/vllm/pull/65883-এ তাদের প্রথম অবদান রেখেছে
+* @my-git9 https://github.com/vllm-project/vllm/pull/64471-এ তাদের প্রথম অবদান রেখেছে
+* @nbommi19 https://github.com/vllm-project/vllm/pull/63018-এ তাদের প্রথম অবদান রেখেছে
+* @Neuro1729 https://github.com/vllm-project/vllm/pull/60978-এ তাদের প্রথম অবদান রেখেছে
+* @neverhook https://github.com/vllm-project/vllm/pull/63064-এ তাদের প্রথম অবদান রেখেছে
+* @NikitaLogvinenko https://github.com/vllm-project/vllm/pull/57167-এ তাদের প্রথম অবদান রেখেছেন
+* @nkuhn-vmw https://github.com/vllm-project/vllm/pull/60490-এ তাদের প্রথম অবদান রেখেছে
+* @nrenvo https://github.com/vllm-project/vllm/pull/62497-এ তাদের প্রথম অবদান রেখেছে
+* @nsusanto https://github.com/vllm-project/vllm/pull/53166-এ তাদের প্রথম অবদান রেখেছে
+* @Nuriel32 https://github.com/vllm-project/vllm/pull/62529-এ তাদের প্রথম অবদান রেখেছে
+* @nv-nikitaj https://github.com/vllm-project/vllm/pull/63382-এ তাদের প্রথম অবদান
+* @Obendidi https://github.com/vllm-project/vllm/pull/59383-এ তাদের প্রথম অবদান রেখেছেন
+* @paolo-perrone https://github.com/vllm-project/vllm/pull/64097-এ তাদের প্রথম অবদান
+* @Prakash-sa https://github.com/vllm-project/vllm/pull/63853-এ তাদের প্রথম অবদান
+* @qqaatw https://github.com/vllm-project/vllm/pull/65494-এ তাদের প্রথম অবদান রেখেছে
+* @rexlee8776 https://github.com/vllm-project/vllm/pull/62500-এ তাদের প্রথম অবদান
+* @roborluo https://github.com/vllm-project/vllm/pull/62632-এ তাদের প্রথম অবদান রেখেছে
+* @রকিইস্ট https://github.com/vllm-project/vllm/pull/63864-এ তাদের প্রথম অবদান রেখেছে
+* @rudrakshkarpe https://github.com/vllm-project/vllm/pull/63189-এ তাদের প্রথম অবদান রেখেছে
+* @RuibinCheung https://github.com/vllm-project/vllm/pull/63637-এ তাদের প্রথম অবদান রেখেছে
+* @saichowdary007 https://github.com/vllm-project/vllm/pull/53011-এ তাদের প্রথম অবদান
+* @saifltr https://github.com/vllm-project/vllm/pull/63992-এ তাদের প্রথম অবদান রেখেছে
+* @sarankumar1325 https://github.com/vllm-project/vllm/pull/64666-এ তাদের প্রথম অবদান
+* @seanbell https://github.com/vllm-project/vllm/pull/64820-এ তাদের প্রথম অবদান রেখেছে
+* @shoutoutuoadi325 https://github.com/vllm-project/vllm/pull/55669-এ তাদের প্রথম অবদান রেখেছে
+* @Shr3yash https://github.com/vllm-project/vllm/pull/59341-এ তাদের প্রথম অবদান রেখেছে
+* @shustovTE https://github.com/vllm-project/vllm/pull/66048-এ তাদের প্রথম অবদান
+* @srkim-ব্যবসা https://github.com/vllm-project/vllm/pull/62318-এ তাদের প্রথম অবদান
+* @subin9 https://github.com/vllm-project/vllm/pull/63286-এ তাদের প্রথম অবদান রেখেছে
+* @suvigyav-cohere https://github.com/vllm-project/vllm/pull/62966-এ তাদের প্রথম অবদান রেখেছে
+* @tevinshi2015 https://github.com/vllm-project/vllm/pull/57519-এ তাদের প্রথম অবদান
+* @Than0316 https://github.com/vllm-project/vllm/pull/64937-এ তাদের প্রথম অবদান রেখেছে
+* @UsamaKenway https://github.com/vllm-project/vllm/pull/62275-এ তাদের প্রথম অবদান রেখেছে
+* @vcdlk https://github.com/vllm-project/vllm/pull/65866-এ তাদের প্রথম অবদান রেখেছে
+* @বিদ্যাসাগর দুদেকুলা https://github.com/vllm-project/vllm/pull/62265-এ তাদের প্রথম অবদান রেখেছেন
+* @wguo7 https://github.com/vllm-project/vllm/pull/64984-এ তাদের প্রথম অবদান রেখেছে
+* @world-executed https://github.com/vllm-project/vllm/pull/63137-এ তাদের প্রথম অবদান রেখেছে
+* @xinyuangui2 https://github.com/vllm-project/vllm/pull/63548-এ তাদের প্রথম অবদান রেখেছে
+* @xu797 https://github.com/vllm-project/vllm/pull/65127-এ তাদের প্রথম অবদান রেখেছে
+* @xutingl https://github.com/vllm-project/vllm/pull/65725-এ তাদের প্রথম অবদান রেখেছে
+* @xzwgit https://github.com/vllm-project/vllm/pull/60762-এ তাদের প্রথম অবদান রেখেছে
+* @yeh-sudo https://github.com/vllm-project/vllm/pull/65050-এ তাদের প্রথম অবদান রেখেছে
+* @yiminghub2024 https://github.com/vllm-project/vllm/pull/64180-এ তাদের প্রথম অবদান রেখেছে
+* @zhenwenqi2024 https://github.com/vllm-project/vllm/pull/62592-এ তাদের প্রথম অবদান রেখেছে
+* @ziywang50 https://github.com/vllm-project/vllm/pull/65620-এ তাদের প্রথম অবদান রেখেছে
+* @zw-g https://github.com/vllm-project/vllm/pull/63606-এ তাদের প্রথম অবদান রেখেছে
+* @zylen-det https://github.com/vllm-project/vllm/pull/63292-এ তাদের প্রথম অবদান রেখেছে
+&lt;/বিস্তারিত&gt;
+&lt;বিস্তারিত&gt;
+&lt;summary&gt;&lt;b&gt;সমস্ত 412 জন অবদানকারী&lt;/b&gt;&lt;/summary&gt;
+@বুগেনঝাও, @Thangnguyenvn98, @AndreasKaratzas, @njhill, @hmellor, @khluu, @aoshen02, @Juntian777, @mgoin, @NickLucche, @gau-nernst, @okorzh-amd, @yewentaoklyu, @11, @yeventaoklyu, @11 @Pb314314, @jejeelee, @WoosukKwon, @fxmarty-amd, @waizuichougou, @stefankoncarevic, @xsxszab, @djramic, @ZJY0516, @vMaroon, @MatthewBonanni, @Fangzhou-Eorphin, @Picrol @chaojun-zhang, @gcanlin, @whx-sjtu, @Alex-Wengg, @roberteg16, @subhashpolisetti, @hshrivastava-droid, @hao-aaron, @mkhazraee, @divakar-amd, @Isotr0py, @seungrokj, @jperzal, @jperz9, @sungrokj. @bzsuni, @liusy58, @zhenwei-intel, @Etelis, @rasmith, @Ankursingh, @reidliu41, @jzakrzew, @ZhenchengLin, @charxwu, @xinli-sw, @subin9, @namgyu-yun, @frida-anderssche, @amdjollx @simon-veitner-redhat, @akii96, @cjackal, @chaunceyjiang, @wzhao18, @chunfangamd, @robertgshaw2-redhat, @cpersson-amd, @CJJ1008, @yzong-rh, @zhenwenqi2024, @Sherf, @johnc, @Vegetog, @Manfredss, @sohom-cs, @albertoperdomo2, @Dao007forever, @Alex-ai-future, @taneem-ibrahim, @gty111, @bogdan-petkovic, @jiuyueQ, @noooop, @lucamotz, @RyanMakil29, @paazmark, @paaz, @85 @yifanFengg, @mispa-ms, @jh-nv, @xqoasis, @Prakash-sa, @juliendenize, @galletas1712, @mjkvaak-amd, @louie-tsai, @wtdcode, @nrenvo, @hyukjlee, @srkim-business, @kusan, @muto, @mu90 @zohaibm-amd, @grYe99, @LopezCastroRoberto, @janbernloehr, @RuibinCheung, @yaoyaoding, @DongjiGao, @luyixiao95, @ayush1399, @qli88, @qianlihuang, @roikoren, @sonnfany5, @sonneels75 @bohnstingl, @fadara01, @spandantiwari, @BaoYunkai, @erezzarum, @mrn3088, @indivats, LucasWilkinson, @Change72, @esmeetu, @franciscojavierarceo, @hickeyma, @zydo, @roborluo, @3f, @3, @3 @gkswns0531, @anhtra3889, @lesj0610, @HollowMan6, @tomasruizt, @nien-hui, @DemisEom, @aijanai, @wxsIcey, @chao-xu-spec, @Woolgathererer, @বিদ্যাসাগর দুদেশগরা, @Gudeshba, @Gudeshba @Liamup777, @hj-mistral, @ivanium, @YaashuDave, @vgokhale, @shen-shanshan, @soodoshll, @Blaze-DSP, git-jxj, @oonyshch, @zhou-yuhan, @shoutuoadi325, @brandonfzhang, @aronfzhang, @arl0325 @ধারক-কোহেরে, @itej89, @Rockyeast, @he-yufeng, @xinyuangui2, @ischencheng, @NVShreyas, @GuSangmo, @neverhook, @JaredforReal, @nkuhn-vmw, @YukioZzz, @cagrikymk, @alxilenny, @alexy, @al @wangxiyuan, @amd-xavierwang, @lucas-santos-amd, @hclsys, @stu-cao, @lijipeng787, @Sunt-ing, @Shr3yash, @giannis2two, @Hritik003, @yiminghub2024, @AlanFokfer, volco04, @Alancifer @ইজিং-লাই, @nbommi19, @paolo-perrone, @bantianyue, @AnvitDevadiga, @tarukumar, @Ronald1995, @suiyoubi, @mayuyuace, @drago1234, @mrodden, @nv-nikitaj, @jbelofamd, @hhz, www. @SumanthRH, @alexm-redhat, @freyfwt, @rexlee8776, @qthequartermasterman, @coderfeli, @SIDDARTHAREDDY8, @shengliangxu, @jbottleson-nvidia, @yuanheng-zhao, @g-haoyesam, @erjoost, @jbottleson @jayzuccarelli, @sungsooha, @KaloyanNaumov, @javieratomic, @akshay-babbar, @saichowdary007, @tzielinski-habana, @CodersAcademy006, @glenmessenger, @abmfy, @orozery, @hongxiayang, @RzRzR, @RzRz, @RzRz, @peakcrosser7, @guan404ming, @afierka-intel, @kouroshHakha, @jikunshang, @luckyq, @chengy-sysu, @xaguilar-amd, @stecasta, @brandonpelfrey, @avininjamay8, @sarankumar1325, @hecheng,chu, @licheng, @majiayu000, @seanbell, @karverma-amd, @wangyicong52, @
+ChengYM5685, @HangruiCao2000, @AMD-yanfeiwang, @TimRen01, @0z5a, @ActiveSky, @noa-neria, @Jackmeson1, @aniskumar-nv, @mindungil, @meenchen, @jthomsonregg, @SC9, @54, @an. @saifltr, @nvyutwu, @world-executed, @JulienDarve, @davidteather, @wguo7, @GodRishUniverse, @nilig, @benenzhu, @joa-stdn, @maithilijoshi20, @hyunnnchoi, @mickaelseznec, @Yugy9, @Yugy9, @Yugy9 @nishantrevur, @isztldav, @yeh-sudo, @chennyiiis, @ZhengGong-amd, @tevinshi2015, @Jaeyeong-CHOI, @andakai, @xu797, @zxd1997066, @Willian-Zhang, @kbenkhaled, @kuzuabris, @kazueldbe @liulanze, @UsamaKenway, @Anieca, @TQCB, @bandham-manikanta, @effi-ofer, @mirza-halilcevic, @umarkovi-amd, @nemanjaudovic, @yousafshah, @hlin99, @nliu365, @fanxingran, @Nikrock, @Nikrock, @nliu365 @0xDexe, @mosafariuk, @zixi-qi, @ltllt1, @djmmoss, @MayaJShetty, @chf003, @tlrmchlsmth, @JohnZhao01, @rudrakshkarpe, @Josephasafg, @Obendidi, @Medhavinnh8, @Medhavinn8, @my98, @Medhavn88 @Than0316, @aleksandr-inherent, @tpopp, @SiluPanda, @okdshin, @fululi12, @eugr, @jamesETsmith, @askliar, @tahsintunan, @dudilester, @xzwgit, @jcotant-inferact, @Chinmay, @KulD-My-My @artem-spector, @Gin-Sin, @zexplorerhj, @jackyYang6, @qqaatw, @lHrHenry233, @zw-g, @gbyu-amd, @tryryry, @linitra24, @engint-cerebras, @katec846, @bnellnm, @Mxnw, @M8 @jiacao-amd, @hojuna, @MuonChaser, @bavinainuganti9, @zupengwang, @hungnnvidia, @akote123, @lance5890, @Neuro1729, @eicherseiji, @ziywang50, @lvvgang, @Hrushikesh, @Mulrikesh-, @Lvvgang. @chenjr97, @micah-wil, @liuyumoye, @shustovTE, @emmericp, @Nuriel32, @sricursion, @Id545, @PerryZhang01, @ekintel, @GirasoleY, @guanzheh, @ShuoleiWang, @asm582, @m2, @pst2, @pst2, @dmaw, @dmaw582 @sheralskumar, @Hiro208, @vcdlk, @ZhouXiaoya25, @snadampal, @csahithi, @hnt2601, @ybgao-nvidia, @jiaqiang-dot-liu, @ketor, @ApostaC
+&lt;/বিস্তারিত&gt;
+---
+&gt; **উৎস** [vllm-project/vllm](https://github.com/vllm-project/vllm) · `v0.34.0` · 2026-11-16 · [আপস্ট্রিম রিলিজ](https://github.com/vllm-project/vllm/releases/tag/v0.34.0)
+*সূচীকরণের জন্য মিরর করা শব্দগুচ্ছ। সমস্ত অধিকার আপস্ট্রিম প্রকল্পের অন্তর্গত।*</section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release notes আপস্ট্রিম প্রকল্প থেকে আসে এবং নীচে সম্পূর্ণ রাখা হয়। এই পৃষ্ঠায় আপগ্রেডের রায়, চিত্র এবং বিশ্লেষণগুলি STAGS দ্বারা লেখা হয়েছে৷ কপিরাইট আপস্ট্রিম লেখকদের সাথে থাকে। </p> <nav class="pager" aria-label="Release navigation"> <span></span> <a href="/releases/vllm/0.33.0rc3"> <span class="k">আগের →</span> <span class="t">v0.33.0rc3</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/vllm-project/vllm/releases/tag/v0.34.0" target="_blank" rel="noopener"> <span>GitHub-এ আসল</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener"> <span>vllm-project/vllm</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">এই পৃষ্ঠায়</summary> <nav> <a href="#" class>টিএল; ডিআর</a><a href="#" class>আপগ্রেড করার আগে</a><a href="#" class>নতুন মডেল</a><a href="#" class>হাইলাইট</a><a href="#" class="lv3">এক্সটেনসিবল কেভি ক্যাশে, ডিফল্টরূপে চালু</a><a href="#" class="lv3">শুধুমাত্র মডেল রানার V2</a><a href="#" class="lv3">অনুমানমূলক ডিকোডিং</a><a href="#" class="lv3">পারফরম্যান্স</a><a href="#" class="lv3">AMD ROCm</a><a href="#" class="lv3">পরিবেশন এবং অপারেশন</a><a href="#" class>ইন্সটল করুন</a><a href="#" class>সম্পূর্ণ changelog</a><a href="#" class>অবদানকারী</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">সংস্করণ ইতিহাস</summary> <ul class="rail-list"> <li> <a href="/releases/vllm/0.34.0" aria-current="true"> <span class="v">v0.34.0</span> <span class="d">26-11-16</span> </a> </li><li> <a href="/releases/vllm/0.33.0rc3"> <span class="v">v0.33.0rc3</span> <span class="d">26-11-02</span> </a> </li><li> <a href="/releases/vllm/0.32.0"> <span class="v">v0.32.0</span> <span class="d">26-10-18</span> </a> </li><li> <a href="/releases/vllm/0.31.0"> <span class="v">v0.31.0</span> <span class="d">26-10-05</span> </a> </li><li> <a href="/releases/vllm/0.30.0"> <span class="v">v0.30.0</span> <span class="d">26-09-22</span> </a> </li><li> <a href="/releases/vllm/0.29.0"> <span class="v">v0.29.0</span> <span class="d">26-09-09</span> </a> </li><li> <a href="/releases/vllm/0.28.0"> <span class="v">v0.28.0</span> <span class="d">26-08-26</span> </a> </li><li> <a href="/releases/vllm/0.27.1"> <span class="v">v0.27.1</span> <span class="d">26-08-11</span> </a> </li> </ul> <a href="/bn/releases/vllm" class="mono rail-all"> সমস্ত 21 দেখুন →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/bn/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>ওপেন সোর্স রিলিজ ইন্টেলিজেন্স, প্রতিদিন প্রকাশিত।</p> </div> <div class="footer-col"> <h3>ট্র্যাক</h3> <ul> <li><a href="/bn/releases">মুক্তি দেয়</a></li> <li><a href="/bn/projects">প্রকল্প</a></li> <li><a href="/bn/releases.xml">আরএসএস ফিড</a></li> </ul> </div> <div class="footer-col"> <h3>সংরক্ষণাগার</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">চীনা সংরক্ষণাগার</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">প্রযুক্তিগত নোট</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>মেটা</h3> <ul> <li><a href="/privacy">গোপনীয়তা নীতি</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note তাদের আপস্ট্রিম প্রকল্পের অন্তর্গত।</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="অনুসন্ধান রিলিজ"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="রিলিজ, প্রকল্প, সংস্করণ অনুসন্ধান করুন..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

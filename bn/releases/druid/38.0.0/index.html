@@ -1,0 +1,423 @@
+<!DOCTYPE html><html lang="bn" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>druid 38.0.0 — STAGS NextStack</title><meta name="description" content="Apache Druid 38.0.0 contains over 250 new features, bug fixes, performance enhancements, documentation improvements, and additional test coverage from 37 contributors."><meta name="keywords" content="ওপেন সোর্স release note, রিলিজ ট্র্যাকার, changelog অ্যাগ্রিগেটর, ব্রেকিং চেঞ্জ, অবচয় ট্র্যাকার, কাফকা রিলিজ, Spring Boot রিলিজ, Kubernetes রিলিজ"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/bn/releases/druid/38.0.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/bn/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="druid 38.0.0 — STAGS NextStack"><meta property="og:description" content="Apache Druid 38.0.0 contains over 250 new features, bug fixes, performance enhancements, documentation improvements, and additional test coverage from 37 contributors."><meta property="og:url" content="https://www.stags.cn/bn/releases/druid/38.0.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="bn"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"bn","description":"STAGS ইনফ্রাস্ট্রাকচার এবং AI প্রকল্পগুলি থেকে release noteগুলিকে সূচী করে — ব্রেকিং পরিবর্তন, অবচয় এবং মাইগ্রেশন — একটি ইংরেজি-প্রথম ফিডে৷","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/bn/releases/druid/38.0.0/#article","headline":"druid 38.0.0 release notes","datePublished":"2026-10-01","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/apache/druid"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">বিষয়বস্তু এড়িয়ে যান</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/bn/" class="brand" aria-label="STAGS NextStack — ওপেন সোর্স রিলিজ ইন্টেলিজেন্স"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/bn/releases">মুক্তি দেয়</a><a href="/bn/projects">প্রকল্প</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/bn/releases" class="navmenu-item">মুক্তি দেয়</a><a href="/bn/projects" class="navmenu-item">প্রকল্প</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="অনুসন্ধান রিলিজ"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">অনুসন্ধান করুন</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="ভাষা"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">BN</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="ভাষা"> <p class="langmenu-head">ভাষা</p> <a class="langmenu-item" href="/releases/druid/38.0.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/druid/druid_druid-38.0.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/druid/38.0.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/druid/38.0.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/druid/38.0.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/druid/38.0.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/druid/38.0.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/druid/38.0.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/druid/38.0.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/druid/38.0.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/druid/38.0.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/druid/38.0.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/druid/38.0.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/druid/38.0.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/druid/38.0.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/druid/38.0.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/druid/38.0.0/" hreflang="bn" lang="bn" aria-current="true" data-on="true"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/druid/38.0.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/druid/38.0.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/druid/38.0.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/druid/38.0.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/druid/38.0.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/druid/38.0.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/druid/38.0.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/druid/38.0.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/druid/38.0.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/druid/38.0.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/druid/38.0.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/druid/38.0.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/druid/38.0.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/druid/38.0.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/druid/38.0.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/druid/38.0.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/druid/38.0.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/druid/38.0.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/bn/">বাড়ি</a> <span class="sep">/</span> <a href="/bn/releases">মুক্তি দেয়</a> <span class="sep">/</span> <a href="/bn/releases/druid">druid</a> </nav> <h1 class="detail-title"> <span class="p">druid</span> 38.0.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">সম্পাদকীয়</span>  <span class="sep" aria-hidden="true"></span> <span>3162 শব্দ · 15 মিনিট পড়া</span>  <span class="by-mode mode-mirror">শব্দগুচ্ছ আয়না</span> </div> <div class="detail-meta"> <span class="chip chip--major">প্রধান</span> <span><span class="k">প্রকাশিত হয়েছে</span>Oct 1, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/apache/druid" target="_blank" rel="noopener"> <span class="k">Source</span>apache/druid </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/druid/38.0.0/"> ইংরেজি মূল </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/bn/releases/druid/38.0.0/">লিঙ্ক কপি করুন</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">এই পৃষ্ঠাটি যান্ত্রিকভাবে অনূদিত। ইংরেজি মূল পাঠই নির্ভরযোগ্য।</p>      <section data-strength="weak" class="prose analysis-body"><h1>druid druid-38.0.0</h1>
+<h2>হাইলাইট</h2>
+<ul>
+<li><strong>রানটাইম এবং স্টোরেজ সামঞ্জস্য</strong> — Druid 38 ড্রপ জাভা 17 সমর্থন; Java 21 সমর্থিত থাকে, জাভা 25 সুপারিশ করা হয়। জাভা 17 স্থাপনা আপগ্রেড করার আগে অবশ্যই স্থানান্তরিত হবে। এটিও শেষ বড় রিলিজ যা লিগ্যাসি <code>v0.4-v0.7</code> ZSTD ফ্রেম সমর্থন করে, তাই প্রভাবিত ইনপুটগুলি ভবিষ্যতের সংস্করণে যাওয়ার আগে পুনরায় লিখতে বা পুনরায় সংকুচিত করা উচিত।</li>
+<li><strong>রিয়েলটাইম ক্যোয়ারী মাইগ্রেশন</strong> — <code>realtimeSegmentsOnly</code> <code>realtimeSegmentsMode</code>-এর পক্ষে বাতিল করা হয়েছে: <code>include</code> (ডিফল্ট) বর্তমান আচরণ সংরক্ষণ করে, <code>exclude</code> রিয়েলটাইম সেগমেন্টগুলি এড়িয়ে যায়, এবং <code>exclusive</code> শুধুমাত্র রিয়েলটাইম সেগমেন্টগুলি ক্যোয়ারী করে৷ নতুন প্যারামিটার গ্রহণ করতে clients ক্যোয়ারী আপডেট করুন।</li>
+<li><strong>কম-বিঘ্নিত স্ট্রিমিং অপারেশন</strong> — সুপারভাইজার আপডেটগুলি আর সবসময় কাজগুলি বন্ধ করে না: প্রসাধনী পরিবর্তনগুলি সম্পূর্ণরূপে পুনরায় চালু হওয়া এড়াতে পারে, অন্যরা শুধুমাত্র সুপারভাইজার পুনরায় চালু করতে পারে। <code>ioConfig.taskCount</code>-এ পরিবর্তনগুলিও যখন অটোস্কেলিং সক্ষম থাকে তখন পুনরায় আরম্ভ করা এড়ায়। কাফকা এবং RabbitMQ অপারেটররা সাম্প্রতিক ডেটাকে অগ্রাধিকার দেওয়ার জন্য <code>POST /druid/indexer/v1/supervisor/{supervisorId}/resetToLatestAndBackfill</code> লাভ করে, নথিভুক্ত অবস্থা এবং লকিং পূর্বশর্ত সাপেক্ষে।</li>
+<li><strong>ইনজেশন এবং ক্যোয়ারী পারফরম্যান্স</strong> — MSQ এখন <code>backgroundFetchExternalFiles</code> এর মাধ্যমে ডিফল্টরূপে ক্লাউড-স্টোরেজ ইনপুট ফাইলগুলিকে আনয়ন করে, বড় মাল্টি-ফাইল কাজের জন্য থ্রুপুট উন্নত করে৷ <code>druid.segment.timeline.fastIntervalSearch=true</code> দ্রুত, সূচক-ভিত্তিক সেগমেন্ট মেটাডেটা লুকআপ সক্ষম করে। MSQ-ভারী স্থাপনার আপগ্রেড করার সবচেয়ে স্পষ্ট কার্যক্ষমতার কারণ রয়েছে; অন্যরা এগুলোকে ঐচ্ছিক উন্নতি হিসেবে বিবেচনা করতে পারে।</li>
+<li><strong>কাফকা সেগমেন্ট প্রুনিং ডাউনগ্রেডের ঝুঁকি বহন করে</strong> — অপ্ট-ইন <code>tuningConfig.streamingPartitionsSpec.partitionDimensions</code> <code>dim_value_set</code> শার্ড স্পেক্স প্রকাশ করে যা ব্রোকারদের অমিল সেগমেন্ট এড়িয়ে যেতে দেয়। এটি শুধুমাত্র কাফকা এবং ডিফল্টরূপে অক্ষম, কিন্তু <code>dim_value_set</code> এর কোন ফলব্যাক নেই: এটি সক্রিয় করার আগে সমস্ত পরিষেবা আপগ্রেড করুন, এবং এই ধরনের বিভাগগুলি প্রকাশ করার পরে ডাউনগ্রেড করবেন না যতক্ষণ না সেগুলি কমপ্যাক্ট করা হয় বা <code>streamingPartitionsSpec</code> সরানো হয়।</li>
+</ul>
+&lt;!--সঠিক Druid সংস্করণ দিয়ে {{DRUIDVERSION}} প্রতিস্থাপন করুন।--&gt;
+<p>Apache Druid 38.0.0 250 টিরও বেশি নতুন বৈশিষ্ট্য, বাগ সংশোধন, কর্মক্ষমতা বর্ধিতকরণ, ডকুমেন্টেশন উন্নতি, এবং 37 জন অবদানকারীদের কাছ থেকে অতিরিক্ত পরীক্ষার কভারেজ রয়েছে৷</p>
+&lt;!--
+সঠিক মাইলফলক নম্বর দিয়ে {{MILESTONE}} প্রতিস্থাপন করুন। যেমন: https://github.com/apache/druid/issues?q=is%3Aclosed+milestone%3A28.0+sort%3Aupdated-desc+
+--&gt;
+<p>বাগ ফিক্স সহ অতিরিক্ত বিবরণের জন্য <a href="https://github.com/apache/druid/milestone/68?closed=1">পরিবর্তনের সম্পূর্ণ সেট</a> দেখুন।
+আপনি Druid 38.0.0 এ আপগ্রেড করার আগে <a href="#%E0%A6%86%E0%A6%AA%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%87%E0%A6%A1-%E0%A6%A8%E0%A7%8B%E0%A6%9F">আপগ্রেড নোট</a> এবং <a href="#%E0%A6%85%E0%A6%B8%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%A4-%E0%A6%AA%E0%A6%B0%E0%A6%BF%E0%A6%AC%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A6%A8">অসঙ্গতিপূর্ণ পরিবর্তন</a> পর্যালোচনা করুন।
+আপনি যদি একাধিক সংস্করণ জুড়ে আপগ্রেড করছেন, <a href="upgrade-notes.md">আপগ্রেড নোট</a> পৃষ্ঠাটি দেখুন, যা সাম্প্রতিকতম Druid সংস্করণগুলির জন্য আপগ্রেড নোটগুলি তালিকাভুক্ত করে।</p>
+&lt;!-- 
+এই ফাইলটি প্রক্রিয়াধীন একটি সহযোগী কাজ। এই ফাইলে একটি release note যোগ করা পরবর্তী রিলিজে এর উপস্থিতির গ্যারান্টি দেয় না যতক্ষণ না রিলিজ শাখা কাটা হয় এবং release note চূড়ান্ত না হয়।
+এই ফাইলটিতে নিম্নলিখিত বিভাগগুলি রয়েছে:
+- গুরুত্বপূর্ণ বৈশিষ্ট্য, পরিবর্তন, এবং অবচয়
+- কার্যকরী এলাকা এবং সম্পর্কিত পরিবর্তন
+- আপগ্রেড নোট এবং বেমানান পরিবর্তন
+অনুগ্রহ করে উপযুক্ত বিভাগে আপনার release note যোগ করুন এবং নিম্নলিখিতগুলি অন্তর্ভুক্ত করুন:
+- বিস্তারিত শিরোনাম
+- Druid ব্যবহারকারীদের লক্ষ্য করে পরিবর্তনের সারাংশ (কয়েকটি বাক্য)
+- সংশ্লিষ্ট পিআর লিঙ্ক
+যদি আপনার release note-এ ছবি থাকে, ছবিগুলিকে রিলিজ-তথ্য/সম্পদ ফোল্ডারে রাখুন।
+কিভাবে একটি ভাল release note লিখতে হয় সে সম্পর্কে টিপসের জন্য, [Release notes](https://github.com/apache/druid/blob/master/CONTRIBUTING.md#release-notes) দেখুন।
+--&gt;
+<h2>গুরুত্বপূর্ণ বৈশিষ্ট্য, পরিবর্তন এবং অবচয়</h2>
+<p>এই বিভাগে নতুন এবং বিদ্যমান বৈশিষ্ট্য সম্পর্কে গুরুত্বপূর্ণ তথ্য রয়েছে।</p>
+<h4>জাভা</h4>
+<p>Druid এখন Java 25 সমর্থন করে। যদিও Java 21 এখনও সমর্থিত, আমরা আপনাকে Java 25-এ আপগ্রেড করার পরামর্শ দিই।
+Java 17 এর জন্য সমর্থন বাদ দেওয়া হয়েছে।
+<a href="https://github.com/apache/druid/pull/19304">#19304</a> <a href="https://github.com/apache/druid/pull/19336">#19336</a></p>
+<h4>ঐতিহাসিক স্তর উপনাম</h4>
+<p>আপনি <code>historicalTierAliases</code> কোঅর্ডিনেটর ডায়নামিক কনফিগারেশনের সাথে অনেকগুলি বাস্তব ঐতিহাসিক স্তরে একটি ভার্চুয়াল স্তরের নাম ম্যাপ করতে পারেন। এটি ঐতিহাসিক স্তরগুলির একটি গ্রুপের জন্য একটি একক শনাক্তকারী তৈরি করে৷ যখন একটি লোড/ড্রপ নিয়ম উপনাম উল্লেখ করে, তখন সমন্বয়কারী এটিকে প্রকৃত স্তর দিয়ে প্রতিস্থাপন করে। উদাহরণ স্বরূপ, যদি আপনি <code>hot_1</code> এবং <code>hot_2</code> কে ওরফে <code>hot</code>-এ ম্যাপ করেন, তাহলে <code>{&quot;hot&quot;: 2}</code> নিয়ম <code>hot_1</code> এবং <code>hot_2</code>-এ প্রতিটির 2টি প্রতিলিপি লোড করে।
+<a href="https://github.com/apache/druid/pull/19204">#19204</a> <a href="https://github.com/apache/druid/pull/19667">#19667</a></p>
+<h4>রিয়েলটাইম সেগমেন্ট মোড কোয়েরি প্রসঙ্গ</h4>
+<p><code>realtimeSegmentsOnly</code> ক্যোয়ারী কনটেক্সট প্যারামিটারটি অবমুক্ত করা হয়েছে এবং <code>realtimeSegmentsMode</code> দিয়ে প্রতিস্থাপিত হয়েছে।
+আপনি নিম্নলিখিতগুলির একটিতে <code>realtimeSegmentsMode</code> সেট করতে পারেন:</p>
+<ul>
+<li><code>include</code> (ডিফল্ট): রিয়েলটাইম সেগমেন্ট সহ সমস্ত বিভাগকে জিজ্ঞাসা করুন</li>
+<li><code>exclude</code>: প্রশ্নের জন্য রিয়েলটাইম সেগমেন্টগুলি এড়িয়ে যান</li>
+<li><code>exclusive</code>: শুধুমাত্র রিয়েলটাইম সেগমেন্টে প্রশ্ন করুন
+নীল/সবুজ স্থাপনার মতো জিনিসগুলি সম্পাদন করার সময় এটি কার্যকর এবং আপনি শুধুমাত্র নতুন ঐতিহাসিক প্রতিরূপ অটোস্কেলিং গ্রুপগুলিকে জিজ্ঞাসা করতে চান এবং কোনও &quot;লাইভ&quot; নোড স্পর্শ করবেন না (রিয়েলটাইম বা ঐতিহাসিকও নয়)৷
+<a href="https://github.com/apache/druid/pull/19486">#19486</a></li>
+</ul>
+<h4>দ্রুত সেগমেন্ট মেটাডেটা অনুসন্ধান</h4>
+<p>আপনি <code>druid.segment.timeline.fastIntervalSearch</code> কে <code>true</code> এ সেট করতে পারেন যাতে দ্রুইড দ্রুত সনাক্তকরণ এবং পুনরুদ্ধারের জন্য মেমরিতে সেই মেটাডেটা সংরক্ষণ করতে ইন্টারভাল ট্রির উপর ভিত্তি করে একটি সূচক ব্যবহার করে।
+এই বৈশিষ্ট্যটি ডিফল্টরূপে বন্ধ।
+<a href="https://github.com/apache/druid/issues/19138">#19138</a> <a href="https://github.com/apache/druid/issues/19850">#19850</a></p>
+<h4>পটভূমিতে ফাইল আনা হচ্ছে</h4>
+<p>MSQ টাস্ক ইঞ্জিন এখন ক্লাউড স্টোরেজ থেকে অ্যাসিঙ্ক্রোনাসভাবে ইনপুট ফাইল আনতে কর্মীদের সমর্থন করে। এটি প্রক্রিয়াকরণের সাথে ডাউনলোডকে ওভারল্যাপ করে, যা সাধারণত বড় সংখ্যক ফাইল পড়ার সময় থ্রুপুট উন্নত করে। অন্যথায়, কর্মীরা প্রতিটি ফাইলকে প্রক্রিয়া করার সময় সরাসরি ক্লাউড স্টোরেজ থেকে স্ট্রিম করে।
+এই বৈশিষ্ট্যটি ডিফল্টরূপে চালু থাকে এবং <code>backgroundFetchExternalFiles</code> সেটিং দ্বারা নিয়ন্ত্রিত হয়৷
+<a href="https://github.com/apache/druid/pull/19539">#19539</a></p>
+<h4>ডার্টের জন্য সেগমেন্ট প্রিফেচিং</h4>
+<p>ডার্ট এখন রানটাইম প্রপার্টি <code>druid.msq.dart.worker.segmentLoadAheadCount</code> সমর্থন করে, যা ডার্ট প্রিফেচ করা সেগমেন্টের সংখ্যা নিয়ন্ত্রণ করে। যদি একজন শ্রমিকের জন্য 0-এর বেশি সেট করা হয়, এই সেটিংটি কর্মীর জন্য ডিফল্ট <code>segmentLoadAheadCount</code> মান হয়ে যায়। যদি একটি ক্যোয়ারী <code>segmentLoadAheadCount</code> কোয়েরি প্রসঙ্গ প্যারামিটার অন্তর্ভুক্ত করে, তাহলে ক্যোয়ারী প্রসঙ্গ অগ্রাধিকার নেয়।
+<a href="https://github.com/apache/druid/pull/19559">#19559</a></p>
+<h4>ওয়েব কনসোলে এসকিউএল-এ উন্নত রূপান্তর</h4>
+<p>ওয়েব কনসোল এখন স্ট্রিমিং সুপারভাইজারদের এসকিউএল-ভিত্তিক ইনজেশন কোয়েরিতে রূপান্তর করতে সহায়তা করে। এটি আপনার জন্য এককালীন ব্যাচ ইনজেশন হিসাবে একটি স্ট্রিমিং টাস্ক চালানো সহজ করে তোলে৷
+ক্যোয়ারী ভিউতে <strong>...</strong> মেনু থেকে <strong>সুপারভাইজারকে SQL</strong> বিকল্পটি নির্বাচন করুন। আপনি বিদ্যমান সুপারভাইজারদের থেকে নির্বাচন করতে পারেন বা একটি নতুনের জন্য JSON প্রদান করতে পারেন।
+<a href="https://github.com/apache/druid/pull/19547">#19547</a></p>
+<h4>লিগ্যাসি ZSTD ফ্রেমগুলি বাতিল করুন</h4>
+<p>Druid 38 হবে শেষ প্রধান Druid রিলিজ যা লিগ্যাসি v0.4-v0.7 ZSTD ফ্রেম থেকে পড়া সমর্থন করে। ব্যাচ এবং স্ট্রিমিং ইনজেশন উভয়ের জন্য ভবিষ্যতের রিলিজে এই ফ্রেমের জন্য সমর্থন সরানো হবে।
+এই অবমূল্যায়নের প্রাথমিক কারণ হল অন্তর্নিহিত লাইব্রেরি <code>zstd-jni</code> পরবর্তী সংস্করণ 1.5.7-13-এ লিগ্যাসি ফ্রেমের জন্য ডিকোডিং সরিয়ে দেয়।</p>
+<h2>কার্যকরী এলাকা এবং সম্পর্কিত পরিবর্তন</h2>
+<p>এই বিভাগে বিশদ release note এলাকা দ্বারা পৃথক করা আছে।</p>
+<h3>ওয়েব কনসোল</h3>
+<h4>অন্যান্য ওয়েব কনসোলের উন্নতি</h4>
+<ul>
+<li>ঐতিহাসিক পরিষেবার জন্য <strong>পরিষেবা</strong> ভিউতে নিম্নলিখিত স্থিতির বিবরণ যোগ করা হয়েছে: অন্য ঐতিহাসিক থেকে ক্লোনিং, টার্বো লোডিং মোডে, ডিকমিশনিং মোডে <a href="https://github.com/apache/druid/pull/19253">#19253</a></li>
+<li>সর্বশেষ অফসেটগুলিতে একজন সুপারভাইজারকে রিসেট করার এবং ব্যাকফিলিং করার জন্য সমর্থন যোগ করা হয়েছে <a href="https://github.com/apache/druid/pull/19533">#19533</a></li>
+<li>নতুন ট্যাবগুলির জন্য উন্নত হ্যান্ডলিং <a href="https://github.com/apache/druid/pull/19483">#19483</a></li>
+<li>হোম ভিউ এর <strong>পরিষেবা</strong> কার্ড উন্নত করা হয়েছে। এটি এখন ওভারলর্ড, কোঅর্ডিনেটর, রাউটার, ব্রোকার, এবং ইনডেক্সার গুচ্ছ গুচ্ছের উপর রিপোর্ট করে যেখানে ওয়েব কনসোল এসকিউএল অ্যাক্সেস ছাড়াই সমন্বয়কারীর সাথে কথা বলে <a href="https://github.com/apache/druid/pull/19481">#19481</a></li>
+</ul>
+<h3>ইনজেশন</h3>
+<ul>
+<li>আপনি এখন এক্সপ্রেশনের জন্য ইনজেশনের সময় এক্সপ্রেশন অ্যাগ্রিগেটর ব্যবহার করতে পারেন যা ভাঁজ এবং একত্রিত অভিব্যক্তি উভয়ের জন্য একটি দীর্ঘ বা দ্বিগুণ উৎপন্ন করে <a href="https://github.com/apache/druid/pull/19508">#19508</a></li>
+<li><code>now()</code> এক্সপ্রেশন ফাংশন যোগ করা হয়েছে যা যুগের পর থেকে মিলিসেকেন্ডে বর্তমান সিস্টেম টাইমস্ট্যাম্প প্রদান করে। পাইপলাইন বিলম্বের সমস্যা সমাধানের জন্য ইনজেশনের সময় দরকারী (যেমন, <code>now() - __time</code>)। দ্রষ্টব্য: <code>now()</code> অ-নির্ধারণবাদী কারণ এটি প্রতিটি সারির জন্য মূল্যায়ন করে, তাই এটি বুদ্ধিমত্তা ভেঙে দিতে পারে। এটি <code>__time</code> <a href="https://github.com/apache/druid/pull/19386">#19386</a> ছাড়াও যেকোনো কলামে যোগ করা যেতে পারে</li>
+<li>S3 থেকে খাওয়ার সময় উন্নত স্থিতিস্থাপকতা। ড্রুড এখন ব্যর্থ হওয়ার পরিবর্তে <code>SSLException</code> এবং ক্ষণস্থায়ী শংসাপত্রের ত্রুটিগুলির উপর পুনরায় চেষ্টা করে <a href="https://github.com/apache/druid/pull/19617">#19617</a> <a href="https://github.com/apache/druid/pull/19558">#19558</a></li>
+<li>উন্নত S3 কর্মক্ষমতা <a href="https://github.com/apache/druid/pull/19394">#19394</a></li>
+<li>ডিফল্ট S3 সংযোগ পুলের আকার আপডেট করা হয়েছে যাতে এটি উপলব্ধ প্রসেসরের সংখ্যার উপর ভিত্তি করে গণনা করা হয় <a href="https://github.com/apache/druid/pull/19536">#19536</a></li>
+</ul>
+<h4>SQL-ভিত্তিক ইনজেশন</h4>
+<h5>S3 এর জন্য EXTERN এখন ভূমিকা ARN সমর্থন করে</h5>
+<p>INSERT INTO EXTERN কোয়েরি চালানোর সময় আপনি এখন ভূমিকা ARN অন্তর্ভুক্ত করতে পারেন৷ যেমন:</p>
+<pre><code>INSERT INTO
+EXTERN(
+  s3(bucket =&gt; 'test2', prefix =&gt; 'export', assumeRoleArn =&gt; 'arn:aws:iam::00000:role/test-20260520'))
+AS CSV
+SELECT ...
+</code></pre>
+<p><a href="https://github.com/apache/druid/pull/19317">#19317</a></p>
+<h5>অন্যান্য SQL-ভিত্তিক ইনজেশন উন্নতি</h5>
+<ul>
+<li>স্থানীয় এবং টেকসই সঞ্চয়স্থানে লেখা বাইট এবং ফাইলের পরিমাণের পাশাপাশি স্থানীয় <code>ByteTracker</code>-এর অবস্থার জন্য স্টোরেজ কাউন্টার যোগ করা হয়েছে। প্রতি-কর্মী স্টোরেজ কাউন্টারগুলিও ওয়েব কনসোলে যোগ করা হয়েছে <a href="https://github.com/apache/druid/pull/19316">#19316</a></li>
+</ul>
+<h4>স্ট্রিমিং ইনজেশন</h4>
+<h5>স্কেলিং কুল ডাউন</h5>
+<p>আপনি এখন স্ট্রিমিং টাস্ক অটোস্ক্যালারগুলিকে স্কেল আপ এবং স্কেল ডাউন করার জন্য বিভিন্ন কুল ডাউন সময়কাল কনফিগার করতে পারেন।
+<a href="https://github.com/apache/druid/pull/19286">#19286</a></p>
+<h5>উন্নত সুপারভাইজার পুনরায় চালু হয়</h5>
+<p>সুপারভাইজাররা আর সব পরিবর্তনের জন্য রিস্টার্ট করবেন না। পরিবর্তনের ধরণের উপর ভিত্তি করে, নিম্নলিখিতগুলির মধ্যে একটি ঘটতে পারে:</p>
+<ul>
+<li>ড্রুইড রিস্টার্ট ছাড়াই আপডেট করা স্পেক ধরে রাখে।</li>
+<li>ড্রুড সুপারভাইজারকে পুনরায় চালু করে, কিন্তু চলমান কাজগুলি প্রভাবিত হয় না।</li>
+<li>ড্রুইড পুনরায় চালু করলে সুপারভাইজার পুনরায় চালু হয় এবং এর কাজগুলি বন্ধ করা হয়, যা এই পরিবর্তনের আগে ডিফল্ট আচরণ ছিল।
+উদাহরণ স্বরূপ, সুপারভাইজার স্পেকের কসমেটিক পরিবর্তন আর রিস্টার্ট ট্রিগার করে না।
+<a href="https://github.com/apache/druid/pull/19700">#19700</a> <a href="https://github.com/apache/druid/pull/19720">#19720</a>
+উপরন্তু, বৈশিষ্টের পরিবর্তন নির্ধারণের জন্য অ্যালগরিদম উন্নত করা হয়েছে। উদাহরণস্বরূপ, স্বয়ংক্রিয়-স্কেলিং সক্ষম থাকলে <code>ioConfig.taskCount</code>-এ পরিবর্তনগুলি সুপারভাইজার পুনরায় চালু করে না।
+<a href="https://github.com/apache/druid/pull/19541">#19541</a></li>
+</ul>
+<h6>সর্বশেষ অফসেট এবং ব্যাকফিল</h6>
+<p>Kafka এবং RabbitMQ-এর জন্য, আপনি এখন একটি সুপারভাইজারকে সর্বশেষ অফসেটে রিসেট করতে পারেন এবং এড়িয়ে যাওয়া পরিসর থেকে ডেটা ইনজেস্ট করতে একটি নতুন বাউন্ডেড ব্যাকফিল সুপারভাইজার শুরু করতে পারেন৷ এটি Druid ক্লাস্টারগুলি পরিচালনা করার জন্য একটি দরকারী বৈশিষ্ট্য যেখানে সাম্প্রতিকতম ডেটা সবচেয়ে গুরুত্বপূর্ণ, যেমন সতর্ক করার পরিস্থিতি।
+নিম্নলিখিত প্রয়োজনীয়তা নোট করুন:</p>
+<ul>
+<li>সুপারভাইজারের <code>useEarliestSequenceNumber</code> সম্পত্তি অবশ্যই <code>false</code> হতে হবে।</li>
+<li>সুপারভাইজার প্রসঙ্গে <code>useConcurrentLocks</code> <code>true</code> সেট করা আবশ্যক যাতে ব্যাকফিল সুপারভাইজারের কাজগুলি প্রধান সুপারভাইজারের কাজগুলির সাথে একযোগে লেখার অনুমতি দেয়।</li>
+<li>সুপারভাইজার অবশ্যই <code>RUNNING</code> অবস্থায় থাকতে হবে।
+এই ক্রিয়াটি সম্পাদন করতে <code>POST</code> <code>/druid/indexer/v1/supervisor/{supervisorId}/resetToLatestAndBackfill</code> বা ওয়েব কনসোল ব্যবহার করুন৷
+<a href="https://github.com/apache/druid/pull/19477">#19477</a></li>
+</ul>
+<h5>প্রকাশিত সেগমেন্ট স্ট্রিম করার জন্য ছাঁটাইযোগ্য শার্ড স্পেক্স</h5>
+<p>কাফকা ইনজেশন এখন সেগমেন্টগুলি প্রকাশ করতে পারে যেগুলি ব্রোকার কম্প্যাকশনের জন্য অপেক্ষা না করে ক্যোয়ারী সময়ে ছাঁটাই করে। <code>tuningConfig.streamingPartitionsSpec.partitionDimensions</code> কম-থেকে-মাঝারি কার্ডিনালিটি মাত্রার তালিকায় সেট করুন; প্রতিটি টাস্ক রেকর্ড
+এটি প্রতি মাত্রার স্বতন্ত্র মানগুলি পর্যবেক্ষণ করে এবং সেগুলিকে একটি নতুন <code>dim_value_set</code> শার্ড স্পেকের উপর স্ট্যাম্প করে। যে ক্যোয়ারীগুলি একটি ঘোষিত মাত্রায় ফিল্টার করে তারপর সেগমেন্টগুলি এড়িয়ে যান যার মানগুলি মেলে না৷
+বৈশিষ্ট্যটি অপ্ট-ইন, কাফকা-কেবল, এবং দ্বারা অক্ষম
+ডিফল্ট সেট না হলে, আচরণ অপরিবর্তিত থাকে।
+<code>dim_value_set</code> হল একটি নতুন কোর শার্ড স্পেক টাইপ যার কোনো ফলব্যাক নেই, তাই এটি ফরোয়ার্ড-সামঞ্জস্যপূর্ণ নয়। <code>streamingPartitionsSpec</code> সক্ষম করার আগে সমস্ত পরিষেবা আপগ্রেড করুন৷ একবার <code>dim_value_set</code> বিভাগগুলি প্রকাশিত হলে, ডাউনগ্রেড অসমর্থিত
+যতক্ষণ না তারা সংকুচিত হয় বা <code>streamingPartitionsSpec</code> সরানো হয়।
+<code>streamingPartitionsSpec</code>-এ <code>maxValuesPerDimension</code> (ঐচ্ছিক) যোগ করা হয়েছে।
+<a href="https://github.com/apache/druid/pull/19571">#19571</a> <a href="https://github.com/apache/druid/pull/19596">#19596</a></p>
+<h5>অন্যান্য স্ট্রিমিং ইনজেশন উন্নতি</h5>
+<ul>
+<li><code>SeekableStreamSupervisorIOConfig</code>-এ <code>boundedStreamConfig</code> নামক একটি সম্পত্তি যোগ করা হয়েছে, যা অপারেটরদের একটি সুপারভাইজার তৈরি করতে দেয় যা শুধুমাত্র একটি নির্দিষ্ট অফসেট পরিসর ব্যবহার করে <a href="https://github.com/apache/druid/pull/19372">#19372</a></li>
+<li>ভাল থ্রুপুটের জন্য খরচ-ভিত্তিক অটোস্কেলার উন্নত করা হয়েছে <a href="https://github.com/apache/druid/pull/19646">#19646</a></li>
+</ul>
+<h3>প্রশ্ন করা</h3>
+<h4>নতুন কোয়েরি লেনিং কৌশল</h4>
+<p><code>weighted</code> ক্যোয়ারী লেনিং কৌশলটি তারা কতগুলি থ্রেশহোল্ড লঙ্ঘন করে (সেগমেন্ট গণনা, ব্যবধানের সময়কাল, ডেটা বয়স, সেগমেন্ট পরিসীমা) দ্বারা প্রশ্নগুলি স্কোর করে এবং তাদের বিভিন্ন ক্ষমতা সীমা সহ কনফিগারযোগ্য স্নাতক লেনগুলিতে বরাদ্দ করে, বিদ্যমান বাইনারি উচ্চ/নিম্ন কৌশলের তুলনায় আরও সূক্ষ্ম লেন অ্যাসাইনমেন্ট প্রদান করে।
+ওজনযুক্ত ক্যোয়ারী লেনিং কৌশল ঐচ্ছিক প্রতি-থ্রেশহোল্ড খরচ ওজন সমর্থন করে:</p>
+<ul>
+<li><code>periodWeight</code></li>
+<li><code>durationWeight</code></li>
+<li><code>segmentCountWeight</code></li>
+<li><code>segmentRangeWeight</code>
+এই থ্রেশহোল্ড ওজন ডিফল্ট 1 থেকে।
+<a href="https://github.com/apache/druid/pull/19225">#19225</a> <a href="https://github.com/apache/druid/pull/19665">#19665</a> <a href="https://github.com/apache/druid/pull/19696">#19696</a></li>
+</ul>
+<h4>অন্যান্য অনুসন্ধানের উন্নতি</h4>
+<ul>
+<li><code>ProjectionMetadata</code> <a href="https://github.com/apache/druid/pull/19398">#19398</a> এ বাতিলযোগ্য <code>minTime/maxTime</code> দীর্ঘ ক্ষেত্র যোগ করা হয়েছে</li>
+<li>সমতা এবং উপসর্গ ক্ষেত্রে <code>getDimensionRangeSet</code> সমর্থন যোগ করা হয়েছে <code>LikeDimFilter</code> <a href="https://github.com/apache/druid/pull/19524">#19524</a></li>
+<li>ক্লাস্টার্ড সেগমেন্টের সাথে সামগ্রিক অনুমানগুলির জন্য সমর্থন যোগ করা হয়েছে <a href="https://github.com/apache/druid/pull/19599">#19599</a></li>
+<li>গ্রুপবাই ক্যোয়ারীগুলির জন্য অ্যাগ্রিগেটরদের অপ্টিমাইজ করা কর্মক্ষমতা <a href="https://github.com/apache/druid/pull/19423">#19423</a></li>
+</ul>
+<h3>ক্লাস্টার ব্যবস্থাপনা</h3>
+<h4>উন্নত <code>diskNormalized</code> ব্যালেন্সার কৌশল</h4>
+<p><code>diskNormalized</code> কৌশল এখন আরও টিউনযোগ্য।  <code>utilizationThreshold</code> কনফিগারেশন আরও স্বজ্ঞাতভাবে কাজ করে: থ্রেশহোল্ড বাড়ানো কৌশলটির &quot;সহনশীলতা&quot; বাড়ায় যখন থ্রেশহোল্ড হ্রাস নোডের ডিস্ক ব্যবহারকে একত্রে ঠেলে দেয়।
+<a href="https://github.com/apache/druid/pull/19663">#19663</a></p>
+<h4>মিডল ম্যানেজার এবং ইনডেক্সার রিস্টার্ট হয়</h4>
+<p>মিডল ম্যানেজার এবং ইনডেক্সাররা এখন রিস্টার্ট জুড়ে তাদের সক্ষম বা অক্ষম অবস্থা বজায় রাখে। আপনি যদি পুরানো আচরণ পছন্দ করেন, যেখানে সার্ভার পুনরায় চালু করার পরে নিজেকে পুনরায় সক্ষম করে, <code>druid.worker.startAlwaysEnabled = true</code> সেট করুন।
+<a href="https://github.com/apache/druid/pull/19373">#19373</a></p>
+<h4>কাফকা নিষ্ক্রিয় সংকেত</h4>
+<p>কাফকার জন্য খরচ-ভিত্তিক অটো স্কেলার উন্নত করা হয়েছে। <code>poll-idle ratio</code> শুধুমাত্র ভোটদানে ব্যয় করা সময় প্রতিফলিত করে, অতিরিক্ত প্রক্রিয়াকরণ ক্ষমতা আছে কিনা। আপনি এখন পরিবর্তে একটি ব্যবহার অনুপাত ব্যবহার করতে অটোস্কেলার কনফিগার করতে পারেন:</p>
+<pre><code>1 - (avgProcessingRate / maxObservedRate)
+</code></pre>
+<p>অটোস্কেলিংয়ের জন্য এই নতুন অনুপাত ব্যবহার করতে <code>useUtilizationRatio</code> কে <code>true</code> এ সেট করুন।
+<a href="https://github.com/apache/druid/pull/19622">#19622</a></p>
+<h4>অন্যান্য ক্লাস্টার ব্যবস্থাপনা উন্নতি</h4>
+<ul>
+<li><code>datasource</code> ফিল্টার পুশডাউন <code>sys.segments</code> টেবিলে যোগ করা হয়েছে <a href="https://github.com/apache/druid/pull/19718">#19718</a> <a href="https://github.com/apache/druid/pull/19731">#19731</a></li>
+<li>সুপারভাইজার আসলে রিস্টার্ট করা হয়েছে কিনা তা নির্দেশ করার জন্য সুপারভাইজার POST এন্ডপয়েন্ট রেসপন্সে একটি <code>restarted</code> বুলিয়ান ফিল্ড যোগ করা হয়েছে <a href="https://github.com/apache/druid/pull/19349">#19349</a></li>
+<li><code>sys.server_properties</code> টেবিলে <code>error_message</code> কলাম যোগ করা হয়েছে এবং টেবিলটিকে অনাগমযোগ্য সার্ভারে স্থিতিস্থাপক করে তুলেছে। পূর্বে, কোনো সার্ভারে পৌঁছানো সম্ভব না হলে পুরো ক্যোয়ারী ব্যর্থ হতো; এখন একটি সারি <code>error_message</code> জনসংখ্যার সাথে ফিরে এসেছে। টেবিলটি এখন ফিল্টার এবং প্রজেকশন পুশডাউন সমর্থন করে <a href="https://github.com/apache/druid/pull/19459">#19459</a></li>
+<li>ইনকিউবেটিং JDK ভেক্টর API সমর্থন করার জন্য <code>druid.expressions.useVectorApi</code> কনফিগারেশন যোগ করা হয়েছে। API ব্যবহার করতে, <code>true</code> কনফিগারেশন সেট করুন এবং <code>--add-modules=jdk.incubator.vector</code> পতাকা দিয়ে ড্রুড শুরু করুন <a href="https://github.com/apache/druid/pull/19512">#19512</a></li>
+<li>ডিবাগ পতাকা সেট করা থাকলে অনুমানগুলির জন্য INFO স্তরে ডিবাগ লগিং যোগ করা হয়েছে <a href="https://github.com/apache/druid/pull/19613">#19613</a></li>
+<li>MSQ টাস্ক ইঞ্জিন এখন সম্পূর্ণ স্ট্যাক ট্রেস লগ করে যখন <code>debug</code> প্রসঙ্গে সেট করা হয় <a href="https://github.com/apache/druid/pull/19361">#19361</a></li>
+<li>খরচ-ভিত্তিক অটোস্কেলারকে উন্নত করা হয়েছে যাতে এটি কম ল্যাগ সহ আদর্শ নিষ্ক্রিয় অনুপাতের উপরে চলমান ওভার-প্রভিশনড সুপারভাইজারকে কম করে <a href="https://github.com/apache/druid/pull/19562">#19562</a></li>
+<li>ড্রুড কীভাবে জাভা পরিচালনা করে তা উন্নত করা হয়েছে। মিডলম্যানেজাররা এখন <code>JAVA_HOME</code> <a href="https://github.com/apache/druid/pull/19709">#19709</a>কে সম্মান জানায়</li>
+</ul>
+<h3>ডেটা ম্যানেজমেন্ট</h3>
+<h4>অন্যান্য ডেটা ব্যবস্থাপনার উন্নতি</h4>
+<ul>
+<li>কিভাবে কমপ্যাকশন সুপারভাইজার চশমা শুরু হয় উন্নত। তারা আর অবৈধ কনফিগারেশনের সাথে কাজ তৈরি করার চেষ্টা করে না <a href="https://github.com/apache/druid/pull/19223">#19223</a></li>
+<li>ঐতিহাসিক স্তরগুলি পরিবর্তন করা হয়েছে যাতে সেগুলি শুধুমাত্র একটি স্তরের উপনামের সাথে যুক্ত হতে পারে <a href="https://github.com/apache/druid/pull/19595">#19595</a></li>
+<li>স্পিড আপ সেগমেন্ট মেটাডেটা ক্যাশে সিঙ্ক <a href="https://github.com/apache/druid/pull/19672">#19672</a></li>
+</ul>
+<h3>মেট্রিক্স এবং পর্যবেক্ষণ</h3>
+<h4>নতুন মেটাডেটা ক্যাশে মেট্রিক্স</h4>
+<p>সেগমেন্ট মেটাডেটা ক্যাশের জন্য নিম্নলিখিত মেট্রিক্স যোগ করা হয়েছে:</p>
+<ul>
+<li><code>segment/metadataCache/unused/count</code></li>
+<li><code>segment/metadataCache/fetchIds/time</code></li>
+<li><code>segment/metadataCache/fetchPayloads/time</code></li>
+<li><code>segment/metadataCache/fetchPending/time</code></li>
+<li><code>segment/metadataCache/fetchSchemas/time</code></li>
+<li><code>segment/metadataCache/fetchIndexingStates/time</code></li>
+<li><code>segment/metadataCache/updateIds/time</code></li>
+<li><code>segment/metadataCache/updateSnapshot/time</code></li>
+<li><code>segment/metadataCache/schema/skipped</code></li>
+<li><code>segment/metadataCache/indexingState/added</code></li>
+<li><code>segment/metadataCache/indexingState/deleted</code>
+<a href="https://github.com/apache/druid/pull/19672">#19672</a></li>
+</ul>
+<h4>খরচ-ভিত্তিক অটোস্কেলিংয়ের জন্য পরিবর্তিত মেট্রিক্স</h4>
+<p>নিম্নলিখিত মেট্রিকগুলি সরানো হয়েছে:</p>
+<ul>
+<li><code>task/autoScaler/costBased/lagCost</code></li>
+<li><code>task/autoScaler/costBased/idleCost</code>
+নিম্নলিখিত মেট্রিক্স যোগ করা হয়েছে:</li>
+<li><code>task/autoScaler/costBased/avgProcessingRate</code></li>
+<li><code>task/autoScaler/costBased/avgPollIdleRatio</code></li>
+<li><code>task/autoScaler/costBased/lagWeight</code></li>
+<li><code>task/autoScaler/costBased/costWeight</code>
+<a href="https://github.com/apache/druid/pull/19631">#19631</a></li>
+</ul>
+<h4>প্রমাণীকরণের পরিমাপ</h4>
+<p>আপনি এখন অনুমোদন ইভেন্টের জন্য মেট্রিক্স নির্গত করতে ড্রুড কনফিগার করতে পারেন।
+<code>auth/forbidden</code> এবং <code>auth/exception</code> মেট্রিকগুলির নিরাপত্তা ইভেন্টগুলিতে সুনির্দিষ্ট সতর্কতা সমর্থন করার জন্য নিম্নলিখিত মাত্রা রয়েছে:</p>
+<ul>
+<li><code>identity</code></li>
+<li><code>authorizerName</code></li>
+<li><code>resourceName</code></li>
+<li><code>resourceType</code></li>
+<li><code>action</code></li>
+<li><code>errorMessage</code> যেখানে প্রযোজ্য
+এই কার্যকারিতা সক্ষম করতে, <code>druid.auth.emitAuthMetrics</code> <code>true</code> সেট করুন।
+<a href="https://github.com/apache/druid/pull/19552">#19552</a></li>
+</ul>
+<h4>স্টোরেজ মেট্রিক্স</h4>
+<p><code>storage/load/bytes</code> এবং <code>storage/virtual/load/bytes</code> মেট্রিক্স এখন লোড সম্পূর্ণ হলে পরিমাপ করে। পূর্বে, লোড শুরু হলে তারা পরিমাপ করত।
+উপরন্তু, <code>storage/load/begin/bytes</code> এবং <code>storage/virtual/load/begin/bytes</code> চালু করা হয়েছে এবং <code>storage/load/bytes</code> এবং <code>storage/virtual/load/bytes</code> এর আগের ফাংশন রয়েছে।
+এটি প্রতিফলিত করতে <code>count</code> মেট্রিক্সও আপডেট করা হয়েছে।
+<a href="https://github.com/apache/druid/pull/19451">#19451</a></p>
+<h4>সমসাময়িক যোগ করুন এবং প্রতিস্থাপন করুন</h4>
+<p>রিয়েলটাইম ইনজেশন টাস্কে সমকালীন যোগ এবং প্রতিস্থাপনের জন্য নিম্নলিখিত মেট্রিক্স যোগ করা হয়েছে:</p>
+<ul>
+<li><code>ingest/segmentUpgrade/count</code></li>
+<li><code>ingest/segmentUpgrade/notified</code></li>
+<li><code>ingest/segmentUpgrade/unmatched</code></li>
+<li><code>ingest/segmentUpgrade/sendFailed</code></li>
+<li><code>ingest/segmentUpgrade/announced</code></li>
+<li><code>ingest/segmentUpgrade/skipped</code>
+<a href="https://github.com/apache/druid/pull/19651">#19651</a></li>
+</ul>
+<h4>অন্যান্য মেট্রিক্স এবং পর্যবেক্ষণের উন্নতি</h4>
+<ul>
+<li>বরাদ্দ মুলতুবি থাকা অংশগুলির আইডি ট্র্যাক করতে মেট্রিক <code>segment/allocated/count</code> যোগ করা হয়েছে <a href="https://github.com/apache/druid/pull/19674">#19674</a></li>
+<li>নিম্নলিখিত মেট্রিক্সে JDBC/Avatica প্রশ্নের জন্য <code>remoteAddress</code> মাত্রা যোগ করা হয়েছে: <code>sqlQuery/time</code>, <code>sqlQuery/bytes</code>, এবং <code>sqlQuery/planningTimeMs</code> <a href="https://github.com/apache/druid/pull/19231">#19231</a></li>
+<li>রাউটারের জন্য <code>query/time</code> মেট্রিকে <code>identity</code> মাত্রা যোগ করা হয়েছে <a href="https://github.com/apache/druid/pull/19342">#19342</a></li>
+<li><code>kafka/consumer/pollIdleRatio</code> যোগ করা হয়েছে, যা কাফকা ভোক্তা <code>poll-idle-ratio-avg</code> <a href="https://github.com/apache/druid/pull/19366">#19366</a> এর সাথে মিলে যায়</li>
+<li>কাফকা গ্রাহক মেট্রিক্সে <code>supervisorId</code> যোগ করা হয়েছে <a href="https://github.com/apache/druid/pull/19525">#19525</a></li>
+<li>কিছু টায়ার্ড মেট্রিক্সে <code>tierAlias</code> মাত্রা যোগ করা হয়েছে, এটি পর্যবেক্ষণ এবং সতর্ক করার জন্য উপনাম জুড়ে একত্রিত করা সহজ করে তোলে <a href="https://github.com/apache/druid/pull/19595">#19595</a></li>
+<li>ডেটা নোডগুলিতে <code>query/segments/count</code> মেট্রিক যোগ করা হয়েছে <a href="https://github.com/apache/druid/pull/19624">#19624</a></li>
+<li>ভার্চুয়াল স্টোরেজের জন্য নিম্নলিখিত মেট্রিক্স যোগ করা হয়েছে: <code>storage/virtual/read/count</code>, <code>storage/virtual/read/bytes</code>, <code>storage/virtual/read/time </code> <a href="https://github.com/apache/druid/pull/19632">#19632</a></li>
+<li><code>query/node/{bytes/time}</code> এবং ব্যাকপ্রেশার মেট্রিক্স পরিবর্তিত হয়েছে এমনকি ডেটা নোডগুলিতে অনুসন্ধানের ব্যর্থতার ক্ষেত্রেও নির্গত করা হয়েছে <a href="https://github.com/apache/druid/pull/19453">#19453</a></li>
+<li>আংশিক সেগমেন্ট লোডিংয়ের জন্য উন্নত মেট্রিক্স <a href="https://github.com/apache/druid/pull/19632">#19632</a></li>
+<li>সর্বদা <code>statusCode</code> মাত্রা অন্তর্ভুক্ত করার জন্য উন্নত রাউটার লগিং <a href="https://github.com/apache/druid/pull/19668">#19668</a></li>
+</ul>
+<h3>এক্সটেনশন</h3>
+<h4>Redis</h4>
+<p>আপনি এখন Redis সংযোগের জন্য TLS সমর্থন সক্ষম করতে পারেন৷
+<a href="https://github.com/apache/druid/pull/19666">#19666</a></p>
+<h4><code>pac4j</code> OIDC প্রমাণীকরণ</h4>
+<p><code>druid-pac4j</code> OIDC প্রমাণীকরণ এক্সটেনশনের ব্যবহারকারীরা এখন নতুন ঐচ্ছিক <code>clientAuthenticationMethod</code> প্যারামিটার ব্যবহার করে তাদের পছন্দের client প্রমাণীকরণ পদ্ধতিটি স্পষ্টভাবে কনফিগার করতে পারে। এটি <code>pac4j</code> <code>5.7.3</code>-এর সাথে প্রবর্তিত সামঞ্জস্যতার সমস্যাগুলি সমাধান করে যেখানে OIDC প্রদানকারীরা <code>private_key_jwt</code> বিজ্ঞাপন দেয় যখন অসমমিত JWT পদ্ধতি কনফিগার করা হয়নি তখন প্রমাণীকরণ ব্যর্থতা সৃষ্টি করবে।
+সমর্থিত মানগুলির মধ্যে রয়েছে: <code>client_secret_basic</code>, <code>client_secret_post</code>, <code>client_secret_jwt</code>, <code>private_key_jwt</code> এবং <code>none</code>। নির্দিষ্ট করা না থাকলে, <code>pac4j</code> এর স্বয়ংক্রিয়-সনাক্তকরণ আচরণ ব্যবহার করা চালিয়ে যাবে।
+<a href="https://github.com/apache/druid/pull/19020">#19020</a></p>
+<h4>Kubernetes</h4>
+<ul>
+<li>k8s পিয়নের জন্য <code>sys</code> মেট্রিক্স যোগ করা হয়েছে <a href="https://github.com/apache/druid/pull/19305">#19305</a></li>
+<li>একাধিক Kubernetes ক্লাস্টার জুড়ে Kubernetes ইন্ডেক্সিং কাজ চালানোর জন্য পরীক্ষামূলক সমর্থন যোগ করা হয়েছে। <code>druid.indexer.runner.type=multik8s</code> সেট করুন এবং <code>druid.indexer.runner.clusters</code> কনফিগার করুন একটি একক ওভারলর্ডের একাধিক Kubernetes ক্লাস্টার জুড়ে কাজগুলি নির্ধারণ করতে <a href="https://github.com/apache/druid/pull/19433">#19433</a></li>
+<li><code>jvm.config</code> ConfigMaps এখন পিয়ন দ্বারা সম্মানিত হয় <a href="https://github.com/apache/druid/pull/19364">#19364</a></li>
+<li>আপনি এখন একটি <code>selectorBased</code> কৌশল কনফিগার না করে একটি নির্দিষ্ট কনফিগার করা পড টেমপ্লেট (যেমন <code>druid.indexer.runner.k8s.podTemplate.&lt;selectionKey&gt;</code>) বাছাই করার জন্য একটি কাজের প্রসঙ্গে <code>podTemplateSelectionKey</code> সেট করতে পারেন। ওভাররাইড ডিফল্ট এবং <code>selectorBased</code> উভয় কৌশলের উপর অগ্রাধিকার নেয়। বৈশিষ্ট্যটি নতুন রানটাইম সম্পত্তি <code>druid.indexer.runner.allowTaskPodTemplateSelection</code> দ্বারা নিয়ন্ত্রিত হয়, যা ডিফল্ট <code>false</code>। যদি নামযুক্ত টেমপ্লেট কনফিগার করা না থাকে, টাস্কটি আরম্ভ করতে ব্যর্থ হয়। <a href="https://github.com/apache/druid/pull/19419">#19419</a></li>
+</ul>
+<h4>টি-ডাইজেস্ট স্কেচ</h4>
+<p>আপনি এখন <code>druid.tdigest.maxCompression</code> প্যারামিটার ব্যবহার করে সংস্থানগুলি আবদ্ধ করতে T-ডাইজেস্ট অপারেটরগুলিতে সর্বাধিক উপলব্ধ কম্প্রেশন পিন করতে পারেন।
+<a href="https://github.com/apache/druid/pull/19310">#19310</a></p>
+<h4>ওপেন লাইনেজ</h4>
+<p>কমিউনিটি এক্সটেনশন হিসেবে <code>extensions-contrib/openlineage-emitter</code> যোগ করা হয়েছে। এটি <code>RequestLogger</code> ব্যবহার করে যেকোন OpenLineage-সামঞ্জস্যপূর্ণ API-এ বংশের তথ্য রূপান্তর ও পাঠাতে।
+<a href="https://github.com/apache/druid/pull/19107">#19107</a></p>
+<h2>নোট এবং বেমানান পরিবর্তন আপগ্রেড করুন</h2>
+<h3>নোট আপগ্রেড করুন</h3>
+<h4>জাভা</h4>
+<p>Druid এখন Java 25 সমর্থন করে। যদিও Java 21 এখনও সমর্থিত, আমরা আপনাকে Java 25-এ আপগ্রেড করার পরামর্শ দিই।
+Java 17 এর জন্য সমর্থন বাদ দেওয়া হয়েছে।
+<a href="https://github.com/apache/druid/pull/19304">#19304</a> <a href="https://github.com/apache/druid/pull/19336">#19336</a></p>
+<h4><code>JAVA_HOME</code></h4>
+<p>স্টার্টআপের সময় যখন ড্রুড বান্ডিলযুক্ত <code>bin/run-java</code> স্ক্রিপ্ট ব্যবহার করে, তখন এটি <code>DRUID_JAVA_HOME</code>/<code>JAVA_HOME</code> পরিবেশের ভেরিয়েবলকে সম্মান করে। অন্যথায়, ড্রুড <code>PATH</code>-এ <code>java</code>-এ ফিরে আসবে।
+<a href="https://github.com/apache/druid/pull/19709">#19709</a></p>
+<h4>ZooKeeper-ভিত্তিক টাস্ক রানার</h4>
+<p>ZooKeeper-ভিত্তিক <code>RemoteTaskRunner</code> (<code>druid.indexer.runner.type=remote</code>) সরানো হয়েছে। এইচটিটিপি-ভিত্তিক <code>httpRemote</code> রানারটি Druid 25.0.0 থেকে ডিফল্ট এবং এখন একমাত্র সমর্থিত বিতরণ করা টাস্ক রানার। <code>local</code> (ইন-প্রসেস) একক-প্রক্রিয়া পরীক্ষার জন্য সমর্থিত থাকে, এবং Kubernetes এক্সটেনশন থেকে <code>k8s</code> রানার প্রভাবিত হয় না।
+আপনার কনফিগারেশন <code>druid.indexer.runner.type=remote</code> সেট করলে, স্টার্টআপ ব্যর্থ হয়। সম্পত্তি সরান বা এগিয়ে যেতে <code>httpRemote</code> (যা ডিফল্ট) সেট করুন।
+নিম্নলিখিত কনফিগারেশন বৈশিষ্ট্যগুলি আর স্বীকৃত নয় এবং <code>common.runtime.properties</code> থেকে সরানো উচিত:</p>
+<ul>
+<li><code>druid.indexer.runner.maxZnodeBytes</code></li>
+<li><code>druid.indexer.runner.taskShutdownLinkTimeout</code></li>
+<li><code>druid.indexer.runner.compressZnodes</code></li>
+<li><code>druid.zk.paths.indexer.base</code></li>
+<li><code>druid.zk.paths.indexer.announcementsPath</code></li>
+<li><code>druid.zk.paths.indexer.tasksPath</code></li>
+<li><code>druid.zk.paths.indexer.statusPath</code>
+ZooKeeper এখনও সমন্বয়কারী/ওভারলর্ড নেতা নির্বাচন এবং পরিষেবা (নোড) ঘোষণা এবং আবিষ্কারের জন্য ব্যবহার করা হয়।
+<a href="https://github.com/apache/druid/pull/19500">#19500</a></li>
+</ul>
+<h4>ZooKeeper-ভিত্তিক সেগমেন্ট ঘোষণা এবং আবিষ্কার সরানো হয়েছে</h4>
+<p>ZooKeeper-ভিত্তিক সেগমেন্ট ঘোষণা এবং ইনভেন্টরি ভিউ, যেটি বেশ কয়েকটি রিলিজের জন্য ডিফল্টরূপে অবহেলিত এবং বন্ধ করা হয়েছে, সরানো হয়েছে। HTTP-ভিত্তিক পাথ (<code>druid.serverview.type=http</code>-এর জন্য ডিফল্ট) এখন একমাত্র সমর্থিত বিকল্প।
+যদি আপনার কনফিগারেশন <code>druid.serverview.type</code>-কে <code>http</code> ব্যতীত অন্য কিছুতে সেট করে, তাহলে স্টার্টআপ এখন একটি স্পষ্ট ত্রুটি বার্তা সহ ব্যর্থ হয়। সম্পত্তি সরান (বা এটি <code>http</code> সেট করুন, যা ডিফল্ট)।
+নিম্নলিখিত কনফিগারেশন বৈশিষ্ট্যগুলি আর স্বীকৃত নয় এবং <code>common.runtime.properties</code> থেকে সরানো উচিত:</p>
+<ul>
+<li><code>druid.announcer.segmentsPerNode</code></li>
+<li><code>druid.announcer.maxBytesPerNode</code></li>
+<li><code>druid.announcer.skipLoadSpec</code></li>
+<li><code>druid.announcer.skipDimensionsAndMetrics</code></li>
+<li><code>druid.announcer.skipSegmentAnnouncementOnZk</code></li>
+<li><code>druid.zk.paths.announcementsPath</code></li>
+<li><code>druid.zk.paths.liveSegmentsPath</code></li>
+<li><code>druid.zk.paths.propertiesPath</code></li>
+<li><code>druid.zk.paths.connectorPath</code>
+ZooKeeper এখনও নেতা নির্বাচন, পরিষেবা (নোড) ঘোষণা এবং আবিষ্কার এবং Overlord-to-MiddleManager টাস্ক ম্যানেজমেন্টের জন্য ব্যবহৃত হয়।
+<a href="https://github.com/apache/druid/pull/19377">#19377</a></li>
+</ul>
+<h4>জ্যাকসন আপডেট</h4>
+<p>যদি বাহ্যিক কোডে একই প্যারামিটারে <code>@JacksonInject</code> এবং <code>@JsonProperty</code> উভয়ই থাকে এবং সরবরাহ করার সময় JSON মান জয়ের উপর নির্ভর করে, তাহলে টীকাটিতে স্পষ্ট <code>useInput = OptBoolean.TRUE</code> যোগ করুন (অথবা জ্যাকসন <code>2.20.x</code> এ থাকুন)। ড্রুডের এমন সমস্ত সাইট নিজেই আপডেট করা হয়েছে।
+<a href="https://github.com/apache/druid/pull/19528">#19528</a></p>
+<h3>অসঙ্গত পরিবর্তন</h3>
+<h4>জাভা 17</h4>
+<p>Java 17 এর জন্য সমর্থন বাদ দেওয়া হয়েছে। <a href="https://github.com/apache/druid/pull/19304">#19304</a></p>
+<h3>বিকাশকারী নোট</h3>
+<ul>
+<li>এক্সটেনসিবিলিটি সহজ করার জন্য শার্ড স্পেক কালেক্টরকে একটি ইন্টারফেসে পরিবর্তন করা হয়েছে <a href="https://github.com/apache/druid/pull/19744">#19744</a></li>
+<li><code>iceberg.core.version</code> রুট পোমে পরিবর্তন করা হয়েছে এবং <code>1.10.0</code> ব্যবহার করার জন্য এম্বেড করা পরীক্ষা সারিবদ্ধ করা হয়েছে</li>
+<li>JUnit 5 ব্যবহার করার জন্য <code>druid-processing</code> এ আপডেট করা পরীক্ষাগুলি <a href="https://github.com/apache/druid/pull/19601">#19601</a></li>
+<li>ওয়েবসাইট তৈরি করার সময় Docusaurus 3.10 ব্যবহার করার জন্য <code>apache/druid</code> এবং <code>apache/druid-website-src</code> সংগ্রহস্থলগুলি আপডেট করা হয়েছে <a href="https://github.com/apache/druid/pull/19522">#19522</a></li>
+<li>Druid-এর সমর্থিত জাভা সংস্করণের সাথে মেলে ইন্টেলিজে সেটিংস আপডেট করা হয়েছে <a href="https://github.com/apache/druid/pull/19661">#19661</a></li>
+</ul>
+<h4>নির্ভরতা আপডেট</h4>
+<p>নিম্নলিখিত নির্ভরতাগুলি তাদের সংস্করণগুলিকে বাম্প করেছে:</p>
+<ul>
+<li><code>org.apache.logging.log4j</code> <code>2.25.4</code> থেকে <code>2.26.0</code> <a href="https://github.com/apache/druid/pull/19629">#19629</a></li>
+<li><code>com.fasterxml.jackson</code> <code>2.21.3</code> থেকে <code>2.21.4</code> <a href="https://github.com/apache/druid/pull/19618">#19618</a></li>
+<li><code>io.netty</code> <code>4.2.12.Final</code> থেকে <code>4.2.15.Final</code> <a href="https://github.com/apache/druid/pull/19566">#19566</a></li>
+<li><code>caffeine</code> <code>2.9.3</code> থেকে <code>3.2.4</code> <a href="https://github.com/apache/druid/pull/19527">#19527</a></li>
+<li><code>errorprone</code> <code>2.41.0</code> থেকে <code>2.49.0</code> <a href="https://github.com/apache/druid/pull/19527">#19527</a></li>
+<li><code>jackson</code> <code>2.20.2</code> থেকে <code>2.21.3</code> <a href="https://github.com/apache/druid/pull/19528">#19528</a></li>
+<li><code>derby</code> <code>10.14.2.0</code> থেকে <code>10.17.1.0</code> <a href="https://github.com/apache/druid/pull/19492">#19492</a></li>
+<li><code>postgres</code> <code>42.7.2</code> থেকে <code>42.7.11</code> <a href="https://github.com/apache/druid/pull/19474">#19474</a></li>
+<li><code>org.bouncycastle</code> <code>1.82</code> থেকে <code>1.84</code> <a href="https://github.com/apache/druid/pull/19473">#19473</a></li>
+</ul>
+<ul>
+<li>Apache Kafka client এবং ব্রোকার নির্ভরতা <code>3.9.2</code> থেকে <code>4.2.3</code> <a href="https://github.com/apache/druid/pull/19441">#19441</a> <a href="https://github.com/apache/druid/pull/19584">#19584</a></li>
+<li><code>axios</code> 1.15.0 থেকে 1.15.2 <a href="https://github.com/apache/druid/pull/19430">#19430</a></li>
+<li><code>pac4j</code> <code>5.7.3</code> থেকে <code>5.7.10</code> <a href="https://github.com/apache/druid/pull/19388">#19388</a></li>
+<li><code>jose.jwt</code> <code>9.37.2</code> থেকে <code>9.37.3</code> <a href="https://github.com/apache/druid/pull/19388">#19388</a></li>
+<li><code>log4j</code> <code>2.25.3</code> থেকে <code>2.25.4</code> <a href="https://github.com/apache/druid/pull/19388">#19388</a></li>
+<li><code>RoaringBitmap</code> <code>1.6.13</code> থেকে <code>1.6.14</code> <a href="https://github.com/apache/druid/pull/19688">#19688</a></li>
+</ul>
+<h1>ক্রেডিট</h1>
+<h2>@317ব্রিয়ান
+@অভিশেকরব19
+@আদর্শসঞ্জীব
+@আদিত্য-শেট্টি100
+@aho135
+@amaechler
+@আশ্বিনতুম্মা২৩
+@avaamsel
+@বিনহেড
+@capistrant
+@সেসেমি
+@clintropolis
+@ক্রিপ্টো
+@dependabot[বট]
+@dervoeti
+@এডউইনিংজে
+@ফ্লাই-স্টাইল
+@ফ্রাঙ্কচেন021
+@গিয়ানম
+@github-ক্রিয়া[বট]
+@GWphua
+@জায়কানাকিয়া
+@jtuglu1
+@JWuCines
+@কফরাজ
+@লক্ষসিংলা
+@মায়তাসম
+@মশাহিদ6
+@মুকুন্দকাট্টা
+@রিনচিনভ
+@rmn7
+@শেখররাজক
+@ভোগিভেটস্কি
+@ভিটিলিম
+@উইনস্মিথ
+@wlswo
+@ ইয়োমানজ</h2>
+<blockquote>
+<p><strong>উৎস</strong> <a href="https://github.com/apache/druid">apache/druid</a> · <code>druid-38.0.0</code> · 2026-10-01 · <a href="https://github.com/apache/druid/releases/tag/druid-38.0.0">আপস্ট্রিম রিলিজ</a>
+<em>সূচীকরণের জন্য মিরর করা শব্দগুচ্ছ। সমস্ত অধিকার আপস্ট্রিম প্রকল্পের অন্তর্গত।</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release notes আপস্ট্রিম প্রকল্প থেকে আসে এবং নীচে সম্পূর্ণ রাখা হয়। এই পৃষ্ঠায় আপগ্রেডের রায়, চিত্র এবং বিশ্লেষণগুলি STAGS দ্বারা লেখা হয়েছে৷ কপিরাইট আপস্ট্রিম লেখকদের সাথে থাকে। </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/druid/39.0.0"> <span class="k">← পরবর্তী</span> <span class="t">39.0.0</span> </a> <a href="/releases/druid/37.0.0"> <span class="k">আগের →</span> <span class="t">37.0.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/apache/druid/releases/tag/38.0.0" target="_blank" rel="noopener"> <span>GitHub-এ আসল</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/apache/druid" target="_blank" rel="noopener"> <span>apache/druid</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">এই পৃষ্ঠায়</summary> <nav> <a href="#" class>হাইলাইট</a><a href="#" class>গুরুত্বপূর্ণ বৈশিষ্ট্য, পরিবর্তন এবং অবচয়</a><a href="#" class>কার্যকরী এলাকা এবং সম্পর্কিত পরিবর্তন</a><a href="#" class="lv3">ওয়েব কনসোল</a><a href="#" class="lv3">ইনজেশন</a><a href="#" class="lv3">প্রশ্ন করা</a><a href="#" class="lv3">ক্লাস্টার ব্যবস্থাপনা</a><a href="#" class="lv3">ডেটা ম্যানেজমেন্ট</a><a href="#" class="lv3">মেট্রিক্স এবং পর্যবেক্ষণ</a><a href="#" class="lv3">এক্সটেনশন</a><a href="#" class>নোট এবং বেমানান পরিবর্তন আপগ্রেড করুন</a><a href="#" class="lv3">নোট আপগ্রেড করুন</a><a href="#" class="lv3">অসঙ্গত পরিবর্তন</a><a href="#" class="lv3">বিকাশকারী নোট</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">সংস্করণ ইতিহাস</summary> <ul class="rail-list"> <li> <a href="/releases/druid/39.0.0"> <span class="v">39.0.0</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/druid/38.0.0" aria-current="true"> <span class="v">38.0.0</span> <span class="d">26-10-01</span> </a> </li><li> <a href="/releases/druid/37.0.0"> <span class="v">37.0.0</span> <span class="d">26-05-08</span> </a> </li><li> <a href="/releases/druid/36.0.0"> <span class="v">36.0.0</span> <span class="d">26-02-09</span> </a> </li><li> <a href="/releases/druid/35.0.1"> <span class="v">35.0.1</span> <span class="d">25-12-15</span> </a> </li><li> <a href="/releases/druid/35.0.0"> <span class="v">35.0.0</span> <span class="d">25-11-18</span> </a> </li><li> <a href="/releases/druid/34.0.0"> <span class="v">34.0.0</span> <span class="d">25-08-11</span> </a> </li><li> <a href="/releases/druid/33.0.0"> <span class="v">33.0.0</span> <span class="d">25-04-29</span> </a> </li> </ul> <a href="/bn/releases/druid" class="mono rail-all"> সমস্ত 71 দেখুন →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/bn/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>ওপেন সোর্স রিলিজ ইন্টেলিজেন্স, প্রতিদিন প্রকাশিত।</p> </div> <div class="footer-col"> <h3>ট্র্যাক</h3> <ul> <li><a href="/bn/releases">মুক্তি দেয়</a></li> <li><a href="/bn/projects">প্রকল্প</a></li> <li><a href="/bn/releases.xml">আরএসএস ফিড</a></li> </ul> </div> <div class="footer-col"> <h3>সংরক্ষণাগার</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">চীনা সংরক্ষণাগার</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">প্রযুক্তিগত নোট</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>মেটা</h3> <ul> <li><a href="/privacy">গোপনীয়তা নীতি</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note তাদের আপস্ট্রিম প্রকল্পের অন্তর্গত।</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="অনুসন্ধান রিলিজ"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="রিলিজ, প্রকল্প, সংস্করণ অনুসন্ধান করুন..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

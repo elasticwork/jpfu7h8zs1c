@@ -1,0 +1,335 @@
+<!DOCTYPE html><html lang="da" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>kops v1.36.0-alpha.1 — STAGS NextStack</title><meta name="description" content="Remove support for Amazon Linux 2 · Update distribution matrix for Amazon Linux 2 · metal: Unpin K8s version · Create iproute2 symlink for kuberouter on older distros"><meta name="keywords" content="open source release notes, release tracker, changelog aggregator, breaking change, deprecation tracker, Kafka releases, Spring Boot releases, Kubernetes releases"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/da/releases/kops/1.36.0-alpha.1/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/da/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="kops v1.36.0-alpha.1 — STAGS NextStack"><meta property="og:description" content="Remove support for Amazon Linux 2 · Update distribution matrix for Amazon Linux 2 · metal: Unpin K8s version · Create iproute2 symlink for kuberouter on older distros"><meta property="og:url" content="https://www.stags.cn/da/releases/kops/1.36.0-alpha.1/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="da"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"da","description":"STAGS indekserer release note'er fra infrastruktur- og kunstig intelligens-projekter – brud på ændringer, udfasninger og migreringer – i ét engelsk-første feed.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/da/releases/kops/1.36.0-alpha.1/#article","headline":"kops v1.36.0-alpha.1 release notes","datePublished":"2026-05-27","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/kubernetes/kops"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Gå til indhold</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/da/" class="brand" aria-label="STAGS NextStack — Open source-udgivelsesintelligens"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/da/releases">Udgivelser</a><a href="/da/projects">Projekter</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/da/releases" class="navmenu-item">Udgivelser</a><a href="/da/projects" class="navmenu-item">Projekter</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Søg udgivelser"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Søge</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Sprog"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">DA</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Sprog"> <p class="langmenu-head">Sprog</p> <a class="langmenu-item" href="/releases/kops/1.36.0-alpha.1/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/kops/kops_1.36.0-alpha.1" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/kops/1.36.0-alpha.1/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/kops/1.36.0-alpha.1/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/kops/1.36.0-alpha.1/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/kops/1.36.0-alpha.1/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/kops/1.36.0-alpha.1/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/kops/1.36.0-alpha.1/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/kops/1.36.0-alpha.1/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/kops/1.36.0-alpha.1/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/kops/1.36.0-alpha.1/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/kops/1.36.0-alpha.1/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/kops/1.36.0-alpha.1/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/kops/1.36.0-alpha.1/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/kops/1.36.0-alpha.1/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/kops/1.36.0-alpha.1/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/kops/1.36.0-alpha.1/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/kops/1.36.0-alpha.1/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/kops/1.36.0-alpha.1/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/kops/1.36.0-alpha.1/" hreflang="da" lang="da" aria-current="true" data-on="true"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/kops/1.36.0-alpha.1/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/kops/1.36.0-alpha.1/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/kops/1.36.0-alpha.1/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/kops/1.36.0-alpha.1/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/kops/1.36.0-alpha.1/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/kops/1.36.0-alpha.1/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/kops/1.36.0-alpha.1/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/kops/1.36.0-alpha.1/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/kops/1.36.0-alpha.1/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/kops/1.36.0-alpha.1/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/kops/1.36.0-alpha.1/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/kops/1.36.0-alpha.1/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/kops/1.36.0-alpha.1/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/kops/1.36.0-alpha.1/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/kops/1.36.0-alpha.1/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/da/">Hjem</a> <span class="sep">/</span> <a href="/da/releases">Udgivelser</a> <span class="sep">/</span> <a href="/da/releases/kops">kops</a> </nav> <h1 class="detail-title"> <span class="p">kops</span> v1.36.0-alpha.1 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Redaktionel</span>  <span class="sep" aria-hidden="true"></span> <span>3330 oe · 16 min læst</span>  <span class="by-mode mode-mirror">Ordret spejl</span> </div> <div class="detail-meta"> <span class="chip chip--pre">pre-release</span> <span><span class="k">Udgivet</span>May 27, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/kubernetes/kops" target="_blank" rel="noopener"> <span class="k">Kilde</span>kubernetes/kops </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/kops/1.36.0-alpha.1/"> Engelsk original </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/da/releases/kops/1.36.0-alpha.1/">Kopiér link</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Denne side er maskinoversat. Den engelske originaltekst er referencen.</p>      <section data-strength="weak" class="prose analysis-body"><h1>kops v1.36.0-alpha.1</h1>
+<h2>Højdepunkter</h2>
+<ul>
+<li><strong>Amazon Linux 2-understøttelse fjernet (brud)</strong> — PR #17898 dropper Amazon Linux 2 helt, og #17943 omskriver distributionsmatrixen, så den matcher. Enhver node InstanceGroup, der stadig fastgør et AL2-billede, skal migreres til en understøttet distro, før v1.36 vedtages; der er intet kompatibilitetsflag eller fallback. Hård pause for AL2-brugere, ikke-event for alle andre.</li>
+<li><strong>Discovery butik og artefaktspejle ændret (migrering for nogle)</strong> — <code>DISCOVERY_STORE</code> håndtering blev fjernet (#17969), <code>cdn.dl.k8s.io</code> og <code>storage.googleapis.com/k8s-artifacts-cni</code> blev droppet som spejle (#17976, #17987), mens discovery/state store bucket oprettelse blev rettet (#17Z redirect S3Z) og PH1Z036. nedrivning blev repareret (#18109). Enhver med en tilpasset Discovery-Store-konfiguration eller stramt begrænset udgang bør auditere før opgradering; de fleste brugere får bare renere nedrivning.</li>
+<li><strong>Ny udbyder og API-overflade</strong> — Linode (Akamai)-objektlagring VFS-understøttelse (#18138), Azure Disk CSI-driver (#18141) og eksperimentel Terraform-understøttelse (#18149), GCE <code>role=apiserver</code> (#18147); nye felter <code>EnableOutOfServiceTaint</code> på NodeTerminationHandler (#18140), <code>EnableHostFirewall</code> på CiliumNetworkingSpec (#18152), <code>NodeLeaseDurationSeconds</code>/<code>EventRecordQPS</code> (#18153), plus <code>--node-volume-type</code> på oprettelse af klynge (#18145), ZZPH10Z#182Z på ZZPH10Z# og <code>--use-kubeconfig</code> <code>excludedInstanceTypes</code> i <code>instanceRequirements</code> (#18113). Afhængighedsbump: Cluster Autoscaler 1.35.0 (#18110), kube-router 2.7.1 (#17966), etcd-manager v3.0.20260227 (#18026), Go 1.25.8 (#18058). Kun værd at opgradere, hvis disse specifikke funktioner betyder noget.</li>
+<li><strong>Netværks- og etcd-adfærd til validering på en kanariefugl</strong> — etcd flyttet til velkendte porte med nye cilium etcd-porte (#18035) og ENI-baseret CNI-understøttelse blev konsolideret (#17940); <code>nf_conntrack</code> er nu aktiveret på Rocky 9 (#17968), og et <code>iproute2</code>-symlink oprettes til kube-router på ældre distros (#17945). Udligningsrisiko: rettelser til eksisterende IPv6 VPC'er/undernet (#18089), node bootstrap challenge-response hashing (#18043) og adskillige nul-panik-vagter (#18010, #18072). Port/CNI-ændringerne fortjener stadig en testklynge.</li>
+<li><strong>Alfa og overvældende en test/CI-udgivelse</strong> — dette er v1.36.0-alpha.1, en pre-release: det meste af changelog er en stor ny AI/GPU-overensstemmelsespakke, skalerbarhed og e2e-seleværk, og afhængige bot-bump snarere end brugervendt adfærd. Produktionsbrugere bør springe denne alfa over og vente på stabil; Tidlige brugere, der har brug for den nye udbyder/API-funktioner eller validerer AI/GPU-arbejdsbelastninger, bør prøve det på en ikke-kritisk klynge. Dette er ikke en no-op eller re-tag - reel funktionalitet er til stede.</li>
+</ul>
+<h2>Hvad er ændret</h2>
+<ul>
+<li>Fjern understøttelse af Amazon Linux 2 af @rifelpet i https://github.com/kubernetes/kops/pull/17898</li>
+<li>Opdater distributionsmatrix til Amazon Linux 2 af @rifelpet i https://github.com/kubernetes/kops/pull/17943</li>
+<li>metal: Unpin K8s version af @hakman i https://github.com/kubernetes/kops/pull/17944</li>
+<li>Opret iproute2 symlink til kuberouter på ældre distros af @rifelpet i https://github.com/kubernetes/kops/pull/17945</li>
+<li>opgave(kanaler): Opdater alpha k8s-versioner med februarudgivelser af @moshevayner i https://github.com/kubernetes/kops/pull/17948</li>
+<li>versionbump: gå til 1.25.7 af @justinsb i https://github.com/kubernetes/kops/pull/17956</li>
+<li>Funktion: træk brugerdefinerede billeder til varme pool-forekomster af @dezmodue i https://github.com/kubernetes/kops/pull/17861</li>
+<li>Rette oprettelse af opdagelses- og statsbutikker af @rifelpet i https://github.com/kubernetes/kops/pull/17961</li>
+<li>Migrer flere scenariescripts til --test=exec af @rifelpet i https://github.com/kubernetes/kops/pull/17962</li>
+<li>Migrer e2e skabelon AMI'er til SSM-parametre af @rifelpet i https://github.com/kubernetes/kops/pull/17964</li>
+<li>LBC-scenarie - videregiv regionen til AWS CLI af @rifelpet i https://github.com/kubernetes/kops/pull/17965</li>
+<li>Indstil kubeconfig til LBC-testsuite af @rifelpet i https://github.com/kubernetes/kops/pull/17967</li>
+<li>Aktiver nf_conntrack kernemodul på Rocky 9 af @rifelpet i https://github.com/kubernetes/kops/pull/17968</li>
+<li>Fjern DISCOVERY_STORE-håndtering af @rifelpet i https://github.com/kubernetes/kops/pull/17969</li>
+<li>kube-router: bump version v2.5.0 -&gt; 2.7.1 af @aauren i https://github.com/kubernetes/kops/pull/17966</li>
+<li>opgave: Tilføj aktiv-hash for februar 2026-udgivelser af @hakman i https://github.com/kubernetes/kops/pull/17980</li>
+<li>Fjern reference til ubundet variabel af @rifelpet i https://github.com/kubernetes/kops/pull/17985</li>
+<li>Brug golang-baseret værktøj til tilgængelighed af AWS-instanser af @ameukam i https://github.com/kubernetes/kops/pull/17953</li>
+<li>drop cdn.dl.k8s.io som et spejl af @upodroid i https://github.com/kubernetes/kops/pull/17976</li>
+<li>drop storage.googleapis.com/k8s-artifacts-cni som et spejl af @hakman i https://github.com/kubernetes/kops/pull/17987</li>
+<li>tests/ai-overensstemmelse: gå ikke i panik, hvis der ikke er nogen zoner til AWS af @justinsb i https://github.com/kubernetes/kops/pull/17994</li>
+<li>Scenarierettelser af @rifelpet i https://github.com/kubernetes/kops/pull/17997</li>
+<li>Brug et deterministisk bucket navn i prow jobs af @rifelpet i https://github.com/kubernetes/kops/pull/17998</li>
+<li>Gør regionsvalg deterministisk fra BUILD_ID af @rifelpet i https://github.com/kubernetes/kops/pull/18000</li>
+<li>Addon Scenario - Fjern gammelt featureflag af @rifelpet i https://github.com/kubernetes/kops/pull/17963</li>
+<li>aws: Bypass LBC webhook for cert-manager af @hakman i https://github.com/kubernetes/kops/pull/17999</li>
+<li>Bump actions/dependency-review-action fra 4.8.2 til 4.8.3 af @dependabot[bot] i https://github.com/kubernetes/kops/pull/18002</li>
+<li>tests/ai-overensstemmelse: fix syntaks for at aktivere gatewayAPI med cilium af @justinsb i https://github.com/kubernetes/kops/pull/17992</li>
+<li>tests/ai-konformitet: fix syntaks for at aktivere nvidia GPU i containerd af @justinsb i https://github.com/kubernetes/kops/pull/18001</li>
+<li>Konsolider support til ENI-baserede CNI'er af @rifelpet i https://github.com/kubernetes/kops/pull/17940</li>
+<li>tests/ai-overensstemmelse: brug nvidia GPU-operatør af @justinsb i https://github.com/kubernetes/kops/pull/18005</li>
+<li>tests/ai-overensstemmelse: opret klynge med nogle ikke-GPU-noder af @justinsb i https://github.com/kubernetes/kops/pull/18006</li>
+<li>tests/ai-overensstemmelse: Opdater testjob til DRA v1 af @justinsb i https://github.com/kubernetes/kops/pull/18008</li>
+<li>tests/ai-overensstemmelse: brug server-side-apply for KubeRay Operator af @justinsb i https://github.com/kubernetes/kops/pull/18007</li>
+<li>rettelse: undgå panik, hvis subnet ID er nul af @justinsb i https://github.com/kubernetes/kops/pull/18010</li>
+<li>tests/ai-overensstemmelse: opret første test for AI-overensstemmelse af @justinsb i https://github.com/kubernetes/kops/pull/18009</li>
+<li>gce: anmod ikke om migrering på instanstyper, der ikke understøtter det af @justinsb i https://github.com/kubernetes/kops/pull/18004</li>
+<li>gce: Vent med at slette InstanceManagers og InstanceTemplates af @Camila-B i https://github.com/kubernetes/kops/pull/18013</li>
+<li>Bump release-værktøjer til E2E-test af @ameukam i https://github.com/kubernetes/kops/pull/18017</li>
+<li>Tilføj advarsel for ikke-produktionsbrug i README af @ritazh i https://github.com/kubernetes/kops/pull/17952</li>
+<li>Bliv ved med at springe over visse tests på ældre cilium-versioner af @rifelpet i https://github.com/kubernetes/kops/pull/18019</li>
+<li>opgave: Tilføj hashes for yderligere februar-udgivelser af @hakman i https://github.com/kubernetes/kops/pull/18021</li>
+<li>opgave: Bump alfakanaler med yderligere februarudgivelser af @hakman i https://github.com/kubernetes/kops/pull/18020</li>
+<li>opgave: Bump etcd-manager til v3.0.20260227 af @hakman i https://github.com/kubernetes/kops/pull/18026</li>
+<li>build(deps): bump actions/upload-artefakt fra 6 til 7 af @dependabot[bot] i https://github.com/kubernetes/kops/pull/18029</li>
+<li>build(deps): bump actions/setup-go from 6.2.0 to 6.3.0 by @dependabot[bot] in https://github.com/kubernetes/kops/pull/18030</li>
+<li>opgave(kanaler): fremme alfa til stabil af @moshevayner i https://github.com/kubernetes/kops/pull/18033</li>
+<li>funktion: Brug velkendte porte til etcd og tilføj cilium etcd porte af @apeabody i https://github.com/kubernetes/kops/pull/18035</li>
+<li>tests/ai-overensstemmelse: Installer prometheus for metrics af @ameukam i https://github.com/kubernetes/kops/pull/18018</li>
+<li>build(deps): bump actions/dependency-review-action fra 4.8.3 til 4.9.0 af @dependabot[bot] i https://github.com/kubernetes/kops/pull/18042</li>
+<li>Ret node bootstrap challenge response hashing af @rifelpet i https://github.com/kubernetes/kops/pull/18043</li>
+<li>Tilføj tilføjelsesknude til skalerbarhedstest af @serathius i https://github.com/kubernetes/kops/pull/18036</li>
+<li>test: Spring over dumping ikke fundet noder for GCE af @hakman i https://github.com/kubernetes/kops/pull/18049</li>
+<li>tillad pods at nå metriske porte, der kører på kontrolplanets noder, når du bruger gce alias ip af @upodroid i https://github.com/kubernetes/kops/pull/18052</li>
+<li>[aiconformance] Tilføj test til bandeplanlægning med kueue af @justinsb i https://github.com/kubernetes/kops/pull/18053</li>
+<li>opgave: Bump Go to v1.25.8 af @hakman i https://github.com/kubernetes/kops/pull/18058</li>
+<li>[aiconformance] Tilføj test for sikkerhed / isolering af @justinsb i https://github.com/kubernetes/kops/pull/18055</li>
+<li>skalatest: Flyt Prometheus til addon noder af @serathius i https://github.com/kubernetes/kops/pull/18048</li>
+<li>[aiconformance]: Tilføj robust_controller-test ved hjælp af KubeRay af @justinsb i https://github.com/kubernetes/kops/pull/18056</li>
+<li>skalatest: Brug søvn i stedet for at vente på store klynger af @serathius i https://github.com/kubernetes/kops/pull/18065</li>
+<li>[aiconformance]: Aktiver Cluster Autoscaler for GPU Nodes af @ameukam i https://github.com/kubernetes/kops/pull/18066</li>
+<li>skalatest: Forøg skalerbarhedstests log-omtale til 3 af @serathius i https://github.com/kubernetes/kops/pull/18069</li>
+<li>[aiconformance]: Aktiver Metrics Server af @ameukam i https://github.com/kubernetes/kops/pull/18067</li>
+<li>rettelse: gå ikke i panik, når du dumper noder, hvis vi ikke fangede cloud-ressourcer af @justinsb i https://github.com/kubernetes/kops/pull/18072</li>
+<li>[aiconformance]: Valider netværks-/ai_inference-krav af @justinsb i https://github.com/kubernetes/kops/pull/18063</li>
+<li>[aiconformance]: Tilføj accelerator metrics validator test af @justinsb i https://github.com/kubernetes/kops/pull/18064</li>
+<li>[aiconformance]: observerbarhed/ai_service_metrics af @justinsb i https://github.com/kubernetes/kops/pull/18071</li>
+<li>[aiconformance]: Tilføj K8s-indpakning til DaemonSet-objekt af @ameukam i https://github.com/kubernetes/kops/pull/18073</li>
+<li>[aiconformance]: Tilføj driver_runtime_management validator af @ameukam i https://github.com/kubernetes/kops/pull/18074</li>
+<li>[aiconformance]: forene output under tests/ bibliotek af @justinsb i https://github.com/kubernetes/kops/pull/18076</li>
+<li>[aiconformance]: render markdown til HTML af @justinsb i https://github.com/kubernetes/kops/pull/18077</li>
+<li>skalatest: Juster kops skalerbarhedskonfiguration med kube-up for kube-apiserver <code>deleteCollectionsWorkers</code> og <code>MaxRequestInflight</code> af @ronaldngounou i https://github.com/kubernetes/kops/pull/18081</li>
+<li>[aiconformance]: Skriv overensstemmelsesrapport til fil af @justinsb i https://github.com/kubernetes/kops/pull/18084</li>
+<li>[aiconformance]: Ens hvordan vi skriver testartefakter af @justinsb i https://github.com/kubernetes/kops/pull/18087</li>
+<li>skalatest: Juster kops skalerbarhedskonfiguration med kube-up for kubeapisever <code>CompactionInterval</code> af @ronaldngounou i https://github.com/kubernetes/kops/pull/18086</li>
+<li>Refaktor interface type check til mere idiomatisk syntaks af @rramkumar1 i https://github.com/kubernetes/kops/pull/17951</li>
+<li>skalatest: Juster kops skalerbarhedskonfiguration med kube-up for kubelet kubeAPIQPS af @ronaldngounou i https://github.com/kubernetes/kops/pull/18085</li>
+<li>Flyt VFS acls framework tættere på VFS implementeringskode af @rramkumar1 i https://github.com/kubernetes/kops/pull/17949</li>
+<li>Ret eksisterende VPC'er/undernet med IPv6 af @rlees85 i https://github.com/kubernetes/kops/pull/18089</li>
+<li>[aiconformance]: test for planlægningOrchestration pod autoscaling af @justinsb i https://github.com/kubernetes/kops/pull/18075</li>
+<li>Aktiver E2E ekstern CSI-test på GCP af @rifelpet i https://github.com/kubernetes/kops/pull/18098</li>
+<li>[aiconformance] tilføj test til planlægningOrchestrationsclusterAutoskalering af @justinsb i https://github.com/kubernetes/kops/pull/18100</li>
+<li>Erstat cwd med go:embed til storage.testdriver-manifester af @rifelpet i https://github.com/kubernetes/kops/pull/18102</li>
+<li>opgave(kanaler): bump alpha channel k8s og ubuntu AMI versioner af @moshevayner i https://github.com/kubernetes/kops/pull/18103</li>
+<li>[aiconformance]: indstil navneområde eksplicit til testdata af @ameukam i https://github.com/kubernetes/kops/pull/18101</li>
+<li>opgave: Bump Google Cloud deps i kubetest af @hakman i https://github.com/kubernetes/kops/pull/18107</li>
+<li>[aiconformance] Eksplicit angiver navneområdet for kubectl-kommandoer af @ameukam i https://github.com/kubernetes/kops/pull/18108</li>
+<li>Ret S3 DeleteBucket 301-omdirigering under nedtagning af @ameukam i https://github.com/kubernetes/kops/pull/18109</li>
+<li>Opdater Cluster Autoscaler til 1.35.0 af @ameukam i https://github.com/kubernetes/kops/pull/18110</li>
+<li>[aiconformance] tilføj test til planlægningOrchestration clusterAutoscaling af @hakman i https://github.com/kubernetes/kops/pull/18112</li>
+<li>Fastgør upload-artefakter GHA for at begå sha af @rifelpet i https://github.com/kubernetes/kops/pull/18114</li>
+<li>Tilføj fejlfindingsoplysninger for E2E-job af @rifelpet i https://github.com/kubernetes/kops/pull/18116</li>
+<li>Ret HasHighlyAvailableControlPlane for at bruge AllInstanceGroups af @pkubicsek-sb i https://github.com/kubernetes/kops/pull/17740</li>
+<li>Overhold stderrthreshold, når logtostderr er aktiveret af @pierluigilenoci i https://github.com/kubernetes/kops/pull/18115</li>
+<li>Tilføj excludedInstanceTypes til instanceRequirements af @jim-barber-he i https://github.com/kubernetes/kops/pull/18113</li>
+<li>opgave(kanaler): fremme alfa til stabil af @moshevayner i https://github.com/kubernetes/kops/pull/18122</li>
+<li>Ret instanceRequirements hukommelsestildelingsfejl af @jim-barber-he i https://github.com/kubernetes/kops/pull/18123</li>
+<li>Tilføj --use-kubeconfig til kops-afstemningsklynge af @rifelpet i https://github.com/kubernetes/kops/pull/18126</li>
+<li>vfs: Tavs advarsler, når S3-udbyderen ikke har nogen understøttet kontrolsum af @hakman i https://github.com/kubernetes/kops/pull/18128</li>
+<li>vfs: Send VFS-skema til S3 client af @hakman i https://github.com/kubernetes/kops/pull/18129</li>
+<li>gør: Opgrader CSI og aktiver E2E af @rifelpet i https://github.com/kubernetes/kops/pull/18131</li>
+<li>feat(vfs): tilføj Linode (Akamai) objektlagringsskemaunderstøttelse af @moshevayner i https://github.com/kubernetes/kops/pull/18138</li>
+<li>aws: Tilføj EnableOutOfServiceTaint-feltet til NodeTerminationHandler af @rifelpet i https://github.com/kubernetes/kops/pull/18140</li>
+<li>test: Dump logfiler for upgrade-ab-scenarie ved fejl under validering af @hakman i https://github.com/kubernetes/kops/pull/18143</li>
+<li>azur: Tilføj understøttelse af Azure Disk CSI Driver af @hakman i https://github.com/kubernetes/kops/pull/18141</li>
+<li>gce: understøttelse af rolle=apiserver af @rifelpet i https://github.com/kubernetes/kops/pull/18147</li>
+<li>Ret cilium-etcd på GCE af @rifelpet i https://github.com/kubernetes/kops/pull/18146</li>
+<li>gce: Ret forekomstgruppesletning af @rifelpet i https://github.com/kubernetes/kops/pull/18148</li>
+<li>Flyt johngmyers til emeritus af @johngmyers i https://github.com/kubernetes/kops/pull/18144</li>
+<li>test: Opdater verify-terraform for at bruge v1.14.8 og understøtte valgfrit filter af @hakman i https://github.com/kubernetes/kops/pull/18150</li>
+<li>Tilføj node-volume-type flag for at oprette klyngekommando af @rifelpet i https://github.com/kubernetes/kops/pull/18145</li>
+<li>Tilføj NodeLeaseDurationSeconds og EventRecordQPS API felter af @rifelpet i https://github.com/kubernetes/kops/pull/18153</li>
+<li>Tilføj nogle afklaringer til KubeSchedulerConfiguration af @rifelpet i https://github.com/kubernetes/kops/pull/18151</li>
+<li>Føj EnableHostFirewall-feltet til CiliumNetworkingSpec af @rifelpet i https://github.com/kubernetes/kops/pull/18152</li>
+<li>azurblå: Brug større VM SKU som standard i tests og opdateringsspring af @hakman i https://github.com/kubernetes/kops/pull/18154</li>
+<li>Feat: Erstat shipbot med gh-baseret script til promovering af binære filer af @hakman i https://github.com/kubernetes/kops/pull/18095</li>
+<li>azurblå: Tilføj eksperimentel Terraform-understøttelse af @hakman i https://github.com/kubernetes/kops/pull/18149</li>
+<li>azurblå: Indstil udbyder-id, når du starter kubelet af @hakman i https://github.com/kubernetes/kops/pull/18155</li>
+<li>azurblå: Ret opgaveafhængigheder under klyngeopdatering af @hakman i https://github.com/kubernetes/kops/pull/18156</li>
+<li>azurblå: Ret Terraform LoadBalancer opgaveafhængigheder på PublicIP af @hakman i https://github.com/kubernetes/kops/pull/18157</li>
+<li>gce: Reparer apiserver e2e skabelon af @rifelpet i https://github.com/kubernetes/kops/pull/18158</li>
+<li>gce: Ret instanstags med role=apiserver af @rifelpet i https://github.com/kubernetes/kops/pull/18159</li>
+<li>build(deps): bump actions/setup-go from 6.3.0 to 6.4.0 by @dependabot[bot] in https://github.com/kubernetes/kops/pull/18161</li>
+<li>gce: Tillad rolle=apiserver med dns=ingen af @rifelpet i https://github.com/kubernetes/kops/pull/18162</li>
+<li>gce: Tilføj kops-controller til intern load balancer af @rifelpet i https://github.com/kubernetes/kops/pull/18169</li>
+<li>azurblå: Reducer afskalning af CSI e2e-test af @hakman i https://github.com/kubernetes/kops/pull/18168</li>
+<li>gce: Brug SSL-sundhedstjek til kops-controller af @rifelpet i https://github.com/kubernetes/kops/pull/18171</li>
+<li>Feat: Tilføj valgfri <code>leases</code> etcd shard af @apeabody i https://github.com/kubernetes/kops/pull/18054</li>
+<li>Tilføj --control-plane-volume-type flag til kops oprette klynge af @Camila-B i https://github.com/kubernetes/kops/pull/17955</li>
+<li>Gendan &quot;gce: Use SSL health check for kops-controller&quot; af @hakman i https://github.com/kubernetes/kops/pull/18172</li>
+<li>Opdater Golang til 1.25.9 af @ameukam i https://github.com/kubernetes/kops/pull/18173</li>
+<li>Genanvend &quot;gce: Use SSL health check for kops-controller&quot; af @rifelpet i https://github.com/kubernetes/kops/pull/18174</li>
+<li>test: Kør opdateringsklynge uden --ja først for E2E-skabeloner af @rifelpet i https://github.com/kubernetes/kops/pull/18175</li>
+<li>linode: tilføj Linode (Akamai) nodekonfiguration og identitet af @moshevayner i https://github.com/kubernetes/kops/pull/18166</li>
+<li>Indlæs nf_tables-modulet og installer iptables-nft på RHEL10+ af @rifelpet i https://github.com/kubernetes/kops/pull/18179</li>
+<li>aws: Brug HTTPS til kops-controller TG-sundhedstjek af @rifelpet i https://github.com/kubernetes/kops/pull/18178</li>
+<li>build(deps): bump actions/upload-artefakt fra 7.0.0 til 7.0.1 af @dependabot[bot] i https://github.com/kubernetes/kops/pull/18180</li>
+<li>opgave: Gør AssetBuilder samtidighedssikker af @hakman i https://github.com/kubernetes/kops/pull/18181</li>
+<li>feat(cloud): tilføj Linode (Akamai) cloud-udbyder API registrering af @moshevayner i https://github.com/kubernetes/kops/pull/18177</li>
+<li>azurblå: Brug HTTPS-sundhedstjek til kops-controller af @hakman i https://github.com/kubernetes/kops/pull/18182</li>
+<li>azurblå: Ret mulige nul pointer-dereferencer af @hakman i https://github.com/kubernetes/kops/pull/18184</li>
+<li>azurblå: Løs problemer med sletningsbestilling af @hakman i https://github.com/kubernetes/kops/pull/18185</li>
+<li>azurblå: Slet rolletildeling efter VMScaleSet under klyngesletning af @hakman i https://github.com/kubernetes/kops/pull/18186</li>
+<li>azurblå: Få nodeoplysninger fra nodeetiketter til CSI-driver af @hakman i https://github.com/kubernetes/kops/pull/18170</li>
+<li>azurblå: Flyt belastningsbalancerprobe og regelkonfiguration til model af @hakman i https://github.com/kubernetes/kops/pull/18183</li>
+<li>test: Indstil E2E --node-os-arch=arm64 for Rocky10 af @rifelpet i https://github.com/kubernetes/kops/pull/18192</li>
+<li>Fortsæt med at springe netværkstests over i k8s 1.37 af @rifelpet i https://github.com/kubernetes/kops/pull/18193</li>
+<li>azurblå: Ret disksletningsløkke under cluster-teardown af @hakman i https://github.com/kubernetes/kops/pull/18191</li>
+<li>tests: ret KOPS_BASE_URL for build-kubernetes, der kører af @hakman i https://github.com/kubernetes/kops/pull/18189</li>
+<li>Ret nul panik under GCE-sletning af @rifelpet i https://github.com/kubernetes/kops/pull/18195</li>
+<li>azurblå: Håndter manglende ressourcegruppe i diskliste af @hakman i https://github.com/kubernetes/kops/pull/18194</li>
+<li>azurblå: Flyt hårdkodet opgavekonfiguration til model ved hjælp af SDK-typer af @hakman i https://github.com/kubernetes/kops/pull/18190</li>
+<li>azurblå: Ret disksletning ved at blokere på overordnet VMSS i stedet for VM-instans af @hakman i https://github.com/kubernetes/kops/pull/18196</li>
+<li>vfs: Send S3-udbyderspecifikke muligheder til clients af @hakman i https://github.com/kubernetes/kops/pull/18132</li>
+<li>azurblå: Implementer cloud-controller-manager til nodes livscyklus og LB-support af @hakman i https://github.com/kubernetes/kops/pull/18197</li>
+<li>rettelse: brug KOPS_BASE_URL billedversion ved sideindlæsning af @hakman i https://github.com/kubernetes/kops/pull/18200</li>
+<li>opgave: Fjern understøttelse af Kubernetes 1.30 i kOps 1.36 af @hakman i https://github.com/kubernetes/kops/pull/18202</li>
+<li>e2e: Stop med at køre volumentest i træet for CSI-migrerede drivere af @hakman i https://github.com/kubernetes/kops/pull/18201</li>
+<li>opgave(kanaler): Opdater k8s og ubuntu jammy ami-versioner i alfakanal af @moshevayner i https://github.com/kubernetes/kops/pull/18203</li>
+<li>gce: Disallow role=apiserver med dns=none af @rifelpet i https://github.com/kubernetes/kops/pull/18214</li>
+<li>hetzner: tilføj cluster-autoscaler addon til Hetzner cloud-udbyder af @bjornharrtell i https://github.com/kubernetes/kops/pull/18135</li>
+<li>upgrade-ab: source env-fil for at få CLUSTER_NAME af @hakman i https://github.com/kubernetes/kops/pull/18219</li>
+<li>aws: Opdater EBS CSI-driver til 1.58.0 af @rifelpet i https://github.com/kubernetes/kops/pull/18220</li>
+<li>aws: opdater LBC til v3.2.2 via helm+kustomize af @hakman i https://github.com/kubernetes/kops/pull/18221</li>
+<li>aws: Beskær LBC-implementering af @rifelpet i https://github.com/kubernetes/kops/pull/18222</li>
+<li>aws: Kør LBC E2E-test parallelt af @rifelpet i https://github.com/kubernetes/kops/pull/18223</li>
+<li>azur: tilføj regenerate.sh til tilføjelser af @hakman i https://github.com/kubernetes/kops/pull/18225</li>
+<li>gør: migrér til NodeReconciler og slip legacy kode af @hakman i https://github.com/kubernetes/kops/pull/18227</li>
+<li>rettelse: ære klog -stderrthreshold, selv når -logtostderr er sandt af @pierluigilenoci i https://github.com/kubernetes/kops/pull/18231</li>
+<li>Indledende support til Ubuntu 26.04 af @upodroid i https://github.com/kubernetes/kops/pull/18232</li>
+<li>aws: Fjern ALBTargetControlConfig CRD fra LBC-manifest af @rifelpet i https://github.com/kubernetes/kops/pull/18233</li>
+<li>Deprecreate Debian 10 og Ubuntu 20.04 i kops 1.35 af @rifelpet i https://github.com/kubernetes/kops/pull/18234</li>
+<li>Fjern understøttelse af Ubuntu 20.04 og Debian 10 af @rifelpet i https://github.com/kubernetes/kops/pull/18235</li>
+<li>aws: Brug HTTPS-sundhedstjek med /healthz for kops-controller af @hakman i https://github.com/kubernetes/kops/pull/18236</li>
+<li>Support NLBSecurityGroupMode for AWS Cloud Controller Manager af @mfbonfigli i https://github.com/kubernetes/kops/pull/18211</li>
+<li>cilium: kræver k8s-forbindelse i liveness probe af @hakman i https://github.com/kubernetes/kops/pull/18237</li>
+<li>funktion: verificer konfigurationsserver-IP'er med DNS-navn af @hakman i https://github.com/kubernetes/kops/pull/18241</li>
+<li>gce: Inkluder MIG-skaleringsfejl, når forekomster ikke findes af @rifelpet i https://github.com/kubernetes/kops/pull/18247</li>
+<li>azurblå: slip ubrugt UsesPrivateDNS-klausul fra API LB af @hakman i https://github.com/kubernetes/kops/pull/18252</li>
+<li>aws: spring node S3 tilladelser over, når kops-controller betjener node config af @hakman i https://github.com/kubernetes/kops/pull/18251</li>
+<li>tests: tilføj minimal sladder opret/opdater integrationstest af @hakman i https://github.com/kubernetes/kops/pull/18256</li>
+<li>validering: håndhæv understøttet DNS-topologi pr. cloud-udbyder af @hakman i https://github.com/kubernetes/kops/pull/18255</li>
+<li>Release notes til 1.35 af @hakman i https://github.com/kubernetes/kops/pull/18250</li>
+<li>tilføjelser: drop legacy 9.99.0 version shim af @hakman i https://github.com/kubernetes/kops/pull/18257</li>
+<li>e2e: Send prow job navn til kops cloud labels af @rifelpet i https://github.com/kubernetes/kops/pull/18258</li>
+<li>Fjern eksplicit sysctl fs.inotify.max_user_watches indstilling af @ajoga i https://github.com/kubernetes/kops/pull/17556</li>
+<li>opgave(kanaler): promover alfa til stabil af @moshevayner i https://github.com/kubernetes/kops/pull/18259</li>
+<li>azurblå: aktiver CCM-skyruter for kubenet og kindnet af @hakman i https://github.com/kubernetes/kops/pull/18262</li>
+<li>build: strip frigivelse af binære filer som standard af @hakman i https://github.com/kubernetes/kops/pull/18263</li>
+<li>Rette understøttelse af VPC CNI + Debian 11 af @rifelpet i https://github.com/kubernetes/kops/pull/18261</li>
+<li>Opdater k8s.io afhængigheder og gå til v1.26.2 af @hakman i https://github.com/kubernetes/kops/pull/18267</li>
+<li>Rette understøttelse af VPC CNI + RHEL9 af @rifelpet i https://github.com/kubernetes/kops/pull/18264</li>
+<li>protobuf: Migrer til google.golang.org/protobuf af @hakman i https://github.com/kubernetes/kops/pull/18230</li>
+<li>opgave: drop ror dependency og gaffel strvals af @hakman i https://github.com/kubernetes/kops/pull/18272</li>
+<li>pligt: skift struktureret-merge-diff fra v4 til v6 af @hakman i https://github.com/kubernetes/kops/pull/18273</li>
+<li>opgave: slip cloud-provider-gcp afhængighed og forgren NewAltTokenSource af @hakman i https://github.com/kubernetes/kops/pull/18274</li>
+<li>Opgrader AWS load balancer controller til 3.3.0 af @rifelpet i https://github.com/kubernetes/kops/pull/18276</li>
+<li>azure: indkode lagerkonto i azureblob:// URL'er af @hakman i https://github.com/kubernetes/kops/pull/18260</li>
+<li>nodeup: stream verificerede billedbytes til ctr-import af @hakman i https://github.com/kubernetes/kops/pull/18278</li>
+<li>nodeup: drop containeriseret mounter og arkiveringsopgave af @hakman i https://github.com/kubernetes/kops/pull/18277</li>
+<li>hetzner: Opgrader hcloud-cloud-controller-manager til v1.30.1 af @bjornharrtell i https://github.com/kubernetes/kops/pull/18281</li>
+<li>Migrer forældede kubelet-flag til konfigurationsfil af @rifelpet i https://github.com/kubernetes/kops/pull/18280</li>
+<li>cilium: tillad indstilling af vilkårlige cilium-config-indgange af @hakman i https://github.com/kubernetes/kops/pull/18285</li>
+<li>etcd-manager: Bump etcd patches og slip 3.4 support af @hakman i https://github.com/kubernetes/kops/pull/18290</li>
+<li>gce: formindsk etcd-cluster disk label for at passe til 63-char limit af @hakman i https://github.com/kubernetes/kops/pull/18292</li>
+<li>protokube: slip ubrugte flag, felter og metoder og oprydning af @hakman i https://github.com/kubernetes/kops/pull/18293</li>
+<li>dns-controller: gør priorityClassName konfigurerbar af @hakman i https://github.com/kubernetes/kops/pull/18298</li>
+<li>dns-controller: standardudbyder, når ExternalDNS er delvist indstillet af @hakman i https://github.com/kubernetes/kops/pull/18302</li>
+<li>e2e: tilføj opgraderingstest for sladder af @hakman i https://github.com/kubernetes/kops/pull/18296</li>
+<li>aws: Indstil kun nodeAllocatableUpdatePeriodSeconds på K8s 1.35+ af @rifelpet i https://github.com/kubernetes/kops/pull/18305</li>
+<li>build(deps): bump actions/dependency-review-action fra 4.9.0 til 5.0.0 af @dependabot[bot] i https://github.com/kubernetes/kops/pull/18297</li>
+<li>gce: eksponer kops-controller på intern LB for sladderklynger af @hakman i https://github.com/kubernetes/kops/pull/18307</li>
+<li>e2e: Heartbeat Boskos lejekontrakt under opgraderingstest af @hakman i https://github.com/kubernetes/kops/pull/18310</li>
+<li>e2e: Forbedre resource dump pålidelighed af @rifelpet i https://github.com/kubernetes/kops/pull/18311</li>
+<li>Adresser diverse TODO-kommentarer af @rifelpet i https://github.com/kubernetes/kops/pull/18314</li>
+<li>azurblå: match VMSS VM/NIC ARM ID'er uden store og små bogstaver i dumper af @hakman i https://github.com/kubernetes/kops/pull/18315</li>
+<li>Dump containerd-konfigurationsfiler af @rifelpet i https://github.com/kubernetes/kops/pull/18313</li>
+<li>azurblå: liste VMSS NIC'er i protokube-sladderfrøopdagelse af @hakman i https://github.com/kubernetes/kops/pull/18319</li>
+<li>etcd-manager: opgrader til v3.0.20260512 af @hakman i https://github.com/kubernetes/kops/pull/18323</li>
+<li>Brug N4A maskintype i GCE af @rifelpet i https://github.com/kubernetes/kops/pull/18330</li>
+<li>hetzner: opgrader CCM til v1.31.0 af @hakman i https://github.com/kubernetes/kops/pull/18317</li>
+<li>hetzner: opgrader CSI-driver til v2.20.2 af @hakman i https://github.com/kubernetes/kops/pull/18318</li>
+<li>Kops værktøjskasse dump rettelser af @rifelpet i https://github.com/kubernetes/kops/pull/18326</li>
+<li>Deaktiver kube-proxy, når Calico kører i eBPF-tilstand af @rifelpet i https://github.com/kubernetes/kops/pull/18334</li>
+<li>vfs: Brug HeadBucket til at løse S3-bucket-regionen af @hakman i https://github.com/kubernetes/kops/pull/18335</li>
+<li>aws: drop cloud-provider-aws afhængighed af @hakman i https://github.com/kubernetes/kops/pull/18336</li>
+<li>Afbryd rullende opdatering på load balancer afregistreringsfejl af @hakman i https://github.com/kubernetes/kops/pull/18338</li>
+<li>aws: tillad deaktivering af NTH enableScheduledEventDraining i Queue Processor-tilstand af @hakman i https://github.com/kubernetes/kops/pull/18339</li>
+<li>Afvis ikke-http(er) URL'er for assets.fileRepository af @hakman i https://github.com/kubernetes/kops/pull/18340</li>
+<li>Juster instansgruppe node label på tværs af oprette klynge/instansgruppe af @hakman i https://github.com/kubernetes/kops/pull/18341</li>
+<li>aws: anvende onDemandAllocationStrategy til ASG-politik for blandede instanser af @hakman i https://github.com/kubernetes/kops/pull/18342</li>
+<li>aws: udbrede pletter uden værdi til ASG-tags af @hakman i https://github.com/kubernetes/kops/pull/18343</li>
+<li>kube-proxy: bind-mount kubeconfig bibliotek i stedet for filen af @hakman i https://github.com/kubernetes/kops/pull/18344</li>
+<li>e2e: trim jobnavn af @hakman i https://github.com/kubernetes/kops/pull/18346</li>
+<li>Fjern den ubrugte in-tree cloud-konfiguration af @hakman i https://github.com/kubernetes/kops/pull/18347</li>
+<li>azure: indlæs skykonfiguration fra en hemmelighed i stedet for azure.json af @hakman i https://github.com/kubernetes/kops/pull/18345</li>
+<li>dump: timeout per-node log dumping efter et minut af @hakman i https://github.com/kubernetes/kops/pull/18349</li>
+<li>e2e: slet opgraderede klynger med den nye kops binære af @hakman i https://github.com/kubernetes/kops/pull/18350</li>
+<li>sladder: introducer hybrid worker bootstrap til sladderklynger af @hakman i https://github.com/kubernetes/kops/pull/18245</li>
+<li>gce: tillad BGP fra noder til at styre flyet til Calico af @hakman i https://github.com/kubernetes/kops/pull/18351</li>
+<li>sladder: Begræns frøopdagelse til kontrolplanknuder af @hakman i https://github.com/kubernetes/kops/pull/18352</li>
+<li>azurblå: ret stavning af kontrolplan-rollemærke af @hakman i https://github.com/kubernetes/kops/pull/18353</li>
+<li>sladder: stop med at eksportere ubrugte cloud-legitimationsoplysninger til arbejdernoder af @hakman i https://github.com/kubernetes/kops/pull/18354</li>
+<li>azurblå: begræns VMSS-rolletildelinger til kontrolplanet af @hakman i https://github.com/kubernetes/kops/pull/18357</li>
+<li>gce: stop med at give compute.viewer til arbejdernoder af @hakman i https://github.com/kubernetes/kops/pull/18356</li>
+<li>aws: fjern ubrugte IAM-servercertifikattilladelser af @hakman i https://github.com/kubernetes/kops/pull/18355</li>
+<li>nodeup: spring over protokube/kanalaktiver på arbejdere af @hakman i https://github.com/kubernetes/kops/pull/18358</li>
+<li>aws: fjern KMS-baseret RNG-seed i nodeup af @hakman i https://github.com/kubernetes/kops/pull/18359</li>
+<li>Bump CoreDNS-hukommelse på store klynger i skalerbarhedsscenarie af @Jefftree i https://github.com/kubernetes/kops/pull/18361</li>
+<li>vfs: afvis GCS-stier uden buckets af @immanuwell i https://github.com/kubernetes/kops/pull/18360</li>
+<li>aws: scope ec2:DescribeInstances/DescribeRegions til roller, der bruger dem af @hakman i https://github.com/kubernetes/kops/pull/18362</li>
+<li>Understøtte containerd v3 config skema af @rifelpet i https://github.com/kubernetes/kops/pull/18291</li>
+<li>aws: Brug kms:ViaService-tilstand på KMS-datahandlinger af @rifelpet i https://github.com/kubernetes/kops/pull/18363</li>
+<li>opgave(kanaler): bump k8s-versioner i alfakanal af @moshevayner i https://github.com/kubernetes/kops/pull/18367</li>
+<li>linode: Tilføj VPC cloudup-opgave af @moshevayner i https://github.com/kubernetes/kops/pull/18316</li>
+<li>nodeup: udfyld DefaultMachineType for Cilium-ENI-klynger af @hakman i https://github.com/kubernetes/kops/pull/18365</li>
+<li>Opdater coredns til v1.14.3 af @Jefftree i https://github.com/kubernetes/kops/pull/18368</li>
+<li>Nedgrader coredns til v1.14.2 af @hakman i https://github.com/kubernetes/kops/pull/18369</li>
+<li>Opgrader containeren til v2.3.0 af @hakman i https://github.com/kubernetes/kops/pull/18364</li>
+<li>aws: Brug amazonaws.com suffiks til kms:ViaService i alle partitioner af @rifelpet i https://github.com/kubernetes/kops/pull/18372</li>
+<li>kanaler: flyt fra protokube til en statisk pod af @hakman i https://github.com/kubernetes/kops/pull/18328</li>
+<li>afkoble client HTTP-trafik i kops skalerbarhedstest af @Jefftree i https://github.com/kubernetes/kops/pull/18370</li>
+<li>cilium: tilføj flag for bpf-lb-sock og bpf-lb-sock-hostns-only af @hakman i https://github.com/kubernetes/kops/pull/18375</li>
+<li>kops-controller og nodeup fejlrettelser af @rifelpet i https://github.com/kubernetes/kops/pull/18379</li>
+<li>nodeup: fix protokube-spring på hybrid-bootstrap-arbejdere af @hakman i https://github.com/kubernetes/kops/pull/18378</li>
+<li>kanaler: stop med at distribuere den selvstændige binære af @hakman i https://github.com/kubernetes/kops/pull/18374</li>
+<li>kubetest2-kops: ret GCE DNS trunkering af @Jefftree i https://github.com/kubernetes/kops/pull/18382</li>
+<li>kanaler: byg statisk pod-manifest i cloudup af @hakman i https://github.com/kubernetes/kops/pull/18373</li>
+<li>Fix kops få aktiver, når spec.dnsZone er et DNS-navn af @hakman i https://github.com/kubernetes/kops/pull/18384</li>
+<li>kanaler: fix regionsdetektering og opdagelsescachetilladelsesstøj af @hakman i https://github.com/kubernetes/kops/pull/18390</li>
+<li>Valider instansgruppenavne i kops-controller af @rifelpet i https://github.com/kubernetes/kops/pull/18391</li>
+<li>Opgrader Gå til 1.26.3 af @hakman i https://github.com/kubernetes/kops/pull/18395</li>
+<li>Opdater afhængigheder af @hakman i https://github.com/kubernetes/kops/pull/18398</li>
+<li>gomod: rydde op og kontrollere alle moduler af @hakman i https://github.com/kubernetes/kops/pull/18401</li>
+<li>e2e: indstil v3 runtime klassestien i apiserver skabeloner af @hakman i https://github.com/kubernetes/kops/pull/18402</li>
+<li>build: brug gcr.io/distroless/static som basisbillede af @hakman i https://github.com/kubernetes/kops/pull/18403</li>
+<li>tilføjelser: gengiv tilføjelser som opgaver af @hakman i https://github.com/kubernetes/kops/pull/18215</li>
+<li>opgave(kanaler): promover alfa til stabil af @moshevayner i https://github.com/kubernetes/kops/pull/18409</li>
+<li>hetzner: aktiver Cluster Autoscaler af @hakman i https://github.com/kubernetes/kops/pull/18226</li>
+<li>opgave (netværk): bump aws cni til version 1.21.2 af @moshevayner i https://github.com/kubernetes/kops/pull/18410</li>
+<li>Brug protobuf af @serathius i https://github.com/kubernetes/kops/pull/18068</li>
+<li>Udgiv 1.36.0-alpha.1 af @hakman i https://github.com/kubernetes/kops/pull/18413</li>
+</ul>
+<h2>Nye bidragydere</h2>
+<ul>
+<li>@ritazh lavede deres første bidrag i https://github.com/kubernetes/kops/pull/17952</li>
+<li>@serathius gav deres første bidrag i https://github.com/kubernetes/kops/pull/18036</li>
+<li>@pkubicsek-sb lavede deres første bidrag i https://github.com/kubernetes/kops/pull/17740</li>
+<li>@pierluigilenoci lavede deres første bidrag i https://github.com/kubernetes/kops/pull/18115</li>
+<li>@mfbonfigli lavede deres første bidrag i https://github.com/kubernetes/kops/pull/18211</li>
+<li>@ajoga lavede deres første bidrag i https://github.com/kubernetes/kops/pull/17556</li>
+<li>@Jefftree lavede deres første bidrag i https://github.com/kubernetes/kops/pull/18361</li>
+<li>@immanuwell lavede deres første bidrag i https://github.com/kubernetes/kops/pull/18360
+<strong>Fuld Changelog</strong>: https://github.com/kubernetes/kops/compare/v1.35.0-beta.1...v1.36.0-alpha.1</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Kilde</strong> <a href="https://github.com/kubernetes/kops">kubernetes/kops</a> · <code>v1.36.0-alpha.1</code> · 27-05-2026 · <a href="https://github.com/kubernetes/kops/releases/tag/v1.36.0-alpha.1">upstream release</a>
+<em>Ordret spejlet til indeksering. Alle rettigheder tilhører upstream-projektet.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note&#39;er kommer fra opstrømsprojektet og opbevares i sin helhed nedenfor. Opgraderingsdommen, diagrammet og analysen på denne side er skrevet af STAGS. Ophavsretten forbliver hos upstream-forfatterne. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/kops/1.35.1"> <span class="k">← Næste</span> <span class="t">v1.35.1</span> </a> <a href="/releases/kops/1.34.3"> <span class="k">Tidligere →</span> <span class="t">v1.34.3</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/kubernetes/kops/releases/tag/v1.36.0-alpha.1" target="_blank" rel="noopener"> <span>Original på GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/kubernetes/kops" target="_blank" rel="noopener"> <span>kubernetes/kops</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">På denne side</summary> <nav> <a href="#" class>Højdepunkter</a><a href="#" class>Hvad er ændret</a><a href="#" class>Nye bidragydere</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Versionshistorik</summary> <ul class="rail-list"> <li> <a href="/releases/kops/1.37.0"> <span class="v">v1.37.0</span> <span class="d">26-11-10</span> </a> </li><li> <a href="/releases/kops/1.36.3"> <span class="v">v1.36.3</span> <span class="d">26-11-10</span> </a> </li><li> <a href="/releases/kops/1.37.0-beta.1"> <span class="v">v1.37.0-beta.1</span> <span class="d">26-08-29</span> </a> </li><li> <a href="/releases/kops/1.36.2"> <span class="v">v1.36.2</span> <span class="d">26-08-08</span> </a> </li><li> <a href="/releases/kops/1.36.1"> <span class="v">v1.36.1</span> <span class="d">26-07-28</span> </a> </li><li> <a href="/releases/kops/1.37.0-alpha.1"> <span class="v">v1.37.0-alpha.1</span> <span class="d">26-07-15</span> </a> </li><li> <a href="/releases/kops/1.36.0"> <span class="v">v1.36.0</span> <span class="d">26-07-15</span> </a> </li><li> <a href="/releases/kops/1.35.2"> <span class="v">v1.35.2</span> <span class="d">26-07-15</span> </a> </li> </ul> <a href="/da/releases/kops" class="mono rail-all"> Se alle 18 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/da/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Open-source release intelligence, udgivet dagligt.</p> </div> <div class="footer-col"> <h3>Se</h3> <ul> <li><a href="/da/releases">Udgivelser</a></li> <li><a href="/da/projects">Projekter</a></li> <li><a href="/da/releases.xml">RSS feed</a></li> </ul> </div> <div class="footer-col"> <h3>Arkiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">kinesisk arkiv</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Tekniske noter</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Privatlivspolitik</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note&#39;er tilhører deres upstream-projekter.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Søg udgivelser"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Søg efter udgivelser, projekter, versioner..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

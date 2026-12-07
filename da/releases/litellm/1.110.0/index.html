@@ -1,0 +1,462 @@
+<!DOCTYPE html><html lang="da" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>litellm v1.110.0 — STAGS NextStack</title><meta name="description" content="fix(gemini)!: answer 400 for an unsupported chat audio format, drop it under drop_params · fix(router): keep encrypted reasoning when a fallback hops between same-key deployments with no api_base"><meta name="keywords" content="open source release notes, release tracker, changelog aggregator, breaking change, deprecation tracker, Kafka releases, Spring Boot releases, Kubernetes releases"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/da/releases/litellm/1.110.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/da/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="litellm v1.110.0 — STAGS NextStack"><meta property="og:description" content="fix(gemini)!: answer 400 for an unsupported chat audio format, drop it under drop_params · fix(router): keep encrypted reasoning when a fallback hops between same-key deployments with no api_base"><meta property="og:url" content="https://www.stags.cn/da/releases/litellm/1.110.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="da"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"da","description":"STAGS indekserer release note'er fra infrastruktur- og kunstig intelligens-projekter – brud på ændringer, udfasninger og migreringer – i ét engelsk-første feed.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/da/releases/litellm/1.110.0/#article","headline":"litellm v1.110.0 release notes","datePublished":"2026-11-18","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/BerriAI/litellm"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Gå til indhold</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/da/" class="brand" aria-label="STAGS NextStack — Open source-udgivelsesintelligens"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/da/releases">Udgivelser</a><a href="/da/projects">Projekter</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/da/releases" class="navmenu-item">Udgivelser</a><a href="/da/projects" class="navmenu-item">Projekter</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Søg udgivelser"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Søge</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Sprog"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">DA</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Sprog"> <p class="langmenu-head">Sprog</p> <a class="langmenu-item" href="/releases/litellm/1.110.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/litellm/litellm_v1.110.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/litellm/1.110.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/litellm/1.110.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/litellm/1.110.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/litellm/1.110.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/litellm/1.110.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/litellm/1.110.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/litellm/1.110.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/litellm/1.110.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/litellm/1.110.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/litellm/1.110.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/litellm/1.110.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/litellm/1.110.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/litellm/1.110.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/litellm/1.110.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/litellm/1.110.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/litellm/1.110.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/litellm/1.110.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/litellm/1.110.0/" hreflang="da" lang="da" aria-current="true" data-on="true"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/litellm/1.110.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/litellm/1.110.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/litellm/1.110.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/litellm/1.110.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/litellm/1.110.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/litellm/1.110.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/litellm/1.110.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/litellm/1.110.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/litellm/1.110.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/litellm/1.110.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/litellm/1.110.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/litellm/1.110.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/litellm/1.110.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/litellm/1.110.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/litellm/1.110.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/da/">Hjem</a> <span class="sep">/</span> <a href="/da/releases">Udgivelser</a> <span class="sep">/</span> <a href="/da/releases/litellm">litellm</a> </nav> <h1 class="detail-title"> <span class="p">litellm</span> v1.110.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Redaktionel</span>  <span class="sep" aria-hidden="true"></span> <span>5826 oe · 27 min læst</span>  <span class="by-mode mode-mirror">Ordret spejl</span> </div> <div class="detail-meta"> <span class="chip chip--minor">mindre</span> <span><span class="k">Udgivet</span>Nov 18, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/BerriAI/litellm" target="_blank" rel="noopener"> <span class="k">Kilde</span>BerriAI/litellm </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/litellm/1.110.0/"> Engelsk original </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/da/releases/litellm/1.110.0/">Kopiér link</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Denne side er maskinoversat. Den engelske originaltekst er referencen.</p>      <section data-strength="weak" class="prose analysis-body"><h1>litellm v1.110.0</h1>
+<h2>Højdepunkter</h2>
+<ul>
+<li><strong>Brydende ændringer (migrering påkrævet)</strong> — Denne udgivelse indeholder et usædvanligt stort sæt <code>!</code>-commits. <code>fix(gemini)!</code> (PR #49423) returnerer nu 400 og dropper ikke-understøttede chatlydformater under <code>drop_params</code>; <code>fix(anthropic)!</code> (PR #49409) og <code>feat(anthropic)</code> (PR #49689) synkroniserer beta-header-tilladelseslisten til det, som Anthropic/Vertex AI/Azure AI accepterer, og gør den pr. implementering, mens <code>input_transformations</code> vises; <code>fix(bedrock)!</code> (PR #49692) skifter Invoke/Mantle Claude til modellens egen standard <code>max_tokens</code>; <code>feat(hosted_vllm)!</code> (PR #48393) tilføjer <code>stop_reason</code> og <code>token_ids</code> til valg/stream-bidder; <code>fix(spend)!</code> (PR #49493) nøgler streamet <code>/v1/responses</code> bruger rækker under den krypterede <code>resp_</code> id client saven; <code>fix(proxy)!</code> (PR #48967) holder op med at honorere gemte <code>general_settings</code> nøgler ingen indstillinger API administrerer; plus <code>fix(router)!</code> (PR #49779), <code>fix(responses)!</code> (PR #49402), <code>fix(anthropic_endpoints)!</code> (PR #48466), <code>fix(cache_control)!</code> (PR #49685), <code>fix(vertex_ai)!</code> (PR #36963) og <code>fix(bedrock)!</code> (PR #49170 fejler nu i realtid i stedet for closing Nova Sonic) 1000). Revisionskode, der afhænger af lydløs tvang i lydformater, gamle beta-headere, standard <code>max_tokens</code>, svarformer eller forbrugsrække-id'er før udrulning.</li>
+<li><strong>Forbrugs-, budget- og prisnøjagtighed</strong> — En stor klynge af faktureringskorrekthed løser vigtigst for proxy-operatører: budgetvinduer debiteres nu, når en cachelagret nøgle/team udløber midt på anmodningen (PR #47608), implementeringstilskrivning bevares ved proxyfejl i ZZPH518Z7 (PR #497, der er omprist af pr. #49467), call_type bevares på tværs af Responses-broen (PR #49710, PR #49684), opfølgning på web-søgning aflytning faktureres én gang under den ydre anmodning (PR #49762), og <code>/team/spend/by_user</code> annulleres efter 30s på Postgres (PR #49922). Talrige opdateringer af omkostningskort (DeepSeek V4.1/grok-4.1 count_tokens PR #49074, Mistral Large 4 PR #49814, Deepgram Nova-3 PR #49733, GPT-4o/4.1 nedlukningsdatoer PR #497PR/Verex, bat Priser PR #497PR/Verex #49895) plus <code>successor_model</code>-afskrivningsmetadata rapporteret fra <code>/model/deprecations</code> (PR #49789, PR #49791) betyder, at dashboards og budgetadvarsler kan ændre sig - re-baseline forventede forbrug efter opgradering.</li>
+<li><strong>Kompatibilitet med udbydere og bro</strong> — Streaming- og oversættelsesstier bliver betydeligt hårdere: Azure AI streames nu indbygget på en vært via <code>/v1/messages</code> (PR #49216), Antropiske kontekst-overløbsfejl kortlægges (PR #36963), en HTTPS PDF <code>image_url</code> sendes til Claude som et dokument (PR #4PH27Z8), #4Z97Z8 (ZPR er et dokument). <code>cache_control</code> (PR #49783), <code>allowed_tools</code> accepteres ved chat-afslutninger og fladtrykt for Responses-broen (PR #49043), <code>sequence_number</code> serialiseres på hver brokoblet streaming-begivenhed (PR #44944), udbyderfelter overlever streamede chat-chunks (PR #4AI-modeller 39-ramme) (PR #48979), og Gemini afspiller med en pladsholder-tankesignatur én gang (PR #49697). Det nye <code>supports_continuation</code>-flag (PR #49500) og <code>feat(realtime)!</code> seneste OpenAI-lydmodeller (PR #35600) udvider, hvad der kan dirigeres - forvent færre 400'er og færre lydløse streaming-afvigelser.</li>
+<li><strong>Nye muligheder</strong> — Ud over rettelser: Parallelle AI-webbaserede beslutninger (PR #49188), <code>/v1/videos</code> kan nu betjene <code>custom_provider_map</code> <code>BaseVideoConfig</code>-udbydere (PR #49785), og brugergrænsefladen viser brugernavne i stedet for rå-id'er på detaljesider (PR #4718n) med flere iMC-overflader (PR #4718n) #49473, rækværk PR #49524, agenter/viden PR #49530, admin/indstillinger PR #49546, teams/brugere/orgs PR #49484). <code>build(deps)</code> tillader også <code>huggingface-hub</code> 2.x (PR #49056), og fjerner blokering af opgraderinger fastgjort af den transitive begrænsning.</li>
+<li><strong>Opgraderingsbeslutning</strong> — Dette er en indholdsmæssig udgivelse, ikke en ændring, der ikke er aktiveret, omtag eller kun metadata (<code>cosign verify</code>-blokken er en standardsignering, ikke udgivelsesindholdet). Opgrader, hvis du kører proxyen med håndhævelse af forbrug/budget, bruger Anthropic/Gemini/Bedrock/Azure AI/Responses-broer eller har brug for de nye video-/beslutnings-/realtidsoverflader. Du kan med rimelighed springe over, hvis du kun bruger det tynde bibliotek til almindelige OpenAI-chatafslutninger uden proxy, forbrugssporing eller berørte udbydere - men selv da skal du veje <code>!</code>-svarformen og <code>max_tokens</code>-ændringerne. Bemærk, at halen på changelog er afkortet midt-indgang (&quot;TPM pre-cal...&quot;), så et par sidste ændringer kunne ikke vurderes.</li>
+</ul>
+<h2>Bekræft Docker billedsignatur</h2>
+<pre><code class="language-bash">cosign verify \
+  --certificate-identity https://github.com/BerriAI/project-releaser/.github/workflows/release.yml@refs/heads/main \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+  ghcr.io/berriai/litellm:v1.110.0
+</code></pre>
+<h2>Hvad er ændret</h2>
+<ul>
+<li>fix(gemini)!: svar 400 for et ikke-understøttet chat-lydformat, slip det under drop_params af @paveln83 i https://github.com/BerriAI/litellm/pull/49423</li>
+<li>fix (router): bevar krypteret ræsonnement, når et fallback hopper mellem implementeringer med samme nøgle uden api_base af @tessellark i https://github.com/BerriAI/litellm/pull/49396</li>
+<li>fix(anthropic)!: Synkroniser beta-header-tilladelseslisten med det, som anthropic, vertex_ai og azure_ai accepterer af @tavren27 i https://github.com/BerriAI/litellm/pull/49409</li>
+<li>rettelse (svar): serialiser sekvensnummer på hver brokoblet streaminghændelse af @kaust1495 i https://github.com/BerriAI/litellm/pull/44944</li>
+<li>fix (proxy): gør /update/sso_settings til en ægte PATCH og send kun ændrede SSO-felter fra brugergrænsefladen af @jesus-berri i https://github.com/BerriAI/litellm/pull/49527</li>
+<li>test(integration): reparer fire flaky integrationstest af @yuneng-berri i https://github.com/BerriAI/litellm/pull/49554</li>
+<li>fix (antropisk): stream azure_ai indbygget på en Azure OpenAI-vært på /v1/messages af @mika-lt i https://github.com/BerriAI/litellm/pull/49216</li>
+<li>fix (proxy): tjek modellen i hver OpenAI websocket passthrough frame af @zoveki i https://github.com/BerriAI/litellm/pull/48979</li>
+<li>rettelse (proxy): behold udbyderfelter på streamede chat-afslutningsstykker af @quietjules i https://github.com/BerriAI/litellm/pull/49398</li>
+<li>rettelse (udbydere): trim prompt_cache_breakpoint til, hvad hver API tager under drop_params af @tavren27 i https://github.com/BerriAI/litellm/pull/49064</li>
+<li>fix (grundklippe): pris Websøgning på GPT-5.4 og senere Mantle-rækkerne og GovCloud West Mantle-rækkerne af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/49687</li>
+<li>fix (model-katalog): erklær værktøjet og svar token count framing nøgler af @tavren27 i https://github.com/BerriAI/litellm/pull/49683</li>
+<li>fix (proxy): tæl kontekststyringsredigeringerne /v1/beskeder gælder for alle brokoblede udbydere af @tessellark i https://github.com/BerriAI/litellm/pull/49234</li>
+<li>fix (fyrværkeri): hold udviklerelementer på plads for modeller, der accepterer en senere systemmeddelelse fra @tessellark i https://github.com/BerriAI/litellm/pull/49399</li>
+<li>fix(databricks): tilføj almindelige tekstblokke for ikke-Claude json_object-anmodninger af @zoveki i https://github.com/BerriAI/litellm/pull/49385</li>
+<li>test(integration): Reparer uaktuelle kontraktarmaturer af @yuneng-berri i https://github.com/BerriAI/litellm/pull/49700</li>
+<li>fix(grundklippe)!: Giv Invoke og Mantle Claude modellens egne standard max_tokens af @zoveki i https://github.com/BerriAI/litellm/pull/49692</li>
+<li>fix(count_tokens): count grok-4-1, grok-4.3 og DeepSeek V4.1 værktøj anmoder om, hvordan deres værter fakturerer dem af @tavren27 i https://github.com/BerriAI/litellm/pull/49074</li>
+<li>fix(cohere): kortlæg Cohere v2 finish_reason på ikke-streamende chatsvar af @jesus-berri i https://github.com/BerriAI/litellm/pull/49529</li>
+<li>test(integration): juster resterende udgivelseskvalifikationstjek af @yuneng-berri i https://github.com/BerriAI/litellm/pull/49714</li>
+<li>rettelse (prometheus): behold implementeringstilskrivning på proxyfejl af @yuneng-berri i https://github.com/BerriAI/litellm/pull/49717</li>
+<li>test(integration): isoler fremmed batch-godkendelse fra batch-cost poller af @mateo-berri i https://github.com/BerriAI/litellm/pull/49522</li>
+<li>fix(mcp): svar 400 for et hostet MCP-værktøj en oversat rute kan ikke køre, slip den under drop_params af @simonp9 i https://github.com/BerriAI/litellm/pull/48931</li>
+<li>feat(hosted_vllm): Hold vLLM's stop_reason og token_ids på chatvalg og stream bidder af @PrabalParihar i https://github.com/BerriAI/litellm/pull/48393</li>
+<li>feat(proxy)!: ære model_info.max_input_tokens i Codex-kataloget for lagermodeller af @tessellark i https://github.com/BerriAI/litellm/pull/49701</li>
+<li>ci: fjern arbejdsgange, hvis hemmeligheder er døde af @mateo-berri i https://github.com/BerriAI/litellm/pull/49722</li>
+<li>test(integration): reparationsagent læser og massesletningsopsætning af @yuneng-berri i https://github.com/BerriAI/litellm/pull/49719</li>
+<li>test(e2e): del kodnings-CLI-selen mellem suiter af @ryan-crabbe-berri i https://github.com/BerriAI/litellm/pull/49370</li>
+<li>feat(model_info): tilføj supports_continuation capability flag for Gemini lang afkodningsfortsættelse af @jesus-berri i https://github.com/BerriAI/litellm/pull/49500</li>
+<li>rettelse (forbrug)!: gem streamede /v1/svar bruger rækker under det krypterede resp_ id client modtaget af @simonp9 i https://github.com/BerriAI/litellm/pull/49493</li>
+<li>rettelse (omkostninger): tilføj deepgram/streaming/nova-3-medicinsk og opdater forældede Nova-3-streamingpriser af @jesus-berri i https://github.com/BerriAI/litellm/pull/49733</li>
+<li>build(deps): tillad huggingface-hub 2.x af @davanstrien i https://github.com/BerriAI/litellm/pull/49056</li>
+<li>fix(proxy): opladningsbudgetvinduer, når den cachelagrede nøgle eller team udløb før anmodningen blev afsluttet af @etiennechabert i https://github.com/BerriAI/litellm/pull/47608</li>
+<li>fix(proxy)!: ignorer gemte general_settings nøgler ingen indstillinger API administrerer af @paveln83 i https://github.com/BerriAI/litellm/pull/48967</li>
+<li>fix (grundbjerg): reserver DeepSeek V3.2-outputkapacitet og dato GovCloud West Llama 3 af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/49732</li>
+<li>test(tvilling): hævd toppunktslister på indholdsstykker af @mateo-berri i https://github.com/BerriAI/litellm/pull/49734</li>
+<li>fix (model-katalog): erklær thinking_on_by_default nøglen af @tavren27 i https://github.com/BerriAI/litellm/pull/49720</li>
+<li>fix(ui): gør off-tilstanden for kontakter synlig i lystema af @shrey-berri i https://github.com/BerriAI/litellm/pull/49718</li>
+<li>fix (proxy): bevar DB-indstillinger under genindlæsning af konfiguration af @mateo-berri i https://github.com/BerriAI/litellm/pull/49735</li>
+<li>refactor(ui): flyt MCP-tekst til i18n af @yuneng-berri i https://github.com/BerriAI/litellm/pull/49473</li>
+<li>refactor(ui): flyt gelændertekst over på i18n af @yuneng-berri i https://github.com/BerriAI/litellm/pull/49524</li>
+<li>refactor(ui): flyt agenter og videnstekst til i18n af @yuneng-berri i https://github.com/BerriAI/litellm/pull/49530</li>
+<li>fix (proxy): log hvert endepunkts egen opkaldstype på mislykkede lyd-, modererings-, billed- og omrangeringsrækker af forbrug af @paveln83 i https://github.com/BerriAI/litellm/pull/49684</li>
+<li>refactor(ui): flyt admin og indstillingstekst til i18n af @yuneng-berri i https://github.com/BerriAI/litellm/pull/49546</li>
+<li>rettelse (mcp): svar blot OPTIONS på MCP-ruter uden at køre LiteLLM auth af @jesus-berri i https://github.com/BerriAI/litellm/pull/49497</li>
+<li>fix (managed_files): behold uploaden, som det administrerede id koder, når to målmodeller deler en implementering af @quietjules i https://github.com/BerriAI/litellm/pull/49420</li>
+<li>test(integration): slå op streamede svar bruger rækker af client-vendende id af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/49752</li>
+<li>fix(gemini): send igen én gang med pladsholdersignaturen, når den anden backend afviser en genafspillet tankesignatur af @tavren27 i https://github.com/BerriAI/litellm/pull/49697</li>
+<li>fix(vertex_ai)!: kort antropiske kontekstoverløbsfejl af @mgeorgaklis i https://github.com/BerriAI/litellm/pull/36963</li>
+<li>test(e2e): kør Codex CLI gennem LiteLLM, kommando tur-retur af @ryan-crabbe-berri i https://github.com/BerriAI/litellm/pull/49374</li>
+<li>test(e2e): tilføj Codex-filredigering, lang session og auto-komprimeringsrækker gennem LiteLLM af @ryan-crabbe-berri i https://github.com/BerriAI/litellm/pull/49386</li>
+<li>fix(anthropic_endpoints): returner antropiske fejlkonvolutter på /v1/messages godkendelsesfejl af @albertoperdomo2 i https://github.com/BerriAI/litellm/pull/48466</li>
+<li>feat(antropisk): vælg beta-tilladelseslisten pr. implementering og overflade input_transformations af @mika-lt i https://github.com/BerriAI/litellm/pull/49689</li>
+<li>fix (grundbjerg): send native struktureret output for json_schema på Claude-modeller, der ikke kan tvinge et værktøj af @tavren27 i https://github.com/BerriAI/litellm/pull/49703</li>
+<li>test(integration): reparationsudgivelseskvalifikationstiming og etiketter af @yuneng-berri i https://github.com/BerriAI/litellm/pull/49737</li>
+<li>fix(tool_choice): accepter OpenAI allow_tools ved chatafslutninger og udglatter det for Responses bridge af @ryan-crabbe-berri i https://github.com/BerriAI/litellm/pull/49043</li>
+<li>fix (omkostningskort): giv de blottede gpt-4o, gpt-4o-mini, gpt-4.1 og gpt-4.1-mini aliaser deres 2027-01-14 nedlukningsdato af @zoveki i https://github.com/BerriAI/litellm/pull/49707</li>
+<li>fix(svar)!: godkend og afkode sammenligningssvar-id'er af @ryan-crabbe-berri i https://github.com/BerriAI/litellm/pull/49402</li>
+<li>rettelse (forbrug): fakturer websøgning aflytning opfølgning én gang under den ydre anmodning fra @mateo-berri i https://github.com/BerriAI/litellm/pull/49762</li>
+<li>fix(vllm): liste hosted_vllm jokertegn modeller, når serveren ikke har nogen api nøgle af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/40066</li>
+<li>feat(beslutninger): tilføj Parallel AI web-baserede beslutninger af @devin-gupta i https://github.com/BerriAI/litellm/pull/49188</li>
+<li>test(meddelelser): tilføj rust vs python meddelelsesparitetskarakteriseringssuite af @narmstrong-berri i https://github.com/BerriAI/litellm/pull/49610</li>
+<li>rettelse (meddelelser): få rust-meddelelser til at kopiere python-meddelelsesadfærd af @narmstrong-berri i https://github.com/BerriAI/litellm/pull/49611</li>
+<li>feat(videos): server custom_provider_map BaseVideoConfig-udbydere på /v1/videoer af @kerry-berri i https://github.com/BerriAI/litellm/pull/49785</li>
+<li>test(grundbjerg): hævd native struktureret output, når modellen afviser tvungne værktøjer af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/49799</li>
+<li>test(brug): forvent den antropiske budgetkonvolut på en ødelagt beskedstrøm af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/49800</li>
+<li>fix(router)!: scope context fallback forrang til den anmodede gruppe af @mateo-berri i https://github.com/BerriAI/litellm/pull/49779</li>
+<li>dokumenter: bevar forfatteranmeldelsen ved opdatering af PR-resuméer af @mateo-berri i https://github.com/BerriAI/litellm/pull/49803</li>
+<li>rettelse (indlejringer): respekter opkalderens timeout på Cohere-synkronisering og HuggingFace-indlejringsanmodninger af @ryan-crabbe-berri i https://github.com/BerriAI/litellm/pull/48593</li>
+<li>fix(cost-map): pris Mistral Large 4 til dens aktuelle listepris af @ryan-crabbe-berri i https://github.com/BerriAI/litellm/pull/49814</li>
+<li>fix(antropisk): send en https PDF image_url til Claude som et dokument af @tessellark i https://github.com/BerriAI/litellm/pull/49708</li>
+<li>feat(realtime)!: understøtter de seneste OpenAI-lydmodeller af @emerzon i https://github.com/BerriAI/litellm/pull/35600</li>
+<li>fix(cache_control)!: Hold én implementerings prompt-cache-opt-in fra at nå søskende på samme model af @tessellark i https://github.com/BerriAI/litellm/pull/49685</li>
+<li>fix(bedrock)!: mislykkes en Nova Sonic-realtidssession, hvis Bedrock-stream falder i stedet for at lukke 1000 af @norkelbyte i https://github.com/BerriAI/litellm/pull/49170</li>
+<li>fix(azure_ai): hold azure_ad_token ude af anmodningsteksten af @tavren27 i https://github.com/BerriAI/litellm/pull/49769</li>
+<li>fix(typesafe): markér jev-latest som svar på boksspørgsmål, nu hvor det peger på Jev 1.14 af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/49835</li>
+<li>fix (proxy): lad en konfigurationslicens låse op for virksomhedsindstillinger og stave &quot;miljø&quot; lige i licensfejl af @paveln83 i https://github.com/BerriAI/litellm/pull/49745</li>
+<li>fix (logning): behold den, der ringer opkaldstype, når chatafslutninger er brokoblet til svarene API af @zoveki i https://github.com/BerriAI/litellm/pull/49710</li>
+<li>fix(antropisk)!: bær prompt_cache_breakpoint til cache_control ved chatafslutninger til Claude af @zoveki i https://github.com/BerriAI/litellm/pull/49783</li>
+<li>rettelse (proxy): angiv skråstreg-løse jokertegn-grupper som claude-* på /v1/models og /model/info af @tessellark i https://github.com/BerriAI/litellm/pull/49832</li>
+<li>rettelse (gemini): sænk gemini-3.5-flash-lite batch-cacheprisen og dater nedlukningen af gemini-2.5-pro og 2.5-flash af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/49871</li>
+<li>fix(vertex-ai): sænk batchpriser fra gemini-robotics-er-2-preview af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/49895</li>
+<li>rettelse (forbrug): læs kun de nyeste rækker ved personsøgningssessioner af @shrey-berri i https://github.com/BerriAI/litellm/pull/48886</li>
+<li>fix(model_priser): konsolider verificerede udbydermetadata og prissætning af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/49361</li>
+<li>feat(model-catalog): læs successor_model, udbyderens anbefalede erstatning for en forældet række af @kerry-berri i https://github.com/BerriAI/litellm/pull/49791</li>
+<li>refactor(ui): flyt teams, brugere og organisationers tekst til i18n af @yuneng-berri i https://github.com/BerriAI/litellm/pull/49484</li>
+<li>fix (proxy): udskyd valgfri Prisma-import i SSO-indstillinger af @yuneng-berri i https://github.com/BerriAI/litellm/pull/49771</li>
+<li>fix(e2e): gendan hovedkvalifikation på tværs af udbydere og brugergrænseflade af @yuneng-berri i https://github.com/BerriAI/litellm/pull/49763</li>
+<li>rettelse (proxy): udelad omkostningsoverskrifter for ikke-prissatte svar fra @joshua-berri i https://github.com/BerriAI/litellm/pull/49467</li>
+<li>feat(cost-map): optag udbyderens anbefalede erstatning som successor_model på udfasede rækker og rapporter det fra /model/deprecations af @kerry-berri i https://github.com/BerriAI/litellm/pull/49789</li>
+<li>revert (grundbjerg): gendan STS-identitetstjek før #49763 af @yuneng-berri i https://github.com/BerriAI/litellm/pull/49939</li>
+<li>feat(ui): vis brugernavne i stedet for rå-id'er på detaljesider af @jesus-berri i https://github.com/BerriAI/litellm/pull/47181</li>
+<li>fix (proxy): annuller /team/spend/by_user i Postgres efter 30'erne af @kerry-berri i https://github.com/BerriAI/litellm/pull/49922</li>
+<li>fix(rate-limit): estimer indlejring af billed- og lyddata-URI'er som medier i TPM-pre-call-tjek af @norkelbyte i https://github.com/BerriAI/litellm/pull/49831</li>
+<li>feat(model-catalog): læs deprecation_source, udbydersiden eller feed en rækkes deprecation_date blev læst fra af @kerry-berri i https://github.com/BerriAI/litellm/pull/49955</li>
+<li>feat(model-katalog): tilføj fedramp_uplift_multiplier af @kerry-berri i https://github.com/BerriAI/litellm/pull/49950</li>
+<li>feat(proxy): tilføj general_settings.fips_mode startup gate af @yucheng-berri i https://github.com/BerriAI/litellm/pull/48600</li>
+<li>feat(ui): genopbyg kommandopaletten på shadcn Command af @yuneng-berri i https://github.com/BerriAI/litellm/pull/49528</li>
+<li>test(mcp): hold statustestens upstream notifikation acks, indtil de sendes af @joshua-berri i https://github.com/BerriAI/litellm/pull/49967</li>
+<li>feat(cost-map): optag deprecation_source på hver dateret række, der har en kendt udbydermeddelelse fra @kerry-berri i https://github.com/BerriAI/litellm/pull/49968</li>
+<li>opgave (blog): Opdater den medfølgende sikkerhedskopi af blogindlæg med de seneste 50 indlæg fra docs RSS-feed af @kerry-berri i https://github.com/BerriAI/litellm/pull/49971</li>
+<li>fix(main)!: medfør den fulde pris pr. opkald på logningsobjektet i stedet for at skrive litellm.model_cost af @kerry-berri i https://github.com/BerriAI/litellm/pull/49532</li>
+<li>fix(vertex-ai): synkroniser niveaupriser og pensionsgulve af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/49964</li>
+<li>rettelse (proxy): annuller Admin UI's rå forbrugslog i Postgres efter 30'erne af @kerry-berri i https://github.com/BerriAI/litellm/pull/49965</li>
+<li>feat(proxy): konfigurer anmodningens header-bufferstørrelse ved @mrinal-berri i https://github.com/BerriAI/litellm/pull/49883</li>
+<li>fix (router): hold en implementerings token-grænser væk fra den delte backend-omkostningskortnøgle af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/49952</li>
+<li>rettelse (legitimationsoplysninger): bevar gemt information, når legitimationsoplysninger lappes af @mateo-berri i https://github.com/BerriAI/litellm/pull/49919</li>
+<li>feat: tilføj Wally som en OpenAI-kompatibel udbyder af @adityabatra072 i https://github.com/BerriAI/litellm/pull/45662</li>
+<li>chore(cost-map): fjern de 52 rækker, hvis udbyder trak dem tilbage før 2026 af @kerry-berri i https://github.com/BerriAI/litellm/pull/49974</li>
+<li>feat(auth): tilføj kun link-JWT-kortlægning og fjern ruteberettigelsesfiltrering af @mrinal-berri i https://github.com/BerriAI/litellm/pull/49956</li>
+<li>fix (grundklippe): korttoken tæller på alias Claude Sonnet 4.5 og Haiku 4.5 rækker til grundklippe-runtime af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/49981</li>
+<li>fix(ui): send kun viste SSO-felter ved redigering, og hold env-rækkens SSO-værdier bag en blank gemt værdi af @jesus-berri i https://github.com/BerriAI/litellm/pull/49973</li>
+<li>ci: kør OSV-scanningen på rc-grene af @yuneng-berri i https://github.com/BerriAI/litellm/pull/49987</li>
+<li>fix(antropisk): besvar en upstream Anthropic 529 som 529 overloaded_error på /v1/messages af @mateo-berri i https://github.com/BerriAI/litellm/pull/46063</li>
+<li>fix(agentic)!: Vis et mislykket agentisk opfølgningskald i stedet for pre-loop tool call af @tavren27 i https://github.com/BerriAI/litellm/pull/49227</li>
+<li>feat(ui): genopbygg den offentlige AI Hub som en søgbar liste med en detaljerude af @yuneng-berri i https://github.com/BerriAI/litellm/pull/49496</li>
+<li>feat(mcp): tilføj en opt-in-per-server-indstilling for at springe MCP-værktøjets outputvalidering over af @shrey-berri i https://github.com/BerriAI/litellm/pull/49961</li>
+<li>refactor(cache): fjern eksperimentelle Redis og v2 caches af @yujonglee-berri i https://github.com/BerriAI/litellm/pull/50005</li>
+<li>test(spend): giv sessionssiderne FORKLAR det dobbelte af læste transaktionsforbrugslog, der nu bruges af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/49996</li>
+<li>test(svar): hold baggrundsstatuspolleren ude af annulleringstrådtesten af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50002</li>
+<li>fix(cost-map): føj successor_model til syv tilbagetrukne together_ai-rækker af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50026</li>
+<li>feat(ui): redesign dashboardets øverste bjælke og giv Aria sin egen side af @moe-berri i https://github.com/BerriAI/litellm/pull/50009</li>
+<li>feat(skills): upload lokale færdigheds-zips fra dashboardet af @tin-berri i https://github.com/BerriAI/litellm/pull/50008</li>
+<li>refactor: oprydning af ny teknologisk gæld i proxy-godkendelseslæsninger, videresendelse af chatgpt legitimationsoplysninger, læsning af beskeder drop_params, routerkontekstsignaturer og forbrugslog-læsninger af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/46643</li>
+<li>chore(azurblå): citer ada pensioneringsplan af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50044</li>
+<li>pligt (proxy): brug neutrale eksempelnavne til kortlægning af bagagemærker af @mateo-berri i https://github.com/BerriAI/litellm/pull/50011</li>
+<li>opgave (omkostningskort): rullende registreringssynkronisering for xAI, Fireworks, Azure og Gemini af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50028</li>
+<li>fix(gemini): peg gemini-2.5-pro og gemini-2.5-flash på de modeller, som Google omdirigerer dem til ved @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50064</li>
+<li>feat(cost-map): tilføj sammen_ai/moonshotai/Kimi-K3.1-Pro fra Together-modellerne API af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50069</li>
+<li>feat(openai): bill gov.api.openai.com FedRAMP-endepunkt med 1,1x uplift af @kerry-berri i https://github.com/BerriAI/litellm/pull/49951</li>
+<li>test(e2e): træk quiet_stack-låsen tilbage og batch claude_code-modelregistreringen af @yuneng-berri i https://github.com/BerriAI/litellm/pull/49984</li>
+<li>rettelse (logning): læk ikke redigeret begrundelse via provider_specific_fields af @alchemicjon i https://github.com/BerriAI/litellm/pull/47398</li>
+<li>refactor: udskift regnskabsbegivenhedsstilladser med SpendLogs-projektion af @joshua-berri i https://github.com/BerriAI/litellm/pull/49843</li>
+<li>test(perf): fjern database_upgrade_5rps e2e sagen og dens seletest af @kerry-berri i https://github.com/BerriAI/litellm/pull/50076</li>
+<li>feat(beslutninger): tilføj EmpirioLabs AI som en beslutningsudbyder af @kerry-berri i https://github.com/BerriAI/litellm/pull/49977</li>
+<li>fix (router): stempler den mislykkede implementering på hvert endepunkts forsøg af @narmstrong-berri i https://github.com/BerriAI/litellm/pull/49941</li>
+<li>refactor(ui): flyt nøgler, projekter og omkostningstekst til i18n af @yuneng-berri i https://github.com/BerriAI/litellm/pull/49994</li>
+<li>refactor(ui): flyt logfiler og brugstekst til i18n af @yuneng-berri i https://github.com/BerriAI/litellm/pull/49992</li>
+<li>refactor(ui): flyt legeplads og chat tekst til i18n af @yuneng-berri i https://github.com/BerriAI/litellm/pull/49991</li>
+<li>test(integration): afstemning for den cachelagrede JWT-afvisningsvagt i stedet for en enkelt Redis læst af @mrinal-berri i https://github.com/BerriAI/litellm/pull/50014</li>
+<li>ci: kør OSV-scanningen og enhedstesten på stabile, rc- og lts-grene af @yuneng-berri i https://github.com/BerriAI/litellm/pull/50086</li>
+<li>feat: opdater EmpirioLabs-modeller i model_prices_and_context_window.json af @kerry-berri i https://github.com/BerriAI/litellm/pull/49980</li>
+<li>fix(proxy): opkræve en videos udbyder-rapporterede pris én gang, på den første afstemning, der ser den afsluttet af @tessellark i https://github.com/BerriAI/litellm/pull/49824</li>
+<li>pligt (omkostningskort): tilføj fyrværkeri kimi k3.1 pro serverløs prissætning af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50095</li>
+<li>fix(værgelænder)!: Tjek Anthropic and Responses request tools i tool_permission pre_call af @meryemsakin i https://github.com/BerriAI/litellm/pull/41011</li>
+<li>fix(azurblå)!: svar 401, når Entra afviser implementeringens legitimationsoplysninger af @zoveki i https://github.com/BerriAI/litellm/pull/49863</li>
+<li>feat(cost-map): tilføj baseten Kimi-K3.1-Pro af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50093</li>
+<li>test(observation): reservevaskeport under udfald af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50100</li>
+<li>opgave(databricks): tilføj pensionsefterfølgere og kimi-k2-7 pensioneringsdato fra Databricks-siden for pensionerede modeller af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50094</li>
+<li>chore(cost-map): openai kontekstrettelser, azure gpt-6 flex prissætning, grundstens govcloud og gmi rækker af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50082</li>
+<li>rettelse (svar): hold systemprompten i input for json_object på chatten til svarbroen af @mrinal-berri i https://github.com/BerriAI/litellm/pull/49957</li>
+<li>feat(proxy): godkend faktureringsmålinger med en kognito-bærer-token af @yassin-berriai i https://github.com/BerriAI/litellm/pull/49852</li>
+<li>test(færdigheder): slip arkivafvisningstesten, hvis zip-byte-id'er er forskellige på tværs af xdist-arbejdere af @kerry-berri i https://github.com/BerriAI/litellm/pull/50118</li>
+<li>fix (grundklippe): fjern GovCloud Kimi K3 bedrock_mantle rækker af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50117</li>
+<li>rettelse(godkendelse): juster indlæsning og udløb af cloud-legitimationsoplysninger med Python SDKs af @yujonglee-berri i https://github.com/BerriAI/litellm/pull/49589</li>
+<li>test: gør tre flaky enhedstests deterministiske af @yuneng-berri i https://github.com/BerriAI/litellm/pull/50114</li>
+<li>ci(enhed): stop hele historieklonen på db-and-spend shard, hent skemafletningsbasen af sha af @kerry-berri i https://github.com/BerriAI/litellm/pull/50120</li>
+<li>fix (grundbjerg): udfyldning af GovCloud-serviceniveaupriser af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50121</li>
+<li>rettelse (github_copilot): lad per-bruger forbindelser arbejde med et brugerdefineret GitHub client ID af @ryan-crabbe-berri i https://github.com/BerriAI/litellm/pull/50116</li>
+<li>fix(rækværk): påfør rækværksmasker på Bedrock InvokeModel Claude anmodninger og svar fra @shrey-berri i https://github.com/BerriAI/litellm/pull/49947</li>
+<li>rettelse (pris): fakturer batch-cache-tokens til standard-cache-prisen, når en række ikke har nogen batch-cache-pris af @kerry-berri i https://github.com/BerriAI/litellm/pull/50062</li>
+<li>fix (cost_calculator): behold regionale multiplikatorer og hastighedsmultiplikatorer for brugerdefinerede priser pr. opkald, og log den fakturerede post pr. opkald af @kerry-berri i https://github.com/BerriAI/litellm/pull/50063</li>
+<li>opgave (omkostningskort): tilføj openai gpt-image-2.6-sunburst og gpt-image-2.6-flare fra prissiden af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50134</li>
+<li>fix (mindst optaget): reserver den valgte implementering, så en byge af anmodninger spredes ud af @tc3oliver i https://github.com/BerriAI/litellm/pull/47484</li>
+<li>fix (proxy): svar på en opstrøms overbelastning med 503 server_is_overloaded på OpenAI-ruter af @mateo-berri i https://github.com/BerriAI/litellm/pull/49993</li>
+<li>fix (grundbjerg): tilføj GovCloud Kimi, Haiku og Grok priser af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50128</li>
+<li>refactor(ui): flyt shell, indgang og offentlig hub-tekst til i18n af @yuneng-berri i https://github.com/BerriAI/litellm/pull/50110</li>
+<li>refactor(ui): flyt modeltekst over på i18n af @yuneng-berri i https://github.com/BerriAI/litellm/pull/50112</li>
+<li>fix (azurblå): fjern kun output-resonnementindhold fra svar input af @qibinjin i https://github.com/BerriAI/litellm/pull/50046</li>
+<li>pligt (omkostningskort): tilføj outputpriser for openai batchbilleder fra prissiden af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50138</li>
+<li>rettelse (proxy): behandle Postgres genstart og nedlukningsfejl som DB utilgængelig, ikke giftudgiftslogrækker af @kerry-berri i https://github.com/BerriAI/litellm/pull/50132</li>
+<li>feat(regnskab): tilføj opt-in SpendLogs hovedbog af @joshua-berri i https://github.com/BerriAI/litellm/pull/49856</li>
+<li>fix(ui): send en teamadministrators medlemsnøgleredigeringer ved den første lagring af @yuneng-berri i https://github.com/BerriAI/litellm/pull/50007</li>
+<li>fix(nvidia_riva): send api-nøglen nøjagtigt én gang ved at ringe til riva over grpc direkte af @ryan-crabbe-berri i https://github.com/BerriAI/litellm/pull/50140</li>
+<li>fix(ui): lad teamadministratorer redigere modeller på teamservicekontonøgler af @jesus-berri i https://github.com/BerriAI/litellm/pull/49970</li>
+<li>fix(cost_map): udfyld manglende Claude-kapacitetsfelter fra familiens basislinje af @ryan-crabbe-berri i https://github.com/BerriAI/litellm/pull/49815</li>
+<li>feat(ui): vis modelafskrivningsbanner på modelsiden af @krrish-berri-2 i https://github.com/BerriAI/litellm/pull/50080</li>
+<li>test(routing): forvent 503 server_is_overloaded for en opstrøms overbelastning af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50155</li>
+<li>test(udbydere): forvent 503 server_is_overloaded for en upstream-overbelastning af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50154</li>
+<li>feat(proxy): tilføj advarsler om modeludfasning med daglige anmodninger med nøgle af @ishaan-j-berri i https://github.com/BerriAI/litellm/pull/50022</li>
+<li>fix(grundsten)!: bevar Claudes tænkning, når response_format json_schema er indstillet af @quietjules i https://github.com/BerriAI/litellm/pull/49696</li>
+<li>refactor(proxy)!: slip de ubrugte regnskabshændelsestabeller af @joshua-berri i https://github.com/BerriAI/litellm/pull/49923</li>
+<li>opgave (omkostningskort): tilføj sammen_ai ricursive-ai/Ripple-65B-Preview fra Together-modellerne API af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50163</li>
+<li>feat(ui)!: redesign offentlig AI Hub som et katalog af @tin-berri i https://github.com/BerriAI/litellm/pull/50153</li>
+<li>feat(advarsler): vis anbefalet model herkomst og udbydermeddelelser af @ishaan-j-berri i https://github.com/BerriAI/litellm/pull/50162</li>
+<li>test(udbydere): forvent 503 server_is_overloaded for en opstrøms overbelastning på svarbroen af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50166</li>
+<li>refactor(ui): juster Chat med dashboard-styling af @moe-berri i https://github.com/BerriAI/litellm/pull/50034</li>
+<li>feat(router): tilføj Rust routerkernen med værten som dens eneste grænse af @narmstrong-berri i https://github.com/BerriAI/litellm/pull/49513</li>
+<li>test(oversættelse): forvent tænkende brugsfelter på Bedrock-chat af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50175</li>
+<li>test(oversættelse): forvent tænkende brugsfelter på grundbeskeder fra @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50179</li>
+<li>fix(mistral): et navngivet tool_choice er droppet, modellen vælger et hvilket som helst værktøj ved @pasqualtroncone i https://github.com/BerriAI/litellm/pull/39737</li>
+<li>test(oversættelse): forvent tænkende brugsfelter på grundfjeldssvar af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50181</li>
+<li>feat(skills)!: tilføj bærbar Agent Skills Hub API af @tin-berri i https://github.com/BerriAI/litellm/pull/50159</li>
+<li>feat: e-mail berørte ejere før modeludskrivninger af @ishaan-j-berri i https://github.com/BerriAI/litellm/pull/50172</li>
+<li>feat(skills)!: Tilføj bærbar versionshistorik af @tin-berri i https://github.com/BerriAI/litellm/pull/50152</li>
+<li>feat(skills)!: Tilføj bærbare indlæg og admin anmeldelse af @tin-berri i https://github.com/BerriAI/litellm/pull/50160</li>
+<li>rettelse (brug): gendan forbrugsfordeling pr. bruger på den samlede brugerrute af @ishaan-j-berri i https://github.com/BerriAI/litellm/pull/49464</li>
+<li>feat(færdigheder): tilføj valgfri manuelle sikkerhedsscanninger af @tin-berri i https://github.com/BerriAI/litellm/pull/50194</li>
+<li>feat(færdigheder): vis downloadtællinger og historie af @tin-berri i https://github.com/BerriAI/litellm/pull/50165</li>
+<li>fix (cost-map): tilføj Gemini Flex lange promptpriser, Live grounding-priser, syv GMI-rækker og EmpirioLabs-sidepriser af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50208</li>
+<li>feat(regnskab)!: gør SpendLogs-reskontroen til standard regnskabssti af @joshua-berri i https://github.com/BerriAI/litellm/pull/49872</li>
+<li>test (integration): forhindre wirepeeren i at droppe anmodninger, hvis bytes ankommer for sent af @tessellark i https://github.com/BerriAI/litellm/pull/49889</li>
+<li>feat(vertex-ai): tilføj offentliggjorte gemini omni 1.2 flashpriser og grænser af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50227</li>
+<li>docs(pr-skabelon): slip tags til at gøre-mig-menneske-læselige fra den håndskrevne beskrivelse af @mateo-berri i https://github.com/BerriAI/litellm/pull/50183</li>
+<li>fix (github-copilot): send GitHub-tokenet direkte i stedet for at udveksle det af @mateo-berri i https://github.com/BerriAI/litellm/pull/50126</li>
+<li>fix(openai): send aldrig OPENAI_ADMIN_KEY som bærer-token til en implementering uden en api_key af @kerry-berri i https://github.com/BerriAI/litellm/pull/50218</li>
+<li>rettelse (regnskab): Fortsæt med at bruge commits til at fungere, når prometheus_client ikke er installeret af @joshua-berri i https://github.com/BerriAI/litellm/pull/50230</li>
+<li>refactor(router): slet python routerkernen af @narmstrong-berri i https://github.com/BerriAI/litellm/pull/50178</li>
+<li>feat(tvilling): tilføj Omni 1.2 Flash-priser, og opdater videomodellens efterfølgere af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50229</li>
+<li>feat(gateway): videresend HTTP-anmodninger til Python-proxyen af @yujonglee-berri i https://github.com/BerriAI/litellm/pull/49604</li>
+<li>opgave (omkostningskort): rullende registreringsrevision, tilføj gpt-6-cyber, Kimi K3.1 Pro-rækker, Jina-rerankere og kapacitetsflag af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50245</li>
+<li>test(færdigheder): hævd patch-publikation og serialiser præference skriver af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50252</li>
+<li>test(brug): hævd pr-bruger enhedsforbrug og metadata af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50251</li>
+<li>refactor(grundfjeld): slip den redundante $defs dybe kopi i værktøjskonvertering af @mateo-berri i https://github.com/BerriAI/litellm/pull/50240</li>
+<li>fix(openai): tilføj gpt-6-cyber max inputtokens og gpt-5.5-cyber-preview nedlukningsdatoen af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50254</li>
+<li>fix (antropisk): rapporter temperatur/top_p som kun understøttet, når modellen opbevarer dem af @ryan-crabbe-berri i https://github.com/BerriAI/litellm/pull/50144</li>
+<li>refactor(ui): flyt resterende logfiler og brugstekst til i18n af @yuneng-berri i https://github.com/BerriAI/litellm/pull/50146</li>
+<li>refactor(ui): flyt resterende modeltekst over på i18n af @yuneng-berri i https://github.com/BerriAI/litellm/pull/50147</li>
+<li>refactor(ui): flyt resterende shell og nav-tekst til i18n af @yuneng-berri i https://github.com/BerriAI/litellm/pull/50148</li>
+<li>refactor(ui): flyt resterende nøgler, teams og agents tekst til i18n af @yuneng-berri i https://github.com/BerriAI/litellm/pull/50238</li>
+<li>refactor(ui): flyt resterende legeplads, chat og overholdelsestekst til i18n af @yuneng-berri i https://github.com/BerriAI/litellm/pull/50239</li>
+<li>refactor(ui): flyt resterende Aria og admin tekst til i18n af @yuneng-berri i https://github.com/BerriAI/litellm/pull/50242</li>
+<li>fix(zscaler_ai_guard): scan kun de sidste brugeraktiverede anmodninger fra @yucheng-berri i https://github.com/BerriAI/litellm/pull/50139</li>
+<li>docs(pr-skabelon): kræver genkørbar prøveopsætning og sammenklappet lang output af @mateo-berri i https://github.com/BerriAI/litellm/pull/50258</li>
+<li>feat(grundklippe): tilføj us-gov.xai.grok-4.7 GovCloud-priser af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50288</li>
+<li>fix (grundbjerg): tilføj GovCloud Grok 4.7 batchpriser af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50291</li>
+<li>test(router): forvent ingen fallback fejl header for non-bool include_fallback_errors af @narmstrong-berri i https://github.com/BerriAI/litellm/pull/50259</li>
+<li>fix (router): køl ikke en implementering på en 404 fra et svar-id-opslag af @narmstrong-berri i https://github.com/BerriAI/litellm/pull/50262</li>
+<li>test(copilot): juster login-vagter med direkte adgangstokens af @mateo-berri i https://github.com/BerriAI/litellm/pull/50285</li>
+<li>feat(interaktioner): videresend continuation_token og skriv requires_continuation, så opkaldere kan genoptage en lang afkodning af @kerry-berri i https://github.com/BerriAI/litellm/pull/50151</li>
+<li>fix(router): behold anmodningens metadata på rust kerne fallback hop kwargs af @narmstrong-berri i https://github.com/BerriAI/litellm/pull/50263</li>
+<li>fix(router): prøv et team-jokertegn igen under navnet med udbyderens præfiks af @narmstrong-berri i https://github.com/BerriAI/litellm/pull/50264</li>
+<li>rettelse (svar): bevar native stream-forbrug på autoværnafvisning af @mateo-berri i https://github.com/BerriAI/litellm/pull/50286</li>
+<li>fix (router): giv rust-kernens prioritetsplanlægger routerens redis-cache af @narmstrong-berri i https://github.com/BerriAI/litellm/pull/50265</li>
+<li>refactor(ui): flyt advarselssidetekst til i18n af @yuneng-berri i https://github.com/BerriAI/litellm/pull/50271</li>
+<li>fix (router): skriv prompten caching pin, når turn_off_message_logging er aktiveret af @kerry-berri i https://github.com/BerriAI/litellm/pull/50276</li>
+<li>test(router): forventer, at en primær streams stall afkøler dens udrulning af @narmstrong-berri i https://github.com/BerriAI/litellm/pull/50261</li>
+<li>fix(typer): definer svarens kompakte opkaldstyper for under_call-værn og deployment-hooks af @kerry-berri i https://github.com/BerriAI/litellm/pull/50274</li>
+<li>fix (router-kerne): læs tiden gennem routerens ur ved routing af @narmstrong-berri i https://github.com/BerriAI/litellm/pull/50295</li>
+<li>feat(databricks): tilføj databricks-kimi-k3-1-pro-priser af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50303</li>
+<li>fix(azur): synkroniser modelpensionsdatoer af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50296</li>
+<li>feat(emballage): byg litellm-proxy gateway-hjul af @yujonglee-berri i https://github.com/BerriAI/litellm/pull/49605</li>
+<li>feat(færdigheder): Tilføj autentificerede installations- og delkommandoer af @tin-berri i https://github.com/BerriAI/litellm/pull/50211</li>
+<li>fix (router): lad typebrikker se de rigtige router-konstruktør-argumenter af @mateo-berri i https://github.com/BerriAI/litellm/pull/50278</li>
+<li>fix(ui): behold chattekst sendt tilbage til modellen på engelsk af @yuneng-berri i https://github.com/BerriAI/litellm/pull/50304</li>
+<li>build(deps): bump @azure/msal-node til 7.x i vscode-extension for at rydde osv-scan af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50198</li>
+<li>feat(skills): tilføj sorterbart Skills Hub-katalog og publikationsrevision af @tin-berri i https://github.com/BerriAI/litellm/pull/50195</li>
+<li>fix(ui): centrer ikonet for implementeringssundhedsbanner på dets titel af @yuneng-berri i https://github.com/BerriAI/litellm/pull/50302</li>
+<li>rettelse(brugere)!: valider brugerdefinerede id'er og afvis samtidig oprettelse af duplikat af @mrinal-berri i https://github.com/BerriAI/litellm/pull/49748</li>
+<li>feat(ui): tillad brugerdefinerede bruger-id'er i brugerinvitationer af @mrinal-berri i https://github.com/BerriAI/litellm/pull/49749</li>
+<li>feat(grundbjerg): standard til native struktureret output på Opus 5 og Opus 4.8 af @mateo-berri i https://github.com/BerriAI/litellm/pull/50222</li>
+<li>refactor(prompt_templates): flyt JSON skemahjælpere ud af common_utils til json_schema_utils af @mateo-berri i https://github.com/BerriAI/litellm/pull/50241</li>
+<li>test(copilot): Seed direkte adgangstokens i Copilot ledningsarmaturer af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50307</li>
+<li>fix (proxy): probe scrypt i stedet for MD5 i fips_mode OpenSSL check af @yucheng-berri i https://github.com/BerriAI/litellm/pull/50305</li>
+<li>feat(ui): tilføj en beta sprogindstilling til kontomenuen af @yuneng-berri i https://github.com/BerriAI/litellm/pull/50309</li>
+<li>rettelse (router): drop supports_web_search falske implementeringer til Anthropic web_search_* og Gemini googleSearch-værktøjer af @kerry-berri i https://github.com/BerriAI/litellm/pull/50275</li>
+<li>rettelse (lydtransskription): hold transskriptioner ude af transskriptionsfejlmeddelelser af @qtim0 i https://github.com/BerriAI/litellm/pull/50137</li>
+<li>feat(proxy)!: Lad kun clients vælge S3 buckets, som administratoren har tilladt af @ryan-crabbe-berri i https://github.com/BerriAI/litellm/pull/47496</li>
+<li>feat(redis): rust Redis foundation uden ændring af kørselstid af @yujonglee-berri i https://github.com/BerriAI/litellm/pull/50169</li>
+<li>feat(proxy): Giv Codex nøjagtige modelindtastninger for hver model i /v1/models af @ryan-crabbe-berri i https://github.com/BerriAI/litellm/pull/49825</li>
+<li>feat(spend-logs): opt-in nyeste_turn-tilstand, der kun gemmer den aktuelle tur af statsløse anmodninger fra @jesus-berri i https://github.com/BerriAI/litellm/pull/49544</li>
+<li>feat(team): lad default_team_params vedhæfte access_group_ids til hvert nyt hold af @jesus-berri i https://github.com/BerriAI/litellm/pull/49908</li>
+<li>test(e2e): tilføj en Codex-række, der kalder et lokalt MCP-værktøj på en første og en genoptaget tur af @ryan-crabbe-berri i https://github.com/BerriAI/litellm/pull/49817</li>
+<li>refactor(ui): flyt resterende outlier-tekst til i18n af @yuneng-berri i https://github.com/BerriAI/litellm/pull/50312</li>
+<li>fix(terraform): drop out-of-band slettet litellm_key fra staten og behandle dens 404 ved sletning som gået af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/47877</li>
+<li>opgave (omkostningskort): kilde fyrværkeri afskrivninger og erstatningsmodeller af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50334</li>
+<li>feat(ui): indstil tpm_limit og rpm_limit på tags fra Admin UI af @kerry-berri i https://github.com/BerriAI/litellm/pull/50314</li>
+<li>test(bedrock_mantle): forvent den generiske ikke-understøttede-param 400 for temperatur på fast-sampling Claude af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50344</li>
+<li>feat(redis): server proxyens almindelige Redis-opkald med Rust-butikker af @yujonglee-berri i https://github.com/BerriAI/litellm/pull/50170</li>
+<li>fix (grundklippe): videresend betaen med kontrol per tur til Bedrock Invoke af @Scott-Wilson-ZocDoc i https://github.com/BerriAI/litellm/pull/43086</li>
+<li>test(e2e): vent på gemte MCP-legitimationsoplysninger, før du sletter serveren af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50366</li>
+<li>fix(vertex_ai): respekter vertex_location for Cloud Text-to-Speech-slutpunktet af @julienparenti i https://github.com/BerriAI/litellm/pull/50255</li>
+<li>fix(ui): forenkle det sammenklappede arbejdsområde dropdown af @moe-berri i https://github.com/BerriAI/litellm/pull/50369</li>
+<li>fix(ui): understøtter logoer for brugerdefinerede modeludbydere (#50056) af @ishaan-j-berri i https://github.com/BerriAI/litellm/pull/50371</li>
+<li>build(deps): bump oauthlib til 4.0.1 og lås fillås 4.2.4 på 3.11+ og 3.20.3 på 3.10 for at rydde osv-scanning af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/49204</li>
+<li>feat(proxy): hash UI-adgangskoder med PBKDF2 i FIPS-tilstand af @yucheng-berri i https://github.com/BerriAI/litellm/pull/49874</li>
+<li>fix (proxy): opdag modeller for LiteLLM Gateway wildcard-udbydere af @ishaan-j-berri i https://github.com/BerriAI/litellm/pull/50374</li>
+<li>build(deps): behold Python 3.10 osv-scan undertrykkelser indtil 2027-02-01 af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50386</li>
+<li>fix (antropisk): standardsvar JSON-skemastrenghed (#50023) af @ishaan-j-berri i https://github.com/BerriAI/litellm/pull/50375</li>
+<li>rettelse (antropisk): bevar Azure Responses-ræsonnement genafspilning (#50024) af @ishaan-j-berri i https://github.com/BerriAI/litellm/pull/50381</li>
+<li>funktion: tilføj OpenRouter-stil - nyeste modelaliasser for førstepartsudbydere af @moe-berri i https://github.com/BerriAI/litellm/pull/50315</li>
+<li>fix (grundsten): slip en anden models signerede tankegang, når du afspiller til et ikke-Claude Converse-mål af @sidsri14 i https://github.com/BerriAI/litellm/pull/50073</li>
+<li>rettelse (antropisk)!: vis ikke server_tool_use som client tool_calls af @JeongCheolLee i https://github.com/BerriAI/litellm/pull/48385</li>
+<li>fix(chatgpt): videresend tekst og max_output_tokens til Codex-backend af @alekc i https://github.com/BerriAI/litellm/pull/38086</li>
+<li>chore(cost-map): tilføj openai o1-afskrivningskilden fra afskrivningssiden af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50402</li>
+<li>fix (model-map): tilføj bekræftede Mistral-pensionsdatoer af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50294</li>
+<li>fix(proxy): stop /tag/update 500, når kroppen bærer taggets budget_id af @kerry-berri i https://github.com/BerriAI/litellm/pull/50324</li>
+<li>test(pris): synkroniser Azure GPT flex prisfelter for gpt-6-astra, gpt-6-luna og gpt-6.1-sol af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50410</li>
+<li>feat(grundklippe): standard til native struktureret output på Opus 5.5, Fable 5.1, Sonnet 5 og Haiku 5.5 af @mateo-berri i https://github.com/BerriAI/litellm/pull/50221</li>
+<li>test(forbrug): kør den TTL-bevarende token-stigning gennem de native tæller-trin ved @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50418</li>
+<li>rettelse (svar): kort streamede flex_unavailable fejl til 429 ikke 500 af @mrinal-berri i https://github.com/BerriAI/litellm/pull/50336</li>
+<li>feat(router-core): udled serialisering på routerbegivenheder af @narmstrong-berri i https://github.com/BerriAI/litellm/pull/50416</li>
+<li>opgave: fjern begrænsning af afsnitsafslutningsperiode af @narmstrong-berri i https://github.com/BerriAI/litellm/pull/50419</li>
+<li>rettelse (gemini): korrekt indlejring 2 Preview nedlukningsdato af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50429</li>
+<li>feat(tags): nulstil et tags forbrug gennem /tag/update af @kerry-berri i https://github.com/BerriAI/litellm/pull/50323</li>
+<li>feat(model-hub): vis hver implementerings fulde priser i model-hubben af @ryan-crabbe-berri i https://github.com/BerriAI/litellm/pull/50145</li>
+<li>fix(azur): synkroniser talepensionsdatoer og -kilder af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50430</li>
+<li>test(grundbjerg): forvent native output på Opus 4.8 profiler efter #50222 af @mateo-berri i https://github.com/BerriAI/litellm/pull/50343</li>
+<li>feat(proxy): blandet Codex-modelvælger og LiteLLM-routing på native codex-ruter af @simonp9 i https://github.com/BerriAI/litellm/pull/49408</li>
+<li>fix (router): tæl indlejrede batches pr. input i præ-opkaldskontrol af @chuckiihub i https://github.com/BerriAI/litellm/pull/49851</li>
+<li>opgave: bump litellm-enterprise 0.1.81 -&gt; 0.1.83, litellm-proxy-extras 0.4.112 -&gt; 0.4.114, litellm 1.109.0 -&gt; 1.110.0 af @yuneng-berri i ZZPH3</li>
+<li>chore(model_prices): rullende registreringsrevision 2026-11-06 af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50436</li>
+<li>feat(router): tilføj Switchyard-stagerouteren som en automatisk routerstrategi af @joshua-berri i https://github.com/BerriAI/litellm/pull/50407</li>
+<li>fix(ui): stop parsing af formaterede datoer og brug tilbage til værdier af @yuneng-berri i https://github.com/BerriAI/litellm/pull/50350</li>
+<li>feat(guardrails): tilføj mcp_block_behavior for at hæve 400 på MCP-værktøjsblokke af @mrinal-berri i https://github.com/BerriAI/litellm/pull/50284</li>
+<li>fix (router): pin /v1/responses anmodninger om prompt caching affinitet af @tessellark i https://github.com/BerriAI/litellm/pull/50321</li>
+<li>fix (grundbjerg): kør autoværn i realtid på Nova Sonic-sessioner af @tavren27 i https://github.com/BerriAI/litellm/pull/49833</li>
+<li>refactor(indtastning): Ryd omkring 1.100 baseret ophavsret Eventuelle fejl på tværs af 303 filer af @mateo-berri i https://github.com/BerriAI/litellm/pull/49986</li>
+<li>feat(proxy): server Codex sin egen udgivelses modelkatalog, hentet fra GitHub af @ryan-crabbe-berri i https://github.com/BerriAI/litellm/pull/50318</li>
+<li>rettelse (cost-map): jais-30b-chat og jais-13b-chat priserne var pr. 1K tokens af @kerry-berri i https://github.com/BerriAI/litellm/pull/50452</li>
+<li>rettelse (brug): behold forbruget, når metadataopslag rammer databasefejl af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50253</li>
+<li>fix (værgelænder): stop post_call autoværn på modelniveau i at tjekke et proxysvar to gange af @yujonglee-berri i https://github.com/BerriAI/litellm/pull/50300</li>
+<li>rettelse(otel): seed request metadata bagage for team-only OTel v2 destinationer af @mrinal-berri i https://github.com/BerriAI/litellm/pull/50373</li>
+<li>test(e2e): følg flytningen af Aria-sidebjælken og omdøbning af Skills Hub i UI-specifikationer af @yuneng-berri i https://github.com/BerriAI/litellm/pull/50453</li>
+<li>feat(ui): formater dashboardnumre, penge og datoer gennem i18next af @yuneng-berri i https://github.com/BerriAI/litellm/pull/50443</li>
+<li>fix (gemini): synkroniser dokumenterede modelefterfølgere af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50468</li>
+<li>fix(grundklippe): sync publicerede Kimi K3.1 Highspeed-priser af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50451</li>
+<li>test(routing): forventer, at /v1/responses fastgør den serverede implementering i en time efter #50321 af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50474</li>
+<li>fix(baseten): synkroniser Kimi K3.1 Pro outputgrænse med @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50477</li>
+<li>fix(wandb): synkroniser CoreWeave Forge-priser og tilføj DeepSeek V4.1-Flash-1017 af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50476</li>
+<li>feat(videoer): tilføj førsteklasses OpenRouter-videoanmodningsfelter af @mateo-berri i https://github.com/BerriAI/litellm/pull/50319</li>
+<li>fix (grundklippe): videresend Codex-agentbeskeder, der bærer krypteret indhold intakt af @ryan-crabbe-berri i https://github.com/BerriAI/litellm/pull/50457</li>
+<li>feat(xai): Billedopkald fra cost_in_usd_ticks og tilføj grok-imagine-image-2.0 opløsningspriser af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50481</li>
+<li>fix(xai): honorer implementering input_cost_per_pixel for xAI-billedomkostninger af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50490</li>
+<li>fix(router): optag genforsøg og fallback-hop forbi en anmodnings første loggede fejl af @narmstrong-berri i https://github.com/BerriAI/litellm/pull/50445</li>
+<li>feat(spend-logs): deaktiver prompt lagring pr. nøgle eller hold af @krrish-berri-2 i https://github.com/BerriAI/litellm/pull/50135</li>
+<li>fix(proxy)!: bevar Responses SSE-hændelsesindramning af @HootRock i https://github.com/BerriAI/litellm/pull/47980</li>
+<li>feat(azure_ai): tilføj cohere-rerank-v5-pro og -fast fra Azures detailprisfeed fra @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50499</li>
+<li>fix (caching): undlad at cache eller afspille et svar, der ikke har noget output fra @PyExtreme i https://github.com/BerriAI/litellm/pull/50057</li>
+<li>rettelse (gemini): tilføj Gemini 2.5 Pro flex cache-pris over 200.000 tokens af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50480</li>
+<li>fix(azur): juster chat-seneste pensioneringsmetadata med dets dokumenterede alias af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50509</li>
+<li>fix(vertex_ai): godkend Vertex AI pass-through-anmodninger én gang af @quietjules i https://github.com/BerriAI/litellm/pull/48942</li>
+<li>fix (redis): del en indbygget afbryder mellem RedisCache og Rust butikkerne af @yujonglee-berri i https://github.com/BerriAI/litellm/pull/50473</li>
+<li>fix(azur): Tilføj datazonerækker for gpt-realtime-2.1, gpt-realtime-2.1-mini og gpt-realtime-1.5 af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50519</li>
+<li>fix (antropisk): bevar streamede værktøjsargumentfragmenter ordret af @mateo-berri i https://github.com/BerriAI/litellm/pull/50470</li>
+<li>fix(vertex_ai): returner 400 i stedet for 500, når Gemini billedredigering ikke har noget billede af @MukeshK17 i https://github.com/BerriAI/litellm/pull/50244</li>
+<li>refactor: erklær hver doven litellm-attribut én gang og løs dem gennem én funktion af @mateo-berri i https://github.com/BerriAI/litellm/pull/50523</li>
+<li>rettelse (omkostningskort): synkroniser OpenAI-finjustering og Codestral 2405-nedlukningsdatoer af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50529</li>
+<li>fix(udils): slip Antropic-only output_config under drop_params på udbydere, der ikke læser det af @ryan-crabbe-berri i https://github.com/BerriAI/litellm/pull/50542</li>
+<li>feat(cost-map): læs alias_of pointer rows i kataloget og loaderen af @kerry-berri i https://github.com/BerriAI/litellm/pull/50512</li>
+<li>feat(cost-map): tilføj moonshot/kimi-k3.1-pro-highspeed-priser (#50521) af @thinhnx128 i https://github.com/BerriAI/litellm/pull/50538</li>
+<li>refactor: læs dovne attributter med getattr i stedet for en TypedDict wrapper af @mateo-berri i https://github.com/BerriAI/litellm/pull/50543</li>
+<li>fix(chatgpt): krypteret ræsonnement tur-retur gennem /v1/messages af @Hugo-DDT i https://github.com/BerriAI/litellm/pull/49076</li>
+<li>feat(cost-map): flyt -seneste model aliaser ind i cost map af @kerry-berri i https://github.com/BerriAI/litellm/pull/50491</li>
+<li>rettelse (cost-map): opdater Together Qwen3.7-Max-priser og tilføj Rnj-1 Instruct af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50548</li>
+<li>feat(værgelænder): Tilføj forudbyggede legitimationsmønstre til OpenAI, Anthropic og Gemini af @yogeshwaran10 i https://github.com/BerriAI/litellm/pull/50268</li>
+<li>fix(antropisk): reasoning_effort &quot;none&quot; deaktiverer tænkning på Claude-modeller, der tænker som standard af @ryan-crabbe-berri i https://github.com/BerriAI/litellm/pull/50541</li>
+<li>test(e2e): tilføj en Codex-række, hvor en underagent skal læse opgaven, som dens forælder giver den af @ryan-crabbe-berri i https://github.com/BerriAI/litellm/pull/50494</li>
+<li>feat(ui): Indstil implementeringsvægte i nøgle- og teamrouterindstillinger af @joshua-berri i https://github.com/BerriAI/litellm/pull/50552</li>
+<li>fix(mcp): udled MCP-bro og sessionsnøgler med FIPS-udbyderens KBKDF af @yucheng-berri i https://github.com/BerriAI/litellm/pull/50032</li>
+<li>rettelse (svar): overflade midtstrøms opstrøms fejl, der ankommer uden en hændelsestype af @ryan-crabbe-berri i https://github.com/BerriAI/litellm/pull/50466</li>
+<li>test(integration): giv hver kill-burst sine egne prompter, så cachelagrede kontrolsvar ikke kan stå for sen trafik af @mateo-berri i https://github.com/BerriAI/litellm/pull/50569</li>
+<li>test(integration): budget proxy genstart test fra kalibreret opstartstid af @mateo-berri i https://github.com/BerriAI/litellm/pull/49761</li>
+<li>fix(otel): navngiv den routede model på auto-router LLM spænder af @yucheng-berri i https://github.com/BerriAI/litellm/pull/50498</li>
+<li>fix (proxy): hold DB_RECONCILE_LOCK omkring legitimationsoplysninger oprette, opdatere og slette af @kerry-berri i https://github.com/BerriAI/litellm/pull/50551</li>
+<li>rettelse (antropisk): Opdater WIF-bærer-tokenet på forbindelsesfejlen. Prøv igen af @kerry-berri i https://github.com/BerriAI/litellm/pull/50570</li>
+<li>test(oversættelse): forvent redigerede tankeblokke på Azure- og Bedrock Mantle-meddelelser efter #49076 af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50576</li>
+<li>refactor(ui): Ryd hårdkodet engelsk fra dashboard JSX af @yuneng-berri i https://github.com/BerriAI/litellm/pull/50575</li>
+<li>rettelse (antropisk): udskift Google-identitetstokens igen ved opdatering og læs oidc/-referencer ud af ANTHROPIC_IDENTITY_TOKEN af @kerry-berri i https://github.com/BerriAI/litellm/pull/50583</li>
+<li>test(proxy): slet 28 døde oversprungne tests i test_key_generate_prisma.py af @yuneng-berri i https://github.com/BerriAI/litellm/pull/50550</li>
+<li>fix(router): et annulleret eller genforsøgt forsøg frigiver sin io-token reservation og mindst optaget tælling af @joshua-berri i https://github.com/BerriAI/litellm/pull/50486</li>
+<li>feat(proxy): per-request header vælger en stream til usage.cost uden det globale include_cost_in_streaming_usage flag af @kerry-berri i https://github.com/BerriAI/litellm/pull/50574</li>
+<li>fix (fuldførelse): accepter et tool_choice, der tvinger et OpenAI-hostet værktøj af @kerry-berri i https://github.com/BerriAI/litellm/pull/50578</li>
+<li>rettelse (regnskab): stop leveringsmålinger fra at scanne bevarede kvitteringer ved hver skylning af @joshua-berri i https://github.com/BerriAI/litellm/pull/50565</li>
+<li>fix (nøgle/info): returner 400 i stedet for 500, når der ikke leveres nogen nøgle af @apex-mochen i https://github.com/BerriAI/litellm/pull/43577</li>
+<li>rettelse (gemini): tilføj Flex over-200k cache-læseprisen til gemini-3.1-pro-preview rækker af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50607</li>
+<li>test(observabilitet): match det fulde kortnummer i stedet for en 4111 understreng, som tidsstempler kan indeholde af @devin-ai-integration[bot] i https://github.com/BerriAI/litellm/pull/50612</li>
+<li>rettelse (proxy): afstem ejerskab og omfangshåndtering af @mateo-berri i https://github.com/BerriAI/litellm/pull/50600</li>
+<li>feat(proxy): total_timeout begrænser en hel ikke-streaming anmodning fra @joshua-berri i https://github.com/BerriAI/litellm/pull/50496</li>
+<li>fix (cli): afslut det lokale login, når lite logout ikke kan kontrollere OS nøglering af @zoveki i https://github.com/BerriAI/litellm/pull/50098</li>
+<li>fix(ui): mærk hver budgetgendannelsestid i Admin UI med UTC af @zoveki i https://github.com/BerriAI/litellm/pull/50591</li>
+<li>fix(proxy)!: pris udvidede jokertegn /model/info rækker som den model, deres opkald rutes til af @paveln83 i https://github.com/BerriAI/litellm/pull/49128</li>
+<li>fix (grundsten): udled webidentitetssessionspolitikken pr. AWS-kalder af @tavren27 i https://github.com/BerriAI/litellm/pull/50592</li>
+<li>perf(router): spring over ubrugte implementeringslæsninger i tilbagekaldsfiltertrinnet og cache antropiske kapacitetsonderinger af @narmstrong-berri i https://github.com/BerriAI/litellm/pull/50641</li>
+<li>test: opdater forældede integrationsforventninger og backporter Together e2e repin (#50601) af @yuneng-berri i https://github.com/BerriAI/litellm/pull/50756</li>
+<li>test(integration): slip den tomme streng n-case fra Gemini lange afkodningstest af @yuneng-berri i https://github.com/BerriAI/litellm/pull/50794</li>
+<li>test: opdater forbrugstestene, der stadig forventede køerne til regnskabet før hovedbog af @yuneng-berri i https://github.com/BerriAI/litellm/pull/50805</li>
+<li>rettelse (router): backporter mid-stream anmodningens fallback rettelse (#50260) til rc/1.110.0 af @yuneng-berri i https://github.com/BerriAI/litellm/pull/50798</li>
+<li>test: reparer fire integrationstest på rc/1.110.0 af @yuneng-berri i https://github.com/BerriAI/litellm/pull/50855</li>
+<li>rettelse (redis): backporter per anmodning Redis batch-omfangslækagerettelsen (#50751) til rc/1.110.0 af @narmstrong-berri i https://github.com/BerriAI/litellm/pull/50949</li>
+<li>fix (router): backporter registreringsdatabasens låserettelse (#50933) til rc/1.110.0 af @yuneng-berri i https://github.com/BerriAI/litellm/pull/50993</li>
+<li>sikkerhed (proxy): backport #51254 til rc/1.110.0 af @shrey-berri i https://github.com/BerriAI/litellm/pull/51263</li>
+<li>rettelse (router): validering af backport-anmodningsfelt til rc/1.110.0 af @narmstrong-berri i https://github.com/BerriAI/litellm/pull/51514</li>
+<li>rettelse: backport #51334, #51380 og hovedets afhængighedsbump til rc/1.110.0 af @yuneng-berri i https://github.com/BerriAI/litellm/pull/51854</li>
+<li>rettelse: backport #51451, #51449 og #51715 til rc/1.110.0 af @yuneng-berri i https://github.com/BerriAI/litellm/pull/51858</li>
+<li>rettelse (forbrug): backport PostgreSQL 12 leveringsmigreringskompatibilitet af @joshua-berri i https://github.com/BerriAI/litellm/pull/51894</li>
+<li>rettelse: backport #52005 til rc/1.110.0 af @yuneng-berri i https://github.com/BerriAI/litellm/pull/52114</li>
+<li>rettelse: backport #50845, #51110, #51057 og #52102 til rc/1.110.0 af @yuneng-berri i https://github.com/BerriAI/litellm/pull/52149</li>
+<li>rettelse: backport 22 flettede rettelser til rc/1.110.0 af @kerry-berri i https://github.com/BerriAI/litellm/pull/52244</li>
+<li>fix(auth): Anvend nuværende holdgrænser i kontrollen af præ-kropshastighedsgrænsen (rc/1.110.0) af @yuneng-berri i https://github.com/BerriAI/litellm/pull/52369</li>
+</ul>
+<h2>Nye bidragydere</h2>
+<ul>
+<li>@kaust1495 gav deres første bidrag i https://github.com/BerriAI/litellm/pull/44944</li>
+<li>@PrabalParihar gav deres første bidrag i https://github.com/BerriAI/litellm/pull/48393</li>
+<li>@davanstrien lavede deres første bidrag i https://github.com/BerriAI/litellm/pull/49056</li>
+<li>@devin-gupta lavede deres første bidrag i https://github.com/BerriAI/litellm/pull/49188</li>
+<li>@adityabatra072 gav deres første bidrag i https://github.com/BerriAI/litellm/pull/45662</li>
+<li>@alchemicjon lavede deres første bidrag i https://github.com/BerriAI/litellm/pull/47398</li>
+<li>@meryemsakin lavede deres første bidrag i https://github.com/BerriAI/litellm/pull/41011</li>
+<li>@tc3oliver gav deres første bidrag i https://github.com/BerriAI/litellm/pull/47484</li>
+<li>@qibinjin gav deres første bidrag i https://github.com/BerriAI/litellm/pull/50046</li>
+<li>@pasqualtroncone gav deres første bidrag i https://github.com/BerriAI/litellm/pull/39737</li>
+<li>@qtim0 gav deres første bidrag i https://github.com/BerriAI/litellm/pull/50137</li>
+<li>@julienparenti gav deres første bidrag i https://github.com/BerriAI/litellm/pull/50255</li>
+<li>@sidsri14 lavede deres første bidrag i https://github.com/BerriAI/litellm/pull/50073</li>
+<li>@JeongCheolLee lavede deres første bidrag i https://github.com/BerriAI/litellm/pull/48385</li>
+<li>@alekc lavede deres første bidrag i https://github.com/BerriAI/litellm/pull/38086</li>
+<li>@chuckiihub gav deres første bidrag i https://github.com/BerriAI/litellm/pull/49851</li>
+<li>@HootRock lavede deres første bidrag i https://github.com/BerriAI/litellm/pull/47980</li>
+<li>@MukeshK17 gav deres første bidrag i https://github.com/BerriAI/litellm/pull/50244</li>
+<li>@thinhnx128 gav deres første bidrag i https://github.com/BerriAI/litellm/pull/50538</li>
+<li>@Hugo-DDT lavede deres første bidrag i https://github.com/BerriAI/litellm/pull/49076</li>
+<li>@apex-mochen lavede deres første bidrag i https://github.com/BerriAI/litellm/pull/43577
+<strong>Fuld Changelog</strong>: https://github.com/BerriAI/litellm/compare/v1.109.1...v1.110.0</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Kilde</strong> <a href="https://github.com/BerriAI/litellm">BerriAI/litellm</a> · <code>v1.110.0</code> · 2026-11-18 · <a href="https://github.com/BerriAI/litellm/releases/tag/v1.110.0">upstream release</a>
+<em>Ordret spejlet til indeksering. Alle rettigheder tilhører upstream-projektet.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note&#39;er kommer fra opstrømsprojektet og opbevares i sin helhed nedenfor. Opgraderingsdommen, diagrammet og analysen på denne side er skrevet af STAGS. Ophavsretten forbliver hos upstream-forfatterne. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/litellm/1.106.11"> <span class="k">← Næste</span> <span class="t">v1.106.11</span> </a> <a href="/releases/litellm/1.108.11"> <span class="k">Tidligere →</span> <span class="t">v1.108.11</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/BerriAI/litellm/releases/tag/v1.110.0" target="_blank" rel="noopener"> <span>Original på GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/BerriAI/litellm" target="_blank" rel="noopener"> <span>BerriAI/litellm</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">På denne side</summary> <nav> <a href="#" class>Højdepunkter</a><a href="#" class>Bekræft Docker billedsignatur</a><a href="#" class>Hvad er ændret</a><a href="#" class>Nye bidragydere</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Versionshistorik</summary> <ul class="rail-list"> <li> <a href="/releases/litellm/1.110.4"> <span class="v">v1.110.4</span> <span class="d">26-11-25</span> </a> </li><li> <a href="/releases/litellm/1.109.5"> <span class="v">v1.109.5</span> <span class="d">26-11-25</span> </a> </li><li> <a href="/releases/litellm/1.110.3"> <span class="v">v1.110.3</span> <span class="d">26-11-24</span> </a> </li><li> <a href="/releases/litellm/1.109.4"> <span class="v">v1.109.4</span> <span class="d">26-11-24</span> </a> </li><li> <a href="/releases/litellm/1.108.17"> <span class="v">v1.108.17</span> <span class="d">26-11-24</span> </a> </li><li> <a href="/releases/litellm/1.108.16"> <span class="v">v1.108.16</span> <span class="d">26-11-23</span> </a> </li><li> <a href="/releases/litellm/1.108.15"> <span class="v">v1.108.15</span> <span class="d">26-11-21</span> </a> </li><li> <a href="/releases/litellm/1.110.2"> <span class="v">v1.110.2</span> <span class="d">26-11-20</span> </a> </li> </ul> <a href="/da/releases/litellm" class="mono rail-all"> Se alle 74 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/da/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Open-source release intelligence, udgivet dagligt.</p> </div> <div class="footer-col"> <h3>Se</h3> <ul> <li><a href="/da/releases">Udgivelser</a></li> <li><a href="/da/projects">Projekter</a></li> <li><a href="/da/releases.xml">RSS feed</a></li> </ul> </div> <div class="footer-col"> <h3>Arkiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">kinesisk arkiv</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Tekniske noter</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Privatlivspolitik</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note&#39;er tilhører deres upstream-projekter.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Søg udgivelser"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Søg efter udgivelser, projekter, versioner..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

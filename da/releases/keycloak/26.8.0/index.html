@@ -1,0 +1,782 @@
+<!DOCTYPE html><html lang="da" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>keycloak 26.8.0 — STAGS NextStack</title><meta name="description" content="This release features new capabilities for users and administrators of Keycloak. The highlights of this release are"><meta name="keywords" content="open source release notes, release tracker, changelog aggregator, breaking change, deprecation tracker, Kafka releases, Spring Boot releases, Kubernetes releases"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/da/releases/keycloak/26.8.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/da/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="keycloak 26.8.0 — STAGS NextStack"><meta property="og:description" content="This release features new capabilities for users and administrators of Keycloak. The highlights of this release are"><meta property="og:url" content="https://www.stags.cn/da/releases/keycloak/26.8.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="da"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"da","description":"STAGS indekserer release note'er fra infrastruktur- og kunstig intelligens-projekter – brud på ændringer, udfasninger og migreringer – i ét engelsk-første feed.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/da/releases/keycloak/26.8.0/#article","headline":"keycloak 26.8.0 release notes","datePublished":"2026-10-01","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/keycloak/keycloak"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Gå til indhold</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/da/" class="brand" aria-label="STAGS NextStack — Open source-udgivelsesintelligens"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/da/releases">Udgivelser</a><a href="/da/projects">Projekter</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/da/releases" class="navmenu-item">Udgivelser</a><a href="/da/projects" class="navmenu-item">Projekter</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Søg udgivelser"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Søge</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Sprog"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">DA</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Sprog"> <p class="langmenu-head">Sprog</p> <a class="langmenu-item" href="/releases/keycloak/26.8.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/keycloak/keycloak_26.8.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/keycloak/26.8.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/keycloak/26.8.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/keycloak/26.8.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/keycloak/26.8.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/keycloak/26.8.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/keycloak/26.8.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/keycloak/26.8.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/keycloak/26.8.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/keycloak/26.8.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/keycloak/26.8.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/keycloak/26.8.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/keycloak/26.8.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/keycloak/26.8.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/keycloak/26.8.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/keycloak/26.8.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/keycloak/26.8.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/keycloak/26.8.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/keycloak/26.8.0/" hreflang="da" lang="da" aria-current="true" data-on="true"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/keycloak/26.8.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/keycloak/26.8.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/keycloak/26.8.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/keycloak/26.8.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/keycloak/26.8.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/keycloak/26.8.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/keycloak/26.8.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/keycloak/26.8.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/keycloak/26.8.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/keycloak/26.8.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/keycloak/26.8.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/keycloak/26.8.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/keycloak/26.8.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/keycloak/26.8.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/keycloak/26.8.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/da/">Hjem</a> <span class="sep">/</span> <a href="/da/releases">Udgivelser</a> <span class="sep">/</span> <a href="/da/releases/keycloak">keycloak</a> </nav> <h1 class="detail-title"> <span class="p">keycloak</span> 26.8.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Redaktionel</span>  <span class="sep" aria-hidden="true"></span> <span>10241 oe · 47 min læst</span>  <span class="by-mode mode-mirror">Ordret spejl</span> </div> <div class="detail-meta"> <span class="chip chip--minor">mindre</span> <span><span class="k">Udgivet</span>Oct 1, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/keycloak/keycloak" target="_blank" rel="noopener"> <span class="k">Kilde</span>keycloak/keycloak </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/keycloak/26.8.0/"> Engelsk original </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/da/releases/keycloak/26.8.0/">Kopiér link</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Denne side er maskinoversat. Den engelske originaltekst er referencen.</p>      <section data-strength="weak" class="prose analysis-body"><h1>nøglekappe 26.8.0</h1>
+<h2>Højdepunkter</h2>
+<ul>
+<li><strong>Digital wallet-legitimationsoplysninger (OID4VCI / OID4VP)</strong> — Verificerbare legitimationsudstedelse-kandidater fra eksperimentel til forhåndsvisning (<code>--features=preview</code> eller <code>--features=oid4vc-vci</code>), tilføjelse af tilbagekaldelse, når opdateringstokens tilbagekaldes, en applikationsinitieret handling til udstedelse under session, og xHAIPc-bekræftet; mdoc ankommer som eksperimentel <code>oid4vc-mdoc</code>. Keycloak kan nu også <em>verificere</em> tegnebogspræsentationer som en OID4VP-verifikator (stadig eksperimentel, <code>oid4vc-vp</code>) med cross-device og <code>direct_post.jwt</code> flows. Værd at aktivere, hvis du bygger tegnebog/VC-login; alle andre kan lade disse flag være væk.</li>
+<li><strong>Delegation af tokenudveksling for AI-agenter (forhåndsvisning)</strong> — Nyt <code>delegation:client:&lt;client-id&gt;</code> parametriseret omfang, <code>delegation:user</code>/<code>delegation:client</code> automatisk oprettet som valgfrie omfang i alle områder, samtykkeflow og autorisation via Fine-grained Admin Permissions V2 <code>delegate</code>/ZZ og <code>delegate-members</code>, der identificerer client og revisionsbegivenheder nu inklusive client-identitet. <strong>Adfærdsændringer til at planlægge for:</strong> efterligningshændelser har nu altid <code>impersonator</code>/<code>impersonator_id</code> og personefterligningstokens har et <code>act</code>-krav, der ikke kan deaktiveres; standard token-udveksling afviser nu emnetokens, der bærer delegationskrav; og client-delegation giver bevidst ikke Admin API-adgang. Gennemgå downstream token-forbrugere før opgradering.</li>
+<li><strong>Deklarativ client-administration med Admin API v2 (forhåndsvisning)</strong> — Client Admin API v2 (<code>--features=preview</code> eller <code>--features=client-admin-api:v2</code>) flytter fra eksperimentel til forhåndsvisning med streng validering, en nøjagtig OpenZZZPH,482 Java/JavaScript/CLI clients; Operatør-CR'er <code>KeycloakOIDCClient</code> og <code>KeycloakSAMLClient</code> forfremmes til forhåndsvisning ved siden af. Det værd, hvis du administrerer clients GitOps-stil gennem operatøren; ellers er det opt-in og lav risiko at udskyde.</li>
+<li><strong>Sikkerhedshærdning</strong> — Ny opt-in client-politikudøver <code>secure-client-node-hostname</code> lukker en SSRF-vektor i det gamle <code>/clients-managements/register-node</code>-slutpunkt ved at validere registrerede nodeværtsnavne mod admin-konfigurerede regexes (kun DNS-navne/IPv4, ingen portsuffikser). Det er <strong>ikke aktiveret som standard</strong> — implementeringer, der bruger ældre adapternoderegistrering, skal konfigurere det eksplicit. Bemærk også, at det eksperimentelle Shared Signals Framework nu udsender RISC <code>account-disabled</code>/<code>account-enabled</code>, har en <strong>revideret hændelsesstruktur</strong> (forbrugere bør gentjekke parsere), og skriver ikke længere uvaliderede nyttelaster til admin-hændelsesbutikken, hvilket lukker en PII-læk.</li>
+<li>** Operationelle/platformsændringer og dom** — Parametriserede scopes (tidligere dynamiske scopes) når forhåndsvisning; Client Secret Rotation understøttes nu via client-politikker med op til to samtidige aktive hemmeligheder til nul-downtime-rotation; højdepunkter citerer også en SCIM API til automatiseret brugerklargøring, tilstandsløs tilstand, der nu understøttes for multi-cluster uden en ekstern cache, og admin vinder (automatisk indeksoprettelse, lavere hukommelsesbrug, hurtigere HTTP). Dette er en væsentlig funktionsudgivelse, ikke en no-op/re-tag eller metadata-kun ændring. Opgrader, hvis du har brug for VC/wallet flows, agent delegation, deklarative clients, nul-downtime hemmelig rotation eller statsløs multi-cluster; holdindhold på 26.7 med ingen af ​​disse behov kan springe over, og bør stadig gennemgå opgraderingsvejledningen for adfærdsændringerne ovenfor.</li>
+</ul>
+&lt;div&gt;
+    &lt;h2&gt;Højdepunkter&lt;/h2&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Denne udgivelse indeholder nye muligheder for brugere og administratorer af Keycloak.
+Højdepunkterne i denne udgivelse er:&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;ulist&quot;&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;Udsted og verificer legitimationsoplysninger til digital tegnebog med OID4VCI og OID4VP&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Automatiser brugerklargøring på tværs af identitetssystemer med SCIM API&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Kør multi-klynge-implementeringer uden en ekstern cache ved hjælp af tilstandsløs tilstand (nu understøttet)&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Enklere administration med automatisk indeksoprettelse, reduceret hukommelsesforbrug og forbedret HTTP-ydeevne&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Tokenudvekslingsdelegering for AI-agenter og automatisering med samtykke og FGAP-autorisation&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Læs videre for at lære mere om hver ny funktion.
+Hvis du opgraderer fra en tidligere udgivelse, skal du &lt;a href=&quot;https://www.keycloak.org/docs/latest/upgrading/index.html&quot;&gt;også gennemgå ændringerne i opgraderingsvejledningen&lt;/a&gt;.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect2&quot;&gt;
+&lt;h3 id=&quot;_security_and_standards&quot;&gt;Sikkerhed og standarder&lt;/h3&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_verifiable_credential_issuance_promoted_to_preview_with_credential_management_and_revocation&quot;&gt;Verificerbar legitimationsudstedelse forfremmet til forhåndsvisning med legitimationsadministration og tilbagekaldelse&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Funktionen &lt;a href=&quot;https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html&quot;&gt;OpenID for Verifiable Credential Issuance (OID4VCI)&lt;/a&gt; er blevet forfremmet fra eksperimentel til forhåndsvisning.
+Det kan nu aktiveres med &lt;code&gt;--features=preview&lt;/code&gt; eller &lt;code&gt;--features=oid4vc-vci&lt;/code&gt;.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Livscyklusstyring af legitimationsoplysninger inkluderer nu tilbagekaldelse, når opdateringstokens tilbagekaldes, og en ny Application Initiated Action (AIA) lader brugere anmode om udstedelse af legitimationsoplysninger inden for en godkendt session.
+Nøglebekræftelse kan konfigureres i administrationskonsollen med hærdet x5c-certifikatvalidering efter HAIP-profilen.
+Denne udgivelse tilføjer også eksperimentel understøttelse af mdoc-formatet, leveret af den nye eksperimentelle funktion &lt;code&gt;oid4vc-mdoc&lt;/code&gt;.
+Integrationsvejledninger til Lissi- og Valera-pungen er tilgængelige sammen med dokumentation for SD-JWT-signeringsnøgleopsætning, legitimationsadministration og tilbagekaldelse.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Eksempler på applikationer findes i denne udgivelse (til illustration, ikke officielt understøttet):&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;ulist&quot;&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak-oauth-sig/tree/main/oid4vci-deployment&quot;&gt;Quickstart OID4VCI-implementering&lt;/a&gt; - en legeplads til rapid-prototyper med mdoc- og SD-JWT-legitimationsoplysninger&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak-playground/tree/main/fapi-playground#oid4vci-demo&quot;&gt;OID4VCI-demo i Keycloak FAPI-legeplads&lt;/a&gt; - tilgængelig for at vise detaljerne i OID4VCI-protokolmeddelelserne, der udveksles mellem tegnebog og udsteder, og for at illustrere avancerede koncepter som beviser, attestering, opdatering af legitimationsoplysninger og mere.&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Den attestationsbaserede client-godkendelse (&lt;code&gt;client-auth-abca&lt;/code&gt;), forhåndsautoriseret kodetildeling (&lt;code&gt;oid4vc-vci-preauth-code&lt;/code&gt;), REST legitimationstilbudsslutpunkt (&lt;code&gt;oid-4vc-ID) (&lt;code&gt;oid-4vc-ID), Open (&lt;code&gt;oid4vc-vp&lt;/code&gt;) forbliver eksperimentelle funktioner.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Mange fællesskabsmedlemmer var involveret i udviklingen.
+Mange tak til &lt;a href=&quot;https://github.com/Awambeng&quot;&gt;Awambeng&lt;/a&gt;,
+&lt;a href=&quot;https://github.com/babisRoutis&quot;&gt;Babis Routis&lt;/a&gt;, &lt;a href=&quot;https://github.com/CAOShurong&quot;&gt;ShurongCAO&lt;/a&gt;,
+&lt;a href=&quot;https://github.com/Captain-P-Goldfish&quot;&gt;Pascal Knüppel&lt;/a&gt;, &lt;a href=&quot;https://github.com/thomasdarimont&quot;&gt;Thomas Darimont&lt;/a&gt;,
+&lt;a href=&quot;https://github.com/dominikschlosser&quot;&gt;Dominik Schlosser&lt;/a&gt;, &lt;a href=&quot;https://github.com/forkimenjeckayang&quot;&gt;forkimenjeckayang&lt;/a&gt;,
+&lt;a href=&quot;https://github.com/francis-pouatcha&quot;&gt;Francis Pouatcha&lt;/a&gt;, &lt;a href=&quot;https://github.com/hagerm98&quot;&gt;Hager Khamis&lt;/a&gt;,
+&lt;a href=&quot;https://github.com/IngridPuppet&quot;&gt;Ingrid Kamga&lt;/a&gt;, &lt;a href=&quot;https://github.com/namanONcode&quot;&gt;Naman Jain&lt;/a&gt;,
+&lt;a href=&quot;https://github.com/officialasishkumar&quot;&gt;Asish Kumar&lt;/a&gt;, &lt;a href=&quot;https://github.com/Ogenbertrand&quot;&gt;Ogen Bertrand&lt;/a&gt;,
+&lt;a href=&quot;https://github.com/pulsastrix&quot;&gt;Hugo Hakim Damer&lt;/a&gt;, &lt;a href=&quot;https://github.com/r0h1tb&quot;&gt;Rohit Behera&lt;/a&gt;,
+&lt;a href=&quot;https://github.com/rameshkumarkoyya&quot;&gt;rameshkumarkoyya&lt;/a&gt;, &lt;a href=&quot;https://github.com/shashankxrm&quot;&gt;Shashank RM&lt;/a&gt;,
+&lt;a href=&quot;https://github.com/tdiesler&quot;&gt;Thomas Diesler&lt;/a&gt;, &lt;a href=&quot;https://github.com/VinodAnandan&quot;&gt;Vinod Anandan&lt;/a&gt;,
+&lt;a href=&quot;https://github.com/Vitalisn4&quot;&gt;håndgribelig&lt;/a&gt; og &lt;a href=&quot;https://github.com/wistefan&quot;&gt;Stefan Wiedemann&lt;/a&gt; for bidragene!&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_verify_credentials_with_oid4vp_experimental&quot;&gt;Bekræft legitimationsoplysninger med OID4VP (eksperimentel)&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Organisationer, der anvender verificerbare legitimationsoplysninger, har brug for en måde at acceptere legitimationspræsentationer fra digitale tegnebøger som en del af login-flows uden at kræve en traditionel adgangskode.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Keycloak kan nu fungere som en OID4VP-verifikator, hvilket muliggør autentificeringsflows, hvor brugere præsenterer verificerbare legitimationsoplysninger fra deres tegnebøger.
+Verifikatoren understøtter præsentationsflows på tværs af enheder og den &lt;code&gt;direct_post.jwt&lt;/code&gt; krypterede svartilstand.
+Trust-materiale til legitimationsbekræftelse kan delegeres til en ekstern identitetsudbyder ved alias, og SD-JWT-brugerattributter og sessionskortlæggere er tilgængelige til at udtrække krav fra præsenterede legitimationsoplysninger.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Tak til &lt;a href=&quot;https://github.com/dominikschlosser&quot;&gt;Dominik Schlosser&lt;/a&gt; for dette bidrag.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_react_to_account_status_changes_with_shared_signals_framework_experimental&quot;&gt;Reager på ændringer i kontostatus med Shared Signals Framework (eksperimentel)&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Den eksperimentelle Shared Signals Framework (SSF)-understøttelse udsender nu RISC &lt;code&gt;account-disabled&lt;/code&gt; og &lt;code&gt;account-enabled&lt;/code&gt; hændelsestyper, når en bruger er aktiveret eller deaktiveret, hvilket udvider dækningen ud over CAEP-sessionen og legitimationsoplysninger, der blev leveret i 26.7. Derudover er hændelsesstrukturen blevet revideret for bedre at tilpasse sig CAEP- og RISC-specifikationerne, og admin-hændelseslageret modtager ikke længere uvaliderede nyttelaster for at forhindre PII-lækage.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;For flere detaljer, se vejledningen &lt;a href=&quot;https://www.keycloak.org/securing-apps/ssf-support&quot;&gt;Shared Signals Framework&lt;/a&gt;.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_parameterized_formerly_dynamic_scopes_preview_support_preview&quot;&gt;Parameteriseret (tidligere dynamisk) visningsunderstøttelse af omfang (forhåndsvisning)&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Parameteriserede scopes (tidligere kendt som dynamiske scopes) giver clients mulighed for at videregive en parameterværdi sammen med scope-navnet i en OAuth 2.0-autorisationsanmodning. Dette er især nyttigt, når et omfang repræsenterer en enhed med et stort eller dynamisk sæt værdier (for eksempel et projektnavn som &lt;code&gt;project:12345&lt;/code&gt;), hvilket forhindrer behovet for at foruddefinere utallige individuelle client-omfang i Keycloak.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Parameteriserede omfang er officielt flyttet fra eksperimentel til forhåndsvisningsstatus.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;For flere detaljer om funktionen, se &lt;a href=&quot;https://www.keycloak.org/docs/26.8.0/server_admin/#_parameterized_client_scopes&quot;&gt;Server Administration Guide&lt;/a&gt;.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_token_exchange_delegation_with_consent_fgap_authorization_and_audit_trail_preview&quot;&gt;Delegering af tokenudveksling med samtykke, FGAP-autorisation og revisionsspor (forhåndsvisning)&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Applikationer såsom AI-agenter og automatiseringsværktøjer har brug for begrænset, samtykkebaseret adgang for at handle på vegne af en bruger uden at kræve administratorrettigheder eller afsløre følsomme legitimationsoplysninger.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Brugere kan nu delegere adgang til en client-applikation gennem OAuth-samtykke ved hjælp af det nye &lt;code&gt;delegation:client:&lt;client-id&gt;&lt;/code&gt; parametriserede omfang.
+Det resulterende token inkluderer et &lt;code&gt;act&lt;/code&gt;-krav, der identificerer client som skuespilleren.
+I modsætning til admin-bruger-delegering giver client-delegation ikke Admin API-adgang, selvom client har servicekontolegitimationsoplysninger, hvilket sikrer, at et lækket delegationstoken ikke kan eskalere privilegier.
+&lt;code&gt;delegation:user&lt;/code&gt; og &lt;code&gt;delegation:client&lt;/code&gt; client-omfangene er nu automatisk oprettet som valgfrie scopes i alle områder, og delegeringsautorisation styres udelukkende gennem Fine-Grained Admin Permissions V2 ved hjælp af &lt;code&gt;and-scopdelegate&lt;/code&gt;&lt;/code&gt;.
+Delegationsrevisionsbegivenheder inkluderer nu client-identiteten, og standard token-udveksling afviser underlagt tokens med delegationskrav for at forhindre bypass.
+En ny client-politikudøver giver administratorer mulighed for at begrænse &lt;code&gt;may_act&lt;/code&gt;-kravet i adgangstokens, hvilket giver per-client kontrol over, hvilke clients der kan deltage i delegering.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Supportstatus for tokenudvekslingsdelegation er nu forhåndsvisning.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;For flere detaljer, se afsnittet &lt;a href=&quot;https://www.keycloak.org/securing-apps/token-exchange#_token-exchange-delegation&quot;&gt;Delegering af tokenudveksling&lt;/a&gt;.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect4&quot;&gt;
+&lt;h5 id=&quot;_track_impersonation_across_token_lifecycle_and_downstream_services&quot;&gt;Spor personefterligning på tværs af tokens livscyklus og downstream-tjenester&lt;/h5&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Når en administrator efterligner en bruger, havde downstream-ressourceservere og revisionssystemer ingen pålidelig måde at identificere, at et token blev udstedt under efterligning, eller hvem efterligneren var.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Token-livscyklushændelser (&lt;code&gt;CODE_TO_TOKEN&lt;/code&gt;, &lt;code&gt;REFRESH_TOKEN&lt;/code&gt; og andre) er nu beriget med &lt;code&gt;impersonator&lt;/code&gt;- og &lt;code&gt;impersonator_id&lt;/code&gt;-detaljer, hvilket giver et komplet revisionsspor på tværs af alle token-operationer, der udføres under personefterligning.
+Derudover inkluderer tokens udstedt fra efterligningssessioner nu &lt;code&gt;act&lt;/code&gt; (aktør)-kravet (&lt;a href=&quot;https://datatracker.ietf.org/doc/html/rfc8693#section-4.1&quot;&gt;RFC 8693 Section 4.1&lt;/a&gt;) i både adgangstokens og ID-tokens, hvilket gør det muligt for downstream-ressourceservere at identificere imitatoren.
+Kravet er altid til stede og kan ikke deaktiveres.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_secure_client_cluster_node_registration&quot;&gt;Sikker client-klyndeknuderegistrering&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;En ny client politik eksekverer, &lt;code&gt;secure-client-node-hostname&lt;/code&gt;, er tilgængelig til at beskytte mod server-side request forgery (SSRF) via det ældre adapter cluster node registrering slutpunkt (&lt;code&gt;/clients-nodemanagements/&gt;register).
+En fortrolig client kunne tidligere registrere et hacker-valgt værtsnavn, som Keycloak senere ville bruge som destination for ledelses-tilbagekald, såsom log-out-formidling og push-revocation.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Når eksekveren er knyttet til en client-politik, valideres node-værtsnavne mod en administrator-konfigureret liste over regex-mønstre, før de fortsætter. Registreringer, der ikke matcher noget mønster, afvises.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;&lt;strong&gt;Denne beskyttelse er tilvalgt og skal udtrykkeligt konfigureres for at træde i kraft.&lt;/strong&gt;&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Administratorer, der administrerer udrulninger, der bruger den gamle adapternoderegistreringsfunktion, bør tilføje &lt;code&gt;secure-client-node-hostname&lt;/code&gt;-eksekutoren til en client-politik og konfigurere de tilladte værtsnavnemønstre.
+Værtsnavnsmønstre matcher DNS-værtsnavne og IPv4-adresser. Port-suffikser afvises altid. Mønstre matches mod det blottede værtsnavn eller IP-adresse.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect2&quot;&gt;
+&lt;h3 id=&quot;_administration&quot;&gt;Administration&lt;/h3&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_declarative_client_management_with_admin_api_v2_preview&quot;&gt;Erklærende client-administration med Admin API v2 (forhåndsvisning)&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Client Admin API v2, introduceret som en eksperimentel funktion i Keycloak 26.7, er blevet forfremmet til forhåndsvisning.
+Det kan nu aktiveres med &lt;code&gt;--features=preview&lt;/code&gt; eller &lt;code&gt;--features=client-admin-api:v2&lt;/code&gt;.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;API giver streng validering, deklarativ konfiguration og en nøjagtig OpenAPI-specifikation til styring af OIDC og SAML clients.
+Den kan forbruges gennem en Java client, en autogenereret JavaScript client og en CLI, og Keycloak-operatøren bruger den til at administrere clients deklarativt via &lt;code&gt;KeycloakOIDCZZZPH&gt;-koden. &lt;code&gt;KeycloakSAMLClient&lt;/code&gt; tilpassede ressourcer.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Operatørens &lt;code&gt;KeycloakOIDCClient&lt;/code&gt; og &lt;code&gt;KeycloakSAMLClient&lt;/code&gt; brugerdefinerede ressourcer blev også forfremmet til forhåndsvisning.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;For flere detaljer, se &lt;a href=&quot;https://www.keycloak.org/admin-api/admin-api-v2&quot;&gt;Admin API v2&lt;/a&gt;-vejledningen og &lt;a href=&quot;https://www.keycloak.org/operator/managing-clients&quot;&gt;Managing Keycloak Clients&lt;/a&gt;-operatørvejledningen. Feedback modtages gerne!&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_client_secret_rotation_supported&quot;&gt;Client Secret Rotation (understøttet)&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Roterende client-hemmeligheder i produktion uden nedetid krævede manuel koordinering og risikerede serviceafbrydelser, hvis den gamle hemmelighed blev ugyldiggjort, før alle forbrugere skiftede til den nye.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Client Secret Rotation gør det muligt for fortrolige clients at rotere deres hemmeligheder gennem client-politikker, hvilket holder op til to samtidig aktive hemmeligheder for problemfri rotation uden nedetid.
+Administratorer kan planlægge rotationsplanen og forudse, hvornår applikationer skal vedtage den nye hemmelighed, hvilket reducerer risikoen for hemmelig lækage.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;I denne udgivelse fremmes Client Secret Rotation fra forhåndsvisning til understøttet.
+For flere detaljer, se &lt;a href=&quot;https://www.keycloak.org/docs/26.8.0/server_admin/#_secret_rotation&quot;&gt;Server Administration Guide&lt;/a&gt;.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_invite_users_automatically_with_workflows&quot;&gt;Inviter brugere automatisk med arbejdsgange&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;At sende invitations-e-mails til nyoprettede brugere, der tidligere har krævet ekstern automatisering eller et opkald til Admin REST API's &lt;code&gt;execute-actions-e-mail&lt;/code&gt;-slutpunkt.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Det nye &lt;code&gt;inviter-bruger&lt;/code&gt;-workflowtrin sender automatisk en handlings-token-e-mail, når en bruger oprettes, uden at kræve eksternt værktøj eller en brugerdefineret workflow-trinleverandør.
+Administratorer kan konfigurere, hvilke påkrævede handlinger brugeren skal udføre (som standard til adgangskodeopdatering og e-mailbekræftelse), og valgfrit angive en client og omdirigerings-URI for forløbet efter afslutning.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;For detaljer, se vejledningen &lt;a href=&quot;https://www.keycloak.org/docs/26.8.0/server_admin/#_workflow_steps_&quot;&gt;Definition af trin&lt;/a&gt;.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Tak til &lt;a href=&quot;https://github.com/bilkoua&quot;&gt;bilkoua&lt;/a&gt; for dette bidrag.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_protocol_mapper_allow_list_for_admin_rest_api&quot;&gt;Protokoltilknytningstilladelsesliste for Admin REST API&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Client-politikker giver nu &lt;code&gt;allowed-protocol-mappers&lt;/code&gt; eksekveren til at begrænse protokolmapper-typer, der kan oprettes eller opdateres gennem de dedikerede Admin REST API protokolmapper-slutpunkter.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_scim_api_supported&quot;&gt;SCIM API (understøttet)&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;SCIM (System for Cross-domain Identity Management) API giver en standardbaseret grænseflade til styring af brugere og grupper inden for et område. Det muliggør problemfri integration med identitetsstyringssystemer og applikationer, der understøtter SCIM-protokollen.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;I denne udgivelse er SCIM API forfremmet fra forhåndsvisning til understøttet. SCIM API modtog omfattende forbedringer, herunder understøttelse af brugerattributter med flere værdier, brugerprofiltilladelser, finkornede administratortilladelser i søgefiltre og forbedret ydeevne for store brugerbaser.
+Se dokumentationen til &lt;a href=&quot;https://www.keycloak.org/docs/26.8.0/server_admin/#_managing_scim&quot;&gt;Administration af brugere og grupper gennem SCIM&lt;/a&gt; for flere detaljer.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect2&quot;&gt;
+&lt;h3 id=&quot;_configuring_and_running&quot;&gt;Konfiguration og kørsel&lt;/h3&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_multi_cluster_v2_supported&quot;&gt;Multi-cluster v2 (understøttet)&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Multi-cluster v2 gør det muligt at forbinde to eller flere Keycloak-klynger uden en ekstern Infinispan-klynge ved at bruge funktionen &lt;code&gt;stateless&lt;/code&gt;.
+Sessionsdata gemmes i databasen, hvilket forenkler implementeringsarkitekturen sammenlignet med multi-cluster v1.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;I denne udgivelse fremmes multi-cluster v2 og funktionen &lt;code&gt;stateless&lt;/code&gt; fra forhåndsvisning til understøttet.
+Funktionen er deaktiveret som standard og kan aktiveres med &lt;code&gt;--features=stateless&lt;/code&gt;.
+En ny implementeringsvejledning til bare-metal- og VM-miljøer er nu tilgængelig sammen med den eksisterende Kubernetes-guide.
+For flere detaljer, se &lt;@links.ha id=&quot;multi-cluster-v2-introduction&quot; /&gt;.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_multi_cluster_v1_deprecated&quot;&gt;Multi-cluster v1 (udfaset)&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Multi-cluster v1 (funktionen &lt;code&gt;multi-site&lt;/code&gt;) er forældet og vil blive fjernet i en fremtidig større udgivelse.
+Multi-cluster v2, som bruger funktionen &lt;code&gt;stateless&lt;/code&gt;, er den anbefalede erstatning.
+Det forenkler implementeringsarkitekturen ved at eliminere den eksterne Infinispan-klynge og dens cross-site replikering.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Hvis du bruger &lt;code&gt;--features=multi-site&lt;/code&gt;, skal du migrere til &lt;code&gt;--features=stateless&lt;/code&gt;.
+For migreringsinstruktioner, se &lt;a href=&quot;https://www.keycloak.org/high-availability/multi-cluster-v2/migrate-from-v1-to-v2&quot;&gt;Migrering fra multi-cluster v1 til v2&lt;/a&gt; i High Availability Guide.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_support_for_encrypted_pem_files_for_tls_certificate_and_private_key&quot;&gt;Understøttelse af krypterede PEM-filer til TLS-certifikat og privat nøgle&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Deployering af Keycloak med krypterede private nøgler krævede tidligere at konvertere dem til et ukrypteret format eller bruge et nøglelager, hvilket tilføjede operationel kompleksitet.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Keycloak understøtter nu krypterede PKCS#8 private nøgler i PEM-format til HTTPS-konfiguration.
+Brug den nye &lt;code&gt;--https-certificate-key-file-password&lt;/code&gt; mulighed for at angive dekrypteringsadgangskoden.
+Administrationsgrænsefladen understøtter også dette via &lt;code&gt;--https-management-certificate-key-file-password&lt;/code&gt;.
+For detaljer, se &lt;@links.server id=&quot;enabletls&quot;/&gt;.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_login_failures_now_stored_in_the_database&quot;&gt;Loginfejl, der nu er gemt i databasen&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Brute force-detekteringsdata er nu fastholdt i databasen som standard, så midlertidigt låste brugere forbliver låst ude på tværs af klyngenstarter.
+Implementeringer, der bruger funktionerne &lt;code&gt;multi-site&lt;/code&gt; eller &lt;code&gt;clusterless&lt;/code&gt;, opbevarer fortsat loginfejl i den eksterne Infinispan-klynge.
+Den tidligere adfærd i hukommelsen er tilgængelig som &lt;code&gt;login-failures:v1&lt;/code&gt;, men er forældet.
+For detaljer, se &lt;a href=&quot;https://www.keycloak.org/docs/26.8.0/upgrading/&quot;&gt;Opgraderingsvejledningen&lt;/a&gt;.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_first_class_cli_options_for_cluster_and_node_name&quot;&gt;Førsteklasses CLI-indstillinger for klynge- og nodenavn&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Det indlejrede cache-klyngenavn og nodenavn kan nu konfigureres med de nye &lt;code&gt;--cache-embedded-cluster-name&lt;/code&gt; og &lt;code&gt;--cache-embedded-node-name&lt;/code&gt; CLI-indstillinger, der erstatter de SPI-indstillinger på lavt niveau, som tidligere var påkrævet.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Som standard er nodenavnet en tilfældig værdi, der genereres ved hver start, hvilket gør det vanskeligt at korrelere metrics, logfiler og JGroups-diagnostik på tværs af genstarter.
+Indstilling af et stabilt nodenavn er især nyttigt for observerbarhedsværktøjer såsom Grafana-dashboards og log-aggregering.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Når du installerer med Keycloak-operatøren, indstilles nodenavnet nu automatisk til Kubernetes pod-navnet (for eksempel &lt;code&gt;keycloak-0&lt;/code&gt;).
+For selvstændige implementeringer på Kubernetes skal du indstille &lt;code&gt;KC_CACHE_EMBEDDED_NODE_NAME&lt;/code&gt; ved at bruge den nedadgående API for at indsætte pod-navnet.
+For ikke-Kubernetes-implementeringer skal du sende &lt;code&gt;--cache-embedded-node-name=&lt;name&gt;&lt;/code&gt; med en værdi, der entydigt identificerer hver node.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_automatic_non_blocking_index_creation_for_large_tables&quot;&gt;Automatisk ikke-blokerende indeksoprettelse for store tabeller&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Ved opgradering af Keycloak med store databasetabeller, blev oprettelse af indeks tidligere sprunget over under skemamigrering for at undgå blokering af opstart.
+Operatører var nødt til at oprette de manglende indekser manuelt.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Keycloak opretter nu automatisk oversprungne indekser i baggrunden efter opstart ved hjælp af ikke-blokerende indeksoprettelse på PostgreSQL, Oracle, MySQL/MariaDB og understøttede Microsoft SQL Server-udgaver.
+Ugyldige PostgreSQL-indekser, der er efterladt af mislykkede tidligere forsøg, registreres og genskabes automatisk.
+På databaser uden ikke-blokerende understøttelse fortsætter Keycloak med at logge SQL'en til manuel udførelse.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_vert_x_based_outbound_http_client_experimental&quot;&gt;Vert.x-baseret udgående HTTP client (eksperimentel)&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Keycloak bruger Apache HTTP Client til alle udgående forbindelser til eksterne tjenester såsom identitetsudbydere, OCSP-respondere og backchannel-logout-slutpunkter.
+Da Keycloak allerede kører på Vert.x/Netty til indgående trafik, tilføjer brug af en separat HTTP-stak til udgående forbindelser unødvendig kompleksitet og afhængighedsoverhead.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Keycloak giver nu en eksperimentel Vert.x-baseret HTTP client, der erstatter Apache HTTP Client med Vert.x/Netty for alle udgående forbindelser.
+For at aktivere det, start Keycloak med &lt;code&gt;--features=http-client:v2&lt;/code&gt;.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Når den er aktiveret, bruger al udgående HTTP-trafik Vert.x HTTP client.
+Eksisterende konfigurationsmuligheder fungerer på samme måde.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;For flere detaljer, se vejledningen &lt;a href=&quot;https://www.keycloak.org/server/outgoinghttp&quot;&gt;Konfiguration af udgående HTTP-anmodninger&lt;/a&gt;.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_helm_chart_operator_install_experimental&quot;&gt;Hjelmdiagram Operatørinstallation (eksperimentel)&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Keycloak frigiver nu et eksperimentelt Helm-diagram for at installere operatøren.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;For installationsinstruktioner, se &lt;a href=&quot;https://www.keycloak.org/guides#operator&quot;&gt;Operatorvejledningen&lt;/a&gt;.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect2&quot;&gt;
+&lt;h3 id=&quot;_organizations&quot;&gt;Organisationer&lt;/h3&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_shared_identity_providers_across_organizations&quot;&gt;Delte identitetsudbydere på tværs af organisationer&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Identitetsudbydere kan nu knyttes til flere organisationer, hvilket muliggør scenarier som f.eks. en enkelt virksomhedsidentitetsudbyder, der betjener brugere på tværs af forskellige forretningsenheder eller datterselskaber, hver repræsenteret som en separat organisation. Hvert identitetsudbyder-link har sin egen konfiguration af automatisk medlemskab og medlemskabstype, hvilket tillader finmasket kontrol over, hvordan brugere indsættes pr. organisation.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Domænerouting er blevet flyttet fra identitetsudbyderen til domæneenheden. Hvert domæne kan uafhængigt angive, hvilken identitetsudbyder, der håndterer godkendelse, og om brugere automatisk omdirigeres. Domæneporten sikrer isolation på tværs af organisationer — en bruger føjes kun automatisk til en organisation, der gør krav på deres e-mail-domæne, selv når flere organisationer deler den samme identitetsudbyder.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Nye identitetsudbyderlinks oprettet efter opgradering som standard til typen Uadministreret medlemskab. Eksisterende links migreres med typen Administreret for at bevare tidligere adfærd.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;For installationsinstruktioner og almindelige konfigurationsmønstre, se &lt;a href=&quot;https://www.keycloak.org/docs/26.8.0/server_admin/#common-organization-setup-recipes_server_administration_guide&quot;&gt;Almindelige opsætningsopskrifter&lt;/a&gt; i Server Administration Guide. For migreringsoplysninger, se &lt;a href=&quot;https://www.keycloak.org/docs/26.8.0/upgrading/&quot;&gt;Opgraderingsvejledningen&lt;/a&gt;.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect2&quot;&gt;
+&lt;h3 id=&quot;_themes&quot;&gt;Temaer&lt;/h3&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_redesigned_identity_provider_buttons_on_the_login_page&quot;&gt;Redesignede identitetsudbyderknapper på loginsiden&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Sektionen for udbydere af sociale identiteter på login-siden er blevet opdateret med opdaterede ikoner, et nyt opdelingslayout og forbedrede knapetiketter.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Hvis du har et brugerdefineret login-tema, kan du se &lt;a href=&quot;https://www.keycloak.org/docs/26.8.0/upgrading/&quot;&gt;Opgraderingsvejledningen&lt;/a&gt; for at få flere oplysninger om, hvad der er ændret.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;h2&gt;Opgradering&lt;/h2&gt;
+&lt;p&gt;Før du opgraderer, se &lt;a href=&quot;https://www.keycloak.org/docs/latest/upgrading/#migration-changes&quot;&gt;migreringsvejledningen&lt;/a&gt; for en komplet liste over ændringer.&lt;/p&gt;
+&lt;h2&gt;Alle løste problemer&lt;/h2&gt;
+&lt;h3&gt;Sikkerhedsrettelser&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50444&quot;&gt;#50444&lt;/a&gt; [CVE-2026-12388] Eskalering af IdP-mapper admin rolle &lt;code&gt;identitetsmægler&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50618&quot;&gt;#50618&lt;/a&gt; [CVE-2026-14781] OIDC-mægler anvender id_token email_verified til brugerinfo-e-mail og markerer ubekræftede adresser som verificerede &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51865&quot;&gt;#51865&lt;/a&gt; [CVE-2026-19608] Gruppekrav med kun navne lader grupper med samme navn opfylde stispecifikke gruppepolitikker &lt;code&gt;autorisationstjenester&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52168&quot;&gt;#52168&lt;/a&gt; CVE-2026-54515 CVE-2026-59889 com.fasterxml.jackson.core:jackson-databind 2.22.0 &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52169&quot;&gt;#52169&lt;/a&gt; CVE-2026-59903 io.netty:netty-codec-http:4.1.136.Final &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Svagheder&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47295&quot;&gt;#47295&lt;/a&gt; LDAP-bindingslegitimationsoplysninger sendt til ny server, når forbindelsens URL ændres &lt;code&gt;ldap&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/49022&quot;&gt;#49022&lt;/a&gt; SAML ECP-slutpunkt returnerer inkonsistent indholdstype på fejlsvar &lt;code&gt;saml&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/49220&quot;&gt;#49220&lt;/a&gt; Client GET-slutpunkter returnerer rå client-hemmeligheder til visning-clients rolleindehavere &lt;code&gt;admin/rbac&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/49239&quot;&gt;#49239&lt;/a&gt; Stop med at gemme private client-nøgler i databasen, og udelad genereringsslutpunkter &lt;code&gt;admin/rbac&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/49242&quot;&gt;#49242&lt;/a&gt; SMTP-maskeret udskiftning af legitimationsoplysninger bekræfter ikke, at destinationsfelterne ikke er ændret &lt;code&gt;admin/api&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/49610&quot;&gt;#49610&lt;/a&gt; Dokument trust grænser for attributbaserede forhold med selvregistrering aktiveret &lt;code&gt;arbejdsgange&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/49784&quot;&gt;#49784&lt;/a&gt; UserInfo Endpoint: Tilføj null-check for SignatureProvider ved validering af JWT-bærer-tokens &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/49785&quot;&gt;#49785&lt;/a&gt; UserInfo Endpoint: Håndter misformet Content-Type-header elegant &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50123&quot;&gt;#50123&lt;/a&gt; Client baseUrl URI-skemavalidering mangler under realm og delvis import &lt;code&gt;admin/api&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50124&quot;&gt;#50124&lt;/a&gt; OIDC: Inverteret returværdi i `compareSessionIdWithSessionCookie()` bagudkompatibilitetssti &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50131&quot;&gt;#50131&lt;/a&gt; Client-politikker: `allowed-protocol-mappers`-håndhævelse mangler for Admin REST API protokolkortlægningsoperationer &lt;code&gt;admin/api&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50135&quot;&gt;#50135&lt;/a&gt; OIDC: PAR-anmodnings-URI'er gemt i engangscache uden realmbinding &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50368&quot;&gt;#50368&lt;/a&gt; OID4VCI: Konto API slet slutpunkt for udstedte verificerbare legitimationsoplysninger mangler ejerskabsvalidering &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50468&quot;&gt;#50468&lt;/a&gt; Parametriserede omfang: Opregning af brugernavn forud for godkendelse via brugernavn/delegationsomfangstyper &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50469&quot;&gt;#50469&lt;/a&gt; Parametriserede omfang: Første-match-præfiks-opløsning tillader permissive omfang for at skygge for strengere omfang &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50470&quot;&gt;#50470&lt;/a&gt; Parametriserede omfang: CustomRegexScopeType anvender admin regex på ubegrænset hackerinput uden længdegrænse &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50471&quot;&gt;#50471&lt;/a&gt; SCIM: Manglende validering af nedre grænse på antal parameter i listeoperationer &lt;code&gt;scim&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50473&quot;&gt;#50473&lt;/a&gt; SCIM: Operations for gruppeslutpunktmedlemmer håndhæver ikke isAdminUser check &lt;code&gt;scim&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50475&quot;&gt;#50475&lt;/a&gt; SCIM: PATCH-operationslisten har ingen størrelsesbegrænsning — mangler maxOperations håndhævelse &lt;code&gt;scim&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50489&quot;&gt;#50489&lt;/a&gt; Client API v2: Midlertidig oprettelse af client via addClient() shim omgår godkendelse på realmniveau &lt;code&gt;admin/ZZPHli&gt;03/ZZPHli&gt;0
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50493&quot;&gt;#50493&lt;/a&gt; Client API v2: Operatør deaktiverer TLS-værtsnavnbekræftelse for adminforbindelse &lt;code&gt;admin/api-v2&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50517&quot;&gt;#50517&lt;/a&gt; OID4VCI: key_attestations_required håndhæves ikke, når key_attestation header mangler fra beviset JWT &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50518&quot;&gt;#50518&lt;/a&gt; OID4VCI: Nøglebekræftelse x5c-kæde valideret mod systemcacerts uden EKU eller tilbagekaldelse &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50520&quot;&gt;#50520&lt;/a&gt; OID4VCI: Ubundet udløbsparameter på /create-credential-offer tillader ubestemte præ-godkendelseskoder &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50521&quot;&gt;#50521&lt;/a&gt; OID4VCI: getAttestationRequirements() hardcodes proof-type nøgle til jwt ignorering af andre typer &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50523&quot;&gt;#50523&lt;/a&gt; OID4VCI: LD-VC-underskriver henter eksterne @context-URL'er over HTTP uden tilladelsesliste eller cache &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50524&quot;&gt;#50524&lt;/a&gt; OID4VCI: User-editable did attribut brugt som legitimationssubjekt med kun realm-local unikhed &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50533&quot;&gt;#50533&lt;/a&gt; Identity Broker v2: Wrong-IdP-token returneret efter kontotilknytning på grund af sessionsnote uden navneafstand &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50602&quot;&gt;#50602&lt;/a&gt; Håndtering af HTTP/2-forbindelsessammenlægningsproblemer, der stammer fra jokertegncertifikater &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50749&quot;&gt;#50749&lt;/a&gt; OID4VC JWT-bevis JWK-kravtype forvirring crasher bevisvalidering &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50934&quot;&gt;#50934&lt;/a&gt; Dekryptering af legitimationsanmodninger accepterer RSA1_5 for RSA-OAEP-256 krypteringsnøgler &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50965&quot;&gt;#50965&lt;/a&gt; URI client-policy eksekvere udelader OIDC front-channel logout URI &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50985&quot;&gt;#50985&lt;/a&gt; SCIM-brugere filtrerer lækager skjult gruppemedlemskab under FGAP &lt;code&gt;scim&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50986&quot;&gt;#50986&lt;/a&gt; SCIM Groups filter lækager skjult brugermedlemskab under FGAP &lt;code&gt;scim&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50987&quot;&gt;#50987&lt;/a&gt; SCIM-læser og -filtre omgår brugerprofilvisningstilladelser for tilknyttede attributter &lt;code&gt;scim&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50988&quot;&gt;#50988&lt;/a&gt; Begivenheder for medlemskab af arbejdsflowgruppe forveksler skråstregnavnede grupper med indlejrede stier &lt;code&gt;arbejdsgange&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50989&quot;&gt;#50989&lt;/a&gt; Workflow-rollebegivenheder matcher client- og realm-roller efter bare navn &lt;code&gt;workflows&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50991&quot;&gt;#50991&lt;/a&gt; SCIM-bruger skriver omgå brugerprofilredigeringstilladelser for tilpassede attributter &lt;code&gt;scim&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50999&quot;&gt;#50999&lt;/a&gt; Samme-sekund rotation af opdateringstoken tillader forældet token-genafspilning &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51109&quot;&gt;#51109&lt;/a&gt; SD-JWT-verifikation accepterer signaturer, hvis algoritme afviger fra JWS-headeren &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51127&quot;&gt;#51127&lt;/a&gt; Vedvarende brugersessioner: cache-miss rehydrerer ubetinget cache fra DB, genopliver slettede sessioner &lt;code&gt;lagring&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51139&quot;&gt;#51139&lt;/a&gt; Serveroplysninger afslører databasedriftsdetaljer for view-realm-administratorer &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51158&quot;&gt;#51158&lt;/a&gt; Brugerpartielle filtre ignorer medlemskab af forfædregruppe nægter &lt;code&gt;admin/fine-grained-permissions&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51211&quot;&gt;#51211&lt;/a&gt; SAML: Tilføj signaturbekræftelse for indgående LogoutResponse-meddelelser &lt;code&gt;saml&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51212&quot;&gt;#51212&lt;/a&gt; JOSE: Base64Url-dekoder afgiver en umarkeret undtagelse på kun padding-input &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51241&quot;&gt;#51241&lt;/a&gt; Client update admin hændelser beholder private-key attributter &lt;code&gt;admin/api&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51242&quot;&gt;#51242&lt;/a&gt; Gendannelse af registreringsadgangstoken gemmer live-bærer-tokens i admin-begivenheder &lt;code&gt;admin/api&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51243&quot;&gt;#51243&lt;/a&gt; RP-initieret logout kan undertrykke upstream-mæglerlogout med forfalsket initiating_idp &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51276&quot;&gt;#51276&lt;/a&gt; Ubegrænset Class.forName() på forespørgselsparameter i ComponentResource.getSubcomponentConfig &lt;code&gt;admin/api&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51311&quot;&gt;#51311&lt;/a&gt; Uautenticated NullPointerException (HTTP 500) på OIDC Dynamic Client Registration PUT via feltet &quot;scope&quot; (CWE-476) &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51328&quot;&gt;#51328&lt;/a&gt; Client-type skrivebeskyttet client-egenskaber kan omgås under registreringen &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51535&quot;&gt;#51535&lt;/a&gt; Admin API v2 client-opdatering rydder ikke op i gamle roterede hemmelige attributter &lt;code&gt;admin/api-v2&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51699&quot;&gt;#51699&lt;/a&gt; Manglende sikkerhedsheadere på rodsti-omdirigering, når http-relative-path er konfigureret &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52013&quot;&gt;#52013&lt;/a&gt; [OID4VCI] uautoriseret RSA1_5-udfyldningsorakel i OID4VCI-legitimationsanmodninger &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52058&quot;&gt;#52058&lt;/a&gt; Tilføj advarsel om dynamiske webadresser for at afspejle faren for forurening af værtsnavne &lt;code&gt;docs&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52105&quot;&gt;#52105&lt;/a&gt; OID4VC udstedte sletning af legitimationsoplysninger, der ikke omfattede stibruger eller realm &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52106&quot;&gt;#52106&lt;/a&gt; SAML-metadatanøglecachen er ikke ugyldig på client-opdateringer &lt;code&gt;saml&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52398&quot;&gt;#52398&lt;/a&gt; Samtidig afslutning af én WebAuthn-registreringsceremoni fortsætter flere adgangskodeløse legitimationsoplysninger &lt;code&gt;autentificering/webauthn&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52400&quot;&gt;#52400&lt;/a&gt; LDAP-adgangskode-politik svarkontrol-parser-defekter — advarsel/fejl-tagkollision (forfalskning og undertrykkelse af tvungen adgangskodeændring) plus uopfanget NumberFormatException-loginfejl &lt;code&gt;ldap&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52598&quot;&gt;#52598&lt;/a&gt; SCIM-medlemskab PATCH-hændelser udelader det ændrede forhold fra revisionssporet &lt;code&gt;scim&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52599&quot;&gt;#52599&lt;/a&gt; SCIM-legacy-forespørgselsroller udleder medlemskaber på tværs af ressourcer, når FGAP er deaktiveret &lt;code&gt;scim&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52640&quot;&gt;#52640&lt;/a&gt; SCIM Group DELETE omgår administrativ ressourcebeskyttelse gennem kaskade &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52642&quot;&gt;#52642&lt;/a&gt; Sletning af SCIM-bruger springer oprydning i sikkerhedstilstand over &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52644&quot;&gt;#52644&lt;/a&gt; Fraværsbaseret fuldførelsesprædikat kan ikke skelne forbrugt og aldrig-vedvarende hændelser &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52645&quot;&gt;#52645&lt;/a&gt; Bulk HQL executeUpdate omgår AsyncCommitIntegrator sikkerhedsklassificering &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52646&quot;&gt;#52646&lt;/a&gt; Samtidige fejl ved brute-force nulstillingsgrænse kan slette nyligt registrerede forsøg &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52650&quot;&gt;#52650&lt;/a&gt; LoginFailureEntity async commit klassificering kan kassere fejltællere efter failover &lt;code&gt;infinispan&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52651&quot;&gt;#52651&lt;/a&gt; Multi-Cluster v2 RPO &quot;Intet datatab&quot; er i konflikt med standard async commit af flygtige data &lt;code&gt;docs&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52664&quot;&gt;#52664&lt;/a&gt; Adgangskodeafvisningsliste kan omgås under tyrkisk &lt;code&gt;godkendelse&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52665&quot;&gt;#52665&lt;/a&gt; Samme navn client-rollen autoriserer offermålrettede legitimationsoplysninger via rollenavneforvirring &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52666&quot;&gt;#52666&lt;/a&gt; Genbrug af et roteret OID4VCI-opdateringstoken genudsteder legitimationsautoritet &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt; gentagne gange
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52667&quot;&gt;#52667&lt;/a&gt; Brugerredigerbar tilknyttet attribut kan forlænge en SD-JWT-legitimationsoplysninger ud over den udsteder-konfigurerede levetid &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52668&quot;&gt;#52668&lt;/a&gt; Udstedelse af legitimationsoplysninger ignorerer det administratorgodkendte attribut-øjebliksbillede &lt;code&gt;docs&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52669&quot;&gt;#52669&lt;/a&gt; Ugodkendte anmodninger om legitimationsoplysninger udløser privat-nøgle JWE-dekryptering før bærergodkendelse &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52670&quot;&gt;#52670&lt;/a&gt; Opdatering af et stjålet målrettet tilbud giver en anden bruger mulighed for at omgå tilbudskrævet udstedelse &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52671&quot;&gt;#52671&lt;/a&gt; OID4VCI SD-JWT-udstedelse gør array-krav alt-eller-intet afsløringer &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52681&quot;&gt;#52681&lt;/a&gt; kcadm bevarer verdenslæsbare tilladelser på eksisterende konfigurationsfiler &lt;code&gt;admin/api-v2&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52684&quot;&gt;#52684&lt;/a&gt; SCIM-søgning skriver rå filterværdier til fejlretningslogfiler &lt;code&gt;scim&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52691&quot;&gt;#52691&lt;/a&gt; Tokenudvekslingsudbyders routing gør det muligt for delegationstokens at omgå aktørvalidering via standardudveksling &lt;code&gt;token-udveksling&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52696&quot;&gt;#52696&lt;/a&gt; Gendannede websteder kan gennemtvinge forældet sikkerhedskonfiguration i op til en times &lt;code&gt;lagring&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52732&quot;&gt;#52732&lt;/a&gt; [OID4VCI] Sørg for, at OID4VCI-adgangstoken kun kan bruges til legitimationsslutpunkt &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52919&quot;&gt;#52919&lt;/a&gt; OID4VCI: Forebyggelse af hukommelseslækage og tilføjelse af dekompressionsgrænse &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/53166&quot;&gt;#53166&lt;/a&gt; Realm-import nulstiller organisation-IdP-linkpolitik til tilladelige standarder &lt;code&gt;identitetsmæglervirksomhed&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/53307&quot;&gt;#53307&lt;/a&gt; Identitetsudbyderens læser afslører organisationslinks uden for den, der ringer op, &lt;code&gt;identitetsmæglervirksomhed&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Udgåede funktioner&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/44062&quot;&gt;#44062&lt;/a&gt; Skal delegering af Kerberos-legitimationsoplysninger udfases? &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51921&quot;&gt;#51921&lt;/a&gt; Udfase ældre OIDC client-switche fra 'OpenID Connect-kompatibilitetstilstande' &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52121&quot;&gt;#52121&lt;/a&gt; Udfase flygtige sessioner og tillad fravalg af sessionscache &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52923&quot;&gt;#52923&lt;/a&gt; Fraskriv &quot;Fuldt omfang tilladt&quot; client switch &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/53219&quot;&gt;#53219&lt;/a&gt; Fraskriv andre client-registreringsudbydere end OIDC &lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Fjernede funktioner&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51897&quot;&gt;#51897&lt;/a&gt; Afvis rute fra AUTH_SESSION_ID-cookie til klæbrige sessioner &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52130&quot;&gt;#52130&lt;/a&gt; Udfase funktionen uden klynge &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52480&quot;&gt;#52480&lt;/a&gt; EOL Keycloak Realm Operator &lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Nye funktioner&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/16738&quot;&gt;#16738&lt;/a&gt; Understøttet client hemmelig rotation &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/48899&quot;&gt;#48899&lt;/a&gt; SSF: Tilføj understøttelse af RiscAccountPurged-hændelsen &lt;code&gt;ssf&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50644&quot;&gt;#50644&lt;/a&gt; [OID4VP] Understøtter direct_post.jwt (krypteret) svartilstand &lt;code&gt;godkendelse&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50876&quot;&gt;#50876&lt;/a&gt; opdater admin client-tests for at bruge sortering og filtrering &lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Forbedringer&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/16947&quot;&gt;#16947&lt;/a&gt; group.spec.ts indeholder ikke et eksempel på, hvordan man tilføjer attributter under oprettelse af grupper &lt;code&gt;admin/client-js&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/22524&quot;&gt;#22524&lt;/a&gt; Forbedre WebAuthn-fejlmeddelelser &lt;code&gt;oversættelser&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/22962&quot;&gt;#22962&lt;/a&gt; SAML-svar med ugyldige signaturer &lt;code&gt;saml&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/27437&quot;&gt;#27437&lt;/a&gt; Accepter krypteret PEM TLS-certifikatnøgle &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/32080&quot;&gt;#32080&lt;/a&gt; Infinispan: LoginFailures cache bør ikke være ubegrænset &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/40211&quot;&gt;#40211&lt;/a&gt; Tilføj link til clients i UsedBy-tip til godkendelsesflow-liste i admin ui &lt;code&gt;admin/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/40246&quot;&gt;#40246&lt;/a&gt; Valg af værdi i combobox er ikke angivet som standard &lt;code&gt;admin/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/43741&quot;&gt;#43741&lt;/a&gt; Parametriseret client_id i organisationens invitationslink og invitationstoken &lt;code&gt;organisationer&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/44605&quot;&gt;#44605&lt;/a&gt; Infinispan-metrics bør ikke indeholde en dynamisk node-etiket &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/44963&quot;&gt;#44963&lt;/a&gt; Fejl med adgangsnøgle &quot;User verification requirement&quot; er ikke oversat &lt;code&gt;oversættelser&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46555&quot;&gt;#46555&lt;/a&gt; Samtidig oprettelse af indeks på PostgreSQL og andre databaser til DB-migreringer &lt;code&gt;storage&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47921&quot;&gt;#47921&lt;/a&gt; Kontokonsol: Tilføj sessionsafslutning pr. applikation på siden Applikationer &lt;code&gt;account/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47945&quot;&gt;#47945&lt;/a&gt; God proxy-instruktion til en produktionsklar Keycloak-opsætning &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/48063&quot;&gt;#48063&lt;/a&gt; refresh_expires_in er 0 for offline-tokens, når Offline Session Max Limited er deaktiveret, men serveren gennemtvinger Offline Session Idle &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/48216&quot;&gt;#48216&lt;/a&gt; KeyCloak Admin Client - Support Jackson 3 &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/48349&quot;&gt;#48349&lt;/a&gt; Opgrader FreeMarker til den seneste version &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/48448&quot;&gt;#48448&lt;/a&gt; DNS-genbindingsangreb for at skabe bling SSRF &lt;code&gt;docs&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/48847&quot;&gt;#48847&lt;/a&gt; Opdater værdi &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/49039&quot;&gt;#49039&lt;/a&gt; Signeret JWT - Federated: Support managed Kubernetes (EKS, GKE, AKS) via dynamisk OIDC-udstederopdagelse &lt;code&gt;identitetsmæglervirksomhed&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/49044&quot;&gt;#49044&lt;/a&gt; Bedre hukommelsesstyring med argon2 &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/49056&quot;&gt;#49056&lt;/a&gt; Gør feltet Roller valgfrit på fanen client Authorization Evaluate &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/49297&quot;&gt;#49297&lt;/a&gt; Tilføj `invite-user` workflow trin &lt;code&gt;workflows&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/49493&quot;&gt;#49493&lt;/a&gt; [SAST] Begræns direkte adgang til variabel `issuedFor` &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/49549&quot;&gt;#49549&lt;/a&gt; Opgrader til Quarkus 3.40 LTS &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/49767&quot;&gt;#49767&lt;/a&gt; Refactor SSF for at bruge keycloak-admin-client og reagere hook form &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/49874&quot;&gt;#49874&lt;/a&gt; Sådan opretter du en JFR-optagelse med JDK-standardværktøjer &lt;code&gt;observation&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/49968&quot;&gt;#49968&lt;/a&gt; Skift intern HTTP client fra Apache til Vert.x/Netty &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50159&quot;&gt;#50159&lt;/a&gt; Gør UuidUnmodified mere generisk, så vi kan bruge det på flere felter &lt;code&gt;admin/api-v2&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50221&quot;&gt;#50221&lt;/a&gt; Tilføj standard-ikke-slutpunktsmetoder til admin api v2-grænseflader efter behov for indtastning &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50695&quot;&gt;#50695&lt;/a&gt; [OID4VCI] Implementer manglende HAIP-overensstemmelsestests &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50803&quot;&gt;#50803&lt;/a&gt; Dokumentér adgangskodepolitikken SPI i serverudviklervejledningen &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50911&quot;&gt;#50911&lt;/a&gt; Sørg for ensartet tilbagerulning af transaktioner på tværs af alle fejlsvarstier &lt;code&gt;kerne&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50948&quot;&gt;#50948&lt;/a&gt; Sortering af applikationer i kontokonsol &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50970&quot;&gt;#50970&lt;/a&gt; Manglende indeks på WORKFLOW_STATE.SCHEDULED_STEP_TIMESTAMP forårsager fuld filterscanning i getDueScheduledSteps &lt;code&gt;arbejdsgange&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50992&quot;&gt;#50992&lt;/a&gt; Redesign identitetsudbyderknapper på loginsiden &lt;code&gt;login/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51214&quot;&gt;#51214&lt;/a&gt; Forbedre runtime, når du opbygger brugerrepræsentationer via brugerprofil &lt;code&gt;brugerprofil&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51263&quot;&gt;#51263&lt;/a&gt; Organisation group-by-path endpoint returnerer en kort repræsentation i stedet for en fuld repræsentation &lt;code&gt;organisationer&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51273&quot;&gt;#51273&lt;/a&gt; Opgrader til Quarkus 3.37.4 &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51305&quot;&gt;#51305&lt;/a&gt; Token Exchange Delegation for Clients &lt;code&gt;token-exchange&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51310&quot;&gt;#51310&lt;/a&gt; Opgrader til Quarkus 3.38 &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51359&quot;&gt;#51359&lt;/a&gt; Komplet Identity Provider-support i Test Framework Realm DSL &lt;code&gt;test-framework&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51400&quot;&gt;#51400&lt;/a&gt; SCIM-brugerserialisering skaber ~200 gange flere UserProfile-forekomster end nødvendigt &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51402&quot;&gt;#51402&lt;/a&gt; SCIM-søgning/-liste udfører ubetinget COUNT(*) forespørgsel på hver anmodning &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51403&quot;&gt;#51403&lt;/a&gt; SCIM-filterstrengen parses to gange gennem ANTLR4 grammatik pr. anmodning &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51413&quot;&gt;#51413&lt;/a&gt; [CIMD] Ressourceindikatorer med CIMD &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51428&quot;&gt;#51428&lt;/a&gt; Sørg for ensartet tilbagerulning af transaktioner i SCIM-fejlsvarstier &lt;code&gt;scim&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51432&quot;&gt;#51432&lt;/a&gt; Opgrader til Quarkus 3.38.1 &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51450&quot;&gt;#51450&lt;/a&gt; Ens QR-kode- og opdelingskomponenter i login-temaet &lt;code&gt;login/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51451&quot;&gt;#51451&lt;/a&gt; [OID4VP] Forbedre loginsidelayout på tværs af enheder &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51455&quot;&gt;#51455&lt;/a&gt; Ens OTP-opsætningsknapper for at bruge delt `buttons`-makro &lt;code&gt;login/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51481&quot;&gt;#51481&lt;/a&gt; Introducer dedikeret delegeringstilladelse til tokenudvekslingsdelegering &lt;code&gt;token-exchange&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51489&quot;&gt;#51489&lt;/a&gt; Føj skuespiller til efterligningstokens og detaljer til hændelseslogfiler &lt;code&gt;core&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51506&quot;&gt;#51506&lt;/a&gt; Spring unødvendig udbyderinitialisering over for ikke-serverkommandoer &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51528&quot;&gt;#51528&lt;/a&gt; Godkendelsesbegivenheder skal skelne mellem primær og roteret client-hemmelighed &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51537&quot;&gt;#51537&lt;/a&gt; Forbedre hjælpeteksten til felterne for admin tilladelser (FGAP) &lt;code&gt;autorisationstjenester&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51676&quot;&gt;#51676&lt;/a&gt; Skelne mellem login-tema og kontokonsol for en allerede eksisterende mail i Keycloak &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51685&quot;&gt;#51685&lt;/a&gt; SCIM bør også returnere en forbudt svarstatus for skemaer og ressourcetyper, hvis forespørgslen er til stede i anmodningen &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51687&quot;&gt;#51687&lt;/a&gt; SCIM-filtreret søgning bør udnytte Infinispan-entitetscachen &lt;code&gt;scim&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51701&quot;&gt;#51701&lt;/a&gt; Gem provider.jar mtime i sekunder i keycloak-persisted.properties for Quarkus re-augmentation &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51797&quot;&gt;#51797&lt;/a&gt; Keycloak med jdbc-ping-stak kunne ikke oprette en klynge efter MariaDB-gendannelsesproceduren &lt;code&gt;infinispan&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51808&quot;&gt;#51808&lt;/a&gt; Retarget quarkus-ved siden af Quarkus 3.39-gren efter 3.x-gren blev droppet &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51851&quot;&gt;#51851&lt;/a&gt; Undgå uenighed om IDX_USER_SESSION_EXPIRATION_* indekser på MS SQL/MySQL &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51854&quot;&gt;#51854&lt;/a&gt; Optimer indeksstørrelser til sessionslagring i databasen &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51855&quot;&gt;#51855&lt;/a&gt; Client-konfigurationsændringer udbredes ikke mellem websteder &lt;code&gt;infinispan&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51900&quot;&gt;#51900&lt;/a&gt; Undgå opdateringer til IDX_USER_SESSION_EXPIRATION_LAST_REFRESH ved hver token-opdatering &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51938&quot;&gt;#51938&lt;/a&gt; Opgrader til Quarkus 3.39.0.CR1 &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51968&quot;&gt;#51968&lt;/a&gt; Undlad at ombryde undtagelser, når du kører tests eksternt i den nye testramme &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52012&quot;&gt;#52012&lt;/a&gt; Udvid asynkron commit-optimering til SQL Server og Oracle &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52126&quot;&gt;#52126&lt;/a&gt; Afvis login-fejl i hukommelsen og gør vedvarende login-fejl til standard &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52127&quot;&gt;#52127&lt;/a&gt; Opgrader til Quarkus 3.39.1 &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52268&quot;&gt;#52268&lt;/a&gt; Organisationsautentificering sletter det indtastede brugernavn, når det falder igennem til standardidentity-provider-redirector (ingen login_hint) &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52356&quot;&gt;#52356&lt;/a&gt; Opgrader til Quarkus 3.39.2 &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52722&quot;&gt;#52722&lt;/a&gt; Opgrader til Infinispan 16.0.15 &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52943&quot;&gt;#52943&lt;/a&gt; Opgrader til Quarkus 3.40.0.CR1 &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52988&quot;&gt;#52988&lt;/a&gt; Cache-parset temaressourceerklæringer for at undgå genparsing af dem på hver login-side, der gengiver &lt;code&gt;login/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52992&quot;&gt;#52992&lt;/a&gt; Cache den løste max-længde-konfiguration for OIDC-anmodningsparametre &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52994&quot;&gt;#52994&lt;/a&gt; Undgå at bygge WebAuthn trust-bekræftelsen ved hvert login &lt;code&gt;login/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/53010&quot;&gt;#53010&lt;/a&gt; MCP-dokumentation til 26.8 &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/53211&quot;&gt;#53211&lt;/a&gt; Føj sessionspand og et grovkornet tidsstempel til ROOT_AUTH_SESSION for at reducere indeksindholdet &lt;code&gt;lagring&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/53242&quot;&gt;#53242&lt;/a&gt; SAML-mægler: IdP-initieret logout mislykkes med HTTP 500 og rulles tilbage, når IdP'en ikke har en enkelt logout-service-URL &lt;code&gt;identitetsmæglervirksomhed&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Bugs&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/41394&quot;&gt;#41394&lt;/a&gt; Flow går tilbage, når du ændrer landestandard eller opdaterer side (regression af #30520 / #30644) &lt;code&gt;godkendelse&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/41433&quot;&gt;#41433&lt;/a&gt; Efter opdatering fra 26.0 til 26.1 omfang kontotema keycloak.v3 fungerer ikke for brugerdefinerede komponenter &lt;code&gt;account/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/44832&quot;&gt;#44832&lt;/a&gt; Problem med oprettelse af bruger med definerede standardgrupper, med identitetsudbyder og fødereret openldap &lt;code&gt;ldap&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47482&quot;&gt;#47482&lt;/a&gt; [quarkus-next] ConcurrentModificationException i parallel Quarkus build-trin &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/48043&quot;&gt;#48043&lt;/a&gt; [OID4VCI] c_nonce Gentag &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/48188&quot;&gt;#48188&lt;/a&gt; [OID4VCI] Udstedelse med autorisationskodeflow antager samme client_id for tilbudsoprettelse og indløsning &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/48858&quot;&gt;#48858&lt;/a&gt; 'view-clients' omgår 'view-users'-begrænsning via 'client-scoped'-endepunkter &lt;code&gt;admin/fine-grained-permissions&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/49077&quot;&gt;#49077&lt;/a&gt; NullPointerException i ResourceIndicatorsPostProcessor, når adgangstokenmålgruppen er null &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/49236&quot;&gt;#49236&lt;/a&gt; SSF: Client-omfang ssf.read og ssf.manage blev ikke oprettet, når SSF var aktiveret for eksisterende realm &lt;code&gt;ssf&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/49731&quot;&gt;#49731&lt;/a&gt; Oprettelse af en ny verden fra json ved hjælp af kcadm giver en PK-overtrædelse på KEYCLOAK_ROLE, selvom den kun er defineret én gang i JSON. &lt;code&gt;lager&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/49891&quot;&gt;#49891&lt;/a&gt; [OID4VCI] CNF er ikke inkluderet i sd-jwt, når number_of_decoys ikke er eksplicit konfigureret &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/49964&quot;&gt;#49964&lt;/a&gt; Forkert indholdstype-header forårsager HTTP 500 på token-endepunkter i stedet for RFC 6749 §5.2-kompatible 400 &lt;code&gt;autorisationstjenester&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50110&quot;&gt;#50110&lt;/a&gt; Keycloak respekterer ikke `--https-trust-store-type`, når Trust Store &lt;code&gt;kernen&lt;/code&gt;&lt;/li&gt; automatisk oprettes
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50178&quot;&gt;#50178&lt;/a&gt; Scope-baseret tilladelse accepterer et omfang, der ikke er knyttet til den valgte ressource (Admin REST API) &lt;code&gt;autorisationstjenester&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50190&quot;&gt;#50190&lt;/a&gt; Admin Console: lagring af attributter mislykkes, når attributnøglen er &quot;constructor&quot;, &quot;toString&quot; eller et andet Object.prototype-navn &lt;code&gt;admin/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50209&quot;&gt;#50209&lt;/a&gt; LifeSciences-login virker ikke længere i Keycloak-version 26.6.3 &lt;code&gt;godkendelse&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50228&quot;&gt;#50228&lt;/a&gt; SearchQuery.getFields() undtagelser &lt;code&gt;admin/api&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50362&quot;&gt;#50362&lt;/a&gt; [CIMD] Claude Desktop-godkendelse afvist af Keycloak: jwt-bearer grant type incompatible with public client &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50535&quot;&gt;#50535&lt;/a&gt; Admin UI: Ressourcesøgning virker ikke i Autorisationsevaluer &quot;Ressourcer og omfang - nøgle&quot;-vælgeren &lt;code&gt;admin/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50590&quot;&gt;#50590&lt;/a&gt; ConcurrentModificationException i OrganizationAdapter.setAttributes på samtidige PUT /organisations/{id} &lt;code&gt;organisationer&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50596&quot;&gt;#50596&lt;/a&gt; Synkroniseringer af brugerforbund vil altid fjerne alle brugere af et område fra brugerens cache &lt;code&gt;lager&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50629&quot;&gt;#50629&lt;/a&gt; REVOKE_GRANT_ERROR forhindrer logout undtagen når kontokonsollen er åben på en anden fane &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50684&quot;&gt;#50684&lt;/a&gt; SAML-mæglerartefaktbinding kan ikke validere signeret indlejret svar inde i ArtifactResponse: Kan ikke løse element med ID &lt;code&gt;saml&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50687&quot;&gt;#50687&lt;/a&gt; UI viser nedarvet rolle som ikke-nedarvet, når den samme rolle også tildeles manuelt &lt;code&gt;admin/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50691&quot;&gt;#50691&lt;/a&gt; E-mail ikke med små bogstaver i &quot;Læs altid værdi fra LDAP&quot;-delegat (ufuldstændig rettelse fra #43254) &lt;code&gt;ldap&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50694&quot;&gt;#50694&lt;/a&gt; Natlige overensstemmelsestests mislykkes &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50700&quot;&gt;#50700&lt;/a&gt; Eksport af et område med brugere siger, at det har brug for filparameter, som leveres &lt;code&gt;admin/cli&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50720&quot;&gt;#50720&lt;/a&gt; Trusted SSF-hændelsemission fortsætter ordret hændelsesnyttelast i adminhændelser &lt;code&gt;ssf&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50788&quot;&gt;#50788&lt;/a&gt; At sætte --optimized before-kommando giver en forvirrende fejlmeddelelse &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50791&quot;&gt;#50791&lt;/a&gt; NPE smidt på null-hemmelighed i AbstractOauth2IdentityProdivder &lt;code&gt;godkendelse&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50796&quot;&gt;#50796&lt;/a&gt; ClientManager.isInternalClient kontrollerer kun for &quot;master&quot; realm &lt;code&gt;core&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50800&quot;&gt;#50800&lt;/a&gt; SCIM: query-users rolle returnerer tom ressourcematrix trods korrekt totalResultater &lt;code&gt;scim&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50807&quot;&gt;#50807&lt;/a&gt; Dynamisk client-registrering: &quot;scope&quot;-medlem i anmodningen undertrykker realm-standard client-omfang på den oprettede client &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50812&quot;&gt;#50812&lt;/a&gt; Syntetisk SSF-emit accepterer uoverensstemmende bruger- og lejeremner, når kun lejeren er tilmeldt &lt;code&gt;ssf&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50813&quot;&gt;#50813&lt;/a&gt; Keycloak anvender ikke forbindelsestimeout, når Oracle kører i XA-tilstand &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50845&quot;&gt;#50845&lt;/a&gt; Duplikat af #46382, #46178, #46433 : rapporterer, fordi ingen faktisk blev rettet for denne sag. &lt;code&gt;admin/client-js&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50854&quot;&gt;#50854&lt;/a&gt; NPE i eksekveringskonfigurationsvalidering &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50860&quot;&gt;#50860&lt;/a&gt; Tom eller nul beskrivelse forårsager dobbelt &quot;Tilladt felt:&quot; &lt;code&gt;admin/api&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50877&quot;&gt;#50877&lt;/a&gt; [DOC] FGAPv2: Klargør, at administrationsomfang for brugere og administrer-medlemmer på gruppe inkluderer oprettelse af brugere &lt;code&gt;admin/fine-grained-permissions&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50907&quot;&gt;#50907&lt;/a&gt; [kcw] `kcw dev` greps forkert Keycloak-version &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50944&quot;&gt;#50944&lt;/a&gt; Flaky Admin UI E2E-test: `initial-access.spec.ts` &lt;code&gt;ci&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50975&quot;&gt;#50975&lt;/a&gt; Admin UI E2E testfejl - SSF Stream &lt;code&gt;ssf&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/50994&quot;&gt;#50994&lt;/a&gt; Ustabile admin-brugergrænsefladetest &lt;code&gt;admin/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51004&quot;&gt;#51004&lt;/a&gt; Ældre OIDC-mæglertokenudveksling accepterer ID-tokens udstedt til en anden målgruppe &lt;code&gt;identitetsmæglervirksomhed&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51018&quot;&gt;#51018&lt;/a&gt; Skrivefejl i &quot;Integrating with Model Context Protocol (MCP)&quot; (mcp-authz-server.adoc) &lt;code&gt;docs&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51064&quot;&gt;#51064&lt;/a&gt; Flaky test: org.keycloak.testsuite.forms.BrowserFlowTest#testUserWithOneAdditionalFactorOtpSuccess &lt;code&gt;ci&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51073&quot;&gt;#51073&lt;/a&gt; Flaky test: org.keycloak.testsuite.forms.MultipleTabsLoginTest#multipleTabsParallelLoginTestWithAuthSessionExpiredAndRequiredAction &lt;code&gt;ci&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51074&quot;&gt;#51074&lt;/a&gt; Flaky test: org.keycloak.testsuite.forms.MultipleTabsLoginTest#multipleTabsParallelLoginTestWithAuthSessionExpiredInTheMiddle &lt;code&gt;ci&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51075&quot;&gt;#51075&lt;/a&gt; Flaky test: org.keycloak.testsuite.forms.MultipleTabsLoginTest#multipleTabsParallelLoginTestWithAuthSessionExpiredAndRefreshInTab1 &lt;code&gt;ci&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51076&quot;&gt;#51076&lt;/a&gt; Flaky test: org.keycloak.testsuite.forms.MultipleTabsLoginTest#multipleTabsParallelLoginTest &lt;code&gt;ci&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51100&quot;&gt;#51100&lt;/a&gt; Gendannelseskoder har et numerisk inputfelt, selvom alfanumeriske koder genereres &lt;code&gt;login/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51113&quot;&gt;#51113&lt;/a&gt; Brug af andenklasses konfiguration er muligvis ikke maskeret i show-config &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51123&quot;&gt;#51123&lt;/a&gt; Logout mislykkes, når IdP er deaktiveret &lt;code&gt;identitetsmæglervirksomhed&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51128&quot;&gt;#51128&lt;/a&gt; PreparedStatement kan højst have 65.535 parametre &lt;code&gt;lager&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51137&quot;&gt;#51137&lt;/a&gt; Tokenudveksling og JWT-tildelinger ignorerer use-lightweight-access-token politik &lt;code&gt;token-exchange&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51146&quot;&gt;#51146&lt;/a&gt; Testgodkendelse mislykkes efter korrektion af LDAP-forbindelses-URL, indtil konfigurationen er gemt &lt;code&gt;ldap&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51153&quot;&gt;#51153&lt;/a&gt; SCIM-filter parentPath ikke gemt/gendannet i visitValuePath, bryder indlejret valuePath &lt;code&gt;scim&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51155&quot;&gt;#51155&lt;/a&gt; SCIM PATCH håndhæver ikke attributmutabilitet &lt;code&gt;scim&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51156&quot;&gt;#51156&lt;/a&gt; SCIM PATCH NPE, når anmodningens brødtekst indeholder &quot;skemaer&quot;: null &lt;code&gt;scim&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51169&quot;&gt;#51169&lt;/a&gt; Flaky test: org.keycloak.testsuite.forms.RecoveryAuthnCodesAuthenticatorTest#test09recoveryAuthnCodesWithThresholdConfigured &lt;code&gt;ci&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51187&quot;&gt;#51187&lt;/a&gt; [OID4VCI] Håndtering af realm valgfri client scopes &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51191&quot;&gt;#51191&lt;/a&gt; OID4VPVerifierTestBase-fejl i CI &lt;code&gt;testsuite&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51201&quot;&gt;#51201&lt;/a&gt; Labeler kan ikke indstille versionen i hovedgrenen &lt;code&gt;ci&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51213&quot;&gt;#51213&lt;/a&gt; Admin API v2: SAML string-attribute mapper fjerner ikke attributter på eksplicit null eller udeladelse &lt;code&gt;saml&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51253&quot;&gt;#51253&lt;/a&gt; Bestå ikke client for Delegation parametriseret omfangstype &lt;code&gt;admin/fine-grained-permissions&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51256&quot;&gt;#51256&lt;/a&gt; Flaky test: org.keycloak.testsuite.webauthn.registration.passwordless.PwdLessOtherSettingsTest#apiInvalidStateErrorMessage &lt;code&gt;ci&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51262&quot;&gt;#51262&lt;/a&gt; Kan ikke vælge autorisationsomfang ud over de første 100 i Scope-Based Permissions &lt;code&gt;admin/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51269&quot;&gt;#51269&lt;/a&gt; LDAP-aktiveret switch forbliver interaktiv for brugere med kun view-realm &lt;code&gt;admin/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51330&quot;&gt;#51330&lt;/a&gt; Kontoen eksisterede allerede sideknap har intet hul og ingen musemarkering på effekt &lt;code&gt;account/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51347&quot;&gt;#51347&lt;/a&gt; [OID4VCI] Forkerte metadata for key_attestations_required &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51352&quot;&gt;#51352&lt;/a&gt; Bedre serverfejlmeddelelse og håndtering, hvis e-mail-afsender er deaktiveret i konfigurationen &lt;code&gt;admin/api&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51361&quot;&gt;#51361&lt;/a&gt; InvalidPathException ved kørsel af testsager i indlejret tilstand på Windows &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51372&quot;&gt;#51372&lt;/a&gt; Administrationskonsol: Ændring af søgetermen, mens du er på en senere side, bevarer den gamle side forskudt og viser ingen resultater &lt;code&gt;admin/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51396&quot;&gt;#51396&lt;/a&gt; `truststore-paths`-certifikater ignoreres af `FileTruststoreProviderFactory`: det falder stille tilbage til JDK `cacerts`, fordi det initialiseres før `TruststoreBuilder` &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51398&quot;&gt;#51398&lt;/a&gt; Pin-løst identitet for at forhindre overførsel af samtykke ved brugergenskab &lt;code&gt;token-exchange&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51401&quot;&gt;#51401&lt;/a&gt; SCIM-filterprædikater håndterer ikke store og små bogstaver matching forkert &lt;code&gt;scim&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51415&quot;&gt;#51415&lt;/a&gt; Workflow add-required-action tillader ikke alle tilgængelige påkrævede handlinger &lt;code&gt;workflows&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51423&quot;&gt;#51423&lt;/a&gt; [UX] kontokonsolnavigation på mobilen lukker ikke efter valg af en side &lt;code&gt;konto/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51437&quot;&gt;#51437&lt;/a&gt; Aktivering af parametriserede scopes bryder den indbyggede organisation:&lt;alias&gt; scope &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51496&quot;&gt;#51496&lt;/a&gt; Sletning af en brugerattribut sletter alle tilpassede beskedlokaliseringer af standardsproget en &lt;code&gt;admin/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51498&quot;&gt;#51498&lt;/a&gt; Administrationskonsol Realm Settings sletning bruger vist navn i stedet for realm navn (regression fra #48084) &lt;code&gt;admin/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51512&quot;&gt;#51512&lt;/a&gt; Flaky test: org.keycloak.testsuite.webauthn.registration.AuthAttachmentRegisterTest#authenticatorAttachmentPlatform &lt;code&gt;ci&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51525&quot;&gt;#51525&lt;/a&gt; SCIM-filtreret PATCH remove sletter alle værdier for udvidelsesattributter med flere værdier &lt;code&gt;scim&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51527&quot;&gt;#51527&lt;/a&gt; Admin v2 API PATCH omgår clients hemmelige rotationspolitik &lt;code&gt;admin/api-v2&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51531&quot;&gt;#51531&lt;/a&gt; Slutpunktet for sammensat realm-rolletilknytning skalerer ikke med antallet af realm-roller — rettelsen #47157 blev kun anvendt på client-varianten &lt;code&gt;admin/api&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51536&quot;&gt;#51536&lt;/a&gt; TypeError crash på fanen Evaluering ved valg af &quot;Gruppe&quot; ressourcetype &lt;code&gt;autorisationstjenester&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51550&quot;&gt;#51550&lt;/a&gt; @InjectSysLogServer fra test-framework fungerer ikke længere med standardindstillinger &lt;code&gt;testsuite&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51552&quot;&gt;#51552&lt;/a&gt; Refresh Token Introspection &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51559&quot;&gt;#51559&lt;/a&gt; SPNEGO gensidig godkendelsessvarstoken returneres ikke efter vellykket login &lt;code&gt;godkendelse&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51571&quot;&gt;#51571&lt;/a&gt; SSF: Manglende hændelsesdetaljer under brugerlogout-trigger NPE &lt;code&gt;ssf&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51590&quot;&gt;#51590&lt;/a&gt; SCIM: organisationsgrupper eksponeret via grupper-attributten på Users &lt;code&gt;scim&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51600&quot;&gt;#51600&lt;/a&gt; Flaky test: org.keycloak.testsuite.broker.KcOidcBrokerTest#loginWithExistingUserWithBruteForceEnabled &lt;code&gt;testsuite&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51614&quot;&gt;#51614&lt;/a&gt; SCIM-brugergruppefilteret udelukker ikke organisationsgrupper &lt;code&gt;scim&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51620&quot;&gt;#51620&lt;/a&gt; Overfør resterende login-sider har ingen tilsidesættelse i keycloak.v2-temaet &lt;code&gt;account/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51674&quot;&gt;#51674&lt;/a&gt; Keycloaks politik for adgangskodelængde udløses ikke, når adgangskoden ændres i FIPS-tilstand &lt;code&gt;godkendelse&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51682&quot;&gt;#51682&lt;/a&gt; Undtagelser i Kubernetes federated-client-godkendelsessignaturbekræftelse sluges stille uden logsporing på standardniveau &lt;code&gt;identitetsmæglervirksomhed&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51690&quot;&gt;#51690&lt;/a&gt; [OID4VCI] Etiketter til OID4VCI-hændelser mangler i administrationskonsollen &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51692&quot;&gt;#51692&lt;/a&gt; [OID4VCI] Nogle fejlhændelser er ikke rapporteret &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51757&quot;&gt;#51757&lt;/a&gt; Grundimplementering af AbstractModelSchema.getAttributeMappers indtastes af modelattributnavnet &lt;code&gt;scim&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51769&quot;&gt;#51769&lt;/a&gt; Hollandsk oversættelse for linkExpirationFormatter producerer duplikeret værdi (&quot;12 12 timer&quot;) &lt;code&gt;oversættelser&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51796&quot;&gt;#51796&lt;/a&gt; Scim-komplekstypeattributter tvinges til at være store og små bogstaver &lt;code&gt;scim&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51853&quot;&gt;#51853&lt;/a&gt; Keycloak Admin Client fejler på JS CI &lt;code&gt;testsuite&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51913&quot;&gt;#51913&lt;/a&gt; [quarkus-next] Styrdiagram CI-job mislykkes på grund af manglende Quarkus-snapshot-cache-gendannelse &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51934&quot;&gt;#51934&lt;/a&gt; EXECUTE_ACTION_TOKEN : hændelse umulig at gemme &lt;code&gt;arbejdsgange&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/51943&quot;&gt;#51943&lt;/a&gt; EkstraHelmTemplateBuildItem-klassen mangler nogle gange tænkt til tilfældig rækkefølge af Helm-afhængigheder &lt;code&gt;operator&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52041&quot;&gt;#52041&lt;/a&gt; [OID4VCI] mdoc kan ikke konfigureres korrekt i administrationskonsollen client scope-fanen &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52087&quot;&gt;#52087&lt;/a&gt; Regression: resource_access-krav bliver tomt {}, når det udfyldes via User Attribute-mapper med JSON-værdi (siden 26.7.1) &lt;code&gt;core&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52103&quot;&gt;#52103&lt;/a&gt; Logindsprøjtning via ikke-sanitiseret client_id i OIDC-logoutendepunkt &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52147&quot;&gt;#52147&lt;/a&gt; SCIM-ressource-id phishing &lt;code&gt;scim&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52157&quot;&gt;#52157&lt;/a&gt; Organisationsinvitation mislykkes med invalid_redirect_uri, når organisationen ikke har nogen omdirigerings-URL konfigureret &lt;code&gt;organisationer&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52166&quot;&gt;#52166&lt;/a&gt; Client-side adgangskodepolitik validering behandler ikke understregning _ som et specialtegn &lt;code&gt;godkendelse&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52167&quot;&gt;#52167&lt;/a&gt; Sikring af Client Cluster Node Registration via Client Policy Executor &lt;code&gt;godkendelse&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52181&quot;&gt;#52181&lt;/a&gt; Organisationsinvitationen går tabt, når den inviterede tilmelder sig hos en identitetsudbyder på realmniveau &lt;code&gt;organisationer&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52186&quot;&gt;#52186&lt;/a&gt; Ret manglende argumenter i HardcodedLDAPRoleStorageMapper advarselslog &lt;code&gt;ldap&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52188&quot;&gt;#52188&lt;/a&gt; Fine-grained Admin Permissions v2: Kan ikke se en bruger, der tilhører en gruppe uden &quot;view&quot;-tilladelse på den gruppe &lt;code&gt;admin/fine-grained-permissions&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52190&quot;&gt;#52190&lt;/a&gt; [OID4VCI] Kan ikke frakoble værdier ved konfiguration af OID4VCI legitimationsoplysninger &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52197&quot;&gt;#52197&lt;/a&gt; Admin API v2 returnerer almindelig tekst client-hemmelighed til visning-clients rolleindehavere &lt;code&gt;admin/api&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52206&quot;&gt;#52206&lt;/a&gt; Brugerprofilindstillinger tillader tilknytning af flere attributter til den samme SCIM-attribut &lt;code&gt;scim&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52207&quot;&gt;#52207&lt;/a&gt; Brugeroprettelse via SCIM API håndhæver ikke &quot;påkrævet&quot; brugerprofilvalidering for kernebrugerskemaattributter &lt;code&gt;scim&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52208&quot;&gt;#52208&lt;/a&gt; Delvis SCIM-brugeropdatering tillader fjernelse af påkrævede brugerprofilattributter &lt;code&gt;scim&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52219&quot;&gt;#52219&lt;/a&gt; Dubleret engelsk tekst i generKeysDescription beskednøgle &lt;code&gt;admin/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52223&quot;&gt;#52223&lt;/a&gt; SCIM API tillader opdatering af brugernavn, selv når indstillingen Rediger brugernavn er deaktiveret &lt;code&gt;scim&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52224&quot;&gt;#52224&lt;/a&gt; SCIM API tillader fjernelse af brugernavn, selvom det er påkrævet &lt;code&gt;scim&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52229&quot;&gt;#52229&lt;/a&gt; SCIM API håndhæver ikke brugerprofilvalidatorer &lt;code&gt;scim&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52230&quot;&gt;#52230&lt;/a&gt; Manglende detaljerede revisionsoplysninger i gruppe-/relam-rolleoperationer &lt;code&gt;admin/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52285&quot;&gt;#52285&lt;/a&gt; Usikkert arbejdsflowmønster i labeler &lt;code&gt;ci&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52287&quot;&gt;#52287&lt;/a&gt; Arbejdsgange: underretningsbrugers e-mailskabelon hardkoder engelsk tekst, så meddelelser kan ikke oversættes fuldstændigt &lt;code&gt;arbejdsgange&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52338&quot;&gt;#52338&lt;/a&gt; DatabaseIndexCheckerTest.testDetectsAndRecreatesInvalidIndexOnPostgresql fejler på Aurora &lt;code&gt;testsuite&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52378&quot;&gt;#52378&lt;/a&gt; Admin REST OpenAPI-skema typer grupper-i-rolle-svar som brugerrepræsentation &lt;code&gt;admin/api&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52396&quot;&gt;#52396&lt;/a&gt; Organisation mangler i loginformularmodellen på siden for bekræftelse af medlemskab &lt;code&gt;organisationer&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52421&quot;&gt;#52421&lt;/a&gt; [OID4VCI] Serversidevalideringer for &quot;Understøttede bevistyper&quot; og &quot;Kryptografiske bindingsmetoder&quot; &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52441&quot;&gt;#52441&lt;/a&gt; DPoPBindEnforcerExecutor kræver DPoP på client oprette/opdatere, hvilket besejrer sin egen bindingsmulighed kun for opdatering af token &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52475&quot;&gt;#52475&lt;/a&gt; Administrationskonsollen går ned med en rå TypeError, når en gruppeanmodning returnerer 404 &lt;code&gt;admin/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52491&quot;&gt;#52491&lt;/a&gt; Heltalsoverløb i OIDC re-auth max_age sammenligning (OIDCLoginProtocol) &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52497&quot;&gt;#52497&lt;/a&gt; Flaky operatørtest: KeycloakDeploymentTest.testDeploymentDurability mislykkes med &quot;already exists&quot; &lt;code&gt;operator&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52502&quot;&gt;#52502&lt;/a&gt; Flaky test: org.keycloak.testsuite.forms.BruteForceTest#testExceedMaxTemporaryLockouts &lt;code&gt;godkendelse&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52506&quot;&gt;#52506&lt;/a&gt; Operatør CI-job mangler Maven-cache-gendannelse — afhængighedsdownloadfejl &lt;code&gt;ci&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52568&quot;&gt;#52568&lt;/a&gt; ResourceIndicatorsPostProcessor-fejl logger ikke passende fejlhændelse &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52574&quot;&gt;#52574&lt;/a&gt; Regression i 26.7.0: DefaultClientSessionContext.getScopeString() tillægger ikke længere &quot;openid&quot;-omfang ved token-opdatering, når client-anmodningen&lt;/c&gt;&lt;c&gt;udelader det fra &lt;code&gt;li.
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52580&quot;&gt;#52580&lt;/a&gt; ClosingStream lukker ikke underliggende strøm, når terminaldrift kaster en undtagelse &lt;code&gt;core&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52583&quot;&gt;#52583&lt;/a&gt; HHH90010101-advarsel logget under samtidige SCIM-anmodninger på grund af forældreløse Hibernate-tilbagekald før afslutning &lt;code&gt;scim&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52586&quot;&gt;#52586&lt;/a&gt; HHH100503 INFO-meddelelse logget under samtidige SCIM-anmodninger efter begrænsningsovertrædelse &lt;code&gt;kerne&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52587&quot;&gt;#52587&lt;/a&gt; Organisationsgruppe: removeMember skulle mislykkes, når brugeren ikke er medlem af &lt;code&gt;organisationer&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52610&quot;&gt;#52610&lt;/a&gt; Statsløse JPA-udbydere: race tilstand mellem INSERT ON CONFLICT GØR INGENTING og samtidig SLET &lt;code&gt;storage&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52611&quot;&gt;#52611&lt;/a&gt; Klyngehændelsespoller: ufanget ClassCastException på forkert udformet hændelsesdata &lt;code&gt;lagring&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52612&quot;&gt;#52612&lt;/a&gt; JpaRevokedTokenProvider bruger forældet Time.currentTime() (int) i stedet for Time.currentTimeSeconds() (lang) &lt;code&gt;storage&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52647&quot;&gt;#52647&lt;/a&gt; Første klyngeklarhedsprobe returnerer OP, før asynkron CP-kontrol fuldføres &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52654&quot;&gt;#52654&lt;/a&gt; Kan ikke logge på igen efter sletning af identitetsudbyderens konfigurationer &lt;code&gt;identitetsmægler&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52659&quot;&gt;#52659&lt;/a&gt; BruteForceTest.testCacheExpiryForTemporaryLockout-testen mislykkes efter skift til vedvarende login-fejl &lt;code&gt;godkendelse&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52673&quot;&gt;#52673&lt;/a&gt; SCIM Group PUT overskriver eksternt id på trods af, at skemaet erklærer det uforanderligt &lt;code&gt;scim&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52675&quot;&gt;#52675&lt;/a&gt; SCIM Groups-slutpunkter afslører og ændrer servicekontomedlemskab &lt;code&gt;scim&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52676&quot;&gt;#52676&lt;/a&gt; CVE-2026-4633 Brugeroptælling via identitet-først login, når funktionen Organisationer er aktiveret &lt;code&gt;organisationer&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52706&quot;&gt;#52706&lt;/a&gt; NO_PROXY-indgange med indledende prikker eller mellemrum efter kommaer fejler lydløst &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52710&quot;&gt;#52710&lt;/a&gt; Testframework ignorerer stille og roligt databasegenbrug, når genbrug af testcontainere ikke er aktiveret &lt;code&gt;test-framework&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52714&quot;&gt;#52714&lt;/a&gt; Flaky operatørtests: testDeploymentDurability og testDeploymentUpgrade mislykkes med 409 på grund af resterende StatefulSet &lt;code&gt;operator&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52720&quot;&gt;#52720&lt;/a&gt; JWT Authorization Grant kan ikke konfigureres med organisationslinkede IdP'er &lt;code&gt;admin/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52761&quot;&gt;#52761&lt;/a&gt; Samtykkeskærmen returnerer HTTP 500 for en bruger i mere end én organisation (regression i 26.7.0) &lt;code&gt;organisationer&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52767&quot;&gt;#52767&lt;/a&gt; Administrationskonsol: Client scopes Evaluate-fanen opdaterer ikke genererede tokens, når brugeren ændrer &lt;code&gt;admin/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52785&quot;&gt;#52785&lt;/a&gt; Enhedsflow giver ikke fejl, hvis scope-parameteren indeholder et omfang, der ikke er tilladt for client &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52798&quot;&gt;#52798&lt;/a&gt; NullPointerException ved POSTING af null nyttelast til /admin/realms/{realm}/groups &lt;code&gt;admin/api&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52804&quot;&gt;#52804&lt;/a&gt; Flaky test: org.keycloak.tests.webauthn.registration.passwordless.PwdLessOtherSettingsTest#apiNotAllowedErrorMessage &lt;code&gt;authentication/webauthn&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52831&quot;&gt;#52831&lt;/a&gt; Deaktiveret organisation indstillet på sessionskontekst under mæglerlogin tilbagekald &lt;code&gt;organisationer&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52913&quot;&gt;#52913&lt;/a&gt; [quick-theme] Forhåndsvisning af logonside-stilarks URL udelader http-relative-path-præfikset &lt;code&gt;admin/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52915&quot;&gt;#52915&lt;/a&gt; #46367 regression i brugerudbyderens synkroniseringsadfærd &lt;code&gt;lagring&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/52938&quot;&gt;#52938&lt;/a&gt; Admin-brugergrænseflade: IdP-organisationslogin-switch forblev altid som falske &lt;code&gt;organisationer&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/53002&quot;&gt;#53002&lt;/a&gt; Client-roller vises ikke i &quot;Effektive rolleomfangstilknytninger&quot; i Client Scope Evaluer &lt;code&gt;admin/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/53013&quot;&gt;#53013&lt;/a&gt; FGAP v2: oprettelse af en bruger i en gruppe via administrer-medlemmer + administrer-medlemskab kræver også det udokumenterede &quot;view&quot;-omfang på den gruppe &lt;code&gt;dokumenter&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/53034&quot;&gt;#53034&lt;/a&gt; GrantTypeCondition mangler nogle hændelsestyper &lt;code&gt;godkendelse&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/53100&quot;&gt;#53100&lt;/a&gt; Organisationer: forkert udformet domæne i login-brugernavn (f.eks. user@example;com) forårsager uhåndteret ModelValidationException ('Ugyldigt domæneformat') &lt;code&gt;organisationer&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/53106&quot;&gt;#53106&lt;/a&gt; ADVARSEL [io.quarkus.deployment.index.IndexWrapper] (build-44) Kunne ikke indeksere void: Klasse eksisterer ikke i ClassLoader QuarkusClassLoader: PRO 6D keycloader: PRO6D6 keycloader: PRO6D6 key57 &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/53107&quot;&gt;#53107&lt;/a&gt; SSF-opdagelsesdokument (.well-known/ssf-configuration) udelader /realms/{realm}-sti, når realm frontendUrl er indstillet &lt;code&gt;ssf&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/53117&quot;&gt;#53117&lt;/a&gt; signingCertifikathåndtering i v2 &lt;code&gt;admin/api&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/53138&quot;&gt;#53138&lt;/a&gt; MayAct-eksekutoren afviser gyldig delegering, når scope-parameteren ikke er det nøjagtige lagrede brugernavn &lt;code&gt;token-exchange&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/53140&quot;&gt;#53140&lt;/a&gt; Springer ClientID-bindingskontrollen over, når kravet ikke er en streng &lt;code&gt;token-udveksling&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/53154&quot;&gt;#53154&lt;/a&gt; prompt=none returnerer login_required for organisationsmedlemmer uden lokale legitimationsoplysninger, når mægleren har &quot;Omdiriger når e-mail-domæne matcher&quot; &lt;code&gt;organisationer&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/53163&quot;&gt;#53163&lt;/a&gt; Opgraderingsmigrering kan vedhæfte en gammel IdP-rute til en anden organisations domæne &lt;code&gt;identitetsmægler&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/53176&quot;&gt;#53176&lt;/a&gt; Manglende kontrol af administrationstilladelser for organisationsgruppekortlæggere &lt;code&gt;organisationer&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/53188&quot;&gt;#53188&lt;/a&gt; Enkeltværdi organisationskortlægger udsender en hacker-valgt ikke-medlemsorganisation &lt;code&gt;identitetsmægler&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/53220&quot;&gt;#53220&lt;/a&gt; Admin Console brugervælger (UserSelect) sender username= indeholder søgning, der producerer LDAP-filtre med ledende jokertegn, der timeout på store mapper &lt;code&gt;admin/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/53252&quot;&gt;#53252&lt;/a&gt; Admin UI IdP-mapper-tests er ustabile: clickSaveMapper clicks Annuller før gemningsanmodningen sendes &lt;code&gt;admin/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/53253&quot;&gt;#53253&lt;/a&gt; IdentityProviderModel fjernet getOrganizationId()-metoden &lt;code&gt;organisationer&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/53290&quot;&gt;#53290&lt;/a&gt; Organisationsgrupperepræsentationer lækker client/realm-rollemetadata til uautoriserede administratorer &lt;code&gt;organisationer&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/53335&quot;&gt;#53335&lt;/a&gt; SCIM-bruger PUT/PATCH omgå brugercachen: active=false via SCIM deaktiverer ikke brugeren for logins &lt;code&gt;scim&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;
+---
+&gt; **Kilde** [keycloak/keycloak](https://github.com/keycloak/keycloak) · `26.8.0` · 2026-10-01 · [upstream release](https://github.com/keycloak/keycloak/releases/tag/26.8.0)
+*Ordret spejlet til indeksering. Alle rettigheder tilhører upstream-projektet.*</section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note&#39;er kommer fra opstrømsprojektet og opbevares i sin helhed nedenfor. Opgraderingsdommen, diagrammet og analysen på denne side er skrevet af STAGS. Ophavsretten forbliver hos upstream-forfatterne. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/keycloak/26.8.1"> <span class="k">← Næste</span> <span class="t">26.8.1</span> </a> <a href="/releases/keycloak/26.7.5"> <span class="k">Tidligere →</span> <span class="t">26.7.5</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/keycloak/keycloak/releases/tag/26.8.0" target="_blank" rel="noopener"> <span>Original på GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/keycloak/keycloak" target="_blank" rel="noopener"> <span>keycloak/keycloak</span> <span class="d">↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Versionshistorik</summary> <ul class="rail-list"> <li> <a href="/releases/keycloak/26.8.2"> <span class="v">26.8.2</span> <span class="d">26-11-05</span> </a> </li><li> <a href="/releases/keycloak/26.8.1"> <span class="v">26.8.1</span> <span class="d">26-10-13</span> </a> </li><li> <a href="/releases/keycloak/26.8.0" aria-current="true"> <span class="v">26.8.0</span> <span class="d">26-10-01</span> </a> </li><li> <a href="/releases/keycloak/26.7.5"> <span class="v">26.7.5</span> <span class="d">26-09-30</span> </a> </li><li> <a href="/releases/keycloak/26.7.4"> <span class="v">26.7.4</span> <span class="d">26-09-16</span> </a> </li><li> <a href="/releases/keycloak/26.7.3"> <span class="v">26.7.3</span> <span class="d">26-08-31</span> </a> </li><li> <a href="/releases/keycloak/26.7.2"> <span class="v">26.7.2</span> <span class="d">26-08-19</span> </a> </li><li> <a href="/releases/keycloak/26.7.1"> <span class="v">26.7.1</span> <span class="d">26-08-05</span> </a> </li> </ul> <a href="/da/releases/keycloak" class="mono rail-all"> Se alle 16 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/da/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Open-source release intelligence, udgivet dagligt.</p> </div> <div class="footer-col"> <h3>Se</h3> <ul> <li><a href="/da/releases">Udgivelser</a></li> <li><a href="/da/projects">Projekter</a></li> <li><a href="/da/releases.xml">RSS feed</a></li> </ul> </div> <div class="footer-col"> <h3>Arkiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">kinesisk arkiv</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Tekniske noter</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Privatlivspolitik</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note&#39;er tilhører deres upstream-projekter.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Søg udgivelser"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Søg efter udgivelser, projekter, versioner..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

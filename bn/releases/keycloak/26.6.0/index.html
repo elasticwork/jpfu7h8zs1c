@@ -1,0 +1,835 @@
+<!DOCTYPE html><html lang="bn" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>keycloak 26.6.0 — STAGS NextStack</title><meta name="description" content="All of these features are now fully supported and no longer in preview. Read on to learn more about each new feature. If you are upgrading from a previous release, also review the changes listed in the upgrading guide."><meta name="keywords" content="ওপেন সোর্স release note, রিলিজ ট্র্যাকার, changelog অ্যাগ্রিগেটর, ব্রেকিং চেঞ্জ, অবচয় ট্র্যাকার, কাফকা রিলিজ, Spring Boot রিলিজ, Kubernetes রিলিজ"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/bn/releases/keycloak/26.6.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/bn/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="keycloak 26.6.0 — STAGS NextStack"><meta property="og:description" content="All of these features are now fully supported and no longer in preview. Read on to learn more about each new feature. If you are upgrading from a previous release, also review the changes listed in the upgrading guide."><meta property="og:url" content="https://www.stags.cn/bn/releases/keycloak/26.6.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="bn"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"bn","description":"STAGS ইনফ্রাস্ট্রাকচার এবং AI প্রকল্পগুলি থেকে release noteগুলিকে সূচী করে — ব্রেকিং পরিবর্তন, অবচয় এবং মাইগ্রেশন — একটি ইংরেজি-প্রথম ফিডে৷","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/bn/releases/keycloak/26.6.0/#article","headline":"keycloak 26.6.0 release notes","datePublished":"2026-04-08","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/keycloak/keycloak"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">বিষয়বস্তু এড়িয়ে যান</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/bn/" class="brand" aria-label="STAGS NextStack — ওপেন সোর্স রিলিজ ইন্টেলিজেন্স"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/bn/releases">মুক্তি দেয়</a><a href="/bn/projects">প্রকল্প</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/bn/releases" class="navmenu-item">মুক্তি দেয়</a><a href="/bn/projects" class="navmenu-item">প্রকল্প</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="অনুসন্ধান রিলিজ"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">অনুসন্ধান করুন</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="ভাষা"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">BN</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="ভাষা"> <p class="langmenu-head">ভাষা</p> <a class="langmenu-item" href="/releases/keycloak/26.6.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/keycloak/keycloak_26.6.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/keycloak/26.6.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/keycloak/26.6.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/keycloak/26.6.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/keycloak/26.6.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/keycloak/26.6.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/keycloak/26.6.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/keycloak/26.6.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/keycloak/26.6.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/keycloak/26.6.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/keycloak/26.6.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/keycloak/26.6.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/keycloak/26.6.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/keycloak/26.6.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/keycloak/26.6.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/keycloak/26.6.0/" hreflang="bn" lang="bn" aria-current="true" data-on="true"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/keycloak/26.6.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/keycloak/26.6.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/keycloak/26.6.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/keycloak/26.6.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/keycloak/26.6.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/keycloak/26.6.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/keycloak/26.6.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/keycloak/26.6.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/keycloak/26.6.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/keycloak/26.6.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/keycloak/26.6.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/keycloak/26.6.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/keycloak/26.6.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/keycloak/26.6.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/keycloak/26.6.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/keycloak/26.6.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/keycloak/26.6.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/keycloak/26.6.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/bn/">বাড়ি</a> <span class="sep">/</span> <a href="/bn/releases">মুক্তি দেয়</a> <span class="sep">/</span> <a href="/bn/releases/keycloak">keycloak</a> </nav> <h1 class="detail-title"> <span class="p">keycloak</span> 26.6.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">সম্পাদকীয়</span>  <span class="sep" aria-hidden="true"></span> <span>10266 শব্দ · 47 মিনিট পড়া</span>  <span class="by-mode mode-mirror">শব্দগুচ্ছ আয়না</span> </div> <div class="detail-meta"> <span class="chip chip--minor">নাবালক</span> <span><span class="k">প্রকাশিত হয়েছে</span>Apr 8, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/keycloak/keycloak" target="_blank" rel="noopener"> <span class="k">Source</span>keycloak/keycloak </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/keycloak/26.6.0/"> ইংরেজি মূল </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/bn/releases/keycloak/26.6.0/">লিঙ্ক কপি করুন</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">এই পৃষ্ঠাটি যান্ত্রিকভাবে অনূদিত। ইংরেজি মূল পাঠই নির্ভরযোগ্য।</p>      <section data-strength="weak" class="prose analysis-body"><h1>কীক্লোক 26.6.0</h1>
+<h2>হাইলাইট</h2>
+<ul>
+<li><strong>সমর্থিত পরিচয় এবং শাসন বৈশিষ্ট্য</strong> — <code>JWT Authorization Grant</code> (<code>RFC 7523</code>), বাহ্যিক OIDC আইডিপি বা Kubernetes পরিষেবা অ্যাকাউন্টের দাবিগুলি ব্যবহার করে ফেডারেটেড client প্রমাণীকরণ, এবং YAML-সংজ্ঞায়িত <code>Workflows</code> প্রিভিউ থেকে স্নাতক হতে সমর্থিত। আপনার যদি বাহ্যিক-থেকে-অভ্যন্তরীণ টোকেন বিনিময়, কম প্রতি-client গোপনীয়তা, বা স্বয়ংক্রিয় ব্যবহারকারী/client জীবনচক্র প্রশাসনের প্রয়োজন হয় তবে আপগ্রেড করুন; OAuth SPIFFE client প্রমাণীকরণ পূর্বরূপ থেকে যায়।</li>
+<li><strong>নতুন ইন্টিগ্রেশন অপ্ট-ইন থাকে</strong> — <code>Identity Brokering APIs V2</code> (প্রিভিউ) <code>legacy Token Exchange V1</code>-এর অভ্যন্তরীণ-থেকে-বাহ্যিক ব্যবহারের ক্ষেত্রে বিকল্প হিসাবে বাহ্যিক-টোকেন পুনরুদ্ধারকে উন্নত করে। <code>step-up-authentication-saml</code> SAML স্টেপ-আপ প্রমাণীকরণ (প্রিভিউ) যোগ করে, যখন <code>OAuth Client ID Metadata Document (CIMD)</code> সমর্থন MCP <code>2025-11-25</code> এবং পরবর্তীতে পরীক্ষামূলক।</li>
+<li><strong>প্রশাসনিক নিয়ন্ত্রণ এবং টোকেন বিষয়বস্তু</strong> — সংস্থাগুলি বিচ্ছিন্ন গোষ্ঠী শ্রেণিবিন্যাস, আইডিপি-দাবি-ভিত্তিক গ্রুপ অ্যাসাইনমেন্ট এবং OIDC টোকেন এবং SAML দাবীতে গ্রুপ সদস্যপদ লাভ করে। ফাইন-গ্রেইনড অ্যাডমিন অনুমতিগুলি বিদ্যমান <code>manage-membership</code> পরিবর্তন না করে <code>Groups</code> সুযোগ <code>manage-membership-of-members</code> যোগ করে; client গোপনীয়তাগুলি <code>Vault SPI</code> থেকে আসতে পারে এবং ঐচ্ছিক &quot;এলডিএপি পাসওয়ার্ড নীতি সক্ষম করুন&quot; সেটিং এখন সেগুলি উপেক্ষা করার পরিবর্তে বাধ্যতামূলক LDAP পাসওয়ার্ড পুনরায় সেট করার অনুরোধ করে৷</li>
+<li><strong>রোলিং আপগ্রেড এবং রানটাইম অপারেশন</strong> — একই <code>major.minor</code> স্ট্রিমের মধ্যে জিরো-ডাউনটাইম প্যাচ আপগ্রেডগুলি ডিফল্টরূপে সমর্থিত এবং সক্ষম করা হয়; কীক্লোক অপারেটর স্থাপনার আপডেট কৌশল <code>Auto</code> এ সেট করা উচিত। গ্রেসফুল HTTP শাটডাউন ডিফল্ট এক-সেকেন্ড বিলম্ব এবং এক-সেকেন্ড টাইমআউট, তাই আপনার বিপরীত প্রক্সির জন্য এগুলি টিউন করুন। ডাটাবেস CLI বিকল্পগুলি এখন TLS এবং টাইমআউট কভার করে, UTF-8 স্টার্টআপে চেক করা হয়, এবং প্রোবগুলি মাইগ্রেশনের সময় <code>UP</code> রিপোর্ট করে। <code>OpenJDK 25</code> সমর্থিত, কিন্তু সার্ভার ইমেজ FIPS এর জন্য <code>OpenJDK 21</code>-এ থাকে।</li>
+<li><strong>আপগ্রেড প্রভাব</strong> — এটি একটি মূল বৈশিষ্ট্য প্রকাশ: যে দলগুলির সমর্থিত ক্ষমতা বা মসৃণ রোলিং আপগ্রেডের প্রয়োজন তাদের এটি গ্রহণ করার সুস্পষ্ট কারণ রয়েছে, যদিও অপ্রভাবিত স্থাপনাগুলি পিছিয়ে দিতে পারে৷ সরবরাহ করা উদ্ধৃতাংশে কোন অপসারণ বা বাধ্যতামূলক ব্রেকিং পরিবর্তনের তালিকা নেই, তবে কীক্লোকের পুরানো আর্কুইলিয়ান পরীক্ষার পরিকাঠামো ব্যবহার করে প্রকল্পগুলিকে <code>Keycloak Test Framework</code>-এ স্থানান্তরিত করতে হবে; এগিয়ে যাওয়ার আগে পৃথক আপগ্রেডিং এবং ডাটাবেস মাইগ্রেশন গাইড পর্যালোচনা করুন।</li>
+</ul>
+&lt;div&gt;
+    &lt;h2&gt;হাইলাইটস&lt;/h2&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;এই রিলিজে কীক্লোকের ব্যবহারকারী এবং প্রশাসকদের জন্য নতুন ক্ষমতা রয়েছে। এই প্রকাশের হাইলাইটগুলি হল:&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;ulist&quot;&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;JWT অনুমোদন অনুদান&lt;/strong&gt;, বাহ্যিকভাবে স্বাক্ষরিত JWT দাবী ব্যবহার করে বাহ্যিক থেকে অভ্যন্তরীণ টোকেন বিনিময় সক্ষম করে৷&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;ফেডারেটেড client প্রমাণীকরণ&lt;/strong&gt;, কীক্লোকে পৃথক client গোপনীয়তাগুলি পরিচালনা করার প্রয়োজনীয়তা দূর করে।&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;ওয়ার্কফ্লো&lt;/strong&gt;, ব্যবহারকারী এবং client লাইফসাইকেল ম্যানেজমেন্টের মতো রাজ্যের প্রশাসনিক কাজগুলিকে স্বয়ংক্রিয় করতে প্রশাসকদের সক্ষম করে৷&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;জিরো-ডাউনটাইম প্যাচ রিলিজ&lt;/strong&gt;, পরিষেবা ডাউনটাইম ছাড়াই একটি ছোট রিলিজ স্ট্রীমের মধ্যে রোলিং আপডেটের অনুমতি দেয়।&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;কিক্লোক টেস্ট ফ্রেমওয়ার্ক&lt;/strong&gt;, আগের আর্কুইলিয়ান-ভিত্তিক সমাধান প্রতিস্থাপন করে।&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;এই সমস্ত বৈশিষ্ট্যগুলি এখন সম্পূর্ণরূপে সমর্থিত এবং আর পূর্বরূপ নেই৷
+প্রতিটি নতুন বৈশিষ্ট্য সম্পর্কে আরও জানতে পড়ুন।
+আপনি যদি পূর্ববর্তী রিলিজ থেকে আপগ্রেড করছেন, &lt;a href=&quot;https://www.keycloak.org/docs/latest/upgrading/index.html&quot;&gt;আপগ্রেডিং নির্দেশিকাতে তালিকাভুক্ত পরিবর্তনগুলিও পর্যালোচনা করুন&lt;/a&gt;৷&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect2&quot;&gt;
+&lt;h3 id=&quot;_security_and_standards&quot;&gt;নিরাপত্তা এবং মান&lt;/h3&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_jwt_authorization_grant_supported&quot;&gt;JWT অনুমোদন অনুদান (সমর্থিত)&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;JWT অনুমোদন অনুদান (&lt;a href=&quot;https://datatracker.ietf.org/doc/html/rfc7523&quot;&gt;RFC 7523&lt;/a&gt;) বহিরাগত-থেকে-অভ্যন্তরীণ টোকেন বিনিময় ব্যবহারের ক্ষেত্রে প্রয়োগ করার জন্য ডিজাইন করা হয়েছে। এই অনুদান OAuth 2.0 অ্যাক্সেস টোকেনগুলির জন্য অনুরোধ করার জন্য বাহ্যিকভাবে স্বাক্ষরিত JWT দাবিগুলি ব্যবহার করার অনুমতি দেয়৷&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;এই রিলিজে, JWT অনুমোদন অনুদান পূর্বরূপ থেকে সমর্থিত হিসাবে উন্নীত করা হয়েছে। অতিরিক্ত বিবরণের জন্য &lt;a href=&quot;https://www.keycloak.org/securing-apps/jwt-authorization-grant&quot;&gt;JWT অনুমোদন অনুদান নির্দেশিকা&lt;/a&gt; দেখুন।&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_federated_client_authentication_supported&quot;&gt;ফেডারেটেড client প্রমাণীকরণ (সমর্থিত)&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;ফেডারেটেড client প্রমাণীকরণ clientsকে অন্য ইস্যুকারীর সাথে trust সম্পর্ক বিদ্যমান থাকাকালীন বিদ্যমান শংসাপত্রগুলিকে লিভারেজ করার অনুমতি দেয়। এটি কীক্লোকে প্রতিটি client-এর জন্য পৃথক গোপনীয়তা বরাদ্দ এবং পরিচালনা করার প্রয়োজনীয়তা দূর করে।&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;ফেডারেটেড client প্রমাণীকরণ এখন সমর্থিত হিসাবে উন্নীত করা হয়েছে, যার মধ্যে client দাবির সমর্থন সহ বহিরাগত OpenID Connect পরিচয় প্রদানকারী এবং Kubernetes পরিষেবা অ্যাকাউন্টগুলি দ্বারা জারি করা হয়েছে৷&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;যেহেতু OAuth SPIFFE Client প্রমাণীকরণ স্পেসিফিকেশন এখনও খসড়া অবস্থায় রয়েছে, তাই এই বৈশিষ্ট্যটি কীক্লোকের একটি পূর্বরূপ বৈশিষ্ট্য হিসেবে রয়ে গেছে।&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_new_guide_about_demonstrating_proof_of_possession_dpop&quot;&gt;প্রুফ-অফ-পজেশন (DPoP) প্রদর্শন সম্পর্কে নতুন নির্দেশিকা&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;OAuth 2.0 ডিমোনস্ট্রেটিং প্রুফ-অফ-পজেশন (DPoP)-এর জন্য একটি নতুন নির্দেশিকা সিকিউরিং অ্যাপ্লিকেশান গাইডে টোকেন প্রেরক-নিবন্ধিত করে চুরি করা টোকেনের ঝুঁকি কীভাবে কমানো যায় সে সম্পর্কে তথ্য প্রদান করে৷&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;আরো বিশদ বিবরণের জন্য &lt;a href=&quot;https://www.keycloak.org/nightly/securing-apps/dpop&quot;&gt;DPoP দিয়ে অ্যাপ্লিকেশনগুলি সুরক্ষিত করা&lt;/a&gt; দেখুন৷&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_identity_brokering_apis_v2_preview&quot;&gt;পরিচয় ব্রোকারিং APIs V2 (প্রিভিউ)&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;আইডেন্টিটি ব্রোকারিং API-এর জন্য একটি নতুন প্রিভিউ সংস্করণ 2 এই রিলিজে চালু করা হয়েছে। প্রমাণীকরণ প্রক্রিয়া চলাকালীন ব্রোকিং ব্যবহার করা হলে, কীক্লোক আপনাকে বহিরাগত পরিচয় প্রদানকারীর দ্বারা জারি করা টোকেন এবং প্রতিক্রিয়া সংরক্ষণ করতে দেয়। অ্যাপ্লিকেশনগুলি সেই টোকেনগুলি পুনরুদ্ধার করার জন্য একটি নির্দিষ্ট এন্ডপয়েন্টকে কল করতে পারে, যা পরিবর্তে, অতিরিক্ত ব্যবহারকারীর তথ্য পেতে বা বহিরাগত trust ডোমেনে এন্ডপয়েন্ট আহ্বান করতে ব্যবহার করা যেতে পারে। নতুন সংস্করণটি টোকেন পুনরুদ্ধারের শেষপয়েন্টকে বাহ্যিক টোকেন এক্সচেঞ্জের অভ্যন্তরীণ প্রতিস্থাপনের জন্য উন্নত করে (&lt;a href=&quot;https://www.keycloak.org/securing-apps/token-exchange#_legacy-token-exchange&quot;&gt;লেগেসি টোকেন এক্সচেঞ্জ V1&lt;/a&gt;-এর ক্ষেত্রে ব্যবহার করুন)।&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;আরো তথ্যের জন্য, সার্ভার ডেভেলপার গাইডে &lt;a href=&quot;https://www.keycloak.org/docs/26.6.0/server_development/#_identity-brokering-apis&quot;&gt;পরিচয় ব্রোকারিং APIs&lt;/a&gt; অধ্যায়টি দেখুন৷&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_step_up_authentication_for_saml_preview&quot;&gt;SAML (প্রিভিউ) এর জন্য স্টেপ-আপ প্রমাণীকরণ&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt; বৈশিষ্ট্য &lt;code&gt;step-up-authentication-saml&lt;/code&gt; SAML প্রোটোকল এবং clients অন্তর্ভুক্ত করার জন্য স্টেপ-আপ প্রমাণীকরণকে প্রসারিত করে। এই বৈশিষ্ট্যটি প্রিভিউ মোডে রয়েছে। অতিরিক্ত তথ্য &lt;a href=&quot;https://www.keycloak.org/docs/26.6.0/server_admin/#_step-up-authentication-saml&quot;&gt;সার্ভার অ্যাডমিনিস্ট্রেশন গাইড&lt;/a&gt; এ উপলব্ধ৷&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_oauth_client_id_metadata_document_experimental&quot;&gt;OAuth Client আইডি মেটাডেটা নথি (পরীক্ষামূলক)&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;&lt;a href=&quot;https://www.ietf.org/archive/id/draft-ietf-oauth-client-id-metadata-document-01.html&quot;&gt;OAuth Client ID মেটাডেটা ডকুমেন্ট (CIMD)&lt;/a&gt; হল একটি উদীয়মান মান যা OAuth 2.0 client মেটাডেটা বর্ণনা করার জন্য একটি JSON নথি বিন্যাস সংজ্ঞায়িত করে৷ 2025-11-25 সংস্করণ থেকে, মডেল কনটেক্সট প্রোটোকল (MCP) CIMD মেনে চলতে একটি অনুমোদন সার্ভারের প্রয়োজন। কীক্লোক এখন CIMD-এর জন্য পরীক্ষামূলক সমর্থন অন্তর্ভুক্ত করে, এটিকে MCP সংস্করণ 2025-11-25 বা তার পরবর্তী সংস্করণের জন্য একটি অনুমোদন সার্ভার হিসাবে পরিবেশন করার অনুমতি দেয়৷&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;CIMD সহ আপডেট করা গাইডের জন্য &lt;a href=&quot;https://www.keycloak.org/securing-apps/mcp-authz-server&quot;&gt;মডেল কনটেক্সট প্রোটোকল (MCP) এর সাথে একীভূত করা&lt;/a&gt; দেখুন৷&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;অবদানের জন্য &lt;a href=&quot;https://github.com/tnorimat&quot;&gt;তাকাশি নরিমাতসু&lt;/a&gt; কে অনেক ধন্যবাদ।&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect2&quot;&gt;
+&lt;h3 id=&quot;_administration&quot;&gt;প্রশাসন&lt;/h3&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_workflows_supported&quot;&gt;ওয়ার্কফ্লোস (সমর্থিত)&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;ওয়ার্কফ্লো প্রশাসকদেরকে রাজ্যের প্রশাসনিক কাজগুলিকে স্বয়ংক্রিয় এবং অর্কেস্ট্রেট করার অনুমতি দেয়, আইডেন্টিটি গভর্নেন্স অ্যান্ড অ্যাডমিনিস্ট্রেশন (IGA) এর মূল ক্ষমতাগুলি কীক্লোকে নিয়ে আসে৷ YAML ফরম্যাটে ওয়ার্কফ্লো সংজ্ঞায়িত করার মাধ্যমে, আপনি ইভেন্ট, শর্ত এবং সময়সূচীর উপর ভিত্তি করে ব্যবহারকারী এবং clients এর মতো রিয়েলম রিসোর্সের জীবনচক্র স্বয়ংক্রিয় করতে পারেন।&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;এই রিলিজে, ওয়ার্কফ্লোগুলিকে প্রিভিউ থেকে সমর্থিত হিসাবে উন্নীত করা হয়েছে। এই রিলিজে নতুন অন্তর্নির্মিত পদক্ষেপ, একটি সমস্যা সমাধানের নির্দেশিকা এবং ওয়ার্কফ্লো ইঞ্জিনের বিভিন্ন উন্নতি অন্তর্ভুক্ত রয়েছে৷&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;আরো বিশদ বিবরণের জন্য, সার্ভার অ্যাডমিনিস্ট্রেশন গাইডে &lt;a href=&quot;https://www.keycloak.org/docs/26.6.0/server_admin/#_managing_workflows&quot;&gt;ওয়ার্কফ্লো পরিচালনা&lt;/a&gt; অধ্যায়টি দেখুন৷&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_organization_groups&quot;&gt;সংগঠন গোষ্ঠী&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;সংস্থাগুলি এখন বিচ্ছিন্ন গোষ্ঠী অনুক্রমকে সমর্থন করে, প্রতিটি সংস্থাকে রাজ্য জুড়ে বিরোধের নামকরণ ছাড়াই নিজস্ব দল এবং বিভাগ পরিচালনা করার অনুমতি দেয়। এই আপডেটে বাহ্যিক দাবির উপর ভিত্তি করে সংগঠন গোষ্ঠীগুলিতে স্বয়ংক্রিয়ভাবে ফেডারেটেড ব্যবহারকারীদের বরাদ্দ করার জন্য আইডেন্টিটি প্রোভাইডার ম্যাপার অন্তর্ভুক্ত রয়েছে। গ্রুপ সদস্যপদ স্বয়ংক্রিয়ভাবে OIDC টোকেন এবং SAML দাবীতে অন্তর্ভুক্ত হয় যখন একটি সংস্থার প্রসঙ্গ অনুরোধ করা হয়।&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;আরো বিশদ বিবরণের জন্য, &lt;a href=&quot;https://www.keycloak.org/docs/26.6.0/server_admin/#_managing_groups_&quot;&gt;সংস্থা গোষ্ঠী পরিচালনা&lt;/a&gt; নির্দেশিকা দেখুন৷&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_new_groups_scope_for_user_membership_changes&quot;&gt;ব্যবহারকারী সদস্যতা পরিবর্তনের জন্য নতুন গ্রুপ সুযোগ&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;Fine-grained Admin permissions (FGAP) এখন একটি নতুন &lt;code&gt;Groups&lt;/code&gt; সুযোগ অন্তর্ভুক্ত করে: &lt;code&gt;সদস্যদের পরিচালনা-সদস্যতা&lt;/code&gt;।&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;এই সুযোগটি এখন ব্যবহারকারীর বর্তমান গ্রুপ সদস্যতার উপর ভিত্তি করে ব্যবহারকারী-সাইড &lt;code&gt;ম্যানেজ-গ্রুপ-মেম্বারশিপ&lt;/code&gt; অনুমতিগুলি মূল্যায়ন করার জন্য গ্রুপ-সাইড ব্রিজ হিসাবে ব্যবহৃত হয়।
+বিদ্যমান &lt;code&gt;ম্যানেজ-মেম্বারশিপ&lt;/code&gt; স্কোপ টার্গেট গ্রুপ মেম্বারশিপ ম্যানেজমেন্ট অপারেশনের জন্য তার বর্তমান আচরণ বজায় রাখে।&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_looking_up_client_secrets_via_the_vault_spi&quot;&gt;Vult SPI এর মাধ্যমে client গোপনীয়তা খোঁজা হচ্ছে&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;clients-এর গোপনীয়তা এখন ভল্ট এসপিআই দ্বারা পরিচালিত এবং অনুসন্ধান করা যেতে পারে।&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;এই পরিবর্তনে অবদান রাখার জন্য &lt;a href=&quot;https://github.com/tsaarni&quot;&gt;তেরো সারানি&lt;/a&gt; কে ধন্যবাদ।&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_forcing_password_change_for_ldap_users&quot;&gt;LDAP ব্যবহারকারীদের জন্য জোর করে পাসওয়ার্ড পরিবর্তন করা হচ্ছে&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;এলডিএপি পাসওয়ার্ড নীতি নিয়ন্ত্রণের জন্য এখন প্রাথমিক সমর্থন রয়েছে।
+সমর্থনটি ব্যবহারকারীদের তাদের পাসওয়ার্ড আপডেট করার অনুরোধ জানানোর মধ্যে সীমাবদ্ধ যখন LDAP সার্ভার নির্দেশ করে যে পাসওয়ার্ড পরিবর্তন করতে হবে।
+পূর্বে, কীক্লোক ব্যবহারকারীকে প্রবেশ করতে দিত এবং বাধ্যতামূলক পাসওয়ার্ড রিসেট উপেক্ষা করত।
+এটি সক্ষম করতে LDAP উন্নত সেটিংসে একটি নতুন ঐচ্ছিক সেটিং &quot;এলডিএপি পাসওয়ার্ড নীতি সক্ষম করুন&quot; রয়েছে৷&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;এই পরিবর্তনে অবদান রাখার জন্য &lt;a href=&quot;https://github.com/tsaarni&quot;&gt;তেরো সারানি&lt;/a&gt; কে ধন্যবাদ।&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect2&quot;&gt;
+&lt;h3 id=&quot;_configuring_and_running&quot;&gt;কনফিগার করা এবং চালানো&lt;/h3&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_java_25_support&quot;&gt;জাভা 25 সমর্থন&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;কীক্লোক এখন OpenJDK 25 এর সাথে চালানো সমর্থন করে।
+সার্ভার কন্টেইনার ইমেজ FIPS মোড সমর্থন করার জন্য OpenJDK 21 ব্যবহার করা অব্যাহত রয়েছে। বিস্তারিত জানার জন্য, দেখুন
+FIPS গাইডে নোট করুন।&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_zero_downtime_patch_releases_supported&quot;&gt;জিরো-ডাউনটাইম প্যাচ রিলিজ (সমর্থিত)&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;জিরো-ডাউনটাইম প্যাচ রিলিজগুলি আপনাকে পরিষেবা ডাউনটাইম ছাড়াই একই &lt;code&gt;major.minor&lt;/code&gt; রিলিজ স্ট্রিমের মধ্যে একটি নতুন প্যাচ সংস্করণে আপগ্রেড করার সময় রোলিং আপডেটগুলি সম্পাদন করতে দেয়।&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;এই রিলিজে, জিরো-ডাউনটাইম প্যাচ রিলিজগুলিকে সমর্থিত হিসাবে উন্নীত করা হয় এবং ডিফল্টরূপে সক্রিয় করা হয়।
+কীক্লোক অপারেটর ব্যবহার করার সময়, এই কার্যকারিতা থেকে উপকৃত হওয়ার জন্য আপডেট কৌশলটি &lt;code&gt;অটো&lt;/code&gt; সেট করুন।&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;অপারেটর কনফিগারেশন সম্পর্কে আরও বিশদ বিবরণের জন্য, &lt;a href=&quot;https://www.keycloak.org/operator/rolling-updates&quot;&gt;রোলিং আপডেটের সাথে ডাউনটাইম এড়ানো&lt;/a&gt; নির্দেশিকা দেখুন৷&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_installation_instructions_for_cloudnativepg&quot;&gt;CloudNativePG এর জন্য ইনস্টলেশন নির্দেশাবলী&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;যারা Kubernetes-এ Keycloak চালাচ্ছেন, এখন CloudNativePG অপারেটরের সাহায্যে Kubernetes-এ একটি PostgreSQL ডাটাবেস কীভাবে স্থাপন করা যায় এবং কীভাবে ডাটাবেসের সাথে কীক্লোক সংযোগ করা যায় সে সম্পর্কে একটি নির্দেশিকা রয়েছে৷&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;বিশদ বিবরণের জন্য উচ্চ প্রাপ্যতা নির্দেশিকায় &lt;a href=&quot;https://www.keycloak.org/nightly/high-availability/single-cluster/deploy-cnpg&quot;&gt;একাধিক প্রাপ্যতা অঞ্চলে CloudNativePG স্থাপন করা&lt;/a&gt; দেখুন৷&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_simplified_database_operations&quot;&gt;সরলীকৃত ডাটাবেস অপারেশন&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;বেশ কয়েকটি নতুন কমান্ড লাইন বিকল্প কীক্লোকের জন্য ডাটাবেস ক্রিয়াকলাপকে সহজ করে এবং কাঁচা JDBC সংযোগ বিকল্পগুলি ব্যবহার করার প্রয়োজনীয়তা দূর করে:&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;ulist&quot;&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;ডাটাবেস সংযোগের জন্য TLS কনফিগার করুন।&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;ডাটাবেস সংযোগের সময়সীমা।&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;উৎপাদন-প্রস্তুত ডিফল্ট সহ লেনদেনের সময়সীমা।&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;এটি স্টার্টআপের সময় ডাটাবেসের সঠিক UTF-8 অক্ষর এনকোডিং যাচাই করে এবং এটি না হলে একটি সতর্কতা প্রিন্ট করে।&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;যখন Kubernetes-এর মতো অর্কেস্ট্রেটরগুলিতে চলছে, ডাটাবেস স্থানান্তরের সময় স্টার্টআপ এবং লাইভনেস প্রোবগুলি ফিরে আসে, আপগ্রেডের সময় প্রোবগুলিকে সামঞ্জস্য করার প্রয়োজনকে সরিয়ে আপগ্রেডগুলিকে সহজ করে৷&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;প্রতিটি দিক সম্পর্কে অতিরিক্ত বিবরণের জন্য মাইগ্রেশন গাইড দেখুন।&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_graceful_shutdown_of_http_stack&quot;&gt;HTTP স্ট্যাকের আকর্ষণীয় শাটডাউন&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;কনফিগারেশন পরিবর্তন বা সংস্করণ আপডেটের জন্য রোলিং আপডেটের অনুমতি দেওয়ার জন্য, কীক্লোক নোডগুলির একটি সুন্দর শাটডাউন ব্যবহারকারীদের লগ ইন করার সময় ত্রুটির প্রতিক্রিয়া দেখতে বা নোড বন্ধ হয়ে গেলে তাদের টোকেন রিফ্রেশ করতে বাধা দেয়।&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;এই সংস্করণ দিয়ে শুরু করে, কীক্লোক HTTP স্ট্যাকের একটি আকর্ষণীয় শাটডাউন সমর্থন করে।
+এর মধ্যে একটি সমাপ্তি সংকেত পাওয়ার পরে একটি শাটডাউন বিলম্বিত করা, সেই সময়ের মধ্যে HTTP/1.1 এবং HTTP/2 সংযোগগুলির জন্য সংযোগ ড্রেনিং এবং চলমান অনুরোধগুলি শেষ করার জন্য একটি শাটডাউন সময়সীমা অন্তর্ভুক্ত রয়েছে৷&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;ডিফল্ট হল শাটডাউন বিলম্ব এবং প্রতিটি এক সেকেন্ডের শাটডাউন টাইমআউট।
+এটি এমন সেটআপগুলির জন্য উপযুক্ত হওয়া উচিত যেখানে বিপরীত প্রক্সি TLS এজ টার্মিনেশন বা পুনরায় এনক্রিপশন ব্যবহার করছে এবং বিপরীত প্রক্সি কীক্লোক নোডের মতো একই সময়ে কীক্লোক নোড বন্ধ হওয়ার বিষয়ে অবহিত করা হয়েছে৷
+এটি একটি সাধারণ সেটআপ, উদাহরণস্বরূপ, Kubernetes পরিবেশে৷&lt;/p&gt;৷
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;ব্যবহারকারীদের তাদের প্রক্সি সেটআপের উপর নির্ভর করে সেই মানগুলি সামঞ্জস্য করা উচিত।
+আরও তথ্যের জন্য রিভার্স প্রক্সি গাইডে &lt;a href=&quot;https://www.keycloak.org/server/reverseproxy#graceful-http-shutdown&quot;&gt;Graceful HTTP শাটডাউন&lt;/a&gt; বিভাগটি দেখুন।&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_new_kcraw_prefix_for_environment_variables_to_preserve_literal_values&quot;&gt;আক্ষরিক মান সংরক্ষণের জন্য পরিবেশ ভেরিয়েবলের জন্য নতুন &lt;code&gt;KCRAW_&lt;/code&gt; উপসর্গ&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;কীক্লোক এখন এনভায়রনমেন্ট ভেরিয়েবলের জন্য একটি &lt;code&gt;KCRAW_&lt;/code&gt; উপসর্গ সমর্থন করে যাতে &lt;code&gt;$&lt;/code&gt; অক্ষরগুলি ঠিক যেমন লেখা হয়, এক্সপ্রেশন মূল্যায়ন ছাড়াই।&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;স্ট্যান্ডার্ড &lt;code&gt;KC__&lt;/code&gt; উপসর্গ ব্যবহার করার সময়, Keycloak (SmallRye Config-এর মাধ্যমে) মানের অভিব্যক্তিকে মূল্যায়ন করে (উদাহরণস্বরূপ, &lt;code&gt;${some_key}&lt;/code&gt; সমাধান করা হয় এবং &lt;code&gt;$$&lt;/code&gt; কে &lt;code&gt;$&lt;/code&gt;-এ সঙ্কুচিত করা হয়)।
+এটি একটি গোপন ম্যানেজার বা অর্কেস্ট্রেশন টুল দ্বারা ইনজেকশন করা পাসওয়ার্ড বা গোপনীয়তাগুলিকে নীরবে পরিবর্তন করতে পারে যেখানে ম্যানুয়াল escaping সম্ভব নয়৷&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt; &lt;code&gt;KC_&lt;KEY&gt;&lt;/code&gt; এর পরিবর্তে &lt;code&gt;KCRAW_&lt;KEY&gt;&lt;/code&gt; সেট করা মানটি ঠিক প্রদত্ত হিসাবে সংরক্ষণ করে।&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;বিশদ বিবরণের জন্য সার্ভার কনফিগারেশন গাইডে &lt;a href=&quot;https://www.keycloak.org/server/configuration#kcraw-prefix&quot;&gt;KCRAW_ উপসর্গের সাথে আক্ষরিক মান সংরক্ষণ&lt;/a&gt; বিভাগটি দেখুন৷&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_automatic_reload_of_lists_with_disallowed_passwords&quot;&gt;অনুমোদিত পাসওয়ার্ড সহ তালিকা স্বয়ংক্রিয়ভাবে পুনরায় লোড করুন&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;অনুমোদিত পাসওয়ার্ডের একটি তালিকা (ব্ল্যাকলিস্ট হিসাবেও পরিচিত) পরিবর্তিত হলে, এটি স্বয়ংক্রিয়ভাবে পুনরায় লোড হয়। তালিকা পরিবর্তন হলে এটি সার্ভার পুনরায় চালু করার প্রয়োজন এড়ায়।&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;এই পরিবর্তনে অবদান রাখার জন্য &lt;a href=&quot;https://github.com/tsaarni&quot;&gt;তেরো সারানি&lt;/a&gt; কে ধন্যবাদ।&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_automatic_truststore_initialization_on_kubernetes_and_openshift&quot;&gt;Kubernetes এবং OpenShift-এ স্বয়ংক্রিয় truststore আরম্ভ&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;কীক্লোক এখন স্বয়ংক্রিয়ভাবে আবিষ্কার করে এবং tKubernetes বা OpenShift-এ চলাকালীন trust ক্লাস্টার সার্টিফিকেট কর্তৃপক্ষকে, অপারেটরকে truststore প্রি-কনফিগার করার প্রয়োজন ছাড়াই।&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;কন্টেইনার ফাইল সিস্টেমে উপস্থিত থাকলে, স্টার্টআপের সময় truststore সিস্টেমে নিম্নলিখিত শংসাপত্রগুলি যোগ করা হয়:&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;ulist&quot;&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;code&gt;/var/run/secrets/kubernetes.io/serviceaccount/ca.crt&lt;/code&gt; (Kubernetes পরিষেবা অ্যাকাউন্ট CA)&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;code&gt;/var/run/secrets/kubernetes.io/serviceaccount/service-ca.crt&lt;/code&gt; (OpenShift পরিষেবা CA)&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;এই আচরণটি ডিফল্টরূপে সক্রিয় থাকে এবং সার্ভার বিকল্পের সাথে নিয়ন্ত্রণ করা যায় &lt;code&gt;--truststore-kubernetes-enabled=true|false&lt;/code&gt; (ডিফল্ট: &lt;code&gt;true&lt;/code&gt;)।&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;বেশিরভাগ স্থাপনার জন্য কোনো পদক্ষেপের প্রয়োজন হয় না। আপনি যদি আগে এই truststore এন্ট্রিগুলি পরিচালনা করতে অপারেটরের উপর নির্ভর করতেন, তাহলে সার্ভার এখন সরাসরি একই কাজ সম্পাদন করে৷&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_client_certificate_lookup_providers_for_traefik_and_envoy&quot;&gt;Traefik এবং দূতের জন্য Client সার্টিফিকেট সন্ধান প্রদানকারী&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;আপনি এখন Traefik এবং Envoy প্রক্সির জন্য নতুন client সার্টিফিকেট লুকআপ প্রদানকারী ব্যবহার করতে পারেন।
+বিস্তারিত জানার জন্য, ডকুমেন্টেশনের &lt;a href=&quot;https://www.keycloak.org/server/reverseproxy#_enabling_client_certificate_lookup&quot;&gt;Client সার্টিফিকেট লুকআপ সক্ষম করা&lt;/a&gt; বিভাগটি দেখুন।&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_configurable_kubernetes_service_name_and_port_in_the_keycloak_operator&quot;&gt;কীক্লোক অপারেটরে কনফিগারযোগ্য Kubernetes পরিষেবার নাম এবং পোর্ট&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;কীক্লোক অপারেটর এখন Kubernetes পরিষেবার নাম এবং পোর্ট ওভাররাইড করতে সমর্থন করে যা এটি একটি কীক্লোক স্থাপনার জন্য তৈরি করে।&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;আগে, পরিষেবার নামটি সর্বদা &lt;code&gt;&lt;cr-name&gt;-service&lt;/code&gt; হিসাবে নেওয়া হত এবং পরিষেবা পোর্ট সর্বদা কন্টেইনার পোর্টের সাথে মেলে।
+আপনি এখন &lt;code&gt;spec.http.serviceName&lt;/code&gt;, &lt;code&gt;spec.http.serviceHttpsPort&lt;/code&gt;, এবং &lt;code&gt;spec.http.serviceHttpPort&lt;/code&gt; ক্ষেত্রগুলি ব্যবহার করতে পারেন
+এগুলি স্বাধীনভাবে কনফিগার করুন।&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;আরো বিশদ বিবরণের জন্য, &lt;a href=&quot;https://www.keycloak.org/operator/advanced-configuration&quot;&gt;উন্নত কনফিগারেশন&lt;/a&gt; নির্দেশিকা দেখুন৷&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_sensitive_information_is_not_displayed_in_the_http_access_log&quot;&gt;সংবেদনশীল তথ্য HTTP অ্যাক্সেস লগে প্রদর্শিত হয় না&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;আপনি যদি HTTP অ্যাক্সেস লগিং ক্ষমতা ব্যবহার করেন, সংবেদনশীল তথ্য বাদ দেওয়া হয়।
+এর মানে হল 'অনুমোদন' HTTP হেডারে টোকেন এবং নির্দিষ্ট সংবেদনশীল কুকি দেখানো হয় না।&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;আরো তথ্যের জন্য, &lt;a href=&quot;https://www.keycloak.org/server/logging#http-access-logging&quot;&gt;HTTP অ্যাক্সেস লগিং কনফিগার করা&lt;/a&gt; দেখুন।&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_configurable_log_file_rotation&quot;&gt;কনফিগারযোগ্য লগ ফাইল ঘূর্ণন&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;কিক্লোকের অন্তর্নির্মিত ফাইল লগিং হ্যান্ডলার ব্যবহার করার সময় লগ ফাইল ঘূর্ণন কনফিগার করা এখন সম্ভব।
+এতে লগ রোটেশন সম্পূর্ণরূপে অক্ষম করার একটি সহজ বিকল্প রয়েছে, যা একটি বাহ্যিক লগ ঘূর্ণন সমাধান যেমন &lt;code&gt;logrotate&lt;/code&gt; ব্যবহার করার সময় কার্যকর।&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;লগ ফাইল ঘূর্ণন নিষ্ক্রিয় করতে:&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;listingblock&quot;&gt;
+&lt;div class=&quot;content&quot;&gt;
+&lt;pre class=&quot;highlight&quot;&gt;&lt;code class=&quot;language-bash&quot; data-lang=&quot;bash&quot;&gt;bin/kc.sh start --log=&quot;console,file&quot; --log-file-rotation-enabled=false&lt;/code&gt;&lt;/pre&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;আরো তথ্যের জন্য, &lt;a href=&quot;https://www.keycloak.org/server/logging/file&quot;&gt;ফাইল লগিং&lt;/a&gt; নির্দেশিকা দেখুন৷&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_http_access_logs_in_a_dedicated_file&quot;&gt;একটি ডেডিকেটেড ফাইলে HTTP অ্যাক্সেস লগ&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;HTTP অ্যাক্সেস লগগুলি এখন সার্ভার লগ থেকে আলাদা একটি ডেডিকেটেড ফাইলে লেখা যেতে পারে৷
+এটি নিরাপত্তা নিরীক্ষা এবং সম্মতি পর্যবেক্ষণের জন্য স্বাধীনভাবে অ্যাক্সেস লগগুলি প্রক্রিয়া করা এবং সংরক্ষণাগারভুক্ত করা সহজ করে তোলে৷&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;আরো তথ্যের জন্য, &lt;a href=&quot;https://www.keycloak.org/server/logging#http-access-logging&quot;&gt;HTTP অ্যাক্সেস লগিং কনফিগার করা&lt;/a&gt; দেখুন।&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_customizable_service_fields_in_json_log_output&quot;&gt;JSON লগ আউটপুটে কাস্টমাইজযোগ্য পরিষেবা ক্ষেত্রগুলি&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;কীক্লোক এখন সমস্ত লগ হ্যান্ডলার (কনসোল, ফাইল এবং সিসলগ) জুড়ে JSON লগ আউটপুটে &lt;code&gt;service.name&lt;/code&gt; এবং &lt;code&gt;service.environment&lt;/code&gt; ফিল্ডগুলি কাস্টমাইজ করার জন্য নেটিভ বিকল্প সরবরাহ করে।&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;আগে, ECS ফর্ম্যাট ব্যবহার করার সময়, &lt;code&gt;service.name&lt;/code&gt; এবং &lt;code&gt;service.environment&lt;/code&gt; Keycloak কনফিগারেশনের মাধ্যমে ওভাররাইড করা যেত না।
+এটি JSON লগ ফিল্ডগুলিকে OpenTelemetry রিসোর্স অ্যাট্রিবিউটের সাথে সারিবদ্ধ করা কঠিন করে তুলেছে৷&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;আপনি এখন &lt;code&gt;log-service-name&lt;/code&gt; এবং &lt;code&gt;log-service-environment&lt;/code&gt; ব্যবহার করে এই ক্ষেত্রগুলি সেট করতে পারেন।&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;আরো তথ্যের জন্য, &lt;a href=&quot;https://www.keycloak.org/server/logging#customize-service-fields&quot;&gt;লগিং কনফিগার করা&lt;/a&gt; নির্দেশিকা দেখুন৷&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_new_and_updated_translations&quot;&gt;নতুন এবং আপডেট করা অনুবাদ&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;ইন্দোনেশিয়ান এবং আর্মেনিয়ানদের জন্য নতুন অনুবাদ যোগ করা হয়েছে। এই ভাষার জন্য নতুন ভাষা রক্ষণাবেক্ষণকারীদের উষ্ণ স্বাগত!
+সুইডিশ অনুবাদের জন্য নতুন ভাষা রক্ষণাবেক্ষণকারীও রয়েছে, যারা বাকি সমস্ত বার্তা কী অনুবাদ করেছে। আপনাকে অনেক ধন্যবাদ!&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;অনুবাদের অগ্রগতি &lt;a href=&quot;https://www.keycloak.org/translations&quot;&gt;অনুবাদের স্থিতি পৃষ্ঠাতে&lt;/a&gt; অনুসরণ করুন, অনুবাদে সহায়তা করুন এবং কীভাবে অতিরিক্ত ভাষা যোগ করতে হয় তার অনুবাদ নির্দেশিকা পড়ুন।&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_right_to_left_language_support_in_the_account_ui&quot;&gt;অ্যাকাউন্ট UI-তে ডান-থেকে-বামে ভাষা সমর্থন&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;লগইন UI, অ্যাডমিন UI, এবং ইমেল টেমপ্লেটগুলিতে ডান-থেকে-বামে (RTL) ভাষার জন্য সমর্থন বেশ কিছু প্রকাশের আগে যোগ করা হয়েছিল। এই রিলিজটি অ্যাকাউন্ট UI-তে প্রাথমিক RTL সমর্থন যোগ করে, যা এই প্রচেষ্টাকে সম্পূর্ণ করে।&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect2&quot;&gt;
+&lt;h3 id=&quot;_observability&quot;&gt;পর্যবেক্ষণযোগ্যতা&lt;/h3&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_telemetry_configuration_via_the_keycloak_cr&quot;&gt;কীক্লোক CR এর মাধ্যমে টেলিমেট্রি কনফিগারেশন&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;অপারেটর ব্যবহার করার সময় Keycloak এখন Keycloak CR এর মাধ্যমে OpenTelemetry বৈশিষ্ট্য কনফিগার করা সমর্থন করে।
+এই বৈশিষ্ট্যগুলি উপলব্ধ OpenTelemetry উপাদানগুলির মধ্যে ভাগ করা হয়েছে - লগ, মেট্রিক্স এবং ট্রেস৷&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;আরো বিশদ বিবরণের জন্য, &lt;a href=&quot;https://www.keycloak.org/observability/telemetry&quot;&gt;OpenTelemetry&lt;/a&gt; নির্দেশিকা দিয়ে আপনার পর্যবেক্ষণের স্ট্যাক কেন্দ্রীভূত করুন।&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_custom_request_headers_for_opentelemetry&quot;&gt;OpenTelemetry এর জন্য কাস্টম অনুরোধ শিরোনাম&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;এখন OpenTelemetry প্রোটোকল (OTLP) এর মাধ্যমে টেলিমেট্রি রপ্তানির জন্য অনুরোধ শিরোনাম সেট করা সম্ভব।
+এটি মূলত অনুরোধে টোকেন প্রদানের জন্য উপযোগী।&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;আপনি &lt;code&gt;টেলিমেট্রি-হেডার-&lt;header&gt;&lt;/code&gt; ওয়াইল্ডকার্ড বিকল্পের মাধ্যমে এই শিরোনামগুলি নির্দিষ্ট করতে পারেন, যা যেকোনো কাস্টম হেডার নাম গ্রহণ করে।
+বিকল্পভাবে, OpenTelemetry লগের জন্য &lt;code&gt;telemetry-logs-header-&lt;header&gt;&lt;/code&gt; ব্যবহার করুন অথবা OpenTelemetry মেট্রিক্সের জন্য &lt;code&gt;টেলিমেট্রি-মেট্রিক্স-হেডার-&lt;header&gt;&lt;/code&gt; ব্যবহার করুন।&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;আরো বিশদ বিবরণের জন্য, &lt;a href=&quot;https://www.keycloak.org/observability/telemetry&quot;&gt;OpenTelemetry&lt;/a&gt; নির্দেশিকা দিয়ে আপনার পর্যবেক্ষণের স্ট্যাক কেন্দ্রীভূত করুন।&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_service_monitor_annotations_and_labels_via_the_keycloak_cr&quot;&gt;কীক্লোক CR এর মাধ্যমে পরিষেবা মনিটর টীকা এবং লেবেলগুলি&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;অপারেটর ব্যবহার করার সময় কীক্লোক সিআর-এর মাধ্যমে পরিষেবা মনিটর লেবেল এবং টীকা কনফিগার করা এখন সম্ভব৷&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;আরো বিশদ বিবরণের জন্য, &lt;a href=&quot;https://www.keycloak.org/operator/advanced-configuration#_servicemonitor&quot;&gt;উন্নত কনফিগারেশন অপারেটর&lt;/a&gt; নির্দেশিকা দেখুন৷&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sect2&quot;&gt;
+&lt;h3 id=&quot;_extension_development&quot;&gt;এক্সটেনশন ডেভেলপমেন্ট&lt;/h3&gt;
+&lt;div class=&quot;sect3&quot;&gt;
+&lt;h4 id=&quot;_keycloak_test_framework_supported&quot;&gt;কীক্লোক টেস্ট ফ্রেমওয়ার্ক (সমর্থিত)&lt;/h4&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;JUnit 6 এর উপর ভিত্তি করে কীক্লোক টেস্ট ফ্রেমওয়ার্ক এখন সম্পূর্ণরূপে সমর্থিত।&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;এটি Arquillian এবং JUnit 4 এর উপরে নির্মিত আগের সমাধানটিকে প্রতিস্থাপন করে।
+পর্দার আড়ালে, ফ্রেমওয়ার্ক কীক্লোকের জীবনচক্র, ডাটাবেস এবং যেকোন ইনজেকশন করা সম্পদ যেমন রিয়েলম এবং clients পরিচালনা করে।&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;পরীক্ষাগুলি কেবল নির্দিষ্ট কনফিগারেশন সহ তারা কী চায় তা ঘোষণা করে এবং ফ্রেমওয়ার্ক বাকিগুলির যত্ন নেয়৷&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;paragraph&quot;&gt;
+&lt;p&gt;আরো তথ্যের জন্য, &lt;a href=&quot;https://github.com/keycloak/keycloak/tree/main/test-framework#readme&quot;&gt;কীক্লোক টেস্ট ফ্রেমওয়ার্ক&lt;/a&gt; দেখুন।&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;h2&gt;আপগ্রেড হচ্ছে&lt;/h2&gt;
+&lt;p&gt;আপগ্রেড করার আগে পরিবর্তনের সম্পূর্ণ তালিকার জন্য &lt;a href=&quot;https://www.keycloak.org/docs/latest/upgrading/#migration-changes&quot;&gt;মাইগ্রেশন গাইড&lt;/a&gt; পড়ুন।&lt;/p&gt;
+&lt;h2&gt;সমস্ত সমাধান করা সমস্যা&lt;/h2&gt;
+&lt;h3&gt;অপ্রচলিত বৈশিষ্ট্যগুলি&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45156&quot;&gt;#45156&lt;/a&gt; টোকেন এক্সচেঞ্জ v1 বর্জন করুন &lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;নতুন বৈশিষ্ট্য&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/10155&quot;&gt;#10155&lt;/a&gt; SAML clients &lt;code&gt;প্রমাণিকরণ&lt;/code&gt;&lt;/li&gt; এর জন্য স্টেপ-আপ প্রমাণীকরণ
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/13102&quot;&gt;#13102&lt;/a&gt; ভল্ট &lt;code&gt;কোর&lt;/code&gt;&lt;/li&gt; ব্যবহার করে `client.secret` নির্দিষ্ট করার জন্য সমর্থন যোগ করুন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/39888&quot;&gt;#39888&lt;/a&gt; কর্মপ্রবাহ &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/42634&quot;&gt;#42634&lt;/a&gt; ফেডারেটেড client প্রমাণীকরণ &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/43144&quot;&gt;#43144&lt;/a&gt; ডোমেন জুড়ে OAuth আইডেন্টিটি এবং অনুমোদনের চেইনিং &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/43146&quot;&gt;#43146&lt;/a&gt; নতুন পরীক্ষার কাঠামো &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/43152&quot;&gt;#43152&lt;/a&gt; অনুমোদন অনুদান &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/43252&quot;&gt;#43252&lt;/a&gt; কীক্লোকের প্যাচ রিলিজের মধ্যে শূন্য-ডাউনটাইম আপগ্রেড &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/43257&quot;&gt;#43257&lt;/a&gt; একটি Kubernetes নেটিভ ডেটাবেস সমর্থন করে &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/43507&quot;&gt;#43507&lt;/a&gt; সংগঠন-নির্দিষ্ট গোষ্ঠীগুলির জন্য সমর্থন যোগ করুন &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/43576&quot;&gt;#43576&lt;/a&gt; সামাজিক প্রদানকারীদের জন্য অনুমোদনের অনুদান &lt;code&gt;টোকেন-এক্সচেঞ্জ/ফেডারেটেড&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/44833&quot;&gt;#44833&lt;/a&gt; [OID4VCI] প্রাকৃতিক_ব্যক্তি কনফিগারেশনকে সমস্ত ফর্ম্যাটে উপলব্ধ করুন &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45106&quot;&gt;#45106&lt;/a&gt; OAuth Client আইডি মেটাডেটা নথি &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45284&quot;&gt;#45284&lt;/a&gt; CIMD - স্থায়ী CIMD &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46633&quot;&gt;#46633&lt;/a&gt; কীক্লোক অপারেটর: কীক্লোক CRD-এ kubernetes পরিষেবা সংজ্ঞার জন্য বিভিন্ন পোর্ট এবং নামের জন্য সমর্থন যোগ করুন &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47011&quot;&gt;#47011&lt;/a&gt; পরীক্ষার ফ্রেমওয়ার্ক &lt;code&gt;টেস্ট-ফ্রেমওয়ার্ক&lt;/code&gt;&lt;/li&gt; এ ডিবাগ সহায়ক ইউটিলিটি যোগ করুন
+&lt;/ul&gt;
+&lt;h3&gt;উন্নতিকরণ&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/10618&quot;&gt;#10618&lt;/a&gt; লগিং কনফিগারেশনের উন্নতি &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/14523&quot;&gt;#14523&lt;/a&gt; LDAP ফেডারেশন &lt;code&gt;ldap&lt;/code&gt;&lt;/li&gt; দিয়ে পাসওয়ার্ড পরিবর্তনের জন্য সমর্থন যোগ করুন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/17904&quot;&gt;#17904&lt;/a&gt; RTL UI &lt;code&gt;account/ui&lt;/code&gt;&lt;/li&gt; সমর্থন করে
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/19374&quot;&gt;#19374&lt;/a&gt; ক্যাশে-কনফিগ-ফাইলের জন্য পরম পথের অনুমতি দেবেন? &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/19453&quot;&gt;#19453&lt;/a&gt; ডিফল্ট ডাটাবেস লেনদেনের সময়সীমা Liquibase বা ডেটা মাইগ্রেশনে প্রয়োগ করা উচিত নয় &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/20618&quot;&gt;#20618&lt;/a&gt; অ্যাক্সেস লগ সক্ষম করার সমর্থন &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/27986&quot;&gt;#27986&lt;/a&gt; Keycloak root pom থেকে Liquibase নির্ভরতা সংস্করণ সরান &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/33160&quot;&gt;#33160&lt;/a&gt; দূতের জন্য X509 client সার্টিফিকেট সন্ধানের জন্য সমর্থন যোগ করুন &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/33198&quot;&gt;#33198&lt;/a&gt; ই-মেইল টেমপ্লেট &lt;code&gt;কোর&lt;/code&gt;&lt;/li&gt; জন্য `resourcesCommonUrl` পরিচয় করিয়ে দিন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/33818&quot;&gt;#33818&lt;/a&gt; বর্ধিতকরণের জন্য অনুরোধ: x509cert-lookup SPI সর্বজনীন করুন &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/34435&quot;&gt;#34435&lt;/a&gt; OTEL: ব্যবহারকারীর ত্রুটি বার্তার মুখোমুখি হওয়াতে ট্রেসিং আইডি যোগ করুন &lt;code&gt;পর্যবেক্ষণযোগ্যতা&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/35298&quot;&gt;#35298&lt;/a&gt; X-ফরওয়ার্ডেড-প্রিফিক্স হেডার &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt; সেট করা সত্ত্বেও রিভার্স প্রক্সি প্রদত্ত প্রসঙ্গ পথ কাজ করছে না
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/36226&quot;&gt;#36226&lt;/a&gt; কীক্লোক অ্যাডমিন UI-তে আইডেন্টিটি প্রোভাইডার ম্যাপার কনফিগারেশন স্ক্রীনের একটি পঠনযোগ্য দৃশ্য প্রদান করুন &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/36710&quot;&gt;#36710&lt;/a&gt; Keycloak-এর লেনদেনের সময়সীমা পরিবর্তন করার জন্য একটি প্রথম-শ্রেণীর CLI বিকল্প আছে &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/38884&quot;&gt;#38884&lt;/a&gt; প্যাচ রিলিজের জন্য কমান্ড রোলিং আপডেট আপগ্রেড করুন / ধাপ 3: Infinispan/JGroups সমর্থন &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/38888&quot;&gt;#38888&lt;/a&gt; প্যাচ রিলিজের সময় DB পরিবর্তনগুলি ভাঙা এড়িয়ে চলুন &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/40902&quot;&gt;#40902&lt;/a&gt; আরও সম্পূর্ণ নথি অপারেটর আপগ্রেড পরিস্থিতি, বিশেষ করে কাস্টম ছবি &lt;code&gt;ডক্স&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/41330&quot;&gt;#41330&lt;/a&gt; JpaUserSessionPersisterProvider#expire-এর লগিং উন্নত করুন &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/41353&quot;&gt;#41353&lt;/a&gt; ঘূর্ণন &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt; ফাইলে লেখা HTTP অ্যাক্সেস লগ প্রদান করুন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/41629&quot;&gt;#41629&lt;/a&gt; Infinispan/JGroups ক্লাসে ট্রেসিং ওয়ার্কঅ্যারাউন্ড সরান &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/42256&quot;&gt;#42256&lt;/a&gt; ডাটাবেস ফেইলওভার &lt;code&gt;কোর&lt;/code&gt;&lt;/li&gt; এ ডিবি সংযোগ পুল অধিগ্রহণের সময়সীমার ত্রুটি
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/42626&quot;&gt;#42626&lt;/a&gt; জেনারেট করা সার্ভিস মনিটরে কাস্টম লেবেল যোগ করার একটি উপায় প্রদান করুন &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/42747&quot;&gt;#42747&lt;/a&gt; DPP দস্তাবেজকে আরও বিশদ করুন &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/42876&quot;&gt;#42876&lt;/a&gt; ডেভ মোড শুধুমাত্র লোকালহোস্টের সাথে আবদ্ধ হওয়া উচিত যদি সম্ভব হয় &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/42900&quot;&gt;#42900&lt;/a&gt; Kubernetes CA স্ক্যান করার যুক্তিটিকে কীক্লোক &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt; এ সরান
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/43589&quot;&gt;#43589&lt;/a&gt; সুন্দরভাবে HTTP স্ট্যাক বন্ধ করা হচ্ছে &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/43701&quot;&gt;#43701&lt;/a&gt; SimpleHttp API &lt;code&gt;কোর&lt;/code&gt;&lt;/li&gt; উন্নত করুন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/43829&quot;&gt;#43829&lt;/a&gt; /admin/realms/{realm}/users &lt;/li&gt; এ তৈরিকৃত টাইমস্ট্যাম্প ফিল্টার (আগে/পরে) যোগ করুন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/44090&quot;&gt;#44090&lt;/a&gt; ত্রুটি স্ক্রীন এবং লগিং এর জন্য ErrorId &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/44101&quot;&gt;#44101&lt;/a&gt; নতুন কাঠামোর সাথে পরীক্ষা চালানোর সময় সার্ভার পুনরায় ব্যবহার করার অনুমতি দিন &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/44364&quot;&gt;#44364&lt;/a&gt; অ্যাডমিন কনসোলে &lt;code&gt;কোর&lt;/code&gt;&lt;/li&gt; PKCE এর সাথে client তৈরির উন্নতি করুন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/44424&quot;&gt;#44424&lt;/a&gt; ClientSessionsClientIds পারফরম্যান্স সমস্যা &lt;code&gt;স্টোরেজ&lt;/code&gt;&lt;/li&gt; খুঁজুন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/44459&quot;&gt;#44459&lt;/a&gt; LDAP নীতি &lt;code&gt;ldap&lt;/code&gt;&lt;/li&gt; সিনট্যাক্স লঙ্ঘনের কারণ দেখানোর জন্য প্রয়োজনীয় অ্যাকশনে লগ যোগ করা
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/44846&quot;&gt;#44846&lt;/a&gt; [OID4VCI]: OID4VCI ঐচ্ছিক ক্ষেত্রগুলি পরিষ্কারভাবে সংরক্ষিত এবং ডিফল্ট &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt; ব্যবহার করা নিশ্চিত করুন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/44849&quot;&gt;#44849&lt;/a&gt; [OID4VCI] OID4VCI client স্কোপের &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt; `vc.credential_signing_alg`-এর জন্য UI সমর্থন যোগ করুন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/44973&quot;&gt;#44973&lt;/a&gt; রিমেম্বার মি সেশন সেটিংস লুকান যখন রিয়েলম লগইন সেটিংসে রিমেম্বার মি অক্ষম থাকে &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45006&quot;&gt;#45006&lt;/a&gt; [OID4VCI] সাবজেক্ট আইডি &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt; হিসাবে ব্যবহারকারীর জন্য সমর্থন যোগ করুন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45188&quot;&gt;#45188&lt;/a&gt; quarkus 3.30.5 এ আপগ্রেড করুন &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45220&quot;&gt;#45220&lt;/a&gt; OTEL: রপ্তানিকারকদের জন্য হেডার নির্দিষ্ট করার ক্ষমতা &lt;code&gt;পর্যবেক্ষণযোগ্যতা&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45231&quot;&gt;#45231&lt;/a&gt; [OID4VCI] JWT ফর্ম্যাট &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt; ব্যবহার করে প্রাক-অনুমোদিত কোড তৈরি করুন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45254&quot;&gt;#45254&lt;/a&gt; অ্যাডমিন UI javascript বান্ডেলের সোর্স ম্যাপিং থাকা উচিত &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45278&quot;&gt;#45278&lt;/a&gt; Quarkus 3.33.x LTS এ আপগ্রেড করুন &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45281&quot;&gt;#45281&lt;/a&gt; অ্যাডমিন থিম বার্তাগুলির জন্য অনুপস্থিত সুইডিশ অনুবাদ যোগ করুন &lt;code&gt;অনুবাদ&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45322&quot;&gt;#45322&lt;/a&gt; ব্যবহারকারীকে idp-এর সাথে লিঙ্ক করা জেনেরিক বার্তা দিয়ে ব্যর্থ হয় যদি ব্যবহারকারী ইতিমধ্যেই &lt;code&gt;আইডেন্টিটি-ব্রোকারিং&lt;/code&gt;&lt;/li&gt; লিঙ্ক করা থাকে
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45337&quot;&gt;#45337&lt;/a&gt; Quarkus 3.31 এ আপগ্রেড করুন &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45348&quot;&gt;#45348&lt;/a&gt; OTEL: কীক্লোক CR &lt;code&gt;পর্যবেক্ষণযোগ্যতা&lt;/code&gt;&lt;/li&gt;-এ টেলিমেট্রি বিকল্প যোগ করুন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45360&quot;&gt;#45360&lt;/a&gt; নথি যে HA আর্কিটেকচারগুলি Openshift 4.18 দিয়ে পরীক্ষা করা হয়েছে &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45467&quot;&gt;#45467&lt;/a&gt; ম্যানেজমেন্ট ইন্টারফেস এন্ডপয়েন্ট তালিকা উপলব্ধ শেষ পয়েন্ট &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45620&quot;&gt;#45620&lt;/a&gt; 0 &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt; এর পরিবর্তে 10 সেকেন্ডে ডিফল্ট না-আগে যাচাইকরণ পরিবর্তন করুন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45623&quot;&gt;#45623&lt;/a&gt; অপারেটর পরীক্ষা চালানোর সময় অপ্রয়োজনীয় সতর্কতা লগ এড়িয়ে চলুন &lt;code&gt;testsuite&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45629&quot;&gt;#45629&lt;/a&gt; ফাইলে লেখা HTTP অ্যাক্সেস লগ একটি পৃথক ডিরেক্টরিতে থাকা উচিত &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45689&quot;&gt;#45689&lt;/a&gt; যখন একজন ব্যবহারকারী একটি ভূমিকা বা গোষ্ঠীতে যোগদান করেন, তখন এটি ডাটাবেস থেকে বিদ্যমান সমস্ত ভূমিকা এবং গোষ্ঠীগুলি পড়া উচিত নয় &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45704&quot;&gt;#45704&lt;/a&gt; অ্যাডমিন UI &lt;code&gt;সংস্থাগুলি&lt;/code&gt;&lt;/li&gt; থেকে বিদ্যমান ব্যবহারকারীদের আমন্ত্রণ জানান
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45718&quot;&gt;#45718&lt;/a&gt; যখন প্রতিষ্ঠানের নাম উপনাম হিসাবে ব্যবহার করা যাবে না তখন ত্রুটি বার্তা উন্নত করুন &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45795&quot;&gt;#45795&lt;/a&gt; Keycloak এবং KeycloakRealmImport CRDsকে v2beta1 তে প্রচার করুন &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45841&quot;&gt;#45841&lt;/a&gt; client শংসাপত্র পৃষ্ঠায় প্রত্যাবর্তন বোতাম যোগ করুন &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45880&quot;&gt;#45880&lt;/a&gt; SAMLEndpoint - কিছু ব্যক্তিগত ক্ষেত্র/পদ্ধতিগুলির অ্যাক্সেসিবিলিটি বাড়িয়ে এক্সটেনসিবিলিটি বাড়ান &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45882&quot;&gt;#45882&lt;/a&gt; গ্রুপে গ্রুপ রিসোর্স প্রসঙ্গ ব্যবহার করুন যাতে গ্রুপের উপাদানগুলি পুনরায় ব্যবহার করা যায় &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45884&quot;&gt;#45884&lt;/a&gt; টেস্টফ্রেমওয়ার্ক কোরের টেস্ট কনটেইনারগুলির উপর নির্ভরশীলতা রয়েছে &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45898&quot;&gt;#45898&lt;/a&gt; সমর্থিত কনফিগারেশন গাইড &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45909&quot;&gt;#45909&lt;/a&gt; Realm সেটিংস &lt;code&gt;admin/ui&lt;/code&gt;&lt;/li&gt; থিম স্পষ্টীকরণ ব্লার্ব যোগ করুন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45941&quot;&gt;#45941&lt;/a&gt; পরীক্ষা &lt;code&gt;testsuite&lt;/code&gt;&lt;/li&gt; পরীক্ষায় অপ্রচলিত পরীক্ষার পাত্র ব্যবহার করবেন না
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45944&quot;&gt;#45944&lt;/a&gt; OTEL: স্প্যান অ্যাট্রিবিউট &lt;code&gt;পর্যবেক্ষণযোগ্যতা&lt;/code&gt;&lt;/li&gt; জন্য প্রস্তাবিত 'code.function.name' ব্যবহার করুন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45965&quot;&gt;#45965&lt;/a&gt; [OID4VCI] আবার যান এবং OAuthClient.credentialRequest() &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt; ঠিক করুন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45992&quot;&gt;#45992&lt;/a&gt; ওয়াইল্ডকার্ড শংসাপত্র এবং ওপেনশিফট জড়িত অপারেটর নির্দেশাবলী স্পষ্ট করুন &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45996&quot;&gt;#45996&lt;/a&gt; `.gitattributes` দিয়ে `*.tsx` ফাইলে `LF` লাইন শেষ করা &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45999&quot;&gt;#45999&lt;/a&gt; [OID4VCI] আবার যান এবং OAuthClient.credentialOfferUriRequest() &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt; ঠিক করুন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46001&quot;&gt;#46001&lt;/a&gt; [OID4VCI] আবার যান এবং OAuthClient.credentialOfferRequest() &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt; ঠিক করুন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46043&quot;&gt;#46043&lt;/a&gt; Quarkus 3.31.2 &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt; এ আপগ্রেড করুন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46055&quot;&gt;#46055&lt;/a&gt; [OID4VCI] TestCase.configureTestRealm() &lt;/li&gt; তে টেস্ট ক্ষেত্র সেটআপ সীমিত করুন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46156&quot;&gt;#46156&lt;/a&gt; LoadBalancer API এ নোড গণনা এবং পরবর্তী-নোড নির্বাচন যোগ করুন &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46164&quot;&gt;#46164&lt;/a&gt; ডিফল্টরূপে OTP বাইপাস আক্রমণ প্রতিরোধ করতে পৃথক পাসওয়ার্ড এবং OTP ব্রুট ফোর্স সুরক্ষা &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46255&quot;&gt;#46255&lt;/a&gt; Quarkus 3.32.0.CR1 &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt; এ আপগ্রেড করুন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46292&quot;&gt;#46292&lt;/a&gt; ServerMetadataResource এর মাধ্যমে সুপরিচিত প্রদানকারীকে প্রকাশ করার অনুমতি দিন &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46304&quot;&gt;#46304&lt;/a&gt; SPIFFE আইডেন্টিটি প্রোভাইডার ডিফল্ট TTL খুব কম &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46355&quot;&gt;#46355&lt;/a&gt; [OID4VCI] CredentialScopeRepresentation &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt; এর জন্য সমর্থন যোগ করুন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46395&quot;&gt;#46395&lt;/a&gt; Traefik PassTlsClientCert মিডলওয়্যার থেকে পাস করা X509 শংসাপত্রগুলি 26.5.0 &lt;code&gt;প্রমাণিকরণ&lt;/code&gt;&lt;/li&gt; থেকে ভেঙে গেছে
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46421&quot;&gt;#46421&lt;/a&gt; Infinispan অধিবেশন নিষ্ক্রিয় এবং আজীবন সেটিংস পুনরায় দেখুন &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46429&quot;&gt;#46429&lt;/a&gt; JWTBearer Grant &lt;code&gt;token-exchange/federated&lt;/code&gt;&lt;/li&gt; থেকে তৈরি BrokeredIdentityContext-এ ব্যবহারকারীর নাম যোগ করুন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46471&quot;&gt;#46471&lt;/a&gt; উন্নত ইনফিনিস্প্যান কোয়েরির জন্য client-id ক্ষেত্র &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46494&quot;&gt;#46494&lt;/a&gt; JWTAuthorizationGrantType &lt;/li&gt;-এ ফেডারেটেড আইডেন্টিটি লুকআপ কাস্টমাইজ করার অনুমতি দিন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46531&quot;&gt;#46531&lt;/a&gt; অ্যাডমিন api v2 সম্পদের জন্য UUID প্রকাশ করার কথা বিবেচনা করুন &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46556&quot;&gt;#46556&lt;/a&gt; MSSQL সার্ভারের জন্য, `sendStringParametersAsUnicode` কে `false` ডিফল্ট &lt;code&gt;স্টোরেজ&lt;/code&gt;&lt;/li&gt; সেট করুন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46557&quot;&gt;#46557&lt;/a&gt; কীক্লোককে স্টার্টআপে ডাটাবেসের ইউনিকোড সেটআপ পরীক্ষা করা উচিত &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46603&quot;&gt;#46603&lt;/a&gt; ডাটাবেসের জন্য TLS এনক্রিপশনের জন্য CLI বিকল্প যোগ করুন &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46617&quot;&gt;#46617&lt;/a&gt; 26.6 এর জন্য MCP ডকুমেন্টেশন &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46626&quot;&gt;#46626&lt;/a&gt; Kubernetes পরিচয় প্রদানকারীর জন্য Client অ্যাসারশন সর্বোচ্চ মেয়াদ শেষ হওয়ার অনুমতি দিন &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46627&quot;&gt;#46627&lt;/a&gt; OIDC আইডেন্টিটি প্রোভাইডারের জন্য Client অ্যাসারশন সর্বোচ্চ মেয়াদ শেষ করার অনুমতি দিন &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46657&quot;&gt;#46657&lt;/a&gt; `$$` বা `${` প্যাটার্ন সম্বলিত পাসওয়ার্ডগুলি যখন পরিবেশের ভেরিয়েবলের (SmallRye এক্সপ্রেশন মূল্যায়ন) &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt; এর মাধ্যমে সেট করা হয় তখন ম্যাঙ্গল হয়
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46671&quot;&gt;#46671&lt;/a&gt; DBLockProvider-এ কাস্টম টাইমআউটের অনুমতি দিন &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46689&quot;&gt;#46689&lt;/a&gt; টোকেন ইন্ট্রোস্পেকশন ত্রুটি প্রতিক্রিয়া &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt; থেকে ব্যবহারকারীর ইনপুট প্রতিফলন সরান
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46693&quot;&gt;#46693&lt;/a&gt; গ্রুপ-স্তরের অস্বীকার নীতিগুলি গ্রুপ সদস্যদের উপর `manage-group-membership` ব্লক করে না &lt;code&gt;admin/fine-grained-permissions&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46699&quot;&gt;#46699&lt;/a&gt; CIMD - পারফরম্যান্স: verifyUri() এ বারবার convertContentFilledList() এড়িয়ে চলুন &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46701&quot;&gt;#46701&lt;/a&gt; CIMD - কর্মক্ষমতা: একক-পাস HTTP ক্যাশে-কন্ট্রোল হেডার লুকআপ &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46703&quot;&gt;#46703&lt;/a&gt; CIMD - পারফরম্যান্স: ClientIdUriSchemeCondition.applyPolicy() &lt;/li&gt;-এ ডবল URI পার্সিং বাদ দিন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46708&quot;&gt;#46708&lt;/a&gt; CIMD - পারফরম্যান্স: নির্দেশিকা তালিকা একাধিকবার স্ট্রিমিং এড়িয়ে চলুন &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46711&quot;&gt;#46711&lt;/a&gt; Quarkus 3.32.1 &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt; এ আপগ্রেড করুন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46728&quot;&gt;#46728&lt;/a&gt; কীক্লোক ডিফল্ট বা মান থেকে মানচিত্র আগে quarkus বৈশিষ্ট্য ব্যবহার করুন &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46757&quot;&gt;#46757&lt;/a&gt; জ্যাকসন-কোর 2.21.1 এ আপগ্রেড করুন &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46765&quot;&gt;#46765&lt;/a&gt; অনুপস্থিত প্রশ্ন চিহ্ন যোগ করা হচ্ছে &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46781&quot;&gt;#46781&lt;/a&gt; IdP উপনাম clickযোগ্য নয় প্রতিষ্ঠানের আইডেন্টিটি প্রোভাইডার ট্যাবে &lt;code&gt;admin/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46796&quot;&gt;#46796&lt;/a&gt; নথি যে রপ্তানি একটি ব্যাকআপ নয় &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46809&quot;&gt;#46809&lt;/a&gt; সমস্ত ডাটাবেসের প্রকারের জন্য একটি ডিফল্ট সংযোগ সময়সীমা সেট করুন &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46872&quot;&gt;#46872&lt;/a&gt; কিভাবে অপারেটর &lt;code&gt;পর্যবেক্ষণযোগ্যতা&lt;/code&gt;&lt;/li&gt; এ OTel লগ এবং মেট্রিক্স সক্ষম করতে হয় সে সম্পর্কে আরও স্পষ্টভাবে বলুন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46874&quot;&gt;#46874&lt;/a&gt; OTel লগ লেভেল &lt;code&gt;পর্যবেক্ষণযোগ্যতা&lt;/code&gt;&lt;/li&gt; ব্যবহার করার ক্ষেত্রে আরও স্পষ্ট হোন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46890&quot;&gt;#46890&lt;/a&gt; Quarkus 3.32.2 &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt; এ আপগ্রেড করুন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46936&quot;&gt;#46936&lt;/a&gt; client নীতির প্রসঙ্গ এবং শর্তাবলী/নির্বাহক &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt; এর মধ্যে শক্তভাবে সংযোগ হ্রাস করুন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46964&quot;&gt;#46964&lt;/a&gt; আরও হাঙ্গেরিয়ান অনুবাদ যোগ করা হচ্ছে &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46972&quot;&gt;#46972&lt;/a&gt; GET /admin/realms/{realm}/users ডকুমেন্টেশনে শংসাপত্রের ক্ষেত্রের উপলব্ধতা স্পষ্ট করুন &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47038&quot;&gt;#47038&lt;/a&gt; UI থিম বর্ণনা &lt;code&gt;অনুবাদ&lt;/code&gt;&lt;/li&gt; জন্য অনুবাদ সমর্থন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47081&quot;&gt;#47081&lt;/a&gt; Quarkus 3.32.3 &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt; এ আপগ্রেড করুন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47130&quot;&gt;#47130&lt;/a&gt; Quarkus 3.33.0.CR1 &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt; এ আপগ্রেড করুন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47140&quot;&gt;#47140&lt;/a&gt; ডাটাবেস সংযোগের সময়সীমার জন্য CLI বিকল্প যোগ করুন এবং এটি quarkus.datasource.jdbc.login-timeout এ প্রদান করুন &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47146&quot;&gt;#47146&lt;/a&gt; কীক্লোক: JSON লগ service.name এবং service.environment ক্ষেত্রগুলিকে কাস্টমাইজ করার কোন নেটিভ বিকল্প নেই &lt;code&gt;পর্যবেক্ষণযোগ্যতা&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47163&quot;&gt;#47163&lt;/a&gt; বর্ধিতকরণ: পাসওয়ার্ড অস্বীকারকারী ফাইল পরিবর্তনের জন্য সার্ভার পুনরায় চালু করার প্রয়োজন হবে না &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47187&quot;&gt;#47187&lt;/a&gt; অ্যাসিঙ্ক্রোনাস সার্ভার আরম্ভ &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47229&quot;&gt;#47229&lt;/a&gt; পুশড অনুমোদনের অনুরোধ &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt;-এ kc_idp_hint এর মাধ্যমে পরিচয় প্রদানকারী পুনঃনির্দেশ
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47416&quot;&gt;#47416&lt;/a&gt; যখন স্বাস্থ্য পরীক্ষা সক্ষম না থাকে তখন Async স্টার্টআপ সক্ষম হয় না &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47535&quot;&gt;#47535&lt;/a&gt; পলিশিং সিএনপিজি ইনস্টলেশন ডক্স &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47667&quot;&gt;#47667&lt;/a&gt; CIMD-এর জন্য রিলিজ-নোট আপডেট করুন &lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;বাগ&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/22569&quot;&gt;#22569&lt;/a&gt; ডিফল্ট ক্ষেত্র-ব্যবস্থাপনা ভূমিকা &lt;code&gt;প্রশাসক/ui&lt;/code&gt;&lt;/li&gt; জন্য বিবরণ প্রদান করুন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/26946&quot;&gt;#26946&lt;/a&gt; একই নামের একাধিক প্রোটোকল ম্যাপার৷ &lt;code&gt;অ্যাডমিন/api&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/28970&quot;&gt;#28970&lt;/a&gt; ডিফল্ট db-স্কিমা সম্পর্কে নথিটি অস্পষ্ট &lt;code&gt;ডক্স&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/36593&quot;&gt;#36593&lt;/a&gt; অন্তর্নির্মিত প্রমাণীকরণ ফ্লো KC 26 &lt;code&gt;সংস্থার&lt;/code&gt;&lt;/li&gt; জন্য আপডেট করা হয় না
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/37231&quot;&gt;#37231&lt;/a&gt; পাসওয়ার্ড রিসেট ফাংশনের মাধ্যমে একাধিক বার নতুন পাসওয়ার্ড সেট করুন &lt;code&gt;লগইন/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/38991&quot;&gt;#38991&lt;/a&gt; [টেস্ট ফ্রেমওয়ার্ক] এমবেডেড সার্ভার -&gt; নির্ভরতা ডাউনলোড ত্রুটি যখন কোনো সংস্করণ নির্দিষ্ট করা না থাকে &lt;code&gt;পরীক্ষা-ফ্রেমওয়ার্ক&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/39127&quot;&gt;#39127&lt;/a&gt; JWT অ্যালগরিদম সহ ভুল রিটার্ন কোড কোনটি &lt;code&gt;প্রমাণিকরণ&lt;/code&gt;&lt;/li&gt; সেট করা হয়নি
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/40510&quot;&gt;#40510&lt;/a&gt; শংসাপত্রগুলি &lt;code&gt;অর্গানাইজেশন&lt;/code&gt;&lt;/li&gt; থাকলে সংস্থার প্রবাহ পুনঃনির্দেশিত হয় না
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/40753&quot;&gt;#40753&lt;/a&gt; রিসোর্স লিক: Util.readProperties(ফাইল) এ FileInputStream কখনই বন্ধ হয় না। SAST &lt;code&gt;core&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/40921&quot;&gt;#40921&lt;/a&gt; অনুমতি তৈরিতে অবৈধ রিসোর্স আইডি প্রত্যাখ্যান করুন &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/41165&quot;&gt;#41165&lt;/a&gt; Feishu লগইন একটি পরিচয় প্রদানকারী হিসাবে ক্রমাগত ব্যর্থ হচ্ছে &lt;code&gt;পরিচয়-ব্রোকারিং&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/41630&quot;&gt;#41630&lt;/a&gt; সতর্কীকরণ লগ বার্তা SRCFG01008: মান ডিফল্ট একটি বুলিয়ান কনভার্টার দ্বারা রূপান্তরিত হয়েছে &quot;false&quot; &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/41924&quot;&gt;#41924&lt;/a&gt; অ্যাডমিন UI থিমকে &quot;বেস&quot; এ পরিবর্তন করার পরে অভ্যন্তরীণ সার্ভার ত্রুটি - একটি পুরানো, স্থায়ী সমস্যা &lt;code&gt;admin/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/42222&quot;&gt;#42222&lt;/a&gt; Keycloak 26.3+ &lt;code&gt;admin/ui&lt;/code&gt;&lt;/li&gt; এ প্রদানকারী সম্পাদনা করার সময় ফেডারেশন ক্যাশে নীতির বিবরণ দেখানো হয় না
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/42836&quot;&gt;#42836&lt;/a&gt; টোকেন রিফ্রেশ &lt;code&gt;প্রতিষ্ঠান&lt;/code&gt;&lt;/li&gt; পরে সংগঠন নির্বাচন পরিবর্তন হয়
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/42839&quot;&gt;#42839&lt;/a&gt; UserInfo এন্ডপয়েন্ট ভুল প্রতিষ্ঠানের দাবি &lt;code&gt;সংস্থাগুলি&lt;/code&gt;&lt;/li&gt; প্রদান করে
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/43198&quot;&gt;#43198&lt;/a&gt; কীক্লোকের অপারেটর স্ট্যাটাস প্যাচিং ব্যর্থ &lt;code&gt;অপারেটর&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/43201&quot;&gt;#43201&lt;/a&gt; সত্তা ম্যাপিং 26.4 &lt;code&gt;কোর&lt;/code&gt;&lt;/li&gt; এ কাজ করছে না
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/43356&quot;&gt;#43356&lt;/a&gt; কীক্লোক টেস্ট ফ্রেমওয়ার্ক - যখন সংস্করণ স্ট্রিং প্রত্যয় &lt;code&gt;টেস্ট-ফ্রেমওয়ার্ক&lt;/code&gt;&lt;/li&gt; ব্যবহার করে তখন জিপ ফাইলের মধ্যে বিতরণ ডিরেক্টরি সনাক্ত করতে সমস্যা হয়
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/43613&quot;&gt;#43613&lt;/a&gt; প্রতিষ্ঠানের পরিচয় প্রদানকারী ডোমেনের ক্ষেত্রে অসংবেদনশীল মিল - যদি 'যেকোন' বিকল্প &lt;code&gt;সংস্থাগুলি&lt;/code&gt;&lt;/li&gt; বেছে নেওয়া হয়
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/43726&quot;&gt;#43726&lt;/a&gt; ভূমিকা ম্যাপার এবং অন্যান্যদের জন্য বিন্দু সহ client ভূমিকাগুলির ধীর মূল্যায়ন &lt;code&gt;পরিচয়-ব্রোকারিং&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/43757&quot;&gt;#43757&lt;/a&gt; প্রমাণীকরণ SPI ডকুমেন্টেশনে কোডের উদাহরণ কুইকস্টার্ট রিপোজিটরি &lt;code&gt;প্রমাণিকরণ&lt;/code&gt;&lt;/li&gt; মেলে না
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/43854&quot;&gt;#43854&lt;/a&gt; OID4VCI শংসাপত্রের অবৈধ বিষয় আইডি মান &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/43949&quot;&gt;#43949&lt;/a&gt; ম্যাপারে মাল্টিভ্যালুডস্ট্রিং দেখানো ডিফল্ট মান &lt;code&gt;admin/ui&lt;/code&gt;&lt;/li&gt; ব্যাকএন্ডে সংরক্ষিত হয় না
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/43991&quot;&gt;#43991&lt;/a&gt; কীক্লোক অপারেটর - পুনর্মিলন ব্যর্থতা &lt;code&gt;অপারেটর&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/44099&quot;&gt;#44099&lt;/a&gt; এমবেডেড সার্ভার &lt;code&gt;testsuite&lt;/code&gt;&lt;/li&gt; 3-4 রিস্টার্টের পরে মেমরির বাইরে
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/44100&quot;&gt;#44100&lt;/a&gt; সংযোগে সার্ভারের ফলাফল শুরু করার সমস্যা &lt;code&gt;testsuite&lt;/code&gt;&lt;/li&gt; পরীক্ষায় ব্যতিক্রম প্রত্যাখ্যান করেছে
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/44132&quot;&gt;#44132&lt;/a&gt; বাগ -&gt; কীক্লোক প্রিভিউ বৈশিষ্ট্য &quot;স্ক্রিপ্ট&quot; ডিফল্ট &lt;code&gt;প্রমাণিকরণ&lt;/code&gt;&lt;/li&gt; সক্রিয় করা আছে
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/44283&quot;&gt;#44283&lt;/a&gt; ফ্ল্যাকি পরীক্ষা: org.keycloak.testsuite.federation.ldap.LDAGroupMapperTest#test06_addingUserToNewKeycloakGroup &lt;code&gt;ci&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/44403&quot;&gt;#44403&lt;/a&gt; DCR এন্ডপয়েন্ট client-এর অনুরোধ করা টোকেন_endpoint_auth_method &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt; উপেক্ষা করে
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/44425&quot;&gt;#44425&lt;/a&gt; [কীক্লোক JS CI] অ্যাডমিন UI E2E ফায়ারফক্স ব্যর্থতা &lt;code&gt;ci&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/44498&quot;&gt;#44498&lt;/a&gt; [দ্রুত-থিম] লোগো এবং ফেভিকন সমস্যা &lt;code&gt;লগইন/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/44574&quot;&gt;#44574&lt;/a&gt; প্রকারের প্রাসঙ্গিক ডেটা খুঁজে পেতে অক্ষম: org.keycloak.models.KeycloakSession &lt;code&gt;testsuite&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/44598&quot;&gt;#44598&lt;/a&gt; ম্যাপ করা অ্যাট্রিবিউট &lt;code&gt;saml&lt;/code&gt;&lt;/li&gt; অনুপস্থিত হলে SAML ব্যবহারকারী শূন্য ব্যবহারকারীর নাম দিয়ে তৈরি
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/44622&quot;&gt;#44622&lt;/a&gt; যখন &quot;যাচাইকৃত শংসাপত্র&quot; সুইচ নিষ্ক্রিয় করা হয় তখন OID4VCI কার্যকারিতা অক্ষম করা উচিত &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/44637&quot;&gt;#44637&lt;/a&gt; OID4VCI সক্ষম &lt;code&gt;আমদানি-রপ্তানি&lt;/code&gt;&lt;/li&gt; সহ রাজ্য আমদানি করতে ব্যর্থ
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/44670&quot;&gt;#44670&lt;/a&gt; ক্রেডেনশিয়ালএন্ডপয়েন্ট ভুল অ্যাক্সেস টোকেন &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt; দিয়ে আহ্বান করা যেতে পারে
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/44678&quot;&gt;#44678&lt;/a&gt; ওয়াইল্ডকার্ড ব্যবহার করার সময় অসামঞ্জস্যপূর্ণ অনুসন্ধান &lt;code&gt;admin/api&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/44699&quot;&gt;#44699&lt;/a&gt; যদি অ্যাডমিন কনসোল &lt;code&gt;admin/ui&lt;/code&gt;&lt;/li&gt; থেকে client স্কোপ সংরক্ষণ করা হয় তাহলে শংসাপত্রের স্বাক্ষরের জন্য কী খুঁজে পাওয়া যাবে না
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/44737&quot;&gt;#44737&lt;/a&gt; শংসাপত্রের অনুরোধের প্রয়োজন যে client সুযোগকে 'ঐচ্ছিক' &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt; হিসাবে বরাদ্দ করা হয়েছে
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/44784&quot;&gt;#44784&lt;/a&gt; রিসেট-প্রমাণপত্রের লিঙ্ক ডিফল্ট লোকেল এবং ui_locales &lt;code&gt;লগইন/ui&lt;/code&gt;&lt;/li&gt; উপেক্ষা করে
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/44803&quot;&gt;#44803&lt;/a&gt; SAMLRequestParser &lt;code&gt;saml&lt;/code&gt;&lt;/li&gt;-এ আন-হ্যান্ডেল করা IllegalArgumentException
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/44807&quot;&gt;#44807&lt;/a&gt; [OID4VCI] ClientScope &lt;code&gt;কোর&lt;/code&gt;&lt;/li&gt; এর জন্য ডিফল্ট মান সেট করা নেই
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/44819&quot;&gt;#44819&lt;/a&gt; ব্যবহারকারীর &lt;code&gt;ব্যবহারকারী-প্রোফাইল&lt;/code&gt;&lt;/li&gt; সম্পাদনা করার সময় UI-তে বৈধতা ত্রুটি লেবেল অনুপস্থিত
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/44824&quot;&gt;#44824&lt;/a&gt; কীক্লোক ম্যাপ করা firstName মান বজায় রাখে এবং যখন আপস্ট্রিম পরিচয় প্রদানকারী দাবি &lt;code&gt;পরিচয়-ব্রোকারিং&lt;/code&gt;&lt;/li&gt; পাঠানো বন্ধ করে তখন এটি বাতিল করে না
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/44875&quot;&gt;#44875&lt;/a&gt; [OID4VCI] CredentialSignerException: প্রুফ টাইপ null ফর্ম্যাট ldp_vc &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt; এর জন্য সমর্থিত নয়
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/44905&quot;&gt;#44905&lt;/a&gt; আপস্ট্রিম আইডিপি ইমেল &lt;code&gt;পরিচয়-ব্রোকারিং&lt;/code&gt;&lt;/li&gt; এর উপর ভিত্তি করে ইমেল আপডেট করা হয় না
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/44961&quot;&gt;#44961&lt;/a&gt; &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt; না থাকা সত্ত্বেও টোকেন-প্রতিক্রিয়াতে অনুমোদন_বিশদ যোগ করা হয়েছে
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45005&quot;&gt;#45005&lt;/a&gt; [OID4VCI] পুনরায় যান এবং /credential_offer_uri এন্ডপয়েন্ট &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt; ঠিক করুন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45058&quot;&gt;#45058&lt;/a&gt; বেস থিম: &quot;ব্যবহারকারীর বৈশিষ্ট্য&quot; এবং &quot;রেজিস্টার&quot; প্রয়োজনীয় চিহ্নটি প্রয়োজনীয় ক্লাস &lt;code&gt;লগইন/ui&lt;/code&gt;&lt;/li&gt; অনুপস্থিত
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45069&quot;&gt;#45069&lt;/a&gt; বেস থিম: `login-config-totp`, `label`s `${properties.kcLabelClass!}` &lt;code&gt;লগইন/ui&lt;/code&gt;&lt;/li&gt; পরিবর্তে `control-label` হার্ডকোড করেছে
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45160&quot;&gt;#45160&lt;/a&gt; JwsHeader.builder().withx5c(certificate) &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt; ব্যবহার করার সময় NullPointer
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45162&quot;&gt;#45162&lt;/a&gt; v2 কীক্লোক লগইন থিমে অনুপস্থিত আইকন &lt;code&gt;লগইন/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45163&quot;&gt;#45163&lt;/a&gt; গাইড আর বিদ্যমান Docker রেজিস্ট্রি &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt; উল্লেখ করে
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45164&quot;&gt;#45164&lt;/a&gt; বেস থিম: `login-config-totp`, বোতামগুলি `kcFormGroupClass` &lt;code&gt;লগইন/ui&lt;/code&gt;&lt;/li&gt; এ মোড়ানো হয় না
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45209&quot;&gt;#45209&lt;/a&gt; [OID4VCI] প্রদানকারীর মেটাডেটাতে credential_configurations_supported &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt; এর জন্য অবাঞ্ছিত 'আইডি' রয়েছে
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45219&quot;&gt;#45219&lt;/a&gt; ব্যবহারকারী REST অ্যাডমিন API - গণনা এবং অনুসন্ধান ব্যবহারকারীদের বিভিন্ন পরিমাণ ফেরত দেয় &lt;code&gt;অ্যাকাউন্ট/api&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45227&quot;&gt;#45227&lt;/a&gt; অ্যাক্সেসিবিলিটি: স্ক্রিন রিডার এবং কীবোর্ড নেভিগেশন &lt;code&gt;লগইন/ui&lt;/code&gt;&lt;/li&gt; এর জন্য প্রমাণীকরণকারী নির্বাচককে উন্নত করুন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45252&quot;&gt;#45252&lt;/a&gt; `.env.test` পরিবেশ &lt;code&gt;testsuite&lt;/code&gt;&lt;/li&gt; থেকে মান ওভাররাইড করে
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45272&quot;&gt;#45272&lt;/a&gt; Verifiable_credential options &lt;code&gt;testsuite&lt;/code&gt;&lt;/li&gt; অনুপস্থিত থাকার কারণে ইভেন্ট বিকল্প পরীক্ষা ব্যর্থ হচ্ছে
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45324&quot;&gt;#45324&lt;/a&gt; অ্যাডমিন কনসোল &lt;code&gt;admin/fine-grained-permissions&lt;/code&gt;&lt;/li&gt; এর জন্য ইতিবাচক সমষ্টিগত নীতিগুলি সঠিকভাবে মূল্যায়ন করে না
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45385&quot;&gt;#45385&lt;/a&gt; [OID4VCI] id এর জন্য কোন কী নেই ... এবং অ্যালগরিদম ... উপলব্ধ &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45406&quot;&gt;#45406&lt;/a&gt; সার্চ ড্রপডাউন ক্লিয়ার বোতাম ফর্ম ফিল্ড রিসেট করে না, URI সার্চ ভাঙা &lt;code&gt;অনুমোদন-পরিষেবা&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45422&quot;&gt;#45422&lt;/a&gt; কোনো সংস্থার সমাধান না হলে সংস্থার লগইন আইডিপি উপনাম ফাঁস করে (আইডিপি/টেন্যান্ট গণনা) &lt;code&gt;সংস্থাগুলি&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45425&quot;&gt;#45425&lt;/a&gt; OpenApiDistTest CI &lt;code&gt;ci&lt;/code&gt;&lt;/li&gt; তে ব্যর্থ হয়েছে
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45428&quot;&gt;#45428&lt;/a&gt; অ্যাডমিন UI: রিসোর্স বিশদ &lt;code&gt;অনুমোদন-পরিষেবা&lt;/code&gt;&lt;/li&gt; মাধ্যমে অ্যাক্সেস করা অনুমতিগুলির জন্য ভুল পুনঃনির্দেশ
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45446&quot;&gt;#45446&lt;/a&gt; [OID4VCI] vc.credential_build_config.hash_algorithm-এর ডিফল্ট মান _sd_alg কেস সংবেদনশীলতার কারণে অবৈধ হয়ে যায় &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45485&quot;&gt;#45485&lt;/a&gt; [OID4VCI] সুপরিচিত OID4VC মেটাডেটাতে অসঙ্গতি (সমস্ত ফর্ম্যাটের জন্য একই মেটাডেটা) &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45488&quot;&gt;#45488&lt;/a&gt; আমদানির সময় ফাইলের নাম প্রদর্শিত হচ্ছে না &lt;code&gt;admin/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45501&quot;&gt;#45501&lt;/a&gt; KeycloakProcessor#configureProfile &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt;-এ সমবর্তী পরিবর্তন ব্যতিক্রম
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45519&quot;&gt;#45519&lt;/a&gt; ইউজার প্রোফাইল অ্যাট্রিবিউট মাল্টিসিলেক্ট ইনপুট টাইপ 26.4.0 &lt;code&gt;ব্যবহারকারী-প্রোফাইল&lt;/code&gt;&lt;/li&gt; থেকে কাজ করছে না
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45522&quot;&gt;#45522&lt;/a&gt; LoggingDistTest.httpAccessLogNotNamedPattern স্থিতিশীল নয় &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45539&quot;&gt;#45539&lt;/a&gt; UI এবং ডক্স &lt;code&gt;admin/ui&lt;/code&gt;&lt;/li&gt;-এ কিছু কালোতালিকা/হোয়াইটলিস্ট শব্দ ব্যবহার করা এড়িয়ে চলুন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45561&quot;&gt;#45561&lt;/a&gt; অনুমোদন মূল্যায়নে NPE যখন সমকালীন অনুমোদনের সময় প্যারেন্ট পলিসি শূন্য থাকে &lt;code&gt;অনুমোদন-পরিষেবাগুলি&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45564&quot;&gt;#45564&lt;/a&gt; Argon2 হ্যাশিং &lt;code&gt;কোর&lt;/code&gt;&lt;/li&gt;-এ সেমাফোর রিলিজ পরিচালনার ভুল নেস্টিং
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45586&quot;&gt;#45586&lt;/a&gt; client নীতি শর্ত &lt;code&gt;admin/ui&lt;/code&gt;&lt;/li&gt; যোগ করার জন্য অ্যাডমিন UI-তে সহায়তা পাঠ্য অনুপস্থিত
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45587&quot;&gt;#45587&lt;/a&gt; SecureClientUrisExecutor &quot;+&quot; ওয়েবোরিজিন &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt; অনুমোদন করে না
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45606&quot;&gt;#45606&lt;/a&gt; ডকুমেন্ট ব্যাক চ্যানেল অনুরোধের সীমাবদ্ধতা &lt;code&gt;ডক্স&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45669&quot;&gt;#45669&lt;/a&gt; ফ্রেমওয়ার্ক সার্ভার কনফিগার &lt;code&gt;testsuite&lt;/code&gt;&lt;/li&gt; পরীক্ষা করার নির্ভরতা হিসাবে বর্তমান প্রকল্পের সমাধান করতে অক্ষম
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45694&quot;&gt;#45694&lt;/a&gt; ম্যাট্রিক্স প্যারামিটার ইনজেকশন &lt;code&gt;কোর&lt;/code&gt;&lt;/li&gt; মাধ্যমে ResourceAdminManager-এ অপ্রমাণিত URL নির্মাণ
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45724&quot;&gt;#45724&lt;/a&gt; [OID4VCI] ক্রিপ্টোগ্রাফিক বাইন্ডিং এবং প্রমাণের সাথে সম্পর্কিত OID4VCI মেটাডেটাতে অসঙ্গতি &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45727&quot;&gt;#45727&lt;/a&gt; ভাল মেমরি ব্যবহার এবং কর্মক্ষমতার জন্য রিফ্যাক্টর `SessionsResource` &lt;code&gt;infinispan&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45733&quot;&gt;#45733&lt;/a&gt; অ্যাডমিন UI থিম লোগো থিম বৈশিষ্ট্য &lt;code&gt;admin/ui&lt;/code&gt;&lt;/li&gt; থেকে প্রদর্শিত হচ্ছে না
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45738&quot;&gt;#45738&lt;/a&gt; clients-registrations/default GET endpoint নথিভুক্ত &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt; হিসাবে নিবন্ধন অ্যাক্সেস টোকেন ঘোরে না
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45740&quot;&gt;#45740&lt;/a&gt; Client নীতিতে `client-access-type` শর্ত টোকেন অনুরোধ ইভেন্টের জন্য ট্রিগার করে না &lt;code&gt;কোর&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45747&quot;&gt;#45747&lt;/a&gt; যখন একটি রাজ্যের একাধিক IDP-এর একই ইস্যুকারী URL &lt;code&gt;কোর&lt;/code&gt;&lt;/li&gt; থাকে তখন বিভ্রান্তিকর অ্যাডমিন আচরণ
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45748&quot;&gt;#45748&lt;/a&gt; [OID4VCI] OpenID4VCI ব্যবহারকারী অ্যাট্রিবিউট ম্যাপার নেস্টেড দাবিগুলিকে সমর্থন করে না &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45750&quot;&gt;#45750&lt;/a&gt; পুনরায় ব্যবহার &lt;code&gt;testsuite&lt;/code&gt;&lt;/li&gt; বন্ধ থাকলে টেস্ট ফ্রেমওয়ার্ক কীক্লোক ইনস্ট্যান্স চালানো বন্ধ করে না
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45760&quot;&gt;#45760&lt;/a&gt; অক্ষম সংস্থার আমন্ত্রণগুলি চালানো উচিত নয় &lt;code&gt;সংস্থাগুলি&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45812&quot;&gt;#45812&lt;/a&gt; ROPC: invalid_grant ত্রুটির প্রতিক্রিয়া RFC কমপ্লায়েন্ট নয় &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45818&quot;&gt;#45818&lt;/a&gt; TokenTab &lt;code&gt;admin/ui&lt;/code&gt;&lt;/li&gt;-এ কোনও সংরক্ষণ বোতাম নেই
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45829&quot;&gt;#45829&lt;/a&gt; পাসওয়ার্ড ইতিহাস সক্ষম &lt;code&gt;প্রমাণিকরণ&lt;/code&gt;&lt;/li&gt; সহ একটি রাজ্যে ব্যবহারকারীর জন্য শংসাপত্র অনুসন্ধান করার সময় অকেজো সতর্কতা লগ করা হয়েছে
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45859&quot;&gt;#45859&lt;/a&gt; [OID4VCI] AuthorizationDetailsProcessorManager &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt; থেকে অনুমোদন_বিস্তারিত ডুপ্লিকেট প্রক্রিয়াকরণ
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45875&quot;&gt;#45875&lt;/a&gt; ওয়ার্কফ্লো এক্সিকিউশন অ্যাডমিনের অনুমতির সীমানা বাইপাস করে (ম্যানেজ-রিয়েলম -&gt; রিয়েলম-অ্যাডমিন) &lt;code&gt;ওয়ার্কফ্লোস&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45877&quot;&gt;#45877&lt;/a&gt; UiPageProvider উপাদানগুলি প্রশাসক UI &lt;code&gt;admin/api&lt;/code&gt;&lt;/li&gt; বাস্তবায়নের মাধ্যমে ফিল্টার করা হয় না
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45881&quot;&gt;#45881&lt;/a&gt; ফ্ল্যাকি পরীক্ষা: org.keycloak.testsuite.oauth.OfflineTokenTest#offlineTokenBrowserFlow &lt;code&gt;ci&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45888&quot;&gt;#45888&lt;/a&gt; &lt;code&gt;ডক্স&lt;/code&gt;&lt;/li&gt; অনুপস্থিত ক্ষেত্রগুলির কারণে পরিষেবা মনিটর তৈরি হয়নি
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45917&quot;&gt;#45917&lt;/a&gt; &quot;group-ldap-mapper&quot; টাইপের LDAP ম্যাপার GUID ফর্ম্যাটে &lt;code&gt;ldap&lt;/code&gt;&lt;/li&gt; গ্রুপের জন্য &quot;objectGUID&quot; প্রকাশ করে না
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45921&quot;&gt;#45921&lt;/a&gt; এম্বেডেড কীক্লোক &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt; ব্যবহার করে মাভেন থেকে `Config should not be initialized until profile is determined` নিক্ষেপ
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45922&quot;&gt;#45922&lt;/a&gt; ফ্ল্যাকি পরীক্ষা: org.keycloak.testsuite.forms.LevelOfAssuranceFlowTest#optionalClaimNotReachedSucceeds &lt;code&gt;ci&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45924&quot;&gt;#45924&lt;/a&gt; নিশ্চিত করুন যে &lt;code&gt;সংস্থাগুলি&lt;/code&gt;&lt;/li&gt; পুনরায় প্রমাণীকরণ করার সময় অক্ষম সংস্থা উপেক্ষা করা হয়েছে
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45947&quot;&gt;#45947&lt;/a&gt; একটি client নীতি তৈরি করার সময় শর্তের ধরন নির্বাচন করা খুবই প্রশস্ত &lt;code&gt;কোর&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45971&quot;&gt;#45971&lt;/a&gt; প্রদানকারীদের JAR ফাইল &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt; আবিষ্কার করার চেষ্টা করার সময় স্পেস সহ পাথগুলি ডিকোড করা হয় না
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45986&quot;&gt;#45986&lt;/a&gt; [KEYCLOAK CI] - AuroraDB IT - EC2 &lt;code&gt;ci&lt;/code&gt;&lt;/li&gt; এ Aurora নতুন ডাটাবেস পরীক্ষা চালান
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/45993&quot;&gt;#45993&lt;/a&gt; [quarkus-next] অনুপস্থিত বিল্ড স্টেপ অর্ডারিং সীমাবদ্ধতার কারণে বিল্ড ব্যর্থতা ঠিক করুন &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46006&quot;&gt;#46006&lt;/a&gt; JpaOrganizationProvider.searchGroupsByName সার্চ প্যারামিটার &lt;code&gt;সংস্থাগুলি&lt;/code&gt;&lt;/li&gt; উপেক্ষা করে
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46009&quot;&gt;#46009&lt;/a&gt; Client সেশন পেজিনেশন কাজ করে না &lt;code&gt;admin/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46010&quot;&gt;#46010&lt;/a&gt; client &lt;code&gt;admin/api&lt;/code&gt;&lt;/li&gt; পাওয়ার জন্য অ্যান্টি-আইডি ফিশিং চেক অনুপস্থিত
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46015&quot;&gt;#46015&lt;/a&gt; OpenAPI স্পেক &lt;code&gt;অ্যাডমিন/api&lt;/code&gt;&lt;/li&gt;-এ ডুপ্লিকেট `{client-uuid}` পাথ প্যারামিটার
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46040&quot;&gt;#46040&lt;/a&gt; সংস্থা &lt;code&gt;সংগঠন&lt;/code&gt;&lt;/li&gt; রাজ্য ব্যবহারকারীদের বরাদ্দ করুন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46050&quot;&gt;#46050&lt;/a&gt; অনুমোদন পরিষেবাগুলিকে গোষ্ঠী নীতি &lt;code&gt;সংগঠনগুলির&lt;/code&gt;&lt;/li&gt; জন্য org গ্রুপ আইডি প্রতিরোধ করা উচিত
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46051&quot;&gt;#46051&lt;/a&gt; [OIDC4VCI] - JWT_VC &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt; এর প্রকারগুলি
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46075&quot;&gt;#46075&lt;/a&gt; [quarkus-next] disableHealthCheckBean &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt; এ বিল্ড স্টেপ অর্ডারিং সীমাবদ্ধতা অনুপস্থিত থাকার কারণে পরীক্ষাগুলি ব্যর্থ হয়েছে
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46081&quot;&gt;#46081&lt;/a&gt; [কীক্লোক JS CI] `fetchWithError` নিক্ষেপ করছে `NetworkError` &lt;code&gt;ci&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46084&quot;&gt;#46084&lt;/a&gt; [quarkus-next] Quarkus stdout/stderr ক্যাপচার পরিবর্তন &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt; এর কারণে ডেটাসোর্সডিস্টটেস্ট ব্যর্থ হয়েছে
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46089&quot;&gt;#46089&lt;/a&gt; পৃষ্ঠা 2 থেকে একটি সংস্থান মুছে ফেলা &quot;কোনও সংস্থান পাওয়া যায়নি&quot; খালি অবস্থা দেখায় যখন সংস্থানগুলি এখনও অনুমোদন সংস্থান ট্যাবে বিদ্যমান থাকে &lt;code&gt;অনুমোদন-পরিষেবা&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46095&quot;&gt;#46095&lt;/a&gt; [quarkus-next] configureResteasy() অনুপস্থিত Quarkus বিল্ড স্টেপ নির্ভরতা &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46110&quot;&gt;#46110&lt;/a&gt; ডিস্ট্রিবিউশন সার্ভার কখনও কখনও শুরু হওয়া কীক্লোক সার্ভার &lt;code&gt;টেস্ট-ফ্রেমওয়ার্ক&lt;/code&gt;&lt;/li&gt; এর জন্য ভুল পিড ব্যবহার করে
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46121&quot;&gt;#46121&lt;/a&gt; Quarkus ডেভেলপমেন্ট মোডে সার্ভার শুরু করার সময় 'jakarta.el.ExpressionFactory' শুরু করতে অক্ষম &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46159&quot;&gt;#46159&lt;/a&gt; ডক্স: authorization_services/topics/resource-server-default-config.adoc &lt;code&gt;অনুমোদন-পরিষেবা&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46160&quot;&gt;#46160&lt;/a&gt; `quarkus/tests/junit5` থেকে কীক্লোক কোনো স্টার্টআপ ব্যর্থতার ক্ষেত্রে ব্যতিক্রম হয় না &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46175&quot;&gt;#46175&lt;/a&gt; MANAGED_REALM মোডে অ্যাডমিনClient-এ বাগ রয়েছে &lt;code&gt;পরীক্ষা-ফ্রেমওয়ার্ক&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46187&quot;&gt;#46187&lt;/a&gt; [quarkus-পরবর্তী] সার্টিফিকেট পুনরায় লোড পরীক্ষার &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt; ভুল সময়ের জন্য ত্রুটি বার্তা আপডেট করুন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46192&quot;&gt;#46192&lt;/a&gt; &lt;code&gt;কোর&lt;/code&gt;&lt;/li&gt; ইমেল পাঠানোর সময় অ-রূপান্তরিত ঠিকানা থেকে চেক করা হচ্ছে
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46193&quot;&gt;#46193&lt;/a&gt; [UI বাগ] Microsoft/OIDC IdP &quot;প্রম্পট&quot; ড্রপডাউন প্রযুক্তিগত মান &lt;code&gt;admin/ui&lt;/code&gt;&lt;/li&gt; এর পরিবর্তে মানব-পঠনযোগ্য লেবেল সংরক্ষণ করে
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46235&quot;&gt;#46235&lt;/a&gt; স্বাগত স্ক্রীন URL সঠিক নয় যেখানে হোস্টনাম url &lt;code&gt;admin/ui&lt;/code&gt;&lt;/li&gt; সেট করা হয়েছে
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46297&quot;&gt;#46297&lt;/a&gt; [OID4VCI] বৈশিষ্ট্যটি ব্যবহারকারীর প্রোফাইলে যোগ করা উচিত যদি OID4VCI রাজ্যের জন্য সক্ষম করা থাকে &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46314&quot;&gt;#46314&lt;/a&gt; অ্যাকাউন্ট-ui &lt;code&gt;account/ui&lt;/code&gt;&lt;/li&gt;-এ বান্ডেল সমস্যা
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46321&quot;&gt;#46321&lt;/a&gt; [Keycloak CI] Azure এবং Aurora মাইগ্রেশন পরীক্ষা &lt;code&gt;ci&lt;/code&gt;&lt;/li&gt; ব্যর্থ হচ্ছে
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46322&quot;&gt;#46322&lt;/a&gt; [Keycloak CI] নতুন ডাটাবেস পরীক্ষা অরোরা এবং Azure &lt;code&gt;ci&lt;/code&gt;&lt;/li&gt; এ ব্যর্থ হয়
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46350&quot;&gt;#46350&lt;/a&gt; RestartLoginCookie কী ঘোরানোর অনুমতি দেয় না কারণ এটি সর্বদা যাচাইকরণের জন্য সক্রিয় কী ব্যবহার করে &lt;code&gt;login/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46366&quot;&gt;#46366&lt;/a&gt; @keycloak/keycloak-admin-client &lt;code&gt;admin/client-js&lt;/code&gt;&lt;/li&gt; গ্রুপ রিপ্রেজেন্টেশনে `parentId` অনুপস্থিত
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46374&quot;&gt;#46374&lt;/a&gt; [দ্রুত-থিম] ব্যাকগ্রাউন্ড গরম নয় &lt;code&gt;admin/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46384&quot;&gt;#46384&lt;/a&gt; রিসোর্স প্রাথমিক ফলাফল &lt;code&gt;admin/ui&lt;/code&gt;&lt;/li&gt; না থাকলে সুযোগ-ভিত্তিক অনুমতি তৈরিতে সম্পদ নির্বাচন প্রদর্শিত হয় না
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46403&quot;&gt;#46403&lt;/a&gt; ক্যাশিং বা ভূমিকা পার্সিং ক্ষেত্র নির্দিষ্ট &lt;code&gt;infinispan&lt;/code&gt;&lt;/li&gt; হওয়া উচিত
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46413&quot;&gt;#46413&lt;/a&gt; [অ্যাডমিন UI] API কলগুলির একটি N+1 ক্যাসকেড &lt;code&gt;admin/ui&lt;/code&gt;&lt;/li&gt; সম্পূর্ণ না হওয়া পর্যন্ত ব্যবহারকারীর প্রতিষ্ঠানের তালিকা বিলম্বিত/খালি
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46445&quot;&gt;#46445&lt;/a&gt; সংগঠন গোষ্ঠী API সাবগ্রুপকাউন্ট &lt;code&gt;প্রতিষ্ঠান&lt;/code&gt;&lt;/li&gt; ফেরত দেয় না
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46454&quot;&gt;#46454&lt;/a&gt; সংস্থার গোষ্ঠীগুলি ব্যবহারকারীর গোষ্ঠী কোয়েরিতে অন্তর্ভুক্ত নয়৷ &lt;code&gt;সংস্থা&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46455&quot;&gt;#46455&lt;/a&gt; REST API org গোষ্ঠীকে &lt;code&gt;সংস্থা&lt;/code&gt;&lt;/li&gt; রুট করার অনুমতি দেয় না
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46493&quot;&gt;#46493&lt;/a&gt; শো-কনফিগ-এ শূন্য মান সহ লগ সম্পর্কিত এন্ট্রি রয়েছে &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46503&quot;&gt;#46503&lt;/a&gt; ফ্ল্যাকি পরীক্ষা: org.keycloak.testsuite.webauthn.account.WebAuthnTransportLocaleTest#localizationTransportUSB &lt;code&gt;ci&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46512&quot;&gt;#46512&lt;/a&gt; পরিচয় প্রদানকারীর প্রদর্শন নামগুলি অ্যাকাউন্ট কনসোলে &lt;code&gt;account/ui&lt;/code&gt;&lt;/li&gt; স্থানীয়করণ করা হয় না
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46517&quot;&gt;#46517&lt;/a&gt; &lt;code&gt;কোর&lt;/code&gt;&lt;/li&gt; অর্ডারে অসামঞ্জস্যপূর্ণ প্রমাণীকরণ ত্রুটি
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46542&quot;&gt;#46542&lt;/a&gt; ডাইনামিক client স্কোপ টাইমআউট আপডেট করুন &lt;code&gt;admin/api&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46571&quot;&gt;#46571&lt;/a&gt; NPE যখন অর্গানাইজেশন বৈশিষ্ট্য &lt;code&gt;সংগঠনগুলি&lt;/code&gt;&lt;/li&gt; অক্ষম করে তখন পথের মাধ্যমে একটি অর্গানাইজেশন গ্রুপ খুঁজে পান
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46579&quot;&gt;#46579&lt;/a&gt; আরকুইলিয়ান ইন্টিগ্রেশন পরীক্ষাগুলি অন্তর্ভুক্ত নয় এমন PR GHA Testsuite Deprecation Check &lt;code&gt;testsuite&lt;/code&gt;&lt;/li&gt; পাস করে না
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46606&quot;&gt;#46606&lt;/a&gt; অ্যাডমিন কনসোল অ্যাডমিন সম্পর্কিত ভূমিকাগুলি বিশাল সংখ্যক রাজ্য &lt;code&gt;admin/ui&lt;/code&gt;&lt;/li&gt; এর জন্য ব্যবহারযোগ্য নয়
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46614&quot;&gt;#46614&lt;/a&gt; বেস থিম টেমপ্লেট delete-account-confirm.ftl &lt;code&gt;login/ui&lt;/code&gt;&lt;/li&gt; এ ইনলাইন শৈলী ব্যবহার করে
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46628&quot;&gt;#46628&lt;/a&gt; ClientPolicy এর নাম পরিবর্তন করার সময়, যোগ করা শর্ত এবং প্রোফাইলগুলি অদৃশ্য হওয়া উচিত নয়৷ &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46639&quot;&gt;#46639&lt;/a&gt; [OID4VCI] ক্রেডেনশিয়াল_আইডেন্টিফায়ার চেক &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt; এর কারণে ভাঙা ইস্যু
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46644&quot;&gt;#46644&lt;/a&gt; জেনারেশন ব্যর্থ হলে কিওটা নীরবে ব্যর্থ হয় &lt;code&gt;admin/client-js&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46647&quot;&gt;#46647&lt;/a&gt; Rfc9440 শংসাপত্রের দৈর্ঘ্যের বেশি হওয়াকে ত্রুটি &lt;code&gt;কোর&lt;/code&gt;&lt;/li&gt; হিসাবে বিবেচনা করা উচিত নয়
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46658&quot;&gt;#46658&lt;/a&gt; SCIM PUT এন্ডপয়েন্ট বডি আইডি ওভাররাইড (IDOR) &lt;code&gt;কোর&lt;/code&gt;&lt;/li&gt; মাধ্যমে সম্পদ পরিবর্তনের অনুমতি দেয়
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46667&quot;&gt;#46667&lt;/a&gt; ইন্টিগ্রেশনটেস্ট সাব ক্লাস @TestSetup সুপার ক্লাস &lt;code&gt;testsuite&lt;/code&gt;&lt;/li&gt; আগে ডাকা হয়
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46673&quot;&gt;#46673&lt;/a&gt; কীক্লোক উদাহরণে দেখানো মান 3 হিসাবে `poolMaxSize`-এর ন্যূনতম সর্বাধিক সংখ্যা বাড়ালে JDBC পিং &lt;code&gt;ডক্স&lt;/code&gt;&lt;/li&gt; এ স্যুইচ করার পরে অধিগ্রহণের সময়সীমা শেষ হয়ে যায়
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46695&quot;&gt;#46695&lt;/a&gt; CIMD - কনফিগ বর্ণনা সংশোধন: regex &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt; এর পরিবর্তে ওয়াইল্ডকার্ড
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46697&quot;&gt;#46697&lt;/a&gt; CIMD - মন্তব্য লাইনে টাইপোস &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46716&quot;&gt;#46716&lt;/a&gt; UMA অনুমতি মঞ্জুরি মেয়াদোত্তীর্ণ আইডি টোকেন দাবি_টোকেন গ্রহণ করে এবং RPT &lt;code&gt;কোর&lt;/code&gt;&lt;/li&gt; ইস্যু করে
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46717&quot;&gt;#46717&lt;/a&gt; UMA অনুমতি মঞ্জুরি একটি ভিন্ন client &lt;code&gt;কোর&lt;/code&gt;&lt;/li&gt; ইস্যু করা আইডি টোকেন গ্রহণ করে
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46718&quot;&gt;#46718&lt;/a&gt; V1 টোকেন এক্সচেঞ্জ অডিয়েন্স ভ্যালিডেশন (FGAPv2 অসঙ্গতি) &lt;code&gt;টোকেন-এক্সচেঞ্জ&lt;/code&gt;&lt;/li&gt;-এ অসমর্থিত অপারেশন এক্সেপশন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46738&quot;&gt;#46738&lt;/a&gt; সেশনকোড চেক-এ NullPointerException ক্র্যাশ যখন প্রমাণীকরণ প্রবাহের সময় Client অক্ষম করা হয় &lt;code&gt;প্রমাণিকরণ&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46745&quot;&gt;#46745&lt;/a&gt; SAML মেটাডেটা বর্ণনাকারী URL &lt;code&gt;saml&lt;/code&gt;&lt;/li&gt; এর জন্য নেটওয়ার্ক বৈধতা উন্নত করুন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46750&quot;&gt;#46750&lt;/a&gt; OIDC ত্রুটির প্রতিক্রিয়াগুলিতে নো-ক্যাশ হেডার সেট নেই (অন্তত ইউজার ইনফো এন্ডপয়েন্টের জন্য নয়) &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46774&quot;&gt;#46774&lt;/a&gt; ড্রয়ার স্প্লিটার সংগঠন গোষ্ঠী &lt;code&gt;প্রশাসক/ui&lt;/code&gt;&lt;/li&gt; পূর্ণ পৃষ্ঠার উচ্চতা প্রসারিত করে না
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46775&quot;&gt;#46775&lt;/a&gt; &quot;ডুপ্লিকেট&quot; ফাংশন সংগঠন গ্রুপ &lt;code&gt;প্রশাসক/ui&lt;/code&gt;&lt;/li&gt; জন্য সঠিকভাবে কাজ করে না
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46776&quot;&gt;#46776&lt;/a&gt; &quot;মুভ টু&quot; ডায়ালগে অনুসন্ধান ফলাফল থেকে একটি গ্রুপ নির্বাচন করা যাবে না &lt;code&gt;admin/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46777&quot;&gt;#46777&lt;/a&gt; অর্গানাইজেশন গ্রুপ ট্রি বাচ্চাদের সাথে গ্রুপের জন্য প্রসারিত টগল দেখায় না &lt;code&gt;admin/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46778&quot;&gt;#46778&lt;/a&gt; অর্গানাইজেশন গ্রুপ ট্রি &lt;code&gt;অ্যাডমিন/ui&lt;/code&gt;&lt;/li&gt; সার্চ সাফ করার পরেও বাসি অনুসন্ধানের ফলাফল বজায় থাকে
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46780&quot;&gt;#46780&lt;/a&gt; অর্গানাইজেশন গ্রুপ ট্রি অনুসন্ধান অনুক্রম &lt;code&gt;সংস্থা&lt;/code&gt;&lt;/li&gt; পরিবর্তে সমতল ফলাফল প্রদান করে
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46792&quot;&gt;#46792&lt;/a&gt; ডিলিট অপারেশন অ্যাডমিন ইভেন্ট v2 &lt;code&gt;admin/api&lt;/code&gt;&lt;/li&gt; চালু করে না
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46808&quot;&gt;#46808&lt;/a&gt; মিউট শোরগোল &quot;টোকেন ডিকোড করতে অক্ষম, পেলোড পাওয়া যায়নি।&quot; লগ &lt;code&gt;অ্যাডাপ্টার/javascript&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46819&quot;&gt;#46819&lt;/a&gt; ArtifactBindingUtils-এ ArrayIndexOutOfBoundsException যখন SAMLart প্যারামিটার খুব ছোট হয় &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46848&quot;&gt;#46848&lt;/a&gt; DPoPUtil &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt;-এ NullPointerException
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46857&quot;&gt;#46857&lt;/a&gt; আইডেন্টিটি প্রোভাইডার ম্যাপার এডিট ফর্ম &lt;code&gt;admin/ui&lt;/code&gt;&lt;/li&gt; সেভ করার সময় আইডি এবং নাম ফিল্ডের মান হারিয়ে ফেলে
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46860&quot;&gt;#46860&lt;/a&gt; আর /testsuite চালানো যাবে না - org.keycloak.common.Profile.getInstance() এর মান শূন্য &lt;code&gt;testsuite&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46861&quot;&gt;#46861&lt;/a&gt; মেটাডেটা চেক: cacheEmbedded.configFile পথ &lt;code&gt;infinispan&lt;/code&gt;&lt;/li&gt; এর কারণে সবসময় বেমানান
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46883&quot;&gt;#46883&lt;/a&gt; ফ্ল্যাকি পরীক্ষা: org.keycloak.testsuite.model.infinispan.EmbeddedInfinispanSplitBrainTest#testLocalCacheClearedOnMergeEvent &lt;code&gt;ci&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46933&quot;&gt;#46933&lt;/a&gt; Client-scopes client নীতি শর্ত রিসোর্স-মালিক-পাসওয়ার্ড-প্রমাণপত্র মঞ্জুর করার অনুরোধ &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt; সময় ট্রিগার করা হয়নি
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46969&quot;&gt;#46969&lt;/a&gt; প্রতিষ্ঠান &lt;code&gt;সংস্থা&lt;/code&gt;&lt;/li&gt; মিক্সড-কেস ইমেল ডোমেনের সাথে প্রমাণীকরণ ব্যর্থতা
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/46997&quot;&gt;#46997&lt;/a&gt; অর্গানাইজেশন &lt;code&gt;অর্গানাইজেশনস&lt;/code&gt;&lt;/li&gt; এর সাথে লিঙ্ক করা হলে আইডেন্টিটি প্রোভাইডার ম্যাপারে সাইলেন্ট গ্রুপ রেজোলিউশন ফলব্যাকের মাধ্যমে বিশেষাধিকার বৃদ্ধি
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47002&quot;&gt;#47002&lt;/a&gt; [quarkus-পরবর্তী] Prometheus অসঙ্গত ট্যাগ কীগুলির সাথে ব্যবহারকারীর ইভেন্ট মেট্রিক্স প্রত্যাখ্যান করে &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47025&quot;&gt;#47025&lt;/a&gt; createCurlContainer পদ্ধতি সম্পূর্ণরূপে DockerHub &lt;code&gt;testsuite&lt;/code&gt;&lt;/li&gt; এর উপর নির্ভর করে
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47043&quot;&gt;#47043&lt;/a&gt; `populateHierarchy=true` দিয়ে সংগঠন গোষ্ঠীর জন্য অনুসন্ধান করা অভ্যন্তরীণ সংগঠন গোষ্ঠী &lt;code&gt;সংস্থা&lt;/code&gt;&lt;/li&gt; প্রকাশ করে
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47045&quot;&gt;#47045&lt;/a&gt; [OID4VCI] JSON-LD &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt; ব্যবহার না করার সময় শংসাপত্রের সংজ্ঞা `@context` থাকা উচিত নয়
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47047&quot;&gt;#47047&lt;/a&gt; কনসোল ভিত্তিক লগইন &lt;code&gt;লগইন/ui&lt;/code&gt;&lt;/li&gt; থেকে অব্যবহৃত বার্তা কী
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47051&quot;&gt;#47051&lt;/a&gt; সংস্থার গোষ্ঠী সদস্যতার জন্য অনুসন্ধান অনুসন্ধান প্যারাম &lt;code&gt;সংস্থা&lt;/code&gt;&lt;/li&gt; উপেক্ষা করে
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47055&quot;&gt;#47055&lt;/a&gt; `Include sub-group users` বোতাম সংগঠন গোষ্ঠী &lt;code&gt;সংস্থা&lt;/code&gt;&lt;/li&gt; এর জন্য কাজ করে না
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47063&quot;&gt;#47063&lt;/a&gt; NPE যখন client পুনরুত্পাদন করার সময় গোপন থাকে যখন client-আপডেটার-প্রসঙ্গ সহ client নীতি বিদ্যমান থাকে &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47080&quot;&gt;#47080&lt;/a&gt; বর্তমান সংস্থা &lt;code&gt;সংস্থাগুলির&lt;/code&gt;&lt;/li&gt; আমন্ত্রণ না থাকলে আমন্ত্রণগুলি পরিচালনা করার অনুমতি দেবেন না
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47084&quot;&gt;#47084&lt;/a&gt; লগইন ত্রুটি বার্তা &lt;code&gt;প্রতিষ্ঠান&lt;/code&gt;&lt;/li&gt;-এ প্রতিষ্ঠানের নামের জন্য অনুপস্থিত আউটপুট এনকোডিং
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47085&quot;&gt;#47085&lt;/a&gt; translation-notify.yml &lt;code&gt;ci&lt;/code&gt;&lt;/li&gt; এ কমিট SHA দ্বারা অ্যাকশন/চেকআউট পিন করুন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47108&quot;&gt;#47108&lt;/a&gt; সংগঠন গোষ্ঠী শিশুদের API সাবগ্রুপকাউন্ট &lt;code&gt;প্রতিষ্ঠান&lt;/code&gt;&lt;/li&gt; ফেরত দেয় না
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47110&quot;&gt;#47110&lt;/a&gt; LDAP ফেডারেশন কনফিগারেশন বিক্রেতা নির্ভর ডিফল্ট মান &lt;code&gt;ldap&lt;/code&gt;&lt;/li&gt; ফর্মে দৃশ্যমান নয়
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47114&quot;&gt;#47114&lt;/a&gt; পরিবর্তন &lt;code&gt;ldap&lt;/code&gt;&lt;/li&gt; চেক করার সময় ImmutableAttributeValidator ইমেল ছোট হাতের হাতের অক্ষর করে না
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47137&quot;&gt;#47137&lt;/a&gt; নিশ্চিত করুন org গোষ্ঠীর সদস্যপদ চেক করে যে org ব্যবহারকারীরা &lt;code&gt;সংস্থার&lt;/code&gt;&lt;/li&gt; সদস্য।
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47139&quot;&gt;#47139&lt;/a&gt; চেরি-পিকিং #46654 এর পরে প্রমাণীকরণ ফ্লো সম্পাদনা করার সময় পারফরম্যান্স রিগ্রেশন (আসল অবৈধকরণ ব্যয়বহুল ভূমিকা পুনরায় লোড ট্রিগার করে) &lt;code&gt;কোর&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47157&quot;&gt;#47157&lt;/a&gt; কম্পোজিট client রোল ম্যাপিং এন্ডপয়েন্ট ধীরগতির এবং অনেক client ভূমিকা &lt;code&gt;প্রশাসক/api&lt;/code&gt;&lt;/li&gt; সহ সঙ্গতির অধীনে হ্রাস পায়
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47162&quot;&gt;#47162&lt;/a&gt; KC 26.5 (ফর্ম 26.3): java.lang.UnsupportedOperationException: V2 এ সমর্থিত নয় org.keycloak.services.resources.admin.fgap.ClientPermissionsV2.canExchangeTo( &lt;code&gt;টোকেন-এক্সচেঞ্জ&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47164&quot;&gt;#47164&lt;/a&gt; নতুন পরীক্ষার ফ্রেমওয়ার্ক DisabledForServers টীকা &lt;code&gt;testsuite&lt;/code&gt;&lt;/li&gt; কাজ করে না
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47201&quot;&gt;#47201&lt;/a&gt; Env var ডিফল্ট {} প্রতিস্থাপন &lt;code&gt;login/ui&lt;/code&gt;&lt;/li&gt; এ কেটে যায়
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47203&quot;&gt;#47203&lt;/a&gt; [OID4VCI] কিছু ইভেন্টে ছোট অসঙ্গতি &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47221&quot;&gt;#47221&lt;/a&gt; Kiota কলগুলিতে client জেনারেট করে github &lt;code&gt;admin/client-js&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47251&quot;&gt;#47251&lt;/a&gt; [OID4VCI] CredentialScopeModelUtils &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt; এ লগ ভলিউম হ্রাস করুন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47271&quot;&gt;#47271&lt;/a&gt; OID4VC ননস এবং টাইম ক্লেম জেনারেশন &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt;-এ java.util.Random / Math.random() এর ব্যবহার
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47321&quot;&gt;#47321&lt;/a&gt; [KEYCLOAK CI] - অ্যাকাউন্ট UI - NetworkError &lt;code&gt;account/ui&lt;/code&gt;&lt;/li&gt; দ্বারা নিক্ষিপ্ত অজানা_ত্রুটি
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47332&quot;&gt;#47332&lt;/a&gt; OpenTelemetry স্প্যান অ্যাট্রিবিউটের অবস্থান পরিবর্তন &lt;code&gt;পর্যবেক্ষণযোগ্যতা&lt;/code&gt;&lt;/li&gt;-এর জন্য অনুপস্থিত release note-এর এন্ট্রি
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47379&quot;&gt;#47379&lt;/a&gt; RetryConfig &lt;code&gt;core&lt;/code&gt;&lt;/li&gt; উপেক্ষা করা হয়েছে
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47398&quot;&gt;#47398&lt;/a&gt; একটি ClientProfile যোগ করার সময় সংরক্ষণ বোতাম কার্যকারিতা অসামঞ্জস্যপূর্ণ &lt;code&gt;অ্যাডমিন/ui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47412&quot;&gt;#47412&lt;/a&gt; ডক্সে টাইপোস: OpenTelementry &lt;code&gt;docs&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47418&quot;&gt;#47418&lt;/a&gt; Agroal: লগইন টাইমআউট অধিগ্রহণের সময়সীমার চেয়ে ছোট হওয়া উচিত &lt;code&gt;dist/quarkus&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47427&quot;&gt;#47427&lt;/a&gt; Facebook &lt;code&gt;docs&lt;/code&gt;&lt;/li&gt; ডকুমেন্টেশনে নতুন লিঙ্ক ত্রুটি
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47444&quot;&gt;#47444&lt;/a&gt; client ফেডারেশন ডকুমেন্টেশন এবং টুলটিপ &lt;code&gt;oidc&lt;/code&gt;&lt;/li&gt;-এ ভুল
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47452&quot;&gt;#47452&lt;/a&gt; মোতায়েন করা Javascript নীতির বিবরণ কীক্লোক কনসোলে প্রদর্শিত হয় না &lt;code&gt;অনুমোদন-পরিষেবা&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47454&quot;&gt;#47454&lt;/a&gt; ওয়ার্কফ্লোস এডিটর monospace &lt;code&gt;admin/ui&lt;/code&gt;&lt;/li&gt; পরিবর্তে আনুপাতিক ফন্ট ব্যবহার করে
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47473&quot;&gt;#47473&lt;/a&gt; [quarkus-next] JOSDK 5.3.0 ইভেন্ট ফিল্টারিং আপগ্রেড &lt;code&gt;অপারেটর&lt;/code&gt;&lt;/li&gt; পরে অপারেটর কন্ট্রোলার স্টল করা ঠিক করুন
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47495&quot;&gt;#47495&lt;/a&gt; JavaKeystoreKeyProvider প্রতিটি রিস্টার্ট বা কনফিগার পরিবর্তন &lt;code&gt;অনুমোদন-পরিষেবা&lt;/code&gt;&lt;/li&gt; সিমেট্রিক কী (HMAC) এর জন্য একটি নতুন র্যান্ডম KID তৈরি করে
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47536&quot;&gt;#47536&lt;/a&gt; ইউজার গ্রুপ ম্যানেজমেন্ট &lt;code&gt;কোর&lt;/code&gt;&lt;/li&gt; এ SCIM অনুমোদন বাইপাস
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47544&quot;&gt;#47544&lt;/a&gt; যখন ম্যাপার কনফিগারেশন অনুপস্থিত বা খালি &lt;code&gt;oid4vc&lt;/code&gt;&lt;/li&gt; তখন OID4VCMapper-এ NullPointerException
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47572&quot;&gt;#47572&lt;/a&gt; DefaultKeycloakSession.getComponentProvider() &lt;code&gt;core&lt;/code&gt;&lt;/li&gt;-এ সম্ভাব্য NPE
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47587&quot;&gt;#47587&lt;/a&gt; [অপারেটর CI] - দূরবর্তী পরীক্ষা করুন - আরও প্রতিলিপি সময়সীমার জন্য অপেক্ষা করা হচ্ছে &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47646&quot;&gt;#47646&lt;/a&gt; উভয় ক্লাস্টারলেস এবং ভোলাটাইল-সেশন স্যুটেই সরানো পরীক্ষা ফাইলের রেফারেন্স রয়েছে। &lt;code&gt;টেস্টসুইট&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47675&quot;&gt;#47675&lt;/a&gt; LDAP ফেডারেশন: &quot;389 DS/RHDS&quot; ldap ব্যাকএন্ড &lt;code&gt;ldap&lt;/code&gt;&lt;/li&gt; জন্য পাসওয়ার্ড পরিবর্তনের সময় সঠিকভাবে পড়া হচ্ছে না
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47685&quot;&gt;#47685&lt;/a&gt; HttpClient ব্যবহার করার সময় এবং সক্রিয় ট্রেসিং &lt;code&gt;পর্যবেক্ষণযোগ্যতা&lt;/code&gt;&lt;/li&gt; NPE
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47708&quot;&gt;#47708&lt;/a&gt; উইন্ডোজ &lt;code&gt;অ্যাডমিন/api&lt;/code&gt;&lt;/li&gt; এ পরীক্ষায় ব্যর্থ হওয়া testNoConfigNoServerShowsV2Hint
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47720&quot;&gt;#47720&lt;/a&gt; API ডক্সের জন্য রাতের বিল্ড রিলিজ &lt;code&gt;ci&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/keycloak/keycloak/issues/47753&quot;&gt;#47753&lt;/a&gt; LDAP ব্যবহারকারী প্রোফাইল সাজানো NPE থ্রো করে লগইন &lt;code&gt;ldap&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;
+---
+&gt; **উৎস** [কীক্লোক/কীক্লোক](https://github.com/keycloak/keycloak) · `26.6.0` · 2026-04-08 · [আপস্ট্রিম রিলিজ](https://github.com/keycloak/keycloak/releases/tag/26.6.0)
+*সূচীকরণের জন্য মিরর করা শব্দগুচ্ছ। সমস্ত অধিকার আপস্ট্রিম প্রকল্পের অন্তর্গত।*</section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release notes আপস্ট্রিম প্রকল্প থেকে আসে এবং নীচে সম্পূর্ণ রাখা হয়। এই পৃষ্ঠায় আপগ্রেডের রায়, চিত্র এবং বিশ্লেষণগুলি STAGS দ্বারা লেখা হয়েছে৷ কপিরাইট আপস্ট্রিম লেখকদের সাথে থাকে। </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/keycloak/26.6.1"> <span class="k">← পরবর্তী</span> <span class="t">26.6.1</span> </a> <a href="/releases/keycloak/26.5.7"> <span class="k">আগের →</span> <span class="t">26.5.7</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/keycloak/keycloak/releases/tag/26.6.0" target="_blank" rel="noopener"> <span>GitHub-এ আসল</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/keycloak/keycloak" target="_blank" rel="noopener"> <span>keycloak/keycloak</span> <span class="d">↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">সংস্করণ ইতিহাস</summary> <ul class="rail-list"> <li> <a href="/releases/keycloak/26.8.2"> <span class="v">26.8.2</span> <span class="d">26-11-05</span> </a> </li><li> <a href="/releases/keycloak/26.8.1"> <span class="v">26.8.1</span> <span class="d">26-10-13</span> </a> </li><li> <a href="/releases/keycloak/26.8.0"> <span class="v">26.8.0</span> <span class="d">26-10-01</span> </a> </li><li> <a href="/releases/keycloak/26.7.5"> <span class="v">26.7.5</span> <span class="d">26-09-30</span> </a> </li><li> <a href="/releases/keycloak/26.7.4"> <span class="v">26.7.4</span> <span class="d">26-09-16</span> </a> </li><li> <a href="/releases/keycloak/26.7.3"> <span class="v">26.7.3</span> <span class="d">26-08-31</span> </a> </li><li> <a href="/releases/keycloak/26.7.2"> <span class="v">26.7.2</span> <span class="d">26-08-19</span> </a> </li><li> <a href="/releases/keycloak/26.7.1"> <span class="v">26.7.1</span> <span class="d">26-08-05</span> </a> </li> </ul> <a href="/bn/releases/keycloak" class="mono rail-all"> সমস্ত 16 দেখুন →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/bn/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>ওপেন সোর্স রিলিজ ইন্টেলিজেন্স, প্রতিদিন প্রকাশিত।</p> </div> <div class="footer-col"> <h3>ট্র্যাক</h3> <ul> <li><a href="/bn/releases">মুক্তি দেয়</a></li> <li><a href="/bn/projects">প্রকল্প</a></li> <li><a href="/bn/releases.xml">আরএসএস ফিড</a></li> </ul> </div> <div class="footer-col"> <h3>সংরক্ষণাগার</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">চীনা সংরক্ষণাগার</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">প্রযুক্তিগত নোট</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>মেটা</h3> <ul> <li><a href="/privacy">গোপনীয়তা নীতি</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note তাদের আপস্ট্রিম প্রকল্পের অন্তর্গত।</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="অনুসন্ধান রিলিজ"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="রিলিজ, প্রকল্প, সংস্করণ অনুসন্ধান করুন..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

@@ -1,0 +1,624 @@
+<!DOCTYPE html><html lang="bn" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>photocraft v0.6.0 — STAGS NextStack</title><meta name="description" content="Motion Blur: 6x to 70x faster (one merged kernel applied over whole rows) · Applying a text data set re-renders the type layer instead of blanking it (#990)"><meta name="keywords" content="ওপেন সোর্স release note, রিলিজ ট্র্যাকার, changelog অ্যাগ্রিগেটর, ব্রেকিং চেঞ্জ, অবচয় ট্র্যাকার, কাফকা রিলিজ, Spring Boot রিলিজ, Kubernetes রিলিজ"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/bn/releases/photocraft/0.6.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/bn/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="photocraft v0.6.0 — STAGS NextStack"><meta property="og:description" content="Motion Blur: 6x to 70x faster (one merged kernel applied over whole rows) · Applying a text data set re-renders the type layer instead of blanking it (#990)"><meta property="og:url" content="https://www.stags.cn/bn/releases/photocraft/0.6.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="bn"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"bn","description":"STAGS ইনফ্রাস্ট্রাকচার এবং AI প্রকল্পগুলি থেকে release noteগুলিকে সূচী করে — ব্রেকিং পরিবর্তন, অবচয় এবং মাইগ্রেশন — একটি ইংরেজি-প্রথম ফিডে৷","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/bn/releases/photocraft/0.6.0/#article","headline":"photocraft v0.6.0 release notes","datePublished":"2026-10-10","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/storytold/photocraft"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">বিষয়বস্তু এড়িয়ে যান</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/bn/" class="brand" aria-label="STAGS NextStack — ওপেন সোর্স রিলিজ ইন্টেলিজেন্স"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/bn/releases">মুক্তি দেয়</a><a href="/bn/projects">প্রকল্প</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/bn/releases" class="navmenu-item">মুক্তি দেয়</a><a href="/bn/projects" class="navmenu-item">প্রকল্প</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="অনুসন্ধান রিলিজ"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">অনুসন্ধান করুন</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="ভাষা"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">BN</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="ভাষা"> <p class="langmenu-head">ভাষা</p> <a class="langmenu-item" href="/releases/photocraft/0.6.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/photocraft/photocraft_v0.6.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/photocraft/0.6.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/photocraft/0.6.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/photocraft/0.6.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/photocraft/0.6.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/photocraft/0.6.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/photocraft/0.6.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/photocraft/0.6.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/photocraft/0.6.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/photocraft/0.6.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/photocraft/0.6.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/photocraft/0.6.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/photocraft/0.6.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/photocraft/0.6.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/photocraft/0.6.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/photocraft/0.6.0/" hreflang="bn" lang="bn" aria-current="true" data-on="true"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/photocraft/0.6.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/photocraft/0.6.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/photocraft/0.6.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/photocraft/0.6.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/photocraft/0.6.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/photocraft/0.6.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/photocraft/0.6.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/photocraft/0.6.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/photocraft/0.6.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/photocraft/0.6.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/photocraft/0.6.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/photocraft/0.6.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/photocraft/0.6.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/photocraft/0.6.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/photocraft/0.6.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/photocraft/0.6.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/photocraft/0.6.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/photocraft/0.6.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/bn/">বাড়ি</a> <span class="sep">/</span> <a href="/bn/releases">মুক্তি দেয়</a> <span class="sep">/</span> <a href="/bn/releases/photocraft">photocraft</a> </nav> <h1 class="detail-title"> <span class="p">photocraft</span> v0.6.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">সম্পাদকীয়</span>  <span class="sep" aria-hidden="true"></span> <span>7590 শব্দ · 35 মিনিট পড়া</span>  <span class="by-mode mode-mirror">শব্দগুচ্ছ আয়না</span> </div> <div class="detail-meta"> <span class="chip chip--minor">নাবালক</span> <span><span class="k">প্রকাশিত হয়েছে</span>Oct 10, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/storytold/photocraft" target="_blank" rel="noopener"> <span class="k">Source</span>storytold/photocraft </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/photocraft/0.6.0/"> ইংরেজি মূল </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/bn/releases/photocraft/0.6.0/">লিঙ্ক কপি করুন</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">এই পৃষ্ঠাটি যান্ত্রিকভাবে অনূদিত। ইংরেজি মূল পাঠই নির্ভরযোগ্য।</p>      <section data-strength="weak" class="prose analysis-body"><h1>ফটোক্রাফ্ট v0.6.0</h1>
+<h2>কি পরিবর্তন হয়েছে</h2>
+<ul>
+<li>মোশন ব্লার: https://github.com/storytold/photocraft/pull/902-এ @Ar-maan05 দ্বারা 6x থেকে 70x দ্রুত (পুরো সারিগুলিতে একটি মার্জড কার্নেল প্রয়োগ করা হয়েছে)</li>
+<li>https://github.com/storytold/photocraft/pull/1025-এ @ianswope দ্বারা একটি পাঠ্য ডেটা সেট প্রয়োগ করা টাইপ স্তরটিকে খালি করার পরিবর্তে পুনরায় রেন্ডার করে (#990)</li>
+<li>PSD: https://github.com/storytold/photocraft/pull/1129-এ @wstock দ্বারা একটি স্পেক-অর্ডার মাস্ক রেকর্ড ফটোশপের অর্ডার হিসাবে ভুল পড়া হয় না</li>
+<li>ui.window.open: একটি অবৈধ নথি সূচী একটি ত্রুটি, https://github.com/storytold/photocraft/pull/1133 এ @Elvis33LE দ্বারা একটি পার্শ্ব প্রতিক্রিয়া নয়</li>
+<li>ফিক্স(ui): https://github.com/storytold/photocraft/pull/1261-এ @Ni-zav দ্বারা পূর্বে প্রয়োগ করা নতুন গাইড লেআউট মানগুলি মনে রাখবেন</li>
+<li>ফিক্স(ui): https://github.com/storytold/photocraft/pull/1262-এ @Ni-zav দ্বারা শেষ বহুভুজ ল্যাসো পয়েন্ট অপসারণের অনুমতি দিন</li>
+<li>PSD রপ্তানি: https://github.com/storytold/photocraft/pull/1290-এ @DWAA1660 দ্বারা খালি স্তর এবং মাস্ক চ্যানেলগুলিকে কাঁচা হিসাবে লিখুন</li>
+<li>ফিক্স #1286: https://github.com/storytold/photocraft/pull/1331-এ @bflatastic দ্বারা নির্বাচন সরঞ্জামের ডান-click মেনুতে নির্বাচন মুছুন এবং পূরণ করুন</li>
+<li>#1275 এর অংশ: স্টুডিও থিম https://github.com/storytold/photocraft/pull/1333-এ @bflatastic দ্বারা মুভ টুলের অটো-সিলেক্ট টগল দেখায়</li>
+<li>ফিক্স #1323: https://github.com/storytold/photocraft/pull/1332-এ @bflatastic দ্বারা বক্স ভাঁজ হওয়ার আগে একটি বিকৃত কর্নার বন্ধ হয়ে যায়</li>
+<li>কাজ: দুর্ঘটনাক্রমে করা fb-*.log ফাইলগুলি সরিয়ে ফেলুন এবং https://github.com/storytold/photocraft/pull/1155-এ @ArianPashae দ্বারা *.log উপেক্ষা করুন</li>
+<li>ফিল্টার › শেষ ফিল্টারটি সক্রিয় স্তরে প্রযোজ্য, https://github.com/storytold/photocraft/pull/1307-এ @marcardenas দ্বারা ফিল্টারটি প্রথম যে স্তরে (#1270) চালানো হয়েছিল সেটি নয়</li>
+<li>গ্রেডিয়েন্ট টুল: একটি হ্যান্ডেল 10% স্কেল ফ্লোর স্টপ পেরিয়ে টেনে নিয়ে যাওয়া; https://github.com/storytold/photocraft/pull/1306-এ @marcardenas দ্বারা অন্য হ্যান্ডেল রাখা (#1243)</li>
+<li>ফিক্স(ui): https://github.com/storytold/photocraft/pull/1268-এ @Ni-zav-এর ক্যানভাস ইনপুট আটকানো থেকে লুকানো গাইডকে আটকান</li>
+<li>ফিক্স(ui): https://github.com/storytold/photocraft/pull/1269-এ @Ni-zav দ্বারা ফাইল মেনুতে কনফিগার করা কুইক এক্সপোর্ট ফরম্যাট প্রদর্শন করুন</li>
+<li>ফিক্স(রপ্তানি): https://github.com/storytold/photocraft/pull/1279-এ @Ni-zav-এর এক্সপোর্ট পছন্দগুলিতে WebP মান নিয়ন্ত্রণ যোগ করুন</li>
+<li>PSD টেক্সট ফিল: FillFlag রাখুন যাতে Photopea-সম্পাদিত টেক্সট ফিল রাখে, https://github.com/storytold/photocraft/pull/1368-এ @bflatastic দ্বারা @ragedotdev দ্বারা #1240 বহন করে</li>
+<li>বিনামূল্যে রূপান্তর: W/H এবং X/Y ক্ষেত্রগুলি বড় নথিতে পৌঁছায়, https://github.com/storytold/photocraft/pull/1340-এ @bflatastic দ্বারা @marcardenas দ্বারা #1295 বহন করে</li>
+<li>নির্বাচন করুন › পরিবর্তন করুন: ক্যানভাস সীমানায় প্রভাব প্রয়োগ করুন, https://github.com/storytold/photocraft/pull/1339-এ @bflatastic দ্বারা @marcardenas দ্বারা #1296 বহন করুন</li>
+<li>লেয়ার প্যানেল: একটি মিশ্রন মোড প্রিভিউ ঘোরালে এটি ক্যানভাসে (#970) @bflatastic দ্বারা https://github.com/storytold/photocraft/pull/1081-এ লাইভ হয়</li>
+<li>ডক্স: ক্রাফ্টরুলগুলি সর্বজনীন নয় — https://github.com/storytold/photocraft/pull/779-এ @bfenty দ্বারা এটি (#493) লিঙ্ক করার পরিবর্তে বলুন</li>
+<li>i18n: https://github.com/storytold/photocraft/pull/833-এ @RicSchonfelder দ্বারা pt-br লেবেলের সংঘর্ষ (ফেদার/ডিফিউজ, তরল/দ্রবীভূত) ঠিক করুন</li>
+<li>প্রতিকূল সংখ্যায় কখনই ক্র্যাশ করবেন না: LUT আকার, দ্রুত নির্বাচন পয়েন্ট, https://github.com/storytold/photocraft/pull/869-এ @tanish2k09 দ্বারা গ্রুপ আইডি লিঙ্ক করুন</li>
+<li>https://github.com/storytold/photocraft/pull/885-এ @ianswope দ্বারা 360 GB বরাদ্দ (#755) এ বাউন্ড সহ একটি PSD স্তর কিন্তু কোনো চ্যানেল ডেটা আর বাতিল হয় না</li>
+<li>নতুন নথি: https://github.com/storytold/photocraft/pull/891-এ @jason4short দ্বারা clipboard চিত্রের আকার সহ একটি Clipboard প্রিসেট</li>
+<li>স্তরের অনুলিপিগুলি সংখ্যাযুক্ত: https://github.com/storytold/photocraft/pull/897-এ @jason4short দ্বারা &quot;লেয়ার 1 কপি 2&quot; নয়, &quot;লেয়ার 1 কপি কপি&quot; নয়</li>
+<li>300000x300000 এ file.new আর https://github.com/storytold/photocraft/pull/900-এ @ianswope দ্বারা (#705) ফেরার আগে ~360 GB টাইল পূরণ করে না</li>
+<li>https://github.com/storytold/photocraft/pull/991-এ @Ni-zav দ্বারা পূর্ণসংখ্যা ওভারফ্লো ছাড়াই প্রশস্ত স্লাইস আয়তক্ষেত্রগুলি ভাগ করুন</li>
+<li>https://github.com/storytold/photocraft/pull/998-এ @Ni-zav দ্বারা সমন্বিত সীমাতে স্তর-স্লাইস মার্জিন স্যাচুরেট করুন</li>
+<li>image.crop https://github.com/storytold/photocraft/pull/1013 এ @mnmlyw দ্বারা আতঙ্কিত হওয়ার পরিবর্তে i32 এর মধ্যে সরানো যাবে না এমন একটি উৎপত্তি বা দূরের প্রান্তকে প্রত্যাখ্যান করে</li>
+<li>প্লেস স্কেল মার্কার: https://github.com/storytold/photocraft/pull/1014 এ @mnmlyw দ্বারা আতঙ্কিত হওয়ার পরিবর্তে 8 পিক্সেল লম্বা একটি নথি একটি ত্রুটি প্রদান করে (#932)</li>
+<li>টাইমলাইন: সীমার বাইরের সময়কাল এবং এফপিএস প্রত্যাখ্যান করা হয়েছে, এবং https://github.com/storytold/photocraft/pull/1023-এ @mnmlyw দ্বারা পদক্ষেপ করা কখনই আতঙ্কিত নয় (#1009)</li>
+<li>স্লাইস পরীক্ষা: https://github.com/storytold/photocraft/pull/1374-এ @echelon দ্বারা স্থির 3-প্রশস্ত সারি (#991 পর্যন্ত ফলো-আপ) এর জন্য as_chunks</li>
+<li>gradient.fill.stop https://github.com/storytold/photocraft/pull/1000-এ @mnmlyw দ্বারা উপচে পড়া (#958) পরিবর্তে BadParams সহ একটি আউট-অফ-রেঞ্জ সূচক প্রত্যাখ্যান করেছে</li>
+<li>লিঙ্ক স্তরগুলি একটি গ্রুপ আইডি বরাদ্দ করে যা https://github.com/storytold/photocraft/pull/1022 এ @mnmlyw দ্বারা ওভারফ্লো করতে পারে না (#961)</li>
+<li>মাঝারি, ধুলো এবং স্ক্র্যাচ: রান টাইম ব্যাসার্ধের সাথে রৈখিকভাবে বৃদ্ধি পায়, https://github.com/storytold/photocraft/pull/901-এ @Ar-maan05 দ্বারা 8, 16 এবং 32-বিটে অভিন্ন আউটপুট (#498)</li>
+<li>ডক্স: https://github.com/storytold/photocraft/pull/1205-এ @স্ট্রিটব্লক দ্বারা রোডম্যাপে বাস্তবায়িত টুলের স্থিতি রিফ্রেশ করুন</li>
+<li>অপশন বার: https://github.com/storytold/photocraft/pull/1214-এ @ChrisWaldenDev দ্বারা এয়ারব্রাশ, স্মুথিং অপশন এবং সিমেট্রি বোতাম কাজ করে (#1177)</li>
+<li>স্টার্টআপ: https://github.com/storytold/photocraft/pull/1228-এ @liowald দ্বারা উইন্ডো করার ত্রুটির পরে GPU ব্যাকএন্ড সংরক্ষণ করুন</li>
+<li>ব্রাশ স্ক্যাটার: পরিসীমার বাইরের পরিমাণ প্রত্যাখ্যান করা হয়েছে এবং https://github.com/storytold/photocraft/pull/1034 এ @mnmlyw দ্বারা ড্যাব রেক্ট ওভারফ্লো করা যাবে না (#977)</li>
+<li>https://github.com/storytold/photocraft/pull/1036-এ @jason4short দ্বারা স্পেসিং বন্ধ হলে দূরত্ব অনুসারে অসময়হীন স্ট্রোক সেগমেন্ট স্পেস করুন</li>
+<li>ভেরিয়েবল: https://github.com/storytold/photocraft/pull/1062-এ @tiredIsa দ্বারা ডেটা-সেট CSV (#989) আমদানি করার সময় ইউনিকোড সংরক্ষণ করুন</li>
+<li>image.analysis.recordMeasurments: https://github.com/storytold/photocraft/pull/1184-এ @wstock দ্বারা উপচে পড়ার পরিবর্তে পরিমাপের জন্য খুব বড় এলাকা প্রত্যাখ্যান করুন</li>
+<li>https://github.com/storytold/photocraft/pull/1037-এ @jason4short দ্বারা ইতিমধ্যেই খোলা বিষয়বস্তু নথিতে বিষয়বস্তু সম্পাদনা করুন</li>
+<li>https://github.com/storytold/photocraft/pull/1078-এ @bflatastic দ্বারা একটি নতুন স্তর (#1035) তৈরি করার পরিবর্তে একটি লক্ষ্যযুক্ত স্তর মাস্কে (বা চ্যানেল) পেস্ট করুন</li>
+<li>https://github.com/storytold/photocraft/pull/1125-এ @wstock-এর দ্বারা পরম বর্ণমিতি একটি শূন্য বা অ-সীমাবদ্ধ মিডিয়া সাদা (#972) প্রত্যাখ্যান করে</li>
+<li>ক্লোন স্ট্যাম্প / হিলিং ব্রাশ: একটি দূরের উত্স হল একটি খারাপ-প্যারামস ত্রুটি, https://github.com/storytold/photocraft/pull/1165-এ @wstock দ্বারা সীমার বাইরের স্লাইস (#1111) নয়</li>
+<li>https://github.com/storytold/photocraft/pull/1238-এ @CQMHV দ্বারা সমতল চিত্রের পরে ব্যাকগ্রাউন্ড পজিশন লক রাখুন</li>
+<li>শেপ গ্রেডিয়েন্ট: অনার মিডপয়েন্ট, অপাসিটি স্টপ, অফসেট, ডিথার এবং https://github.com/storytold/photocraft/pull/1321 এ @Elvis33LE দ্বারা সারিবদ্ধ</li>
+<li>https://github.com/storytold/photocraft/pull/1030-এ @ianswope দ্বারা একটি সংখ্যা কী ধরে রাখা একটি সংখ্যার অস্বচ্ছতা সেট করে, দুই-অঙ্কের মান (#953) নয়</li>
+<li>লেয়ার প্যানেল: Alt-click দুটি স্তরের মধ্যবর্তী রেখা https://github.com/storytold/photocraft/pull/1066-এ @bflatastic দ্বারা একটি clipping মাস্ক (#967) তৈরি বা প্রকাশ করে</li>
+<li>⌘/Ctrl-স্ক্রোল ক্যানভাসকে পাশে প্যান করে; https://github.com/storytold/photocraft/pull/1069-এ @bflatastic দ্বারা স্ক্রোল বারগুলি সর্বদা দেখানো হয় (#635, #620)</li>
+<li>নিকটতম প্রতিবেশী: https://github.com/storytold/photocraft/pull/1141-এ @MokuLakshithReddy-এর দ্বারা গড় ছাড়াই (#1114) হ্রাসের উপর একক উৎস পিক্সেলের নমুনা</li>
+<li>ঠিক করুন: https://github.com/storytold/photocraft/pull/1178-এ @Cyanoxide দ্বারা <code>.psd</code> হিসাবে বিভিন্ন ফাইল ফরম্যাট ভুলভাবে সংরক্ষণ করে এমন সমস্যার সমাধান করুন</li>
+<li>https://github.com/storytold/photocraft/pull/1282-এ @Pathos0925 দ্বারা নতুন সমন্বয় এবং ফিল লেয়ারগুলি সক্রিয় নির্বাচনকে তাদের মুখোশ (#1250) হিসাবে গ্রহণ করে</li>
+<li>টুলগুলি লুকানো স্তরগুলিকে একা ছেড়ে দেয়: https://github.com/storytold/photocraft/pull/872-এ @bflatastic দ্বারা একটি লুকানো স্তর আঁকা বা সরানো প্রত্যাখ্যান করা হয়েছে (#571)</li>
+<li>CI: ~1.6x দ্রুত রান (শুধুমাত্র Linux-PRs-এ 2.2x), https://github.com/storytold/photocraft/pull/1075-এ @bflatastic দ্বারা ডিস্কের বাইরে আর কোনো ব্যর্থতা নেই</li>
+<li>feat(ui): https://github.com/storytold/photocraft/pull/1016-এ @roaldosulejmani দ্বারা কালার প্যানেলের হেক্স এবং RGB রিডআউট সম্পাদনা করুন</li>
+<li>ডিপ EXR: https://github.com/storytold/photocraft/pull/1021-এ @Elvis33LE দ্বারা স্থির RGBA চতুর্গুণ নয়, লেআউট অনুসারে চ্যাপ্টা পিক্সেল লিখুন</li>
+<li>আইড্রপার কার্সার: https://github.com/storytold/photocraft/pull/1028-এ @jason4short দ্বারা নমুনা নেওয়ার সময় ক্রসহেয়ারের পরিবর্তে একটি পাইপেট</li>
+<li>https://github.com/storytold/photocraft/pull/1038-এ @jason4short দ্বারা স্ট্রোকের জন্য বিকল্প ডজ/বার্ন এবং ব্লার/শার্পেন ফ্লিপ করে</li>
+<li>CPU প্রভাব মানচিত্র: তাদের ক্যাশে করা পিক্সেল দ্বারা কী পূরণ স্তর, https://github.com/storytold/photocraft/pull/1059 এ @Elvis33LE দ্বারা অস্বচ্ছতা/দৃশ্যমান ড্রপ</li>
+<li>ফিক্স(cli): https://github.com/storytold/photocraft/pull/1299-এ @Ni-zav দ্বারা রান, ইনফো এবং কনভার্টে অনুপস্থিত ফন্ট ফলব্যাক রিপোর্ট করুন</li>
+<li>কর্পাস: গভীর OpenEXR পরীক্ষার চিত্রগুলি পিন করুন এবং https://github.com/storytold/photocraft/pull/881-এ @tanish2k09 দ্বারা CI (FILE-216-3, #216 এর অংশ) তে পরীক্ষা করুন</li>
+<li>নির্বাচন সরঞ্জাম: ⌘ মুভ টুলের মত চলে; https://github.com/storytold/photocraft/pull/896-এ @jason4short দ্বারা ⌘⌥ অনুলিপি (নির্বাচনের ভিতরে পিক্সেল, বাইরে স্তর)</li>
+<li>লেয়ার কম্পস: অফসেটগুলি যেগুলি i32 এর সাথে খাপ খায় না সেগুলি https://github.com/storytold/photocraft/pull/1039-এ @mnmlyw দ্বারা উপচে পড়া (#1017) পরিবর্তে একটি সতর্কতা সহ বাদ দেওয়া হয়েছে</li>
+<li>MCP ডক_সেভ: ব্রিজ মোড https://github.com/storytold/photocraft/pull/1138-এ @Elvis33LE দ্বারা ডিফল্ট সহ সংরক্ষণের পরিবর্তে হেডলেস-শুধু বিকল্পগুলি প্রত্যাখ্যান করে</li>
+<li>মুভ টুল: https://github.com/storytold/photocraft/pull/893-এ @bflatastic দ্বারা ক্যানভাসকে ওভারহ্যাং করে ~2x দ্রুত (#761, #128) টেনে আনে প্রভাব সহ স্তরগুলি</li>
+<li>আর্টবোর্ড: https://github.com/storytold/photocraft/pull/1032-এ @mnmlyw দ্বারা উপচে পড়া (#931) পরিবর্তে 32-বিট পরিসরের স্থানাঙ্কগুলি প্রত্যাখ্যান করা হয়েছে</li>
+<li>স্বতঃসংরক্ষণ: একটি থ্রেড যা শুরু হতে ব্যর্থ হয়েছে রিপোর্ট করা হয়েছে, https://github.com/storytold/photocraft/pull/1124-এ @Elvis33LE দ্বারা একটি নীরব নো-অপ নয়</li>
+<li>ডেস্কটপ: https://github.com/storytold/photocraft/pull/1143-এ @switch87 দ্বারা স্ট্যান্ডার্ড ত্রুটিতে লগ রেকর্ড এবং একটি ঘোরানো লগ ফাইল লিখুন</li>
+<li>ঠিক করুন: https://github.com/storytold/photocraft/pull/1010 এ @buivanvu94 দ্বারা প্রান্ত-কেস ক্র্যাশ, সীমাহীন বরাদ্দ এবং UI সিঙ্ক ত্রুটিগুলি সমাধান করুন</li>
+<li>UI স্কেল অটো https://github.com/storytold/photocraft/pull/1237 এ @DWAA1660 দ্বারা 4K (#1072) এ সিস্টেমের ভগ্নাংশ স্কেল রাখে</li>
+<li>কাঁচা: https://github.com/storytold/photocraft/pull/1310 এ @switch87 দ্বারা Nikon সংকুচিত NEF (ক্ষতিহীন + ক্ষতিকর) ডিকোড করুন</li>
+<li>ড্রপ শ্যাডো অ্যাঙ্গেল সিঙ্ক্রোনাইজেশন ঠিক করুন এবং https://github.com/storytold/photocraft/pull/882 এ @DWAA1660 দ্বারা একটি রেডিয়াল ডায়াল যোগ করুন</li>
+<li>PSD নোট: i32 এর কাছাকাছি একটি আইকন অবস্থান:: https://github.com/storytold/photocraft/pull/1176-এ @wstock দ্বারা উপচে পড়ার পরিবর্তে MAX সঞ্চয় করে (#939)</li>
+<li>https://github.com/storytold/photocraft/pull/1196-এ @shorbank দ্বারা কালার পিকার লেআউট এবং ব্যবধান (#1188) উন্নত করুন</li>
+<li>টুলবার: হেডার শেভরন https://github.com/storytold/photocraft/pull/1200-এ @prekabreki দ্বারা এক এবং দুটি কলামের (#1197) মধ্যে সুইচ করে</li>
+<li>https://github.com/storytold/photocraft/pull/1204-এ @Ni-zav দ্বারা Flatpak-এর ভিতরে হোস্ট CJK ফন্টগুলি খুঁজুন</li>
+<li>নির্বাচন করুন › রঙের পরিসর: ফটোশপের নমুনাযুক্ত রঙের মডেল, নমুনা থেকে বিয়োগ করুন এবং https://github.com/storytold/photocraft/pull/1239-এ @Unemars-এর ছবিতে আইড্রপার</li>
+<li>PSD: https://github.com/storytold/photocraft/pull/1242-এ @স্ট্রিটব্লক দ্বারা প্রিফ্লাইট প্যাটার্ন বরাদ্দ এবং ডিকোড করা বাফার পুনঃব্যবহার</li>
+<li>ফিক্স #1271, ফিক্স #1316: পছন্দসমূহ › ইন্টারফেস › https://github.com/storytold/photocraft/pull/1344-এ @bflatastic দ্বারা সিস্টেম টাইটেল বার</li>
+<li>একটি নন-ইউনিকোড কমান্ড-লাইন আর্গুমেন্ট হল একটি ব্যবহার ত্রুটি, https://github.com/storytold/photocraft/pull/1168-এ @wstock দ্বারা স্টার্টআপ প্যানিক (#1108) নয়</li>
+<li>https://github.com/storytold/photocraft/pull/1170-এ @CQMHV দ্বারা ভুল নথি পূর্বাবস্থায় ট্রান্সফর্ম বাতিলকরণ ঠিক করুন</li>
+<li>স্ক্রিনে আর্টবোর্ড ফিট করুন: https://github.com/storytold/photocraft/pull/1181-এ @wstock দ্বারা বড় স্থানাঙ্ক সহ একটি বোর্ডের জন্য i32 ওভারফ্লো নেই</li>
+<li>filter.cameraRaw: https://github.com/storytold/photocraft/pull/1183-এ @wstock দ্বারা উপচে পড়ার পরিবর্তে বিকাশের জন্য খুব বড় এলাকা প্রত্যাখ্যান করুন</li>
+<li>পিএসডি প্লেন ব্যান্ডে এলোমেলো হয়; ডকুমেন্ট হিস্টোগ্রাম https://github.com/storytold/photocraft/pull/1185-এ @Elvis33LE দ্বারা UI থ্রেড থেকে গণনা করে</li>
+<li>https://github.com/storytold/photocraft/pull/1192-এ @Powiadomienie-এর পোলিশ অনুবাদ যোগ করুন</li>
+<li>লেয়ার স্টাইল: https://github.com/storytold/photocraft/pull/906-এ @llduyll10 দ্বারা 100% এর নিচে ফিলে একটি বাইরের স্ট্রোক অভ্যন্তরীণ পরিষ্কার করে</li>
+<li>ফিক্স(টেক্সট): https://github.com/storytold/photocraft/pull/1085-এ @cold-atom দ্বারা ক্ষুদ্র ইঞ্জিন ডেটা রিয়েল পার্সযোগ্য (#979) রাখুন</li>
+<li>https://github.com/storytold/photocraft/pull/1087-এ @metzmehard দ্বারা যেকোন ধরণের (#1077) নির্বাচিত স্তরগুলিকে মুছে ফেলার মতো কিছু ছাড়াই মুছুন</li>
+<li>https://github.com/storytold/photocraft/pull/1190-এ @Ni-zav দ্বারা বিয়োগ এবং ছেদ করার জন্য খালি নির্বাচনগুলি খালি রাখুন</li>
+<li>ফিল্টার স্তর লক সম্মান; https://github.com/storytold/photocraft/pull/1195-এ @prekabreki দ্বারা ফিল্টার রেন্ডার করুন এবং ফিল পাথ একটি পিক্সেল-লক করা স্তর (#1102) প্রত্যাখ্যান করুন</li>
+<li>রিলাইট: হ্যালো অস্পষ্টতাকে ঢেকে দেয়, 8 MP এর উপরে কোন নীরব নো-অপ, https://github.com/storytold/photocraft/pull/895-এ @mvanhorn দ্বারা বক্স-গাউসিয়ান ব্লার (#735 পর্যন্ত ফলো-আপ)</li>
+<li>সহায়তা › অনুসন্ধান করুন: cli অনুসন্ধান ক্ষেত্রটি মেনু খোলা রাখে @jason4short https://github.com/storytold/photocraft/pull/1027 এ</li>
+<li>পছন্দগুলি: https://github.com/storytold/photocraft/pull/1064-এ @tiredIsa দ্বারা একটি একক শর্টকাট বা মেনু রঙ ওভাররাইড (#988) পুনরায় সেট করুন</li>
+<li>হ্যান্ড টুল: 100%, ফিট স্ক্রিন এবং ফিল স্ক্রিন বোতাম, https://github.com/storytold/photocraft/pull/1363-এ @bflatastic দ্বারা @rozaqabdul656 দ্বারা #1314 বহন করে</li>
+<li>https://github.com/storytold/photocraft/pull/1305-এ @ljkx দ্বারা SVG ভেক্টর স্মার্ট অবজেক্ট (FILE-215-9, #215 এর অংশ) আকারের স্তর এবং স্থান হিসাবে খোলে</li>
+<li>https://github.com/storytold/photocraft/pull/1042-এ @Lime-3010 দ্বারা ব্রাশ কার্সারের ভিতরে ক্লোন স্ট্যাম্প উত্সের পূর্বরূপ দেখান</li>
+<li>ক্লিয়ার, কাট এবং ইমেজ › অ্যাডজাস্টমেন্ট https://github.com/storytold/photocraft/pull/1194-এ @prekabreki দ্বারা একটি পিক্সেল-লক করা স্তর (#1103) প্রত্যাখ্যান করে</li>
+<li>PSD রপ্তানি সমান্তরাল স্তর চ্যানেল; ভাগ করা প্রক্সি ক্যাশে; https://github.com/storytold/photocraft/pull/1230-এ @Elvis33LE দ্বারা ব্যান্ডেড CMYK রপ্তানি</li>
+<li>https://github.com/storytold/photocraft/pull/1294-এ @optimalbytee দ্বারা টাইল প্রতি একবার (45-117x স্পিডআপ) প্রতিটি সেল গড় করে মোজাইক অপ্টিমাইজ করুন</li>
+<li>https://github.com/storytold/photocraft/pull/1309-এ @switch87 দ্বারা প্রথমে ক্যামেরা র-এ খুলুন (খুলুন/বাতিল করুন)</li>
+<li>ORF: https://github.com/storytold/photocraft/pull/1090-এ @wstock-এর দ্বারা IFD0-এর ভিতরে কাটা একটি ফাইল ত্রুটিপূর্ণ, সংকুচিত ভেরিয়েন্ট (#1008) নয়</li>
+<li>https://github.com/storytold/photocraft/pull/1172-এ @wstock-এর দ্বারা আর কখনও খোলে না এমন একটি (#1101) লেখার পরিবর্তে, একটি NaN বা অসীম ফ্লোট ধরে থাকা একটি .pcraft সংরক্ষণ করতে অস্বীকার করুন</li>
+<li>channel.merge: https://github.com/storytold/photocraft/pull/1179-এ @wstock-এর দ্বারা একটি সম্পর্কহীন নথি বন্ধ করার পরিবর্তে একটি পুনরাবৃত্ত উৎস সূচক প্রত্যাখ্যান করুন</li>
+<li>layer.delete https://github.com/storytold/photocraft/pull/1189-এ @prekabreki দ্বারা একটি নথির শেষ স্তর (#1107) রাখে</li>
+<li>https://github.com/storytold/photocraft/pull/1193-এ @prekabreki দ্বারা পেইন্ট বাকেট এবং গ্রেডিয়েন্ট একটি স্বচ্ছতা-লক করা স্তরে (#1104) আলফা রাখে</li>
+<li>ডকুমেন্ট ট্যাবগুলি: https://github.com/storytold/photocraft/pull/1293-এ @LordFarquaadtheCreator দ্বারা অনেক বেশি হলে একটি » মেনুতে এলাইড এবং ওভারফ্লো করুন (#1276)</li>
+<li>https://github.com/storytold/photocraft/pull/889-এ @mvanhorn দ্বারা ফটোক্রাফ্ট CLI উইন্ডোজ আইকন এবং সংস্করণ মেটাডেটা এম্বেড করুন</li>
+<li>https://github.com/storytold/photocraft/pull/892-এ @GamerWil26-এর দ্বারা পৃথক মিপ রেন্ডার টার্গেট সহ দূষিত হ্রাসকৃত ক্যানভাস পূর্বরূপগুলি ঠিক করুন</li>
+<li>ক্লাসিক গ্রেডিয়েন্টের স্বচ্ছতা ঠিক করুন এবং https://github.com/storytold/photocraft/pull/905-এ @jerrykimo দ্বারা গ্রেডিয়েন্ট এডিটর খুলুন</li>
+<li>i18n(pl): https://github.com/storytold/photocraft/pull/1426-এ @echelon দ্বারা পোলিশ ক্যাটালগের পাশাপাশি ল্যান্ড করা স্ট্রিংগুলি অনুবাদ করুন</li>
+<li>https://github.com/storytold/photocraft/pull/1435-এ @echelon দ্বারা docs/scorecard.md (#1016 এর পরে 139 পছন্দ) পুনরায় তৈরি করুন</li>
+<li>ফিক্স #1272: একটি পুনরায় নির্ধারিত শর্টকাট https://github.com/storytold/photocraft/pull/1330-এ @bflatastic দ্বারা তার নতুন কমান্ড চালায়</li>
+<li>পেন ট্যাবলেট: কলমটি https://github.com/storytold/photocraft/pull/1070-এ @bflatastic দ্বারা Wayland (Xwayland-এর মাধ্যমে), macOS চাপ সংশোধন করে (#639, #759) কাজ করে</li>
+<li>বিষয়বস্তু-সচেতন ভরাট: একটি বিশাল নির্বাচনের জন্য আতঙ্কের পরিবর্তে আকার ত্রুটি, https://github.com/storytold/photocraft/pull/1409-এ @bflatastic দ্বারা @mnmlyw দ্বারা #1024 বহন করে</li>
+<li>https://github.com/storytold/photocraft/pull/658-এ @agorevski দ্বারা রেডিয়াল ব্লার স্যাম্পলিং ঘনত্ব (#515) ঠিক করুন</li>
+<li>ডান-click ব্রাশ প্রিসেট পিকার https://github.com/storytold/photocraft/pull/1080-এ @bflatastic দ্বারা ফটোশপের (#615, #1031) মতো প্রিসেট বাছাই করে</li>
+<li>ব্রাশ পরীক্ষা: https://github.com/storytold/photocraft/pull/1221-এ @reynold-hu দ্বারা seams, শক্ত প্রান্ত, শূন্য স্ক্যাটার এবং ABR টিপের রঙ (#213)</li>
+<li>বৈশিষ্ট্য: https://github.com/storytold/photocraft/pull/1326-এ @Cyanoxide দ্বারা সাংখ্যিক ক্ষেত্রে উপরে/নীচের তীর কীগুলির সাথে বৃদ্ধি যোগ করুন</li>
+<li>কোডেক README: ক্ষতিকারক ওয়েবপি https://github.com/storytold/photocraft/pull/1396-এ @ragtux দ্বারা অন্তর্নির্মিত VP8 এনকোডার (#1352) দ্বারা লেখা হয়েছে</li>
+<li>পার্সপেক্টিভ ওয়ার্প: প্লেনগুলিকে মিড কোণার ড্র্যাগ প্রতিস্থাপন করলে https://github.com/storytold/photocraft/pull/1398-এ @kayrockscreenprinting দ্বারা টেনে (#952) শেষ হয়</li>
+<li>পাপেট ওয়ার্প: একটি সম্প্রসারণ যা জাল খালি করে তা প্রত্যাখ্যান করা হয়েছে, https://github.com/storytold/photocraft/pull/1410-এ @kayrockscreenprinting দ্বারা আতঙ্ক নয় (#951)</li>
+<li>ভাইব্রেন্স: ফটোশপের স্যাচুরেশন এবং ভাইব্রেন্স, https://github.com/storytold/photocraft/pull/1418-এ @Unemars দ্বারা পরিমাপ করা (লিনিয়ার লাইট, 0.288 R + 0.712 G ধূসর)</li>
+<li>https://github.com/storytold/photocraft/pull/1274 এ @DWAA1660 দ্বারা ক্ল্যাম্প করার পরিবর্তে &gt; পরিবর্তন করুন একটি নেতিবাচক ব্যাসার্ধ প্রত্যাখ্যান করুন (#993) নির্বাচন করুন</li>
+<li>শাসক: https://github.com/storytold/photocraft/pull/1235-এ @jeremyfry দ্বারা রুলার ইউনিট পরিবর্তন করতে ডান-click</li>
+<li>https://github.com/storytold/photocraft/pull/1416 এ @shmuelbiller1 দ্বারা সংরক্ষণ করার সময় ফিক্স/1350 সংরক্ষণ সক্রিয়</li>
+<li>জুম: জুম টুলের click https://github.com/storytold/photocraft/pull/1241-এ @reynold-hu দ্বারা Zoom Clicked পয়েন্ট টু সেন্টার (#204) কে সম্মানিত করেছে</li>
+<li>পছন্দসমূহ: https://github.com/storytold/photocraft/pull/1480-এ @echelon দ্বারা জুম Clicked Point to Center এখন দেখান যে Zoom টুল এটি পড়ে (#1241 পর্যন্ত ফলো-আপ)</li>
+<li>feat(ui): https://github.com/storytold/photocraft/pull/1298-এ @Ni-zav দ্বারা লেয়ার ড্র্যাগ এবং ড্রপের সময় লেয়ার প্যানেল অটো-স্ক্রোল</li>
+<li>পছন্দসমূহ › পারফরম্যান্স › কম রেজোলিউশন প্রিভিউ: https://github.com/storytold/photocraft/pull/1247-এ @Unemars দ্বারা বন্ধ হলে পূর্ণ রেজোলিউশনে লাইভ প্রিভিউ</li>
+<li>আইড্রপার: https://github.com/storytold/photocraft/pull/1227-এ @reynold-hu দ্বারা নমুনা নেওয়ার সময় তুলনামূলক রিং (#213)</li>
+<li>টাইপ টুল: https://github.com/storytold/photocraft/pull/1202-এ @remidesbois1 দ্বারা সম্পাদনা করার সময় Ctrl/Cmd অস্থায়ী রূপান্তর হ্যান্ডলগুলি (#1091)</li>
+<li>i18n: https://github.com/storytold/photocraft/pull/1291-এ @ArthurViniciusBA1 দ্বারা ফিল ডায়ালগ, লেয়ার স্টাইল কনট্যুর এবং ইমেজ সাইজ &quot;(হয়...)&quot; অনুবাদ করুন</li>
+<li>পিপেট কার্সার পরীক্ষা: https://github.com/storytold/photocraft/pull/1437-এ @bflatastic দ্বারা উইন্ডোজ নিজেই সুনির্দিষ্ট ক্রসহেয়ার আঁকে (উইন্ডোজে প্রধান লাল)</li>
+<li>https://github.com/storytold/photocraft/pull/1148 এ @CQMHV দ্বারা অন্য একটি ট্যাব বন্ধ করার সময় সক্রিয় নথিটি রাখুন</li>
+<li>https://github.com/storytold/photocraft/pull/1390-এ @bflatastic দ্বারা @CQMHV দ্বারা #1170 বহন করে, তাদের মূল নথিতে রূপান্তর বাতিল করুন</li>
+<li>https://github.com/storytold/photocraft/pull/1403-এ @Bflatastic দ্বারা @Ni-zav দ্বারা #1297 বহন করে এক ধাপে কয়েকটি নির্বাচিত স্তরকে একটি গ্রুপে সরান</li>
+<li>https://github.com/storytold/photocraft/pull/1489-এ @echelon দ্বারা সর্বশেষ সম্প্রদায় একত্রিত হওয়ার পরে জেনারেট করা ডক্স পুনরায় তৈরি করুন</li>
+<li>https://github.com/storytold/photocraft/pull/810-এ @Elvis33LE দ্বারা পুরো ক্যানভাস পুনরায় সংমিশ্রিত করার পরিবর্তে পদক্ষেপের ক্ষতি পূর্বাবস্থায়/পুনরায় রিপোর্ট করুন</li>
+<li>কালার লুকআপ: .cube ইনপুট ডোমেন রাখুন এবং আমরা https://github.com/storytold/photocraft/pull/1130-এ @Elvis33LE দ্বারা আবেদন করতে পারি না তা প্রত্যাখ্যান করুন</li>
+<li>ui.set https://github.com/storytold/photocraft/pull/820-এ @Elvis33LE দ্বারা প্রথমটি প্রয়োগ করার আগে প্রতিটি ক্ষেত্র যাচাই করে</li>
+<li>https://github.com/storytold/photocraft/pull/1084-এ @mvanhorn দ্বারা জে-গ্রুপ ফ্লাইআউটে রেড আই টুল</li>
+<li>স্তরযুক্ত টিআইএফএফ: https://github.com/storytold/photocraft/pull/835-এ @ljkx দ্বারা #672 এর পর্যালোচনা পরিবর্তন (তাদের বাইট অর্ডার, ইঞ্জিনের পিছনে io, ফিক্সচার অ্যাট্রিবিউশন সহ অজানা ব্লকগুলি রাখুন)</li>
+<li>অ্যাডভান্সড ব্লেন্ডিং: নকআউট, গ্রুপ হিসেবে মিশ্রিত করা, ট্রান্সপারেন্সি শেপ, মাস্ক হাইড ইফেক্ট (ফাইল-215-16, #215 এর অংশ) @ljkx-এ https://github.com/storytold/photocraft/pull/903</li>
+<li>I18N: স্টার্টআপ নোটিশ স্থানীয়করণ করুন এবং https://github.com/storytold/photocraft/pull/1094-এ @txiki739 দ্বারা পাঠ্যকে স্বাগত জানান</li>
+<li>Lasso: Alt clicks সোজা সেগমেন্ট যোগ করে, Alt প্রকাশ করে https://github.com/storytold/photocraft/pull/888-এ @jason4short-এর রূপরেখা বন্ধ করে</li>
+<li>লেয়ার প্যানেল: সেখানে লেয়ারটি কপি করতে একটি সারি Alt-টেনে আনুন, যেমন ফটোশপে @bani4kaskashka https://github.com/storytold/photocraft/pull/1216-এ</li>
+<li>ফিক্স(ui): https://github.com/storytold/photocraft/pull/1401-এ @SckraT দ্বারা তাদের কার্ডের ভিতরে নতুন ডকুমেন্ট প্রিসেট শিরোনাম মোড়ানো</li>
+<li>পিক্সেল ছাড়া পিএসডি টাইপ স্তরগুলি আমদানিতে রেন্ডার করা হয়; পোস্টস্ক্রিপ্ট ফন্টের নাম https://github.com/storytold/photocraft/pull/1406-এ @diegochagas দ্বারা ইনস্টল করা পরিবারে সমাধান করে</li>
+<li>বক্ররেখা: https://github.com/storytold/photocraft/pull/873-এ @mralonsocorona দ্বারা কালো, ধূসর এবং সাদা বিন্দু আইড্রপার যোগ করুন</li>
+<li>GPU স্টার্টআপ: উইন্ডোর ত্রুটিগুলি ব্যাকএন্ড রাখে; একটি ব্যর্থ সিপিইউ স্টার্ট সিপিইউকে পিন করে না, https://github.com/storytold/photocraft/pull/1342-এ @bflatastic দ্বারা @liowald দ্বারা #1228 এবং @shovel-kun দ্বারা #1145 বহন করে</li>
+<li>https://github.com/storytold/photocraft/pull/1289-এ @shorbank দ্বারা লেয়ার এবং গ্রুপ কালার লেবেল (#1283) যোগ করুন</li>
+<li>রঙের ভারসাম্য: ফটোশপের স্লাইডার ডবল-click রিসেট, হুইল এবং অ্যারো স্টেপস, Alt+ক্যান্সেল রিসেট, প্রোপার্টি রিসেট এবং https://github.com/storytold/photocraft/pull/1256-এ @Unemars দ্বারা ইতিহাস</li>
+<li>ফিক্স #1248: https://github.com/storytold/photocraft/pull/1392-এ @bflatastic দ্বারা প্রতিটি নির্বাচিত স্তরে Clipping মাস্ক অ্যাক্ট তৈরি করুন এবং প্রকাশ করুন</li>
+<li>ফিক্স #1288: প্লেহেড https://github.com/storytold/photocraft/pull/1395 এ @bflatastic দ্বারা সরে গেলে একটি ভিডিও ফ্রেমে সম্পাদনাগুলি রাখুন</li>
+<li>https://github.com/storytold/photocraft/pull/1341-এ @bflatastic দ্বারা @rozaqabdul656 দ্বারা #1324 বহন করে ড্রপডাউনগুলি একবার খোলার পরে তীর কীগুলি নিয়ে যায়</li>
+<li>https://github.com/storytold/photocraft/pull/1068-এ @bflatastic দ্বারা একটি নির্বাচন (#578) থাকলে মুভ টুল নির্বাচিত পিক্সেলগুলিকে সরিয়ে দেয়</li>
+<li>স্থির করুন #1371: বড় macOS ডিসপ্লে আইডি পড়ুন, https://github.com/storytold/photocraft/pull/1412-এ @bflatastic দ্বারা ICC বাইটগুলিকে ত্রুটির বাইরে রাখুন</li>
+<li>ফিক্স #1354: ম্যাকোস মেনু বারটি ডায়ালগের অধীনে মডেল, যেমন https://github.com/storytold/photocraft/pull/1413-এ @bflatastic-এর শর্টকাট</li>
+<li>ফিক্স #1387: https://github.com/storytold/photocraft/pull/1414-এ @bflatastic দ্বারা টাইপ টুলের ফন্ট, স্টাইল এবং সাইজ কন্ট্রোল প্রতিটি থিমে দেখায়</li>
+<li>নির্বাচনের সরঞ্জাম: ⌥ কিছুই বেছে না নিয়ে https://github.com/storytold/photocraft/pull/1364-এ @bflatastic দ্বারা একটি নতুন নির্বাচন (#1190 পর্যন্ত ফলো-আপ) আঁকে</li>
+<li>ফিক্স #1380: ওয়েব বিল্ড https://github.com/storytold/photocraft/pull/1424-এ @bflatastic দ্বারা অসংরক্ষিত কাজ সহ পৃষ্ঠা ছাড়ার আগে জিজ্ঞাসা করে</li>
+<li>ক্যামেরা কাঁচা https://github.com/storytold/photocraft/pull/1361-এ @switch87 দ্বারা নিজস্ব একটি উইন্ডোতে খোলে</li>
+<li>হিসাবে রপ্তানি করুন: একটি স্কেল যা শুধুমাত্র উচ্চতা পরিবর্তন করে (#1353) @ragtux দ্বারা https://github.com/storytold/photocraft/pull/1394 এ প্রয়োগ করা হয়</li>
+<li>নতুন নথি: মিলিমিটারে টাইপ করা একটি মাপ বা অন্য একটি ভৌত ইউনিট তার সংখ্যা (#1147) রাখে @MarekSpodBiedry https://github.com/storytold/photocraft/pull/1378-এ</li>
+<li>PNM: ফাইলটি, হেডার নয়, https://github.com/storytold/photocraft/pull/1365-এ @kayrockscreenprinting দ্বারা ডিকোড রিজার্ভ করে (#1110)</li>
+<li>https://github.com/storytold/photocraft/pull/1485-এ @bflatastic দ্বারা @MarekSpodBiedry দ্বারা #1391 বহন করে, ডায়ালগের ন্যূনতমের নীচে একটি ব্যাসার্ধ পরিবর্তন করে &gt; পরিবর্তন করুন নির্বাচন করুন</li>
+<li>সম্পাদনা › টুলবার: লুকানো টুল টুলবার ছেড়ে যায়, https://github.com/storytold/photocraft/pull/1486-এ @bflatastic দ্বারা @MarekSpodBiedry দ্বারা #1376 বহন করে</li>
+<li>পেইন্ট বাকেট: সমস্ত স্তর দৃশ্যমান চিত্রের নমুনা দেয়, https://github.com/storytold/photocraft/pull/1487-এ @bflatastic দ্বারা @harrisonoconnorhover দ্বারা #1386 বহন করে</li>
+<li>সোয়াচস: https://github.com/storytold/photocraft/pull/886-এ @ljkx দ্বারা .aco/.ase আমদানি ও রপ্তানি (FILE-215-14, #215 এর অংশ) সহ ব্যবহারকারী সোয়াচ মডেল</li>
+<li>https://github.com/storytold/photocraft/pull/1518-এ @echelon দ্বারা সর্বশেষ সম্প্রদায় একত্রিত হওয়ার পরে জেনারেট করা ডক্স পুনরায় তৈরি করুন</li>
+<li>টুলবার পরীক্ষা: https://github.com/storytold/photocraft/pull/1519-এ @echelon দ্বারা যোগ্য egui::Vec2 (ui-egui পরীক্ষাগুলি মূলে কম্পাইল হয় না)</li>
+<li>বড় নথি: একটি নোটিশ https://github.com/storytold/photocraft/pull/1427-এ @ianswope দ্বারা ধীরগতির CPU ফলব্যাক পুনঃড্র (#1015) ব্যাখ্যা করে</li>
+<li>i18n: স্প্লিট &quot;লাইট&quot; — হরফের ওজন তাদের নিজস্ব প্রসঙ্গ পায়, ক্যামেরা র-এর প্যানেল শব্দটি https://github.com/storytold/photocraft/pull/1061-এ @Elvis33LE-এর দ্বারা রাখা হয়েছে</li>
+<li>https://github.com/storytold/photocraft/pull/922-এ @mvanhorn দ্বারা S-গ্রুপ ফ্লাইআউটে প্যাটার্ন স্ট্যাম্প টুল</li>
+<li>ফিক্স #1229: Polygonal Lasso টুলটি ব্যাকস্পেসে তার শেষ শীর্ষস্থানটি সরিয়ে দেয় (#1262 পর্যন্ত ফলো-আপ) @bflatastic দ্বারা https://github.com/storytold/photocraft/pull/1338</li>
+<li>ডকুমেন্ট ট্যাব: এলাইড এবং একটি » মেনুতে ওভারফ্লো, https://github.com/storytold/photocraft/pull/1367-এ @bflatastic দ্বারা @LordFarquaadtheCreator দ্বারা #1293 বহন করে</li>
+<li>ফিক্স #1381: ওয়েল্যান্ডে টাইপ নির্বাচন করা আর https://github.com/storytold/photocraft/pull/1421-এ @bflatastic দ্বারা মুছে ফেলা হবে না</li>
+<li>https://github.com/storytold/photocraft/pull/1071-এ @bflatastic-এর ফাইল ডায়ালগগুলি আর অ্যাপটিকে (#673, #574) ফ্রিজ বা ক্র্যাশ করে না</li>
+<li>ফিক্স #1357: প্রতিটি লেয়ার স্টাইল ইফেক্ট সারি https://github.com/storytold/photocraft/pull/1422-এ @bflatastic দ্বারা চেকবক্স দেখায়</li>
+<li>https://github.com/storytold/photocraft/pull/1528-এ @echelon দ্বারা সোয়াচ আমদানি/রপ্তানি এবং রপ্তানি হিসাবে পরীক্ষা async ফাইল ডায়ালগ (প্রধান কম্পাইল করে না) ব্যবহার করে</li>
+<li>রঙের পরিসর: https://github.com/storytold/photocraft/pull/1377-এ @abc2cb দ্বারা প্রিভিউ, স্যাম্পলিং এবং আইড্রপার প্রতিক্রিয়াশীলতা উন্নত করুন</li>
+<li>সারফেস ব্লার: 16-বিট এবং 32-বিট স্তরগুলিতে 4x থেকে 20x দ্রুত, https://github.com/storytold/photocraft/pull/1529-এ @echelon দ্বারা @tanish2k09 দ্বারা #1095 বহন করে</li>
+<li>https://github.com/storytold/photocraft/pull/1530-এ @echelon দ্বারা সর্বশেষ সম্প্রদায় একত্রিত হওয়ার পরে জেনারেট করা ডক্স পুনরায় তৈরি করুন</li>
+<li>type.create: https://github.com/storytold/photocraft/pull/1303-এ @MarekSpodBiedry-এর type.edit (#994) হিসাবে একটি অজানা বা সীমার বাইরের কার্নিং একটি খারাপ-প্যারাম ত্রুটি।</li>
+<li>কন্ট্রোল সার্ভার: একটি খারাপ JSON উত্তর &quot;id&quot; বহন করে: https://github.com/storytold/photocraft/pull/1304-এ @MarekSpodBiedry-এর অন্যান্য অজানা-আইডি ত্রুটির মতো (#1006) শূন্য</li>
+<li>অতিরিক্ত বিকল্পগুলি দেখান: চেকবক্সগুলি https://github.com/storytold/photocraft/pull/1320-এ @MarekSpodBiedry দ্বারা তাদের নাম (#957) শো পতাকাগুলি পড়ে এবং সেট করে</li>
+<li>সাংখ্যিক ক্ষেত্র: https://github.com/storytold/photocraft/pull/1450-এ @bflatastic দ্বারা তীর-কী পদক্ষেপগুলি কখনই বিপরীত বা NaN রেঞ্জের সাথে ক্ল্যাম্প করে না (#1326 পর্যন্ত ফলো-আপ)</li>
+<li>নতুন ডকুমেন্ট: প্রিসেট শিরোনামগুলি তাদের কার্ডের ভিতরে মোড়ানো, https://github.com/storytold/photocraft/pull/1452-এ @bflatastic দ্বারা @SckraT দ্বারা #1401 বহন করে</li>
+<li>https://github.com/storytold/photocraft/pull/1467-এ @syd168 দ্বারা UI ফন্টের আকার ছোট না হলে স্টার্টআপ আতঙ্কের সমাধান করুন</li>
+<li>ক্লোন স্ট্যাম্প: লাইভ স্ট্রোক, প্রেসে স্ট্রোক শুরু হয়, https://github.com/storytold/photocraft/pull/1026-এ @jason4short-এর ব্রাশের নীচে সোর্স প্রিভিউ</li>
+<li>ওয়েল্যান্ড: https://github.com/storytold/photocraft/pull/1073-এ @bflatastic দ্বারা এই ইনস্টলের জন্য ড্রপ নোটিশ পেস্ট এবং XWayland কমান্ড অফার করে (#338, #386)</li>
+<li>https://github.com/storytold/photocraft/pull/1040-এ @jason4short-এর ইতিহাস ব্রাশ, হিলিং ব্রাশ এবং ড্যাব টুলের জন্য লাইভ স্ট্রোক</li>
+<li>নন-ইউনিকোড আর্গুমেন্ট: https://github.com/storytold/photocraft/pull/1359-এ @bflatastic দ্বারা ডেস্কটপ বিজ্ঞপ্তি (#1168 পর্যন্ত ফলো-আপ) অনুবাদ করুন</li>
+<li>ফিক্স #1313: ট্যাব সমস্ত প্যানেল লুকিয়ে রাখে, প্যানেল ডকটিকে Shift+Tab করে, যেমন ফটোশপে @bflatastic দ্বারা https://github.com/storytold/photocraft/pull/1388</li>
+<li>নির্বাচন সরঞ্জাম: তীর কী https://github.com/storytold/photocraft/pull/1502-এ @davidmann4 দ্বারা নির্বাচনের রূপরেখা (#1428) নাজে</li>
+<li>ধূসর পৃষ্ঠের মেশ ওয়ার্প https://github.com/storytold/photocraft/pull/1500-এ @kayrockscreenprinting দ্বারা পুরানো এবং বিকৃত অঞ্চলগুলিকে আলাদাভাবে (#995) লিখেছে</li>
+<li>https://github.com/storytold/photocraft/pull/1496-এ @davidmann4 দ্বারা অন্য একটি স্তর (#1400) নির্বাচন করা হলে রূপান্তর প্রয়োগ করুন</li>
+<li>https://github.com/storytold/photocraft/pull/1495-এ @harrisonoconnorhover দ্বারা স্ট্রোক করা ভেক্টর আকারগুলিকে বিভক্ত করার সময় নথির গভীরতা সংরক্ষণ করুন</li>
+<li>পাপেট ওয়ার্প: https://github.com/storytold/photocraft/pull/1492-এ @kayrockscreenprinting দ্বারা বিষয়বস্তুকে অনেক দূরে প্রসারিত করা পিনগুলি প্রত্যাখ্যান করা হয়েছে (#1019)</li>
+<li>ক্যানভাস: পরীক্ষক চিত্রের সাথে চলে; 500% থেকে পিক্সেল গ্রিড, https://github.com/storytold/photocraft/pull/1491-এ শুধুমাত্র @Jeremy8776 দ্বারা পিক্সেলের বেশি</li>
+<li>লিকুইফাই: Alt টুইর্লকে বিপরীত করে এবং https://github.com/storytold/photocraft/pull/1484-এ @davidmann4 দ্বারা ফটোশপে (#1442) মত পাকার/ব্লোট অদলবদল করে</li>
+<li>.pcraft: i32 পিক্সেল রেঞ্জের বাইরে একটি টাইল সূচক https://github.com/storytold/photocraft/pull/1483-এ @kayrockscreenprinting দ্বারা একটি দুর্নীতিগ্রস্ত ফাইল (#938)</li>
+<li>ক্যামেরা RAW: https://github.com/storytold/photocraft/pull/1475-এ @Unemars দ্বারা একটি পরিমাপ করা Nikon D4 প্রোফাইল (ছবির এলাকা, সাদা স্তর, রঙ ম্যাট্রিক্স, টোন কার্ভ)</li>
+<li>ফিক্স(psd): https://github.com/storytold/photocraft/pull/1473-এ @Ni-zav দ্বারা ফটোশপ-সামঞ্জস্যপূর্ণ ফটো ফিল্টার সমন্বয় ব্লক লিখুন</li>
+<li>https://github.com/storytold/photocraft/pull/1471-এ @optimalbytee-এর অভিযোজিত FFT কনভোল্যুশন সহ প্রশস্ত মোশন ব্লারের গতি বাড়ান</li>
+<li>ক্রপ: https://github.com/storytold/photocraft/pull/1470-এ @kayrockscreenprinting দ্বারা প্রতি পাশে 300000 px পেরিয়ে একটি সুস্পষ্ট আয়তক্ষেত্র প্রত্যাখ্যান করা হয়েছে (#960)</li>
+<li>[P1] https://github.com/storytold/photocraft/pull/1460-এ @স্ট্রিটব্লক দ্বারা PNG পাঠ্য মেটাডেটা ডিকোড সীমা প্রয়োগ করুন</li>
+<li>https://github.com/storytold/photocraft/pull/1459-এ @harrisonoconnorhover দ্বারা GPU ক্যানভাসে আরবিট্রারি রোটেশন প্রিভিউ দৃশ্যমান রাখুন</li>
+<li>ফিক্স #1543: https://github.com/storytold/photocraft/pull/1563-এ @bflatastic দ্বারা আতঙ্কিত হওয়ার পরিবর্তে বড় আকারের সাটিন এবং বেভেল এবং এমবস আকারগুলি রেন্ডার করে</li>
+<li>স্থির করুন #1544: ছবির আকার রাস্টার বাজেটের পরে একটি নমুনা প্রত্যাখ্যান করে; রিস্যাম্পলিং https://github.com/storytold/photocraft/pull/1569-এ @bflatastic-এর মতো ব্যান্ডগুলি লেখে</li>
+<li>https://github.com/storytold/photocraft/pull/1334-এ @fplachecinski দ্বারা Docker ওয়েব স্থাপনা</li>
+<li>macOS DMG: https://github.com/storytold/photocraft/pull/1201-এ @XusBadia-এর ব্র্যান্ডেড উইন্ডো ব্যাকগ্রাউন্ড এবং আইকন লেআউট</li>
+<li>ফিল এবং অ্যাডজাস্টমেন্ট স্তরগুলি তাদের ভেক্টর মাস্ক হিসাবে সক্রিয় পথ গ্রহণ করে, https://github.com/storytold/photocraft/pull/1570-এ @bflatastic দ্বারা @davidmann4 দ্বারা #1539 বহন করে</li>
+<li>ডক্স: MCP টুলের নাম এবং কাজের সরঞ্জাম, কোডেক README JPEG মেটাডেটা এবং https://github.com/storytold/photocraft/pull/1573-এ @bflatastic দ্বারা গভীর EXR</li>
+<li>ফিক্স #1531: আসলটির পাশে ডুপ্লিকেট আর্টবোর্ড, https://github.com/storytold/photocraft/pull/1584-এ @bflatastic দ্বারা মুভ টুলের সাহায্যে বোর্ডগুলি টেনে আনুন</li>
+<li>ফ্রি ট্রান্সফর্ম: https://github.com/storytold/photocraft/pull/1535-এ @davidmann4 দ্বারা (#1329) স্কেলিং করার সময় রেফারেন্স পয়েন্ট বক্সের সাথে চলে যায়</li>
+<li>MCP ব্রিজ: https://github.com/storytold/photocraft/pull/1527-এ @harrisonoconnorhover দ্বারা হারিয়ে যাওয়া উত্তরের (#1007) পরে সম্পাদনাগুলি পুনরায় চালাবেন না</li>
+<li>নিয়ন্ত্রণ: https://github.com/storytold/photocraft/pull/1525-এ @harrisonoconnorhover দ্বারা তাদের উত্তরের সময়সীমার পরে সারিবদ্ধ অনুরোধগুলি প্রত্যাখ্যান করুন (#1109)</li>
+<li>পূর্বাবস্থায় ফেরান: একটি পেইন্ট স্ট্রোকের পূর্বাবস্থায় https://github.com/storytold/photocraft/pull/1523-এ @davidmann4 দ্বারা আঁকা লেয়ারটিকে সক্রিয় রাখে (#1356)</li>
+<li>PSD: সতর্ক করুন যে https://github.com/storytold/photocraft/pull/1515-এ @davidmann4 দ্বারা কালার লুকআপ টেট্রাহেড্রাল ইন্টারপোলেশন ট্রিলিনিয়ার (#1347) হিসাবে সংরক্ষণ করা হয়েছে</li>
+<li>TIFF: https://github.com/storytold/photocraft/pull/1513-এ @davidmann4 দ্বারা একটি অনির্দিষ্ট অতিরিক্ত নমুনা স্বচ্ছ (#1349) খোলার পরে আলফা</li>
+<li>ক্রপ টুল: একটি ফ্রেম এডিট করার সময় ক্যানভাসের অতীত পিক্সেল দেখান, যেমন ফটোশপ @Unemars https://github.com/storytold/photocraft/pull/1508-এ করে।</li>
+<li>সহায়তা › অনুসন্ধান: https://github.com/storytold/photocraft/pull/1507-এ @davidmann4 দ্বারা click সাহায্য (#1447, #1438) খোলার পরে ক্ষেত্রকে কেন্দ্রীভূত রাখুন</li>
+<li>ফন্ট মেনু তার উচ্চতা বজায় রাখে এবং https://github.com/storytold/photocraft/pull/1505-এ @davidmann4 দ্বারা অনুসন্ধান ক্ষেত্র (#1369) ফোকাস করে</li>
+<li>ডিভাইড স্লাইস: https://github.com/storytold/photocraft/pull/1504-এ @kayrockscreenprinting দ্বারা একটি বিভাগ সর্বাধিক 10000 অংশ (#1020) তৈরি করে</li>
+<li>ক্যানভাস: https://github.com/storytold/photocraft/pull/1441-এ @kayrockscreenprinting দ্বারা একটি বিশাল ভিউ সেন্টার ওভারফ্লো ছাড়াই নির্বাচনের রূপরেখা (#980) আঁকে</li>
+<li>প্লাগ-ইনস: একটি অনুপস্থিত প্যারামিটারের ডিফল্ট https://github.com/storytold/photocraft/pull/1443-এ @MarekSpodBiedry দ্বারা ঘোষিত min..max (#1012) এর সাথে ক্ল্যাম্প করা হয়েছে</li>
+<li>প্লাগ-ইন নাম https://github.com/storytold/photocraft/pull/1444-এ @MarekSpodBiedry দ্বারা বিড়ি নিয়ন্ত্রণ, শূন্য-প্রস্থ স্পেস এবং অন্যান্য অদৃশ্য ফরম্যাট অক্ষর (#1011) প্রত্যাখ্যান করে</li>
+<li>বিভিন্ন অনুভূমিক এবং উল্লম্ব রেজোলিউশন সহ একটি ফাইল খুললে বলে যে উল্লম্বটি https://github.com/storytold/photocraft/pull/1445-এ @MarekSpodBiedry দ্বারা (#1018) রাখা হয়নি</li>
+<li>নিয়ন্ত্রণ চ্যানেল: ui.click https://github.com/storytold/photocraft/pull/1446-এ @MarekSpodBiedry দ্বারা সীমাহীন ইনপুট (#982) সারিবদ্ধ করার পরিবর্তে 256-এর উপরে একটি গণনা প্রত্যাখ্যান করে</li>
+<li>https://github.com/storytold/photocraft/pull/1440-এ @harrisonoconnorhover দ্বারা দুবার ট্রান্সফর্ম প্রয়োগ করে আবার ট্রান্সফর্ম অ্যাকশন প্লেব্যাক ঠিক করুন</li>
+<li>MCP পূর্বরূপ: অসমর্থিত নথির সূচকগুলি প্রত্যাখ্যান করুন (#1005), https://github.com/storytold/photocraft/pull/1600-এ @bflatastic দ্বারা @harrisonoconnorhover দ্বারা #1533 বহন করে</li>
+<li>কলম: চূড়ান্ত অ্যাঙ্করের বহির্গামী হ্যান্ডেলটি পুনরায় আকার দিন (#1482); https://github.com/storytold/photocraft/pull/1601-এ @Bflatastic দ্বারা @Ni-zav-এর দ্বারা #1538 এবং #1541 বহন করে স্বাধীন গোলাকার-রেক্ট কোণার রেডিআই (#1520),</li>
+<li>দ্রুত ব্লার এবং রিসাইজ অ্যাকিউমুলেটর; https://github.com/storytold/photocraft/pull/1602-এ @bflatastic দ্বারা @GamerWil26 দ্বারা #1511 এবং #1509 বহনকারী ক্লোজড-ডকুমেন্ট টেক্সচার প্রকাশ করুন</li>
+<li>ফিক্স(ui): https://github.com/storytold/photocraft/pull/1565-এ @buivanvu94 দ্বারা একটি উইজেট ফোকাস করা হলে Delete এবং Backspace শর্টকাটকে লেয়ার মুছে ফেলার অনুমতি দিন</li>
+<li>উইন্ডোজ: https://github.com/storytold/photocraft/pull/1160 এ @mrjeye দ্বারা ব্রাশ টিপসের জন্য নেটিভ বিটম্যাপ কার্সার ব্যবহার করুন</li>
+<li>https://github.com/storytold/photocraft/pull/1232-এ @abc2cb দ্বারা ম্যাগনিফিকেশন সহ সম্পূর্ণ টাইপ কালার পিকার এবং স্ক্রিন আইড্রপার যোগ করুন</li>
+<li>i18n: https://github.com/storytold/photocraft/pull/1292-এ @ArthurViniciusBA1 দ্বারা pt-br সংঘর্ষ (দেখুন/প্রিভিউ, ফ্লিপ/ইনভার্ট, লাইট/থিন, ওয়ার্প/ডিস্টর্ট) ঠিক করুন</li>
+<li>https://github.com/storytold/photocraft/pull/1562-এ @Camthalion77 দ্বারা গ্রীক স্থানীয়করণ</li>
+<li>https://github.com/storytold/photocraft/pull/1041-এ @jason4short দ্বারা প্রতি স্ট্রোক প্রতি একবার ডজ এবং বার্ন টোন</li>
+<li>full_res_preview পরীক্ষা: আবার অপেক্ষা করুন যখন WARP egui_kittest এর 10 s রেন্ডার অপেক্ষা (Windows CI) https://github.com/storytold/photocraft/pull/1593-এ @bflatastic দ্বারা শেষ হবে</li>
+<li>i18n(el): https://github.com/storytold/photocraft/pull/1618-এ @echelon দ্বারা স্ক্রীন কালার পিকার স্ট্রিং (#1232 + #1562 থেকে প্রধান লাল) অনুবাদ করুন</li>
+<li>ইতিহাস: https://github.com/storytold/photocraft/pull/1157-এ @Elvis33LE দ্বারা বাইট বাজেটের নীচে ক্রমবর্ধমানভাবে ধরে রাখা টাইলগুলি গণনা করুন</li>
+<li>কৃতিত্ব: https://github.com/storytold/photocraft/pull/1516 এ @0x6Ason দ্বারা সংরক্ষিত নতুন নথির প্রিসেট যোগ করুন</li>
+<li>i18n(el): https://github.com/storytold/photocraft/pull/1620-এ @echelon দ্বারা সংরক্ষিত নতুন নথির প্রিসেট স্ট্রিং (#1516 + #1562 থেকে প্রধান লাল) অনুবাদ করুন</li>
+<li>https://github.com/storytold/photocraft/pull/1093 এ @GamerWil26 দ্বারা অ্যাকশন এডিটিং, নেস্টেড প্লেব্যাক এবং ফাংশন-কি শর্টকাট উন্নত করুন</li>
+<li>PSD সেভ করুন: https://github.com/storytold/photocraft/pull/1158-এ @Elvis33LE দ্বারা আউটপুটে Lr16/Lr32 স্তর ব্লক করে</li>
+<li>https://github.com/storytold/photocraft/pull/1566-এ @optimalbytee দ্বারা সঠিক শেপ ব্লার কনভল্যুশনের গতি বাড়ান</li>
+<li>কমান্ড লুকআপ: https://github.com/storytold/photocraft/pull/1156 এ @Elvis33LE দ্বারা সূচী নিবন্ধিত এবং শেল কমান্ড আইডি</li>
+<li>i18n(el): https://github.com/storytold/photocraft/pull/1623-এ @bflatastic দ্বারা &quot;একটি স্ক্রীন পিক্সেল বাছুন বা বাতিল করতে Esc টিপুন&quot; (প্রধানের xtask i18n পরীক্ষা) অনুবাদ করুন</li>
+<li>পিপেট কার্সার পরীক্ষা: উইন্ডোজ https://github.com/storytold/photocraft/pull/1626-এ @bflatastic দ্বারা তার বিটম্যাপ (#1160 থেকে উইন্ডোজ সিআই লাল) সহ সঠিক ক্রসহেয়ার রিপোর্ট করে</li>
+<li>ঘোরান ভিউ টুল (@mvanhorn দ্বারা #1611) এবং ui_set প্রতিটি ক্ষেত্রের বর্ণনা করে (@kubuntugamer দ্বারা #1599), https://github.com/storytold/photocraft/pull/1633-এ @bflatastic দ্বারা বহন করা</li>
+<li>https://github.com/storytold/photocraft/pull/1611-এ @mvanhorn দ্বারা হ্যান্ড ফ্লাইআউটে ভিউ টুল ঘোরান</li>
+<li>https://github.com/storytold/photocraft/pull/1634-এ @bflatastic দ্বারা @buivanvu94 দ্বারা #1571 এবং #1586 বহন করে লেয়ার ডায়াগনস্টিকস (#1549) এবং অবৈধ নথি সূচক ত্রুটি (#1557) ব্যাকরণগত নিবন্ধ</li>
+<li>একটি পথহীন PSD বা PSB সংরক্ষণ নথিটি পরিষ্কার করে (#1547), https://github.com/storytold/photocraft/pull/1635-এ @bflatastic দ্বারা @kubuntugamer দ্বারা #1589 বহন করে</li>
+<li>ফিক্স(io): স্তরযুক্ত TIFF রপ্তানি সতর্ক করে যে ধরে রাখা EXIF @kubuntugamer দ্বারা https://github.com/storytold/photocraft/pull/1597-এ বাদ দেওয়া হবে</li>
+<li>https://github.com/storytold/photocraft/pull/1596-এ @rozaqabdul656-এর দ্বারা চিত্র এবং গণনার ডায়ালগ প্রয়োগ করুন</li>
+<li>ফিক্স (কাঁচা): https://github.com/storytold/photocraft/pull/1595-এ @SBaksa দ্বারা সক্রিয় এলাকার মূল (#950) থেকে শুধুমাত্র ডিফল্ট ক্রপ সাইজ সহ একটি ডিএনজি ক্রপ করা হয়েছে</li>
+<li>লেয়ার প্যানেল: অস্বচ্ছতার জন্য পপ-আপ স্লাইডার এবং https://github.com/storytold/photocraft/pull/1592 এ @dhiorns15 দ্বারা পূরণ করুন</li>
+<li>https://github.com/storytold/photocraft/pull/1587-এ @hideoneric দ্বারা পুরো পিক্সেলে মার্কি ড্র্যাগ আউটলাইন স্ন্যাপ করুন</li>
+<li>ফিক্স(অটোসেভ): ব্যাকগ্রাউন্ড লেখার ব্যর্থতার রিপোর্ট করুন এবং https://github.com/storytold/photocraft/pull/1577-এ @shmuelbiller1 দ্বারা অপরিবর্তিত পুনর্বিবেচনার চেষ্টা করুন</li>
+<li>ফিক্স(ইঞ্জিন): https://github.com/storytold/photocraft/pull/1572-এ @shmuelbiller1 এর নথিতে ব্যাকগ্রাউন্ড জব বুককিপিং শেষ করুন</li>
+<li>[P2] https://github.com/storytold/photocraft/pull/1645-এ @Streetblock দ্বারা পিক্সেল সম্পাদনা করার পরে সম্মিলিত মুখোশগুলি বাতিল করুন</li>
+<li>লেয়ার প্যানেল: ⌥-click লেয়ারের মাঝামাঝি, ফটোশপের বিরুদ্ধে পরিমাপ করা হয়েছে (#1066 পর্যন্ত ফলো-আপ) @Unemars দ্বারা https://github.com/storytold/photocraft/pull/1642</li>
+<li>macOS: টার্মিনেট দিয়ে প্রস্থান করুন:, উইন্ডোটি বন্ধ করে নয় (#1575, #1458) https://github.com/storytold/photocraft/pull/1624-এ @brennanMKE দ্বারা</li>
+<li>https://github.com/storytold/photocraft/pull/1560-এ @rozaqabdul656 দ্বারা সম্পাদনা করার সময় লিগ্যাসি PSD পাঠ্যের উৎস দৃশ্যমান রাখুন</li>
+<li>পেইন্টিং টুল প্রতি একটি ব্রাশ রাখুন, যেমন ফটোশপে (#218), https://github.com/storytold/photocraft/pull/1685-এ @bflatastic দ্বারা @agincel দ্বারা #1629 বহন করে</li>
+<li>লিনাক্স: ডিসপ্লে সার্ভার পছন্দ (X11 / XWayland) তাই ফাইল কাজ করে, https://github.com/storytold/photocraft/pull/1686 এ @bflatastic দ্বারা @switch87 দ্বারা #1319 বহন করে</li>
+<li>ফিক্স(স্কোরকার্ড): #204 পছন্দের সারি সম্পন্ন হয়েছে চিহ্নিত করুন; https://github.com/storytold/photocraft/pull/1694-এ @MarekSpodBiedry দ্বারা তাদের পাঠক, অনুমোদিত তালিকা এবং পরীক্ষা বিদ্যমান (#1002)</li>
+<li>ফিক্স(নিয়ন্ত্রণ): ui.inspect https://github.com/storytold/photocraft/pull/1695-এ @MarekSpodBiedry দ্বারা নথিভুক্ত ভিউ পছন্দগুলি (#1003) রিপোর্ট করে</li>
+<li>ফিক্স(ইঞ্জিন): লেয়ার কপি এবং কাট অনির্বাচনের মাধ্যমে, যেমন ফটোশপ করে (#1096) @MarekSpodBiedry দ্বারা https://github.com/storytold/photocraft/pull/1696</li>
+<li>ফিক্স(ইঞ্জিন): লেয়ার বাউন্ডগুলি https://github.com/storytold/photocraft/pull/1697-এ @MarekSpodBiedry দ্বারা (#1097) এর বাইরে একটি নির্বাচন ট্রান্সফর্ম করা পিক্সেলকে ড্রপ করে</li>
+<li>ফিক্স(ui): ফটোশপ-স্টাইল স্ট্যাটাস বার https://github.com/storytold/photocraft/pull/1698-এ @MarekSpodBiedry-এর দ্বারা কোনো নথি খোলা ছাড়াই (#1567) বার্তা দেখায়</li>
+<li>ফিক্স(ui): https://github.com/storytold/photocraft/pull/1699-এ @MarekSpodBiedry দ্বারা একটি লাইভ পেইন্ট স্ট্রোকের সময় নেভিগেটর তার ছবি রাখে (#1631)</li>
+<li>ফিক্স(ইঞ্জিন): https://github.com/storytold/photocraft/pull/1701-এ @MarekSpodBiedry দ্বারা সম্পূর্ণরূপে লক করা স্তরগুলির (#1641) মাধ্যমে clicks অটো-সিলেক্ট করুন টুল সরান</li>
+<li>ফিক্স(io): কালো উৎস ব্যবহার করে একটি CMYK চ্যানেল মিক্সার https://github.com/storytold/photocraft/pull/1702-এ @MarekSpodBiedry দ্বারা CMYK নথিতে (#940) কাঁচা থাকে</li>
+<li>ফিক্স(io): https://github.com/storytold/photocraft/pull/1703-এ @MarekSpodBiedry দ্বারা সেভ (#944) মুছে ফেলার পরিবর্তে একটি PSD অ্যানো ব্লক রাখুন যা পড়া যাবে না</li>
+<li>ফিক্স(অটোমেশন): ব্রিজ ডক_সেভ বিনা পাথ https://github.com/storytold/photocraft/pull/1704-এ @MarekSpodBiedry দ্বারা হেডলেস (#946) এর মত ফিরে লেখা</li>
+<li>ফিক্স(এক্সটাস্ক): স্কোরকার্ডের পারফরম্যান্সের সারাংশ https://github.com/storytold/photocraft/pull/1705-এ @MarekSpodBiedry দ্বারা ট্র্যাক করা (#947) হিসাবে আর না-চালিত পরিস্থিতিগুলিকে গণনা করে না</li>
+<li>ফিক্স(ui): কীবোর্ড শর্টকাট ডায়ালগ https://github.com/storytold/photocraft/pull/1707-এ @MarekSpodBiedry দ্বারা শর্টকাট (#956) মুছে ফেলার পরিবর্তে একটি বিকৃত ওভাররাইড মানচিত্র প্রত্যাখ্যান করে</li>
+<li>ফিক্স(কম্পোজ): https://github.com/storytold/photocraft/pull/1708-এ @MarekSpodBiedry দ্বারা কেন্দ্র থেকে একটি সুনির্দিষ্ট অভ্যন্তরীণ আভা আর ফাঁকা নেই (#966)</li>
+<li>ফিক্স(ইঞ্জিন): prefs.set এবং prefs.reset https://github.com/storytold/photocraft/pull/1709-এ @MarekSpodBiedry দ্বারা টেক্সট ব্লেন্ডিং গামা (#987) প্রয়োগ করুন</li>
+<li>ডক্স: README টুল কাউন্ট এবং লিস্ট ম্যাচ টুল::ALL (#996) @MarekSpodBiedry দ্বারা https://github.com/storytold/photocraft/pull/1710</li>
+<li>ফিক্স(কম্পোজ): https://github.com/storytold/photocraft/pull/1722-এ @hideoneric দ্বারা clip 32-বিট নথিতে 1 এ যোগ এবং ভাগ করবেন না</li>
+<li>স্তরযুক্ত টিআইএফএফ: https://github.com/storytold/photocraft/pull/1712-এ @llduyll10 দ্বারা লুকানো প্রতিটি স্তর (মিশ্রিত-যদি পরিসীমা অদলবদল করা হয়) সহ একটি ইন্টেল-অর্ডার ফাইল খোলা হয়েছে</li>
+<li>https://github.com/storytold/photocraft/pull/1644 এ @rozaqabdul656 দ্বারা ফন্ট জুড়ে ছোট ক্যাপ রেন্ডারিং ঠিক করুন</li>
+<li>CR2: https://github.com/storytold/photocraft/pull/1640-এ @Elvis33LE-এর শব্দ হিসেবে ColorData-এর অ্যাস-শট হোয়াইট ব্যালেন্স পড়ুন</li>
+<li>AF.3: নেটিভ অ্যাফিনিটি আমদানি (স্তর, আর্টবোর্ড, ভেক্টর, পাঠ্য, চিত্র), https://github.com/storytold/photocraft/pull/1778-এ @bflatastic দ্বারা @calmeBalloch দ্বারা #1607 বহন করে</li>
+<li>পরিষ্কার করুন যে মুডা একটি নেটিভ মেনু ক্রেট, https://github.com/storytold/photocraft/pull/1786-এ @bflatastic দ্বারা Tauri নয়</li>
+<li>ফিক্স(ডক্স): কন্ট্রোল-প্রটোকল পছন্দগুলি প্রয়োগ করুন এবং ঠিক আছে https://github.com/storytold/photocraft/pull/1678-এ @buivanvu94 দ্বারা নিয়ন্ত্রণ (#1555) প্রত্যাখ্যান করা হয়েছে</li>
+<li>ডক্স(নিয়ন্ত্রণ): https://github.com/storytold/photocraft/pull/1674-এ @Ni-zav দ্বারা স্বীকৃত প্যারামিটার (#1550) সহ সারিবদ্ধ পদ্ধতি স্বাক্ষর</li>
+<li>ডক্স(এমসিপি): হেডলেস রেজিস্ট্রেশন উদাহরণে স্কোপড ফাইল রুট প্রদান করুন … https://github.com/storytold/photocraft/pull/1673-এ @Ni-zav দ্বারা</li>
+<li>ডক্স: https://github.com/storytold/photocraft/pull/1692-এ @yearth দ্বারা উইন্ডোজ সোর্স বিল্ড পূর্বশর্ত এবং অ্যাপ-নিয়ন্ত্রণ ব্যর্থতা ব্যাখ্যা করুন</li>
+<li>ফিক্স(i18n): https://github.com/storytold/photocraft/pull/1791-এ @স্ট্রিটব্লক দ্বারা 32টি জার্মান UI অনুবাদ পরিমার্জন করুন</li>
+<li>রিটাচ টুলস: https://github.com/storytold/photocraft/pull/1784-এ @kayrockscreenprinting দ্বারা সমস্ত এগারোটি কমান্ডে (#976) আবদ্ধ স্ট্রোক-পয়েন্ট পরীক্ষা করুন</li>
+<li>CI: PRs বা main এ কোন macOS নেই; https://github.com/storytold/photocraft/pull/1820-এ @echelon-এর রিলিজের মাধ্যমে macOS তৈরি ও পরীক্ষা করা হয়েছে</li>
+<li>লিকুইফাই: https://github.com/storytold/photocraft/pull/1736-এ @kayrockscreenprinting-এর মাধ্যমে একটি স্ট্রোক সেগমেন্ট কেবলমাত্র সেই ড্যাবগুলিই হেঁটে যায় যা মাঠে পৌঁছাতে পারে (#937)</li>
+<li>fix(ui): Esc একটি পেন পথ শেষ করে এবং https://github.com/storytold/photocraft/pull/1787-এ @Duke242 দ্বারা এটি (#1769) বাতিল করার পরিবর্তে রাখে</li>
+<li>ফিক্স(ui): https://github.com/storytold/photocraft/pull/1690-এ @Ni-zav দ্বারা ব্যাকগ্রাউন্ড জব কন্ট্রোল ব্লক করা থেকে নির্বাচন ট্রেসিং প্রতিরোধ করুন</li>
+<li>https://github.com/storytold/photocraft/pull/1777-এ @kayrockscreenprinting-এর মাধ্যমে সমান করা, গড় এবং ক্লাউডস লক্ষ্যযুক্ত চ্যানেল সম্পাদনা করে, লেয়ার (#935) নয়</li>
+<li>দেখুন › দেখান › টার্গেট পাথ https://github.com/storytold/photocraft/pull/1794-এ @kayrockscreenprinting দ্বারা পথের রূপরেখা লুকিয়ে রাখে (#1119 এর অংশ)</li>
+<li>ফিক্স(ক্যানভাস): https://github.com/storytold/photocraft/pull/1676-এ @Ni-zav দ্বারা হেডলেস পরীক্ষা সহ সক্রিয় নথিতে ঘূর্ণন পূর্বরূপগুলিকে বিচ্ছিন্ন করুন</li>
+<li>গ্রেডিয়েন্ট ম্যাপ: https://github.com/storytold/photocraft/pull/1780-এ @davidmann4-এর গ্রেডিয়েন্ট লাইব্রেরি (#1588) থেকে প্রিসেটগুলি বেছে নিন</li>
+<li>https://github.com/storytold/photocraft/pull/1439-এ @AlanRockefeller দ্বারা বড় হাতের এবং মিক্সড-কেস এক্সটেনশনের জন্য Linux ওপেন ফিল্টারগুলি ঠিক করুন</li>
+<li>ফিক্স(ইঞ্জিন): https://github.com/storytold/photocraft/pull/1652 এ @0x6Ason দ্বারা লাইভ স্ট্রোক আপডেটের আগে স্থানাঙ্ক যাচাই করুন</li>
+<li>https://github.com/storytold/photocraft/pull/1654-এ @midasdf দ্বারা সমান্তরাল ব্যান্ড জুড়ে মূল প্লাগ-ইন ত্রুটিগুলি সংরক্ষণ করুন</li>
+<li>পরীক্ষা(লিকুইফাই): https://github.com/storytold/photocraft/pull/1675-এ @Ni-zav দ্বারা Alt-বিপরীত স্ট্রোক বেঁচে থাকার রিপ্লে যাচাই করুন এবং পূর্বাবস্থায় ফেরান</li>
+<li>ফিক্স(ui): https://github.com/storytold/photocraft/pull/1680-এ @Ni-zav দ্বারা সেকেন্ডারি click (#1579) এ লেয়ার ফুটার পপআপ মেনু খুলুন</li>
+<li>পছন্দগুলি: https://github.com/storytold/photocraft/pull/1677-এ @midasdf দ্বারা সিস্টেম টাইটেল বার (#1661) এর জন্য পরবর্তী-লঞ্চ বিজ্ঞপ্তি দেখান</li>
+<li>ফিক্স(ui): https://github.com/storytold/photocraft/pull/1681-এ @Ni-zav-এর বিকল্প-বার সোয়াচ (#1651) থেকে গ্রেডিয়েন্ট প্রিসেট ব্রাউজার খুলুন</li>
+<li>নির্বাচনী রঙ এবং রঙের সন্ধান: https://github.com/storytold/photocraft/pull/1790-এ @kayrockscreenprinting-এর দ্বারা একটি ভুল-টাইপ করা কী একটি ত্রুটি (#936)</li>
+<li>লেয়ার প্যানেল: প্রভাবের সারিগুলিতে চোখ https://github.com/storytold/photocraft/pull/1664-এ @Chandirasegaran দ্বারা প্রভাবগুলি দেখায় এবং লুকিয়ে রাখে</li>
+<li>macOS: https://github.com/storytold/photocraft/pull/1639-এ @brennanMKE দ্বারা সম্পূর্ণ ফ্লাশ (#1336) প্রত্যাখ্যানকারী SMB শেয়ারগুলিতে সংরক্ষণ করুন</li>
+<li>সংরক্ষণ/বন্ধ করুন: https://github.com/storytold/photocraft/pull/1723-এ @harrisonoconnorhover দ্বারা ডকুমেন্ট (#1098) বাতিল করার আগে স্তরযুক্ত টিআইএফএফ লিখেছেন</li>
+<li>ফিক্স(নিয়ন্ত্রণ): https://github.com/storytold/photocraft/pull/1671-এ @Ni-zav-এর দ্বারা কমান্ড (#1556) আহ্বান করার আগে মডেল মেনু নীতিকে সম্মান করুন</li>
+<li>ফিক্স(নিয়ন্ত্রণ): https://github.com/storytold/photocraft/pull/1672-এ @Ni-zav দ্বারা ui.inspect (#1558)-এ ওপেন ব্রাশ প্রিসেট পিকার প্রকাশ করুন</li>
+<li>ফিক্স(io): https://github.com/storytold/photocraft/pull/1684-এ @Elvis33LE দ্বারা সংরক্ষণ করা নথির মাধ্যমে PNG পাঠ্য মেটাডেটা সংরক্ষণ করুন</li>
+<li>https://github.com/storytold/photocraft/pull/1668-এ @storybored379 দ্বারা শেয়ার করা MCP কনভেনশন এবং বাতিলযোগ্য রেন্ডার ভিডিও যোগ করুন</li>
+<li>https://github.com/storytold/photocraft/pull/1669-এ @coolvitto-এর জাপানি অনুবাদ আপডেট করুন</li>
+<li>জাপানি: কমান্ডের নাম https://github.com/storytold/photocraft/pull/1860-এ @echelon দ্বারা মেনু পদের সাথে মেলে (#1669 পর্যন্ত ফলো-আপ)</li>
+<li>[P2] মাস্ক-ক্যাশ মেমরি আবদ্ধ করুন এবং https://github.com/storytold/photocraft/pull/1650-এ @স্ট্রিটব্লক দ্বারা এটিকে পুর্জ অল-এ অন্তর্ভুক্ত করুন</li>
+<li>টুলবার কালার চিপস, কালার পিকার এবং প্যানেল ফুটার, যেমন ফটোশপে @Unemars দ্বারা https://github.com/storytold/photocraft/pull/1729</li>
+<li>[P2] https://github.com/storytold/photocraft/pull/1653-এ @স্ট্রিটব্লকের তৈরি সমসাময়িক কোল্ড মাস্ক শেয়ার করুন</li>
+<li>https://github.com/storytold/photocraft/pull/1683 এ @switch87 দ্বারা আলফা (#1576) থেকে অন্যান্য › ফিল্টার করুন</li>
+<li>ফিক্স (ইনডেক্সড-কালার): https://github.com/storytold/photocraft/pull/1741-এ @Elvis33LE দ্বারা পূর্ণসংখ্যা গণনা, প্যালেট স্টপ এবং অ্যাসিঙ্ক্রোনাস প্রিভিউ</li>
+<li>প্যাকেজিং: https://github.com/storytold/photocraft/pull/1864-এ @bflatastic দ্বারা উইন্ডোজ MSI সেটআপ উইজার্ড (ফোল্ডার পছন্দ, অগ্রগতি, সংস্করণ, ফিনিশের উপর লঞ্চ)</li>
+<li>ফিক্স(কোডেক): EXIF, XMP এবং Photoshop APP13 থেকে রেজোলিউশন পড়ুন; https://github.com/storytold/photocraft/pull/1744 এ @switch87 দ্বারা ধারাবাহিকভাবে এটি লিখুন (#1691)</li>
+<li>ফিক্স(ui): একটি Cmd+V https://github.com/storytold/photocraft/pull/1743-এ @switch87 দ্বারা একটি স্তর (#1638) পেস্ট করে</li>
+<li>পরিদর্শন করুন: https://github.com/storytold/photocraft/pull/1785-এ @jmverges দ্বারা প্রতিটি স্মার্ট বস্তুর উত্স রিপোর্ট করুন</li>
+<li>প্যাচ টুল: https://github.com/storytold/photocraft/pull/1720-এ @MarekSpodBiedry দ্বারা লাসোর পরে এবং click-এর পরে নির্বাচন টেনে আনতে বলুন যা কিছুই (#1715) সরান না</li>
+<li>ফিক্স(ui): https://github.com/storytold/photocraft/pull/1728-এ @buivanvu94 দ্বারা একটি স্তরকে তার প্রান্ত (#1501) টেনে নিয়ে গেলে অটোস্ক্রলিং লেয়ার প্যানেল রাখুন</li>
+<li>ক্যানভাস জুম: ফটোশপের পরিসর, মই এবং ⌥-চাকার ধাপ; https://github.com/storytold/photocraft/pull/1718-এ @Unemars-এর সীমাতে কোনও স্লাইড নেই</li>
+<li>আইড্রপার: https://github.com/storytold/photocraft/pull/1894-এ @bflatastic দ্বারা স্যাম্পল সাইজ, স্যাম্পল লেয়ার এবং স্যাম্পলিং রিং (#1745 ক্যারি) দেখান</li>
+<li>ফিট(আইড্রপার): https://github.com/storytold/photocraft/pull/1745-এ @switch87 দ্বারা নমুনার আকার, নমুনা স্তর এবং স্যাম্পলিং রিং (#1649) দেখান</li>
+<li>Raw Corpus: raw.pixls.us থেকে আসল ক্যামেরা ফাইল, https://github.com/storytold/photocraft/pull/1895-এ @bflatastic দ্বারা oracle-পরীক্ষিত (#1636 বহন)</li>
+<li>Raw Corpus: raw.pixls.us থেকে আসল ক্যামেরা ফাইল, https://github.com/storytold/photocraft/pull/1636-এ @Elvis33LE দ্বারা oracle-পরীক্ষিত</li>
+<li>রচনা করুন: https://github.com/storytold/photocraft/pull/1896-এ @bflatastic দ্বারা একটি টাইল (#1462 ক্যারি) পরে পরিষ্কার করার পরিবর্তে মিশ্রন-স্পেস পতাকাগুলি পুনরুদ্ধার করুন</li>
+<li>xtask: কর্পাস --all --update-manifest https://github.com/storytold/photocraft/pull/1897-এ @bflatastic দ্বারা প্রতিটি ম্যানিফেস্ট (#1706 বহন) রিফেট করে</li>
+<li>লেয়ার প্যানেল: https://github.com/storytold/photocraft/pull/1898-এ @bflatastic দ্বারা অন্য স্তরের উপর স্তর প্রভাব টেনে আনুন, Alt-টেনে আনুন কপি (#1734 বহন)</li>
+<li>লেয়ার প্যানেল: লেয়ার এফেক্টকে অন্য লেয়ারে টেনে আনতে সেগুলি সরাতে, https://github.com/storytold/photocraft/pull/1734-এ @MarekSpodBiedry দ্বারা Alt-ড্র্যাগ কপি (#1719)</li>
+<li>স্কোরকার্ড: চিহ্নিত UI-217-2 সম্পন্ন হয়েছে; @reynold-hu দ্বারা https://github.com/storytold/photocraft/pull/1808-এ জ্যামিতি রাউন্ড ট্রিপ পরীক্ষা করা হয়েছে (#217)</li>
+<li>স্কোরকার্ড: BUG-205 এবং BUG-207 সারি সম্পন্ন হয়েছে চিহ্নিত করুন; https://github.com/storytold/photocraft/pull/1795-এ @reynold-hu দ্বারা সংশোধনগুলি এবং তাদের পরীক্ষাগুলি প্রধান (#205, #207) চলছে</li>
+<li>GPU প্যারিটি পরীক্ষা: https://github.com/storytold/photocraft/pull/1852-এ @Sir-Starch দ্বারা এক-ধাপে সহনশীলতা f32 স্ল্যাক (#1848) দিন</li>
+<li>camera_raw_scope: https://github.com/storytold/photocraft/pull/1856-এ @Sir-Starch দ্বারা GPU_LOCK (#1855) দিয়ে GPU পরীক্ষাগুলিকে সিরিয়ালাইজ করুন</li>
+<li>ডিসপ্যাচ প্যানিক গার্ড শেষ থেকে শেষ পরীক্ষা করুন; https://github.com/storytold/photocraft/pull/1803-এ @reynold-hu দ্বারা REL-3 চিহ্নিত করুন</li>
+<li>হিউ/স্যাচুরেশন: https://github.com/storytold/photocraft/pull/1863-এ @reynold-hu দ্বারা স্যাচুরেশন এবং লাইটনেস স্লাইডারে রঙের ট্র্যাকগুলি (#217)</li>
+<li>image.mode.bitmap: একটি অজানা হাফটোন আকৃতি হল https://github.com/storytold/photocraft/pull/1842-এ @xsvm দ্বারা একটি খারাপ-প্যারামস ত্রুটি</li>
+<li>Cmd+K-তে পছন্দ, https://github.com/storytold/photocraft/pull/1900-এ @texjer-এর Cmd+F (ফটোশপের ডিফল্ট) অনুসন্ধান করুন</li>
+<li>ফাইল &gt; https://github.com/storytold/photocraft/pull/1889-এ @reynold-hu দ্বারা সর্বশেষ-ব্যবহৃত ফোল্ডারে (#217) ওপেন শুরু হয়</li>
+<li>ফিক্স(ফরম্যাট): https://github.com/storytold/photocraft/pull/1832-এ @maxm11 দ্বারা আনহেক্স জোড়ায় (#1818) অগ্রণী '+' প্রত্যাখ্যান করুন</li>
+<li>চিত্রের আকার https://github.com/storytold/photocraft/pull/1836-এ @kayrockscreenprinting দ্বারা প্রয়োগ করা আকার (#1815) রিপোর্ট করে</li>
+<li>RAW: https://github.com/storytold/photocraft/pull/1839-এ @kayrockscreenprinting-এর মাধ্যমে (#1817) সংকুচিত করার আগে ওরিয়েন্টেশন পরিসীমা পরীক্ষা করুন</li>
+<li>https://github.com/storytold/photocraft/pull/1799-এ @dmatviichuk দ্বারা ইউক্রেনীয় UI অনুবাদ যোগ করুন</li>
+<li>https://github.com/storytold/photocraft/pull/1850-এ @kayrockscreenprinting দ্বারা প্যাটার্নের নাম জিজ্ঞাসা করে প্যাটার্ন সংজ্ঞায়িত করুন</li>
+<li>ফিক্স(অ্যাপ): https://github.com/storytold/photocraft/pull/1834 এ @maxm11 দ্বারা --কন্ট্রোল সেটআপ ব্যর্থ হলে (#1816) স্ট্যাটাস 2 দিয়ে প্রস্থান করুন</li>
+<li>ফিক্স(স্তর): লম্বা নথিগুলির স্তর প্যানেলের থাম্বনেইলগুলি থাম্বনেইলের উচ্চতা (#1762) পূরণ করে @MarekSpodBiedry-এ https://github.com/storytold/photocraft/pull/1805</li>
+<li>ফিক্স(ui): https://github.com/storytold/photocraft/pull/1835-এ @maxm11 দ্বারা দেখুন &gt; অনুভূমিক (#1814) ফ্লিপ করার সময় অনুভূমিক শাসক টিক রাখে</li>
+<li>ক্রপ টুল: https://github.com/storytold/photocraft/pull/1806-এ @davidmann4 দ্বারা নির্বাচনের ফ্রেমে (#1789) ক্রপগুলি লিখুন</li>
+<li>https://github.com/storytold/photocraft/pull/1796-এ @stevanmarjanovic দ্বারা স্ক্রিনে ফিট করার জন্য হ্যান্ড টুলটি ডাবল-click</li>
+<li>https://github.com/storytold/photocraft/pull/1831-এ @Dazzanova দ্বারা স্মার্ট অবজেক্ট বিষয়বস্তু সম্পাদনা করার সময় স্থাপন করা স্তর অদৃশ্য হয়ে যাওয়া ঠিক করুন</li>
+<li>রাস্টারাইজ ভেক্টর মাস্ক https://github.com/storytold/photocraft/pull/1807-এ @kayrockscreenprinting দ্বারা পালকযুক্ত প্রান্ত (#992) রাখে</li>
+<li>ঠিক করুন: https://github.com/storytold/photocraft/pull/1866-এ @0x6Ason দ্বারা ডকুমেন্টের পাশে Save As এবং এক্সপোর্ট ডায়ালগ শুরু করুন</li>
+<li>ফিক্স(ui): একটি ট্যাব https://github.com/storytold/photocraft/pull/1868-এ @0x6Ason দ্বারা click করা হলে ভেঙে পড়া প্যানেলগুলি প্রসারিত করুন</li>
+<li>মুখোশ: \ https://github.com/storytold/photocraft/pull/1809-এ @davidmann4 দ্বারা লেয়ার মাস্কের রুবিলিথ ওভারলে (#1765) টগল করে</li>
+<li>ব্রাশ প্রিসেট গ্রিড: https://github.com/storytold/photocraft/pull/1883-এ @dhiorns15 দ্বারা কলামগুলিকে কেন্দ্র করে এবং প্রতিটি সারি ইন্ডেন্ট করুন</li>
+<li>পূরণ করুন: https://github.com/storytold/photocraft/pull/1861-এ @kayrockscreenprinting-এর মাধ্যমে এর সোয়াচ থেকে কাস্টম প্যাটার্ন বেছে নিন</li>
+<li>https://github.com/storytold/photocraft/pull/1877-এ @nvict-service দ্বারা ডাচ (nl) UI অনুবাদ যোগ করুন</li>
+<li>ডায়ালগ: লম্বা ফিল্টার ডায়ালগ স্ক্রোল; https://github.com/storytold/photocraft/pull/1822-এ @kayrockscreenprinting-এর মাধ্যমে একটি সরানো ডায়ালগ আবার খোলে</li>
+<li>ফিক্স(ইঞ্জিন): https://github.com/storytold/photocraft/pull/1858-এ @0x6Ason দ্বারা নতুন সমন্বয় দিন এবং স্তরগুলিকে একটি সাদা মাস্ক পূরণ করুন</li>
+<li>ফিল্টার ডায়ালগ: https://github.com/storytold/photocraft/pull/1825-এ @kayrockscreenprinting দ্বারা ফিল্টার অবতরণ না হওয়া পর্যন্ত ওকে পূর্বরূপ রাখে</li>
+<li>স্তরগুলি: একটি নতুন খালি স্তর আর https://github.com/storytold/photocraft/pull/1846-এ @davidmann4 দ্বারা প্রতিটি স্তর (#1771) পুনরায় সংমিশ্রণ করে না</li>
+<li>স্কিমা ডায়ালগগুলি একটি নির্দিষ্টকরণের পরে নোটগুলিকে উপেক্ষা করে; https://github.com/storytold/photocraft/pull/1886-এ @kayrockscreenprinting দ্বারা সিলেক্টিভ কালার ওকে আবার কাজ করে</li>
+<li>সিস্টেম শিরোনাম বার: অ্যাপ-মধ্যস্থ চিহ্ন এবং শিরোনাম লুকান, https://github.com/storytold/photocraft/pull/1903-এ @rafi612 দ্বারা OS শিরোনামে ফাইলটি দেখান</li>
+<li>ক্যানভাস: https://github.com/storytold/photocraft/pull/1853-এ @davidmann4 দ্বারা কোনো পিক্সেল (একটি ল্যাসো নির্বাচন) পরিবর্তন করে এমন সম্পাদনাগুলি পুনরায় সংমিশ্রিত হয় না (#1773)</li>
+<li>ফিক্স(ইঞ্জিন): https://github.com/storytold/photocraft/pull/1862 এ @0x6Ason দ্বারা লেয়ার কমপ প্রয়োগ করার আগে সম্পাদিত লেআউটগুলি সংরক্ষণ করুন</li>
+<li>একটি নির্বাচিত পথে Ctrl+T https://github.com/storytold/photocraft/pull/1871-এ @alonfaraj দ্বারা পথকে (#1770) রূপান্তরিত করে</li>
+<li>ফ্রি ট্রান্সফর্ম: প্রান্ত আনুপাতিকভাবে স্কেল পরিচালনা করে, ⇧ https://github.com/storytold/photocraft/pull/1873-এ @kuvshin888 দ্বারা একটি অক্ষ প্রসারিত করে (ফটোশপ CC 2019+ হিসাবে)</li>
+<li>GPU ক্যানভাস: https://github.com/storytold/photocraft/pull/1847-এ @davidmann4 দ্বারা সমান্তরালভাবে (#1774) পরিবর্তিত স্তর টাইলগুলিকে একবার রূপান্তর করুন</li>
+<li>ক্যানভাস: CPU ক্যানভাস পিক্সেল গ্রিড খালি পিক্সেল এড়িয়ে যায়, যেমন https://github.com/storytold/photocraft/pull/1891-এ @Jeremy8776-এর GPU ক্যানভাস</li>
+<li>চিত্র › সামঞ্জস্য: https://github.com/storytold/photocraft/pull/1800-এ @kayrockscreenprinting দ্বারা সমান্তরাল (#1772) প্রতি টাইল প্রয়োগ করুন</li>
+<li>ওয়েব: https://github.com/storytold/photocraft/pull/1875-এ @kuvshin888 দ্বারা চাহিদা অনুযায়ী লোড করা ফন্টগুলি অ্যাপের পাশে পরিবেশিত হয়</li>
+<li>নতুন নথি https://github.com/storytold/photocraft/pull/1869-এ @kayrockscreenprinting দ্বারা শেষ নথির সেটিংস (#1810) থেকে শুরু হয়</li>
+<li>কৃতিত্ব(কলম): https://github.com/storytold/photocraft/pull/1478-এ @Ni-zav দ্বারা Ctrl/Cmd+Z দিয়ে অগ্রগতির পয়েন্টগুলি পূর্বাবস্থায় ফেরান</li>
+<li>ফিক্স(ইঞ্জিন): https://github.com/storytold/photocraft/pull/1878-এ @0x6Ason দ্বারা অবৈধ নতুন-নথির পরামিতি প্রত্যাখ্যান করুন</li>
+<li>কমান্ড প্যালেট: সম্প্রতি https://github.com/storytold/photocraft/pull/1824-এ @reynold-hu দ্বারা একটি খালি প্রশ্নে (#217) কমান্ড চালান</li>
+<li>feat(ui): https://github.com/storytold/photocraft/pull/1477-এ @Ni-zav-এর শেয়ার্ড ব্লেন্ডিং কন্ট্রোল সহ স্ট্রোক এডিট ডায়ালগ যোগ করুন</li>
+<li>ক্রপ টুল: https://github.com/storytold/photocraft/pull/1879-এ @davidmann4 এর (#1792) বাইরে টেনে ক্রপ ফ্রেমটি ঘোরান</li>
+<li>নিয়ন্ত্রণ: https://github.com/storytold/photocraft/pull/1811-এ @kayrockscreenprinting দ্বারা শেল ডায়ালগগুলি তালিকাভুক্ত এবং &quot;শেল&quot; (#1004) হিসাবে চালিত হয়</li>
+<li>MCP: https://github.com/storytold/photocraft/pull/1845-এ @kayrockscreenprinting দ্বারা $ref, $defs বা বুলিয়ান স্কিমা (#1782) ছাড়া টুল স্কিমা</li>
+<li>ডকুমেন্ট ট্যাব: ফাইন্ডারে প্রকাশ করুন এবং https://github.com/storytold/photocraft/pull/1906-এ @reynold-hu দ্বারা পুনরায় সাজাতে টেনে আনুন (#217)</li>
+<li>https://github.com/storytold/photocraft/pull/1821-এ @shorbank দ্বারা কেন্দ্রীভূত এবং রূপান্তরযোগ্য পেইন্টিং প্রতিসাম্য অক্ষ (#1648) যোগ করুন</li>
+<li>SVG আমদানি: https://github.com/storytold/photocraft/pull/1901-এ @syd168 দ্বারা স্ট্যাক উপচে পড়ার পরিবর্তে গভীরভাবে নেস্টেড মার্কআপ প্রত্যাখ্যান করুন</li>
+<li>কাঁচা: একটি ট্যাগ ছাড়া কালো স্তর ক্রা; https://github.com/storytold/photocraft/pull/1902-এ @Gotya-OFFCIAL দ্বারা পরিমাপ করা চিত্র এলাকা (D800E, ILCE-7)</li>
+<li>ফিল্টার পূর্বরূপ UI থ্রেড বন্ধ গণনা; https://github.com/storytold/photocraft/pull/1899-এ @kayrockscreenprinting-এর মাধ্যমে স্লাইডার ঠিক হয়ে গেলে একটি বাসি বাতিল করা হয়</li>
+<li>https://github.com/storytold/photocraft/pull/1872 এ @kstppd দ্বারা Fujifilm ক্যামেরা দ্বারা ব্যবহৃত RAF ফর্ম্যাট সমর্থন করে</li>
+<li>https://github.com/storytold/photocraft/pull/1857-এ @harrisonoconnorhover দ্বারা ওয়েব ডাউনলোডের জন্য ব্রাউজার সংরক্ষণ এবং বাসি রপ্তানির মাত্রা ঠিক করুন</li>
+<li>https://github.com/storytold/photocraft/pull/1844-এ @quiple দ্বারা টাইপ টুলে নির্দিষ্ট ফন্টের জন্য শৈলী তালিকা প্রদর্শনের সমস্যা ঠিক করুন</li>
+<li>https://github.com/storytold/photocraft/pull/1882-এ @harrisonoconnorhover দ্বারা এমবেড করা স্মার্ট অবজেক্ট বিষয়বস্তু সম্পাদনা করতে অটোমেশনকে অনুমতি দিন</li>
+<li>https://github.com/storytold/photocraft/pull/1524-এ @optimalbytee দ্বারা পড়া পোর্টেবল সারি সহ মোজাইকের গতি বাড়ান</li>
+<li>কৃতিত্ব(রপ্তানি): https://github.com/storytold/photocraft/pull/1493-এ @Ni-zav দ্বারা .cube LUTs হিসাবে নির্বাচিত সমন্বয় স্তর স্ট্যাকগুলি রপ্তানি করুন</li>
+<li>https://github.com/storytold/photocraft/pull/1499-এ @optimalbytee দ্বারা আউটপুট পরিবর্তন না করে রেডিয়াল ব্লার স্যাম্পলিং অপ্টিমাইজ করুন</li>
+<li>PSD: https://github.com/storytold/photocraft/pull/1517-এ @shmuelbiller1 দ্বারা অপটিক্যাল কার্নিং একটি রাউন্ড ট্রিপ (Txt2 অটো-কার্ন মোড) বেঁচে থাকে</li>
+<li>কোডেক: PNG রপ্তানি https://github.com/storytold/photocraft/pull/1932-এ @rossaai-এর যেকোন কোর কাউন্টে একই বাইট দেয়</li>
+<li>i18n(uk): https://github.com/storytold/photocraft/pull/1974-এ @dmatviichuk দ্বারা আইড্রপার এবং কালার পিকার ওয়ার্ডিং পরিমার্জিত করুন</li>
+<li>https://github.com/storytold/photocraft/pull/1956 এ @shmuelbiller1 দ্বারা সীমাহীন সীমা ডিফ্লেট ফিক্স/জিপ</li>
+<li>পেস্ট করুন: https://github.com/storytold/photocraft/pull/1912-এ @jason4short দ্বারা OS clipboard চালু হয়ে গেলে একটি বাসি ছবি বাদ দিন</li>
+<li>ফিক্স(ui): https://github.com/storytold/photocraft/pull/1936-এ @Ni-zav দ্বারা অসংরক্ষিত-পরিবর্তন প্রম্পটে নেটিভ macOS লেবেল দেখান</li>
+<li>gpu: F32_MAX ঠিক লিখুন যাতে https://github.com/storytold/photocraft/pull/1982-এ @joe2643 দ্বারা WebGPU-তে কম্পোজিটর শেডার তৈরি হয়</li>
+<li>https://github.com/storytold/photocraft/pull/1915-এ @kayrockscreenprinting দ্বারা নথির মোডে (#1905) স্তরগুলি পূরণ করুন</li>
+<li>PSD রপ্তানি: https://github.com/storytold/photocraft/pull/1917-এ @kayrockscreenprinting দ্বারা প্যাটার্ন ফিল লেয়ারগুলি CMYK এবং ল্যাবে (#1907) তাদের প্যাটার্ন রাখে</li>
+<li>ফিক্স(ui): https://github.com/storytold/photocraft/pull/1914-এ @Ni-zav দ্বারা আয়তক্ষেত্রাকার ক্যানভাসে সঠিক শতাংশ গ্রিড ব্যবধান এবং স্ন্যাপিং</li>
+<li>ফিক্স(ইনপেইন্ট): https://github.com/storytold/photocraft/pull/1969-এ @Ni-zav দ্বারা চিত্রের মাত্রার সাথে প্রক্সিমিটি-মিল সার্চ রেডিআই আবদ্ধ</li>
+<li>https://github.com/storytold/photocraft/pull/1923-এ @reynold-hu দ্বারা প্রিন্ট সাইজ স্ক্রীন রেজোলিউশন পছন্দ (#204) সম্মান করে</li>
+<li>PSD আমদানি: https://github.com/storytold/photocraft/pull/1925-এ @kayrockscreenprinting-এর মাধ্যমে যখন একটি সমন্বয় স্তর পড়া যাবে না (#1763-এর অংশ) তখন সতর্ক করুন</li>
+<li>স্মার্ট বিষয়বস্তু পরীক্ষা: https://github.com/storytold/photocraft/pull/2042-এ @echelon দ্বারা ফাইলের নাম (#1882 সাল থেকে উইন্ডোজ সিআই লাল) দ্বারা প্রত্যাখ্যান করা পথের সাথে মিল করুন</li>
+<li>ফিক্স(স্মার্ট): https://github.com/storytold/photocraft/pull/1937-এ @Ni-zav দ্বারা ফিল লেয়ারগুলি রূপান্তর করার সময় প্যাটার্ন সংস্থানগুলি সংরক্ষণ করুন</li>
+<li>মেনু: https://github.com/storytold/photocraft/pull/1984-এ @MarekSpodBiedry দ্বারা অক্ষম প্রতিটি আইটেম সহ একটি সাবমেনুও নিষ্ক্রিয় করা হয়েছে (#1976)</li>
+<li>ফিক্স(পেইন্ট): https://github.com/storytold/photocraft/pull/1967-এ @Ni-zav-এর দ্রুত ট্যাপে স্টাইলাস চাপ সংরক্ষণ করুন</li>
+<li>ফিক্স(টেক্সট): https://github.com/storytold/photocraft/pull/1942-এ @Ni-zav দ্বারা tofu এর পরিবর্তে আমদানি করা PSD ট্যাবগুলিকে হোয়াইটস্পেস হিসাবে রেন্ডার করুন</li>
+<li>প্রকার: তারের https://github.com/storytold/photocraft/pull/1935-এ @reynold-hu দ্বারা প্লেসহোল্ডার টেক্সট (#204) দিয়ে নতুন টাইপ স্তরগুলি পূরণ করুন</li>
+<li>প্রকার: https://github.com/storytold/photocraft/pull/1927-এ @reynold-hu দ্বারা কমিট প্রেফারেন্সে (#204) ব্যবহার করুন</li>
+<li>স্বচ্ছ পিএনজি, টিআইএফএফ এবং অন্যান্য ফ্ল্যাট চিত্রগুলি লেয়ার 0 হিসাবে খোলে, https://github.com/storytold/photocraft/pull/1913-এ @LloydNicholson দ্বারা পটভূমি নয়</li>
+<li>ফাইল হ্যান্ডলিং: https://github.com/storytold/photocraft/pull/1941-এ @reynold-hu দ্বারা সেভ অ্যাজ (#204) এর মাধ্যমে তারের ছোট হাতের এক্সটেনশন</li>
+<li>ফিক্স(রিটাচ): https://github.com/storytold/photocraft/pull/1968-এ @Ni-zav দ্বারা আসল পিক্সেল থেকে নমুনা প্রক্সিমিটি ম্যাচ</li>
+<li>feat(ui): https://github.com/storytold/photocraft/pull/1948-এ @Ni-zav দ্বারা ফ্রি ট্রান্সফর্মের সময় ঘূর্ণন কার্সার এবং লাইভ অ্যাঙ্গেল দেখান</li>
+<li>ফিক্স(ui): https://github.com/storytold/photocraft/pull/1945-এ @Ni-zav-এর দ্বারা সহজ উইন্ডো চলাচলের জন্য ডায়ালগ শিরোনাম টানুন লক্ষ্যগুলি প্রসারিত করুন</li>
+<li>ফিক্স(ক্রিয়া): https://github.com/storytold/photocraft/pull/1990-এ @Ni-zav দ্বারা কোনোটিই নির্বাচিত না হলে প্রথম অ্যাকশনটি খেলুন</li>
+<li>ক্রপ টুল: https://github.com/storytold/photocraft/pull/1957-এ @davidmann4 দ্বারা একটি মুলতুবি ফসল তার নথির সাথে থাকে (#1918)</li>
+<li>ফিক্স(সংলাপ): https://github.com/storytold/photocraft/pull/1944-এ @Ni-zav দ্বারা সফলভাবে প্রয়োগ করার পরে যাচাইকৃত ফিল্টার সেটিংস মনে রাখুন</li>
+<li>ক্রপ টুল: অ্যারো কী নাজ, X অদলবদল অভিযোজন, W × H রিডআউট (#1919) @davidmann4 দ্বারা https://github.com/storytold/photocraft/pull/1958</li>
+<li>PSD আমদানি: https://github.com/storytold/photocraft/pull/2059-এ @echelon দ্বারা একটি প্যাটার্ন-ভরা আকৃতি প্যাটার্ন ফিল লেয়ার হিসাবে খোলে (#1917 এর পরে কর্পাস ফ্লোর ঠিক করে)</li>
+<li>পছন্দ: তারের বড়_ট্যাব, রপ্তানি_clipboard এবং https://github.com/storytold/photocraft/pull/1986-এ @Hathor875 দ্বারা শো_চ্যানেল_ইন_রং (#204)</li>
+<li>ক্রপ টুল: ওভারলে অপশন (তৃতীয়, গ্রিড, তির্যক, ত্রিভুজ, সোনালী অনুপাত/সর্পিল), O / ⇧O (#1919) https://github.com/storytold/photocraft/pull/2026-এ @davidmann4 দ্বারা</li>
+<li>ক্যানভাস: https://github.com/storytold/photocraft/pull/1978-এ @maxm11 দ্বারা যেকোনো ডিসপ্লে স্কেলে (#1943) জুম ফিজিক্যাল</li>
+<li>feat(ui): https://github.com/storytold/photocraft/pull/1924-এ @Ni-zav দ্বারা প্যানেল ট্যাব প্রসঙ্গ মেনুতে ট্যাব গ্রুপ বন্ধ এবং বন্ধ করুন</li>
+<li>ফিক্স(ক্যানভাস): ডেস্কটপ যখন https://github.com/storytold/photocraft/pull/2003-এ @switch87 দ্বারা একটি Alt-click (#1658, #1659) নেয় তখন বলুন</li>
+<li>ফিক্স(কম্পোজ): https://github.com/storytold/photocraft/pull/1929-এ @Ni-zav দ্বারা প্রতি-চ্যানেল টোন রেকর্ডের আগে কার্ভস মাস্টার প্রয়োগ করুন</li>
+<li>feat(ui): https://github.com/storytold/photocraft/pull/1947-এ @Ni-zav দ্বারা কালার লুকআপ LUT আমদানির জন্য নেটিভ ফাইল পিকার ব্যবহার করুন</li>
+<li>দ্রুত নির্বাচন: ফটোশপের আচরণ, @Unemars দ্বারা https://github.com/storytold/photocraft/pull/1966-এ পরিমাপ করা এবং লাগানো</li>
+<li>Prefs অডিট: https://github.com/storytold/photocraft/pull/2069-এ @echelon দ্বারা Clipboard রপ্তানি করুন</li>
+<li>ফিক্স(কম্পোজ): https://github.com/storytold/photocraft/pull/1964-এ @shmuelbiller1 দ্বারা সি-থ্রু ফিলের পিছনে বাইরের দীপ্তি নক আউট করুন</li>
+<li>DNG: https://github.com/storytold/photocraft/pull/1971-এ @Elvis33LE দ্বারা TIFF ভবিষ্যদ্বাণীকারীদের সাথে ডিফ্লেট কম্প্রেশন 8</li>
+<li>ফিক্স(জিপিইউ): https://github.com/storytold/photocraft/pull/2005-এ @raghav2005 দ্বারা CPU ফলব্যাক সহ হার্ড গ্রেডিয়েন্ট স্টপ সংরক্ষণ করুন</li>
+<li>https://github.com/storytold/photocraft/pull/2018-এ @optimalbytee দ্বারা সফলভাবে সংরক্ষণ করার পরে নথির নাম আপডেট করুন</li>
+<li>লেয়ার প্যানেল: ব্লেন্ড-মোড মেনুর উপরে স্ক্রোল হুইল https://github.com/storytold/photocraft/pull/1961-এ @skraus2 দ্বারা মোডের মধ্য দিয়ে যায়</li>
+<li>উইন্ডো সম্পর্কে: https://github.com/storytold/photocraft/pull/2000 এ @dhiorns15 দ্বারা ফিক্সড টেবিল হেডার, সারিবদ্ধ কলাম, লাগানো ট্যাব</li>
+<li>পাঠ্য: https://github.com/storytold/photocraft/pull/2030-এ @davidmann4 দ্বারা অনুপস্থিত গ্লিফ (#1909) এর জন্য থাই-সক্ষম ফন্টগুলিতে ফিরে যান</li>
+<li>ডায়ালগ: তাদের প্রথম মান খুলুন, https://github.com/storytold/photocraft/pull/2040-এ @davidmann4 দ্বারা নির্বাচিত (#1757)</li>
+<li>ইতিহাস: https://github.com/storytold/photocraft/pull/2039-এ @davidmann4 দ্বারা প্যানেল ফুটার ওয়ার্ক (#1117) থেকে বর্তমান অবস্থা এবং নতুন নথি মুছুন</li>
+<li>https://github.com/storytold/photocraft/pull/2045-এ @alex-ctms দ্বারা স্মার্ট Clipboard ম্যাচিং (#2034)</li>
+<li>ফিক্স(ui): https://github.com/storytold/photocraft/pull/2051-এ @zenjabba দ্বারা স্বতন্ত্র ওয়ার্কস্পেস প্রিসেট (#1120) প্রয়োগ করুন</li>
+<li>রচনা: https://github.com/storytold/photocraft/pull/2076-এ @davidmann4 দ্বারা বড় নথিতে (#1909) আবদ্ধ প্রভাব মেমরি</li>
+<li>ঠিক করুন: https://github.com/storytold/photocraft/pull/2008-এ @roaldosulejmani দ্বারা ব্যবহারকারী-মুখী স্ট্রিং (#1985) থেকে ফটোশপ সরান</li>
+<li>ডক্স: https://github.com/storytold/photocraft/pull/2050-এ @zenjabba দ্বারা সঠিক রাস্টার ক্ষমতা এবং ডিকোড সীমা (#520)</li>
+<li>ব্রাশ: https://github.com/storytold/photocraft/pull/1949-এ @davidmann4 দ্বারা শুরুতে নয়, চাহিদা অনুযায়ী আমদানি করা টিপস ডিকোড করুন (#1843)</li>
+<li>সম্পাদনা › পূরণ করুন এবং সম্পাদনা করুন › স্ট্রোক: রঙ https://github.com/storytold/photocraft/pull/2019-এ @kayrockscreenprinting দ্বারা কালার পিকার খোলে</li>
+<li>সম্পাদনা › স্ট্রোক: পুরো অস্বচ্ছ পিক্সেল, ফটোশপের মতো কেন্দ্র, এবং https://github.com/storytold/photocraft/pull/2025-এ @kayrockscreenprinting দ্বারা ক্যানভাসের প্রান্তে স্ট্রোক</li>
+<li>ফিক্স(ইঞ্জিন): https://github.com/storytold/photocraft/pull/2052-এ @zenjabba দ্বারা নির্বাচিত স্তরগুলিকে একটি সম্পাদনাযোগ্য স্মার্ট অবজেক্টে (#1079) রূপান্তর করুন</li>
+<li>চিজেল বেভেল: https://github.com/storytold/photocraft/pull/2006-এ @Sir-Starch দ্বারা যেকোন প্রান্তের কোণে (#1926) দিকগুলি সমতল</li>
+<li>ব্রাশ স্ট্রোকগুলি তাদের সময় বহন করে: প্রথম চালগুলি গণনা করে, যে কোনও ডিভাইসে মসৃণ করা একই রকম অনুভূত হয়, https://github.com/storytold/photocraft/pull/2110-এ @tanish2k09 দ্বারা একটি আটকে থাকা এয়ারব্রাশ তৈরি হয়</li>
+<li>ফিক্স(লিনাক্স): https://github.com/storytold/photocraft/pull/2097-এ @zenjabba দ্বারা অসমর্থিত স্টার্টআপ বিজ্ঞপ্তি (#2089) অক্ষম করুন</li>
+<li>ফিক্স(ui): https://github.com/storytold/photocraft/pull/2105-এ @zenjabba দ্বারা উইন্ডোর মধ্যে 32-বিট প্রিভিউ বিকল্পগুলি রাখুন (#2081)</li>
+<li>মাস্ক: মাস্ক বোতাম https://github.com/storytold/photocraft/pull/2114-এ @davidmann4 দ্বারা লেয়ার মাস্ক (#2075) প্রতিস্থাপনের পরিবর্তে একটি ভেক্টর মাস্ক যোগ করে</li>
+<li>ফিক্স(ui): https://github.com/storytold/photocraft/pull/2108-এ @zenjabba দ্বারা মাস্ক ভিউ (#2078) লাইভ ব্রাশ স্ট্রোক দেখান</li>
+<li>EXR: মাল্টি-পার্ট ফাইল রঙের অংশ খুলবে; exr_info https://github.com/storytold/photocraft/pull/2116-এ @Elvis33LE দ্বারা তাদের সকলের তালিকা করা হয়েছে</li>
+<li>ফ্রি ট্রান্সফর্ম: https://github.com/storytold/photocraft/pull/2099-এ @ianswope দ্বারা বক্স খোলা থাকাকালীন পূর্বরূপ সম্পাদনাগুলি অনুসরণ করে (#1384)</li>
+<li>ক্রপ টুল: বোতাম সোজা করুন এবং https://github.com/storytold/photocraft/pull/2127-এ @davidmann4 দ্বারা ফ্রেমটি ⌘/Ctrl-ড্র্যাগ করুন (#1919)</li>
+<li>ক্রপ টুল: https://github.com/storytold/photocraft/pull/2128-এ @davidmann4 দ্বারা ক্রপ করা এলাকা (H) এবং ক্রপ শিল্ডের রঙ/অস্বচ্ছতা বিকল্পগুলি (#1919) দেখান</li>
+<li>https://github.com/storytold/photocraft/pull/1950-এ @kayrockscreenprinting দ্বারা নথির রঙ মোডে (ধূসর, CMYK) প্যাটার্নগুলি আঁকা</li>
+<li>আকৃতির সরঞ্জাম: একটি click https://github.com/storytold/photocraft/pull/2031-এ @davidmann4 দ্বারা তৈরি আয়তক্ষেত্র / উপবৃত্ত তৈরি করুন (#1175) খোলে</li>
+<li>DNG: https://github.com/storytold/photocraft/pull/2047-এ @ravelund দ্বারা JPEG XL কম্প্রেশন 52546 (DNG 1.7, Samsung বিশেষজ্ঞ RAW)</li>
+<li>লেয়ার স্টাইলের রঙগুলি https://github.com/storytold/photocraft/pull/2103-এ @kayrockscreenprinting দ্বারা নথির মোড (ধূসর, CMYK) রাখে</li>
+<li>কৃতিত্ব(ক্যানভাস): ক্যাপস লক https://github.com/storytold/photocraft/pull/2111-এ @switch87 দ্বারা পেইন্টিং টুলস (#1758) এর জন্য সুনির্দিষ্ট ক্রসহেয়ারকে জোর করে</li>
+<li>অ্যাফিনিটি ইম্পোর্ট: https://github.com/storytold/photocraft/pull/2035-এ @alex-ctms দ্বারা বিশেষ আকার এবং নমুনা কর্পাস (#1606)</li>
+<li>নির্বাচন দূরত্ব রূপান্তর: https://github.com/storytold/photocraft/pull/2093-এ @excited-raccoon দ্বারা 7.6-10.6x দ্রুত এবং 4K অতীত সংশোধন</li>
+<li>প্রক্সিমিটি ম্যাচ: 1.5-3.8x দ্রুত স্ট্রোক অনুসন্ধান, https://github.com/storytold/photocraft/pull/2101-এ @excited-raccoon দ্বারা ছোট মাস্ক টেবিল</li>
+<li>পারফ: বেভেল_বেঞ্চ, https://github.com/storytold/photocraft/pull/2118-এ @Sir-Starch দ্বারা একটি চিসেল বেভেলের আকার পরিবর্তন করার খরচ (#2006 ফলো-আপ)</li>
+<li>https://github.com/storytold/photocraft/pull/2072-এ @brennanMKE দ্বারা পটভূমিতে সংরক্ষণ করুন যাতে বড় সেভগুলি উইন্ডোটি (#2017) হিমায়িত না করে</li>
+<li>ব্রাশ: https://github.com/storytold/photocraft/pull/2001-এ @davidmann4 দ্বারা আমদানি করা .abr ফাইলগুলির (#1851) ফোল্ডারের স্তরবিন্যাস রাখুন</li>
+<li>https://github.com/storytold/photocraft/pull/2115-এ @harrisonoconnorhover দ্বারা স্বয়ংক্রিয়ভাবে সংরক্ষিত নথি পুনরুদ্ধার করার সময় স্টার্টআপ প্রতিক্রিয়াশীল রাখুন</li>
+<li>কলমের চাপ প্রতিটি নমুনা অনুসরণ করে: একটি ফ্রেমে চলে যাওয়া আর ফ্রেমের শেষ চাপটি https://github.com/storytold/photocraft/pull/2112-এ @tanish2k09 দ্বারা ভাগ করে না</li>
+<li>ফিক্স(ব্রাশ_প্যানেল): একাধিক ব্রাশ নির্বাচন , অ্যাডডি(ব্রাশ_প্যানেল): বর্তমান ব্রাশ আপডেট করার বোতাম , আপডেট(ব্রাশ_প্যানেল): https://github.com/storytold/photocraft/pull/2007-এ @siraxe-এর ঠিক পরে ডুপ্লিকেট ব্রাশ তৈরি করতে হবে</li>
+<li>ফিক্স(ওয়েব): https://github.com/storytold/photocraft/pull/2054-এ @zenjabba দ্বারা IndexedDB (#479) তে আমদানি করা ব্রাশ লাইব্রেরি বজায় রাখুন</li>
+<li>ফিক্স(টেক্সট): https://github.com/storytold/photocraft/pull/2109-এ @hamada147 দ্বারা সার্ভ করা ফন্টগুলি ওয়েবে স্ক্রিপ্ট ফলব্যাকে পরিণত হয়েছে</li>
+<li>ci(ওয়েব): https://github.com/storytold/photocraft/pull/1689-এ @Ni-zav-এর দ্বারা পুল অনুরোধে ব্রাউজার বিল্ড এবং wasm সাইজ যাচাই করুন</li>
+<li>গ্রেডিয়েন্ট এডিটর উইন্ডো: গ্রেডিয়েন্ট টুলের সোয়াচ https://github.com/storytold/photocraft/pull/1983 এ @Zam233 দ্বারা একটি কাস্টমাইজযোগ্য গ্রেডিয়েন্ট এডিটর খোলে</li>
+<li>স্তরগুলি: টার্গেট করা মুখোশগুলি মুছুন এবং https://github.com/storytold/photocraft/pull/1997-এ @abc2cb দ্বারা থাম্বনেইল দ্বারা সলিড কালার সম্পাদনা করুন</li>
+<li>prefs_ui: https://github.com/storytold/photocraft/pull/2194-এ @echelon-এর দ্বারা প্রোডাকশন কোডের (prefs_usage ঠিক করে) পরে রিকভারি_টেস্ট ঘোষণা করুন</li>
+<li>থিম: https://github.com/storytold/photocraft/pull/2098 এ @maxm11 দ্বারা সোলারাইজড ডার্ক (#1136) যোগ করুন</li>
+<li>https://github.com/storytold/photocraft/pull/1998-এ @SilentYeti দ্বারা দেশীয় স্তরযুক্ত Paint.NET (.pdn) আমদানি যোগ করুন</li>
+<li>https://github.com/storytold/photocraft/pull/1823-এ @shivthedev-92 দ্বারা Adwaita এবং Adwaita ডার্ক থিম (+ হালকা থিমগুলিতে ব্রাশ চিপ ফিক্স) যোগ করুন</li>
+<li>টুলবার: স্টুডিও থিমগুলি https://github.com/storytold/photocraft/pull/2002-এ @luniiya দ্বারা নীচে সুইচ কালার সহ রাউন্ড কালার চিপগুলি আঁকে</li>
+<li>উপস্থিতি মোড: সিস্টেমের সাথে সিঙ্ক করুন, https://github.com/storytold/photocraft/pull/1981-এ @luniiya দ্বারা আলাদা অন্ধকার এবং হালকা থিম</li>
+<li>বিজ্ঞপ্তি: https://github.com/storytold/photocraft/pull/2100-এ @maxm11 দ্বারা ইন্টারফেস পছন্দ (#2022) সহ বিলম্বের পরে স্বয়ং-লুকান</li>
+<li>https://github.com/storytold/photocraft/pull/1746-এ @mroxso দ্বারা ফন্ট মেনুতে ফন্ট প্রিভিউ এবং কীবোর্ড cycling যোগ করুন</li>
+<li>ui: প্যানেল::রেল এবং প্যানেল::মেনু_বার একটি এমবেডিং অ্যাপকে https://github.com/storytold/photocraft/pull/1960-এ @rossaai দ্বারা আইকন রেল এবং মেনু বার লুকিয়ে রাখতে দেয়</li>
+<li>কীবোর্ড শর্টকাট: ফটোশপ .kys সেট আমদানি করুন; https://github.com/storytold/photocraft/pull/1987-এ @texjer-এর ফটোশপের লাইভ সেট (#1163) প্রথম লঞ্চ হল</li>
+<li>https://github.com/storytold/photocraft/pull/2049-এ @shorbank-এর লেয়ার স্টাইল এবং টেক্সট স্টাইল (#2015) এর জন্য শেয়ার করা কালার পিকার ব্যবহার করুন</li>
+</ul>
+<h2>নতুন অবদানকারী</h2>
+<ul>
+<li>@wstock https://github.com/storytold/photocraft/pull/1129-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@DWAA1660 https://github.com/storytold/photocraft/pull/1290-এ তাদের প্রথম অবদান</li>
+<li>@ArianPashae https://github.com/storytold/photocraft/pull/1155-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@marcardenas https://github.com/storytold/photocraft/pull/1307-এ তাদের প্রথম অবদান</li>
+<li>@RicSchonfelder https://github.com/storytold/photocraft/pull/833-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@স্ট্রিটব্লক https://github.com/storytold/photocraft/pull/1205-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@ChrisWaldenDev https://github.com/storytold/photocraft/pull/1214-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@liowald https://github.com/storytold/photocraft/pull/1228-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@MokuLakshithReddy https://github.com/storytold/photocraft/pull/1141-এ তাদের প্রথম অবদান</li>
+<li>@Pathos0925 https://github.com/storytold/photocraft/pull/1282-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@roaldosulejmani https://github.com/storytold/photocraft/pull/1016-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@switch87 https://github.com/storytold/photocraft/pull/1143-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@buivanvu94 https://github.com/storytold/photocraft/pull/1010-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@shorbank https://github.com/storytold/photocraft/pull/1196-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@prekabreki https://github.com/storytold/photocraft/pull/1200-এ তাদের প্রথম অবদান</li>
+<li>@Unemars তাদের প্রথম অবদান https://github.com/storytold/photocraft/pull/1239 এ</li>
+<li>@Powiadomienie https://github.com/storytold/photocraft/pull/1192-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@llduyll10 https://github.com/storytold/photocraft/pull/906-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@কোল্ড-এটম https://github.com/storytold/photocraft/pull/1085-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@metzmehard https://github.com/storytold/photocraft/pull/1087-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@Lime-3010 https://github.com/storytold/photocraft/pull/1042-এ তাদের প্রথম অবদান</li>
+<li>@optimalbytee https://github.com/storytold/photocraft/pull/1294-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@LordFarquaadtheCreator https://github.com/storytold/photocraft/pull/1293-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@GamerWil26 https://github.com/storytold/photocraft/pull/892-এ তাদের প্রথম অবদান করেছে</li>
+<li>@reynold-hu https://github.com/storytold/photocraft/pull/1221-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@ragtux https://github.com/storytold/photocraft/pull/1396-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@kayrockscreenprinting https://github.com/storytold/photocraft/pull/1398-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@jeremyfry https://github.com/storytold/photocraft/pull/1235-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@shmuelbiller1 https://github.com/storytold/photocraft/pull/1416-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@ArthurViniciusBA1 https://github.com/storytold/photocraft/pull/1291-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@txiki739 https://github.com/storytold/photocraft/pull/1094-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@bani4kaskashka https://github.com/storytold/photocraft/pull/1216-এ তাদের প্রথম অবদান</li>
+<li>@SckraT https://github.com/storytold/photocraft/pull/1401-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@diegochagas https://github.com/storytold/photocraft/pull/1406-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@mralonsocorona https://github.com/storytold/photocraft/pull/873-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@MarekSpodBiedry https://github.com/storytold/photocraft/pull/1378-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@syd168 https://github.com/storytold/photocraft/pull/1467-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@davidmann4 https://github.com/storytold/photocraft/pull/1502-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@harrisonoconnorhover https://github.com/storytold/photocraft/pull/1495-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@Jeremy8776 https://github.com/storytold/photocraft/pull/1491-এ তাদের প্রথম অবদান</li>
+<li>@fplachecinski https://github.com/storytold/photocraft/pull/1334-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@XusBadia https://github.com/storytold/photocraft/pull/1201-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@mrjeye https://github.com/storytold/photocraft/pull/1160-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@Camthalion77 https://github.com/storytold/photocraft/pull/1562 এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@0x6Ason https://github.com/storytold/photocraft/pull/1516-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@kubuntugamer https://github.com/storytold/photocraft/pull/1597-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@rozaqabdul656 https://github.com/storytold/photocraft/pull/1596-এ তাদের প্রথম অবদান</li>
+<li>@SBaksa https://github.com/storytold/photocraft/pull/1595-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@dhiorns15 https://github.com/storytold/photocraft/pull/1592-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@hideoneric https://github.com/storytold/photocraft/pull/1587-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@yearth https://github.com/storytold/photocraft/pull/1692-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@Duke242 https://github.com/storytold/photocraft/pull/1787-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@AlanRockefeller https://github.com/storytold/photocraft/pull/1439 এ তাদের প্রথম অবদান রেখেছেন</li>
+<li>@চন্দিরসেগারন https://github.com/storytold/photocraft/pull/1664-এ তাদের প্রথম অবদান রেখেছেন</li>
+<li>@কুলভিটো https://github.com/storytold/photocraft/pull/1669-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@jmverges https://github.com/storytold/photocraft/pull/1785-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@Sir-Starch https://github.com/storytold/photocraft/pull/1852-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@xsvm https://github.com/storytold/photocraft/pull/1842-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@texjer https://github.com/storytold/photocraft/pull/1900-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@maxm11 https://github.com/storytold/photocraft/pull/1832-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@dmatviichuk https://github.com/storytold/photocraft/pull/1799-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@stevanmarjanovic https://github.com/storytold/photocraft/pull/1796-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@Dazzanova https://github.com/storytold/photocraft/pull/1831-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@nvict-service https://github.com/storytold/photocraft/pull/1877-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@rafi612 https://github.com/storytold/photocraft/pull/1903-এ তাদের প্রথম অবদান</li>
+<li>@alonfaraj তাদের প্রথম অবদান https://github.com/storytold/photocraft/pull/1871 এ</li>
+<li>@kuvshin888 https://github.com/storytold/photocraft/pull/1873-এ তাদের প্রথম অবদান</li>
+<li>@Gotya-OFFCIAL https://github.com/storytold/photocraft/pull/1902-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@kstppd https://github.com/storytold/photocraft/pull/1872-এ তাদের প্রথম অবদান</li>
+<li>@quiple https://github.com/storytold/photocraft/pull/1844-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@rossaai https://github.com/storytold/photocraft/pull/1932-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@joe2643 https://github.com/storytold/photocraft/pull/1982-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@লয়েড নিকোলসন https://github.com/storytold/photocraft/pull/1913-এ তাদের প্রথম অবদান রেখেছেন</li>
+<li>@Hathor875 https://github.com/storytold/photocraft/pull/1986-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@raghav2005 https://github.com/storytold/photocraft/pull/2005-এ তাদের প্রথম অবদান</li>
+<li>@skraus2 https://github.com/storytold/photocraft/pull/1961-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@alex-ctms https://github.com/storytold/photocraft/pull/2045-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@জেনজাব্বা https://github.com/storytold/photocraft/pull/2051-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@ravelund https://github.com/storytold/photocraft/pull/2047-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@excited-raccoon https://github.com/storytold/photocraft/pull/2093-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@hamada147 https://github.com/storytold/photocraft/pull/2109-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@Zam233 https://github.com/storytold/photocraft/pull/1983-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@SilentYeti https://github.com/storytold/photocraft/pull/1998-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@shivthedev-92 https://github.com/storytold/photocraft/pull/1823-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@লুনিয়া https://github.com/storytold/photocraft/pull/2002-এ তাদের প্রথম অবদান রেখেছে</li>
+<li>@mroxso https://github.com/storytold/photocraft/pull/1746-এ তাদের প্রথম অবদান রেখেছে
+<strong>সম্পূর্ণ Changelog</strong>: https://github.com/storytold/photocraft/compare/v0.5.0...v0.6.0</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>উৎস</strong> <a href="https://github.com/storytold/photocraft">স্টোরিটোল্ড/ফটোক্রাফট</a> · <code>v0.6.0</code> · 2026-10-10 · <a href="https://github.com/storytold/photocraft/releases/tag/v0.6.0">আপস্ট্রিম রিলিজ</a>
+<em>সূচীকরণের জন্য মিরর করা শব্দগুচ্ছ। সমস্ত অধিকার আপস্ট্রিম প্রকল্পের অন্তর্গত।</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release notes আপস্ট্রিম প্রকল্প থেকে আসে এবং নীচে সম্পূর্ণ রাখা হয়। এই পৃষ্ঠায় আপগ্রেডের রায়, চিত্র এবং বিশ্লেষণগুলি STAGS দ্বারা লেখা হয়েছে৷ কপিরাইট আপস্ট্রিম লেখকদের সাথে থাকে। </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/photocraft/0.7.0"> <span class="k">← পরবর্তী</span> <span class="t">v0.7.0</span> </a> <span></span> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/storytold/photocraft/releases/tag/v0.6.0" target="_blank" rel="noopener"> <span>GitHub-এ আসল</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/storytold/photocraft" target="_blank" rel="noopener"> <span>storytold/photocraft</span> <span class="d">↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">সংস্করণ ইতিহাস</summary> <ul class="rail-list"> <li> <a href="/releases/photocraft/0.23.1"> <span class="v">v0.23.1</span> <span class="d">26-11-12</span> </a> </li><li> <a href="/releases/photocraft/0.23.0"> <span class="v">v0.23.0</span> <span class="d">26-11-11</span> </a> </li><li> <a href="/releases/photocraft/0.22.0"> <span class="v">v0.22.0</span> <span class="d">26-11-09</span> </a> </li><li> <a href="/releases/photocraft/0.21.0"> <span class="v">v0.21.0</span> <span class="d">26-11-06</span> </a> </li><li> <a href="/releases/photocraft/0.20.2"> <span class="v">v0.20.2</span> <span class="d">26-11-05</span> </a> </li><li> <a href="/releases/photocraft/0.20.1"> <span class="v">v0.20.1</span> <span class="d">26-11-03</span> </a> </li><li> <a href="/releases/photocraft/0.19.0"> <span class="v">v0.19.0</span> <span class="d">26-11-01</span> </a> </li><li> <a href="/releases/photocraft/0.18.0"> <span class="v">v0.18.0</span> <span class="d">26-10-31</span> </a> </li> </ul> <a href="/bn/releases/photocraft" class="mono rail-all"> সমস্ত 20 দেখুন →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/bn/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>ওপেন সোর্স রিলিজ ইন্টেলিজেন্স, প্রতিদিন প্রকাশিত।</p> </div> <div class="footer-col"> <h3>ট্র্যাক</h3> <ul> <li><a href="/bn/releases">মুক্তি দেয়</a></li> <li><a href="/bn/projects">প্রকল্প</a></li> <li><a href="/bn/releases.xml">আরএসএস ফিড</a></li> </ul> </div> <div class="footer-col"> <h3>সংরক্ষণাগার</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">চীনা সংরক্ষণাগার</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">প্রযুক্তিগত নোট</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>মেটা</h3> <ul> <li><a href="/privacy">গোপনীয়তা নীতি</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note তাদের আপস্ট্রিম প্রকল্পের অন্তর্গত।</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="অনুসন্ধান রিলিজ"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="রিলিজ, প্রকল্প, সংস্করণ অনুসন্ধান করুন..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

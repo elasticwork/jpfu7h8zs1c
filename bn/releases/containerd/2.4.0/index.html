@@ -1,0 +1,1078 @@
+<!DOCTYPE html><html lang="bn" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>containerd v2.4.0 — STAGS NextStack</title><meta name="description" content="Welcome to the v2.4.0 release of containerd!"><meta name="keywords" content="ওপেন সোর্স release note, রিলিজ ট্র্যাকার, changelog অ্যাগ্রিগেটর, ব্রেকিং চেঞ্জ, অবচয় ট্র্যাকার, কাফকা রিলিজ, Spring Boot রিলিজ, Kubernetes রিলিজ"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/bn/releases/containerd/2.4.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/bn/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="containerd v2.4.0 — STAGS NextStack"><meta property="og:description" content="Welcome to the v2.4.0 release of containerd!"><meta property="og:url" content="https://www.stags.cn/bn/releases/containerd/2.4.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="bn"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"bn","description":"STAGS ইনফ্রাস্ট্রাকচার এবং AI প্রকল্পগুলি থেকে release noteগুলিকে সূচী করে — ব্রেকিং পরিবর্তন, অবচয় এবং মাইগ্রেশন — একটি ইংরেজি-প্রথম ফিডে৷","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/bn/releases/containerd/2.4.0/#article","headline":"containerd v2.4.0 release notes","datePublished":"2026-09-16","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/containerd/containerd"},"opinion":"升级前必须按清单改 CRI/OTLP 配置并验二进制；其余可等"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">বিষয়বস্তু এড়িয়ে যান</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/bn/" class="brand" aria-label="STAGS NextStack — ওপেন সোর্স রিলিজ ইন্টেলিজেন্স"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/bn/releases">মুক্তি দেয়</a><a href="/bn/projects">প্রকল্প</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/bn/releases" class="navmenu-item">মুক্তি দেয়</a><a href="/bn/projects" class="navmenu-item">প্রকল্প</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="অনুসন্ধান রিলিজ"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">অনুসন্ধান করুন</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="ভাষা"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">BN</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="ভাষা"> <p class="langmenu-head">ভাষা</p> <a class="langmenu-item" href="/releases/containerd/2.4.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/containerd/containerd_2.4.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/containerd/2.4.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/containerd/2.4.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/containerd/2.4.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/containerd/2.4.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/containerd/2.4.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/containerd/2.4.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/containerd/2.4.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/containerd/2.4.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/containerd/2.4.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/containerd/2.4.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/containerd/2.4.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/containerd/2.4.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/containerd/2.4.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/containerd/2.4.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/containerd/2.4.0/" hreflang="bn" lang="bn" aria-current="true" data-on="true"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/containerd/2.4.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/containerd/2.4.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/containerd/2.4.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/containerd/2.4.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/containerd/2.4.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/containerd/2.4.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/containerd/2.4.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/containerd/2.4.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/containerd/2.4.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/containerd/2.4.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/containerd/2.4.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/containerd/2.4.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/containerd/2.4.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/containerd/2.4.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/containerd/2.4.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/containerd/2.4.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/containerd/2.4.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/containerd/2.4.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/bn/">বাড়ি</a> <span class="sep">/</span> <a href="/bn/releases">মুক্তি দেয়</a> <span class="sep">/</span> <a href="/bn/releases/containerd">containerd</a> </nav> <h1 class="detail-title"> <span class="p">containerd</span> v2.4.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">সম্পাদকীয়</span>  <span class="sep" aria-hidden="true"></span> <span>8044 শব্দ · 37 মিনিট পড়া</span>  <span class="by-mode mode-analysis">STAGS analysis</span> </div> <div class="detail-meta"> <span class="chip chip--minor">নাবালক</span> <span><span class="k">প্রকাশিত হয়েছে</span>Sep 16, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/containerd/containerd" target="_blank" rel="noopener"> <span class="k">Source</span>containerd/containerd </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/containerd/2.4.0/"> ইংরেজি মূল </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/bn/releases/containerd/2.4.0/">লিঙ্ক কপি করুন</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">এই পৃষ্ঠাটি যান্ত্রিকভাবে অনূদিত। ইংরেজি মূল পাঠই নির্ভরযোগ্য।</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">স্ট্যাগস বিশ্লেষণ</p> <div class="verdict-hd"> <h2 id="verdict-h">আপগ্রেড রায়</h2> <span class="verdict-level level-upgrade">প্রস্তাবিত আপগ্রেড</span> </div> <p class="verdict-text">升级前必须按清单改 CRI/OTLP 配置并验二进制；其余可等</p> <div class="verdict-row"> <span class="verdict-k">কে যত্ন করা উচিত</span> <span class="verdict-tags"> <span class="tag">CRI/OTLP配置</span><span class="tag">弃用项</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">ঝুঁকি নোট</span> <span>多项破坏性配置删除与弃用</span> </div> <div class="verdict-row verdict-evidence"> <span class="verdict-k">প্রমাণ</span> <span class="verdict-links"> <a href="https://github.com/containerd/containerd/pull/13542" target="_blank" rel="noopener">প্রমাণ 1 ↗</a> </span> </div> </section>    <section data-strength="strong" class="prose analysis-body"><h1>ধারক v2.4.0</h1>
+<p>v2.4.0 কনটেইনারড রিলিজে স্বাগতম!
+কনটেইনারড 2.4 একটি নিয়মিত (নন-এলটিএস) রিলিজ একটি ছোট সমর্থন উইন্ডো সহ,
+যারা নতুন বৈশিষ্ট্য শীঘ্রই গ্রহণ করতে চান তাদের জন্য উদ্দিষ্ট। মুক্তি হিসেবে
+2.3 LTS অনুসরণ করে, এটি রিলিজ চক্রের বিন্দু যেখানে আগে ছিল
+অপসারিত বৈশিষ্ট্যগুলি সরানো হতে পারে, তাই এই রিলিজে ব্রেকিং অন্তর্ভুক্ত থাকতে পারে
+পরিবর্তন নীচের নোটগুলি পরীক্ষা করুন এবং আপনার থেকে যে কোনও অবচয় সতর্কতা মুছে ফেলুন৷
+আপগ্রেড করার আগে বর্তমান সংস্করণ।
+স্থায়িত্ব এবং একটি দীর্ঘ সমর্থন জীবনচক্র অগ্রাধিকার ব্যবহারকারীদের থাকা উচিত
+2.3 LTS রিলিজ।</p>
+<h3>হাইলাইট</h3>
+<h4>কন্টেইনার রানটাইম ইন্টারফেস (CRI)</h4>
+<ul>
+<li>CRI (<a href="https://github.com/containerd/containerd/pull/13542">#13542</a>) তে ইমেজ মাউন্টের জন্য মাউন্ট ম্যানেজার সক্ষম করুন</li>
+<li>CRI প্লাগইন তথ্যে স্যান্ডবক্স চিত্র এবং CNI ডিরেক্টরি কনফিগারেশন রপ্তানি করুন (<a href="https://github.com/containerd/containerd/pull/13940">#13940</a>)</li>
+<li>ডিফল্ট রানটাইম ফিচার সেট করুন। ইউজারনেমস্পেস হোস্টনেটওয়ার্ককে সত্য (<a href="https://github.com/containerd/containerd/pull/13162">#13162</a>)</li>
+<li>নন-রাঙ্ক রানটাইম (<a href="https://github.com/containerd/containerd/pull/13504">#13504</a>) এর জন্য OCI রানটাইম বৈশিষ্ট্য আত্মবিশ্লেষণ সমর্থন করে</li>
+</ul>
+<h4>ছবি বিতরণ</h4>
+<ul>
+<li>বর্ণনাকারী ইউআরএল (<a href="https://github.com/containerd/containerd/pull/12889">#12889</a>) আনার সময় সংবেদনশীল প্রমাণীকরণ শিরোনাম ফালাতে হার্ডনিং প্রয়োগ করুন</li>
+<li>রেজিস্ট্রি থেকে সমাধানকারী (<a href="https://github.com/containerd/containerd/pull/12698">#12698</a>) HTTP 299 সতর্কীকরণ শিরোনাম প্রচার করা সমর্থন করে</li>
+<li>gzip লেয়ার ডিকম্প্রেশনের জন্য klauspost/compress ব্যবহার করুন (<a href="https://github.com/containerd/containerd/pull/13560">#13560</a>)</li>
+</ul>
+<h4>ইমেজ স্টোরেজ</h4>
+<ul>
+<li>আনপ্যাক করার সময় সমস্ত স্তর সামগ্রী আনতে client বিকল্পগুলি যোগ করুন এমনকি যখন স্ন্যাপশটগুলি উপস্থিত থাকে (<a href="https://github.com/containerd/containerd/pull/14126">#14126</a>)</li>
+<li>বিষয়বস্তু তৈরি ইভেন্টগুলিতে মিডিয়া প্রকার অন্তর্ভুক্ত করুন (<a href="https://github.com/containerd/containerd/pull/13833">#13833</a>)</li>
+<li>GC সংগ্রহ প্রসঙ্গে ফরোয়ার্ড রেফারেন্স যোগ করুন (<a href="https://github.com/containerd/containerd/pull/13634">#13634</a>)</li>
+</ul>
+<h4>নোড রিসোর্স ইন্টারফেস (NRI)</h4>
+<ul>
+<li>এনআরআই প্লাগইনগুলিতে কন্টেইনার ছবির নাম, ডাইজেস্ট এবং কনফিগার ডাইজেস্ট প্রকাশ করুন (<a href="https://github.com/containerd/containerd/pull/13960">#13960</a>)</li>
+<li>অবহেলিত NRI ইন্টারফেস ব্যবহার করে প্লাগইনগুলির জন্য অবচয় সংক্রান্ত সতর্কতা নির্গত করুন (<a href="https://github.com/containerd/containerd/pull/13916">#13916</a>)</li>
+</ul>
+<h4>রানটাইম</h4>
+<ul>
+<li>ডিফল্টরূপে লিনাক্স পাত্রে মাস্ক /proc/interrupts এবং CPU থার্মাল থ্রটল sysfs পাথ (<a href="https://github.com/containerd/containerd/pull/14090">#14090</a>)</li>
+<li>শিমে স্যান্ডবক্স কন্ট্রোলার আপডেটগুলি প্রচার করতে UpdateSandbox RPC যোগ করুন (<a href="https://github.com/containerd/containerd/pull/14105">#14105</a>)</li>
+<li>রিস্টার্ট = সর্বদা নীতি সহ কন্টেইনারগুলি স্পষ্টভাবে বন্ধ করার পরে অবিলম্বে পুনরায় চালু করা এড়িয়ে চলুন (<a href="https://github.com/containerd/containerd/pull/13993">#13993</a>)</li>
+<li>শিম থেকে রানক এবং হুক পর্যন্ত ট্রেসিং প্রসঙ্গ পাস করুন (<a href="https://github.com/containerd/containerd/pull/14036">#14036</a>)</li>
+<li>সিমলিঙ্কড /etc/passwd বা /etc/group (<a href="https://github.com/containerd/containerd/pull/13818">#13818</a>) ধারণকারী কন্টেইনার রুটএফ-এ ব্যবহারকারী এবং গ্রুপ লুকআপ ব্যর্থতাগুলি ঠিক করুন</li>
+<li>পিকেজি/শিমে উইন্ডোজ নামের পাইপ সার্ভার এবং লগ স্ট্রিমিং সমর্থন প্রয়োগ করুন (<a href="https://github.com/containerd/containerd/pull/13948">#13948</a>)</li>
+<li>উইন্ডোজে ডিফল্টরূপে লগ স্ক্রাবিং সক্ষম করুন (<a href="https://github.com/containerd/containerd/pull/13837">#13837</a>)</li>
+<li>রানক (<a href="https://github.com/containerd/containerd/pull/13699">#13699</a>) দিয়ে চেকপয়েন্ট করার সময় প্যারেন্ট চেকপয়েন্ট ডিরেক্টরি নির্দিষ্ট করার অনুমতি দিন</li>
+</ul>
+<h4>স্ন্যাপশটার</h4>
+<ul>
+<li>EROFS স্ন্যাপশটার লেয়ার কন্টেন্ট ক্যাশের জন্য Prometheus মেট্রিক্স যোগ করুন (<a href="https://github.com/containerd/containerd/pull/13941">#13941</a>)</li>
+<li>এরফস স্ন্যাপশটারের জন্য উষ্ণ চিত্র ক্যাশে সমর্থন করুন (<a href="https://github.com/containerd/containerd/pull/13813">#13813</a>)</li>
+<li>স্ন্যাপশটের জন্য সর্বোচ্চ আকারের লেবেল যোগ করুন (<a href="https://github.com/containerd/containerd/pull/13520">#13520</a>)</li>
+</ul>
+<h4>ব্রেকিং</h4>
+<ul>
+<li>অপ্রচলিত CRI এবং ট্রেসিং কনফিগারেশন বিকল্পগুলি সরান:
+<ul>
+<li>CRI রানটাইম কনফিগারেশনে <code>enable_cdi</code> সরান (CDI এখন সর্বদা সক্রিয় থাকে)</li>
+<li>CRI CNI কনফিগারেশনে <code>bin_dir</code> সরান (<code>bin_dirs</code> ব্যবহার করুন)</li>
+<li>OTLP ট্রেসিং প্রসেসর কনফিগারেশনে <code>endpoint</code>, <code>protocol</code>, এবং <code>insecure</code> সরান (স্ট্যান্ডার্ড OTLP পরিবেশ ভেরিয়েবল ব্যবহার করুন)</li>
+<li>অভ্যন্তরীণ ট্রেসিং কনফিগারেশনে <code>service_name</code> এবং <code>sampling_ratio</code> সরান (স্ট্যান্ডার্ড OpenTelemetry পরিবেশের ভেরিয়েবল ব্যবহার করুন) (<a href="https://github.com/containerd/containerd/pull/14166">#14166</a>)</li>
+</ul>
+</li>
+<li>CreateContainer এ পুনরুদ্ধার সরান (<a href="https://github.com/containerd/containerd/pull/13871">#13871</a>)</li>
+</ul>
+<h4>অবজ্ঞা</h4>
+<ul>
+<li>মাউন্ট ক্যাপাবিলিটিস বুটস্ট্র্যাপ এক্সটেনশনের (<a href="https://github.com/containerd/containerd/pull/14002">#14002</a>) অনুকূলে containerd.io/runtime-allow-mounts শিম টীকাটি বাতিল করুন</li>
+<li>পিকেজি (<a href="https://github.com/containerd/containerd/pull/13991">#13991</a>) থেকে অপ্রচলিত শিম সরান।</li>
+<li>Runc বিকল্পগুলিতে টাস্ক API ঠিকানা এবং সংস্করণ ক্ষেত্রগুলিকে অবমূল্যায়ন করুন এবং CreateTaskRequest(<a href="https://github.com/containerd/containerd/pull/13360">#13360</a>) এ যান
+অনুগ্রহ করে রিলিজ বাইনারিগুলি চেষ্টা করে দেখুন এবং কোনো সমস্যা সম্পর্কে রিপোর্ট করুন
+https://github.com/containerd/containerd/issues.</li>
+</ul>
+<h3>অবদানকারী</h3>
+<ul>
+<li>ম্যাক্সিম পাভলেঙ্কো</li>
+<li>সেবাস্তিয়ান ভ্যান স্টিজন</li>
+<li>স্যামুয়েল কার্প</li>
+<li>ডেরেক ম্যাকগোয়ান</li>
+<li>ওয়েই ফু</li>
+<li>আকিহিরো সুদা</li>
+<li>মাইক ব্রাউন</li>
+<li>পাওয়েল গ্রোনোস্কি</li>
+<li>ক্রিস হেঞ্জি</li>
+<li>ফিল এস্টেস</li>
+<li>ব্রায়ান গফ</li>
+<li>অস্টিন ভাজকেজ</li>
+<li>ningmingxiao</li>
+<li>জর্ডান লিগিট</li>
+<li>অখিল মোহন</li>
+<li>ঈশান মাথুর</li>
+<li>ক্রিশ্চিয়ান লিটকি</li>
+<li>ক্রিস আইয়ুব</li>
+<li>কাজুয়োশি কাতো</li>
+<li>কির কোলিশকিন</li>
+<li>সের্গেই কানজেলেভ</li>
+<li>আহমেত আল্প বলকান</li>
+<li>অর্পিত জৈন</li>
+<li>সিন্ডি লি</li>
+<li>ড্যামিয়েন গ্রিসনেট</li>
+<li>স্টিফেন জিনেজ</li>
+<li>গাও জিয়াং</li>
+<li>হর্ষ রাওয়াত</li>
+<li>লরা লরেন্স</li>
+<li>সর্বোচ্চ Ann</li>
+<li>ওলেহ বিজয়ী</li>
+<li>ফিলিপ লাইন</li>
+<li>অভিষেক ভুনিয়া</li>
+<li>অ্যালান গ্রসকার্থ</li>
+<li>আলবিন কেরুয়ান্টন</li>
+<li>অ্যালেক্স লিন</li>
+<li>আমান রাজ</li>
+<li>আমির আলাভী</li>
+<li>অমিত বারভে</li>
+<li>অ্যান্ড্রু হ্যালানি</li>
+<li>এপ্রিল এনইএ</li>
+<li>অর্জুন যোগীদাস</li>
+<li>আয়াত তোকুবি</li>
+<li>আয়েশা আফরাহ জিয়া</li>
+<li>বেন ক্রেসি</li>
+<li>বিং হংতাও</li>
+<li>ক্রিস ক্রোন</li>
+<li>ক্রেগ গাম্বলি</li>
+<li>ড্যানিয়েল ডি গ্রাফ</li>
+<li>দাভানুম শ্রীনিবাস</li>
+<li>ডঃ জান-ফিলিপ গেহর্ক</li>
+<li>হর্ষাল প্যাটেল</li>
+<li>হেনরি ওয়াং</li>
+<li>সিউ-চি সাই</li>
+<li>জেপি ফিলিপস</li>
+<li>জিং চেন</li>
+<li>কোহেই তোকুনাগা</li>
+<li>লেই ওয়াং</li>
+<li>মার্টিন ফার্নান্দেজ</li>
+<li>মিখাইল দিমিত্রিচেঙ্কো</li>
+<li>নাহুম লিটভিন</li>
+<li>নিকোলাস শুয়েৎজ</li>
+<li>পল গার্সিয়া ক্যাসেরেস</li>
+<li>প্যাকো জু</li>
+<li>রবার্ট ক্রোনিন</li>
+<li>সেলুন রাঠি</li>
+<li>শাম্ভবী শ্রীবাস্তব</li>
+<li>থিয়নন গ্রাভি</li>
+<li>XlabAI</li>
+<li>ইউয়ানলিয়াং ঝাং</li>
+<li>আয়ুষ-পথ</li>
+<li>crawfordxx</li>
+<li>cshung</li>
+<li>ম্যাচ ম্যান</li>
+<li>s3onghyun</li>
+<li>নীরবতায় ফিরে যান
+*জু জিয়াওই</li>
+</ul>
+<h3>পরিবর্তন</h3>
+<p>&lt;বিস্তারিত &lt;সারাংশ&gt;658 কমিট&lt;/সারাংশ&gt;</p>
+&lt;p&gt;
+  * [`647fafa847`](https://github.com/containerd/containerd/commit/647fafa84793aba98b7ce93539e33726bd05aba1) v2.4.0 এর জন্য release note প্রস্তুত করুন
+* api/v1.12.0 ([#14170](https://github.com/containerd/containerd/pull/14170)) এর জন্য release notes প্রস্তুত করুন
+  * [`5c4ea21de3`](https://github.com/containerd/containerd/commit/5c4ea21de307791022fd2584f096f07b97f5ef1e) api/v1.12.0 এর জন্য release note প্রস্তুত করুন
+* 2.4 ([#14166](https://github.com/containerd/containerd/pull/14166)) এর জন্য অবমূল্যায়ন এবং অপসারণ
+  * [`531b3a37b9`](https://github.com/containerd/containerd/commit/531b3a37b93fffaf1d93fdcdb4ed8f56ed0030ab) ট্রেসিং: অবহেলিত ট্রেসিং কনফিগার বিকল্পগুলি সরান
+  * [`ca8579a334`](https://github.com/containerd/containerd/commit/ca8579a3342c1c50dcdcb70ecf7d4835bddb1a34) ট্রেসিং: otlp রপ্তানিকারক এবং env vars এর জন্য পরীক্ষা যোগ করুন
+  * [`ee024b7c99`](https://github.com/containerd/containerd/commit/ee024b7c9976e6a6b89788c1259753f3b53d1845) ট্রেসিং: অবহেলিত otlp কনফিগারগুলি সরান
+  * [`f7c654fb4f`](https://github.com/containerd/containerd/commit/f7c654fb4f08b2588b4e0038e32069a37aa50384) cri: অপসারিত cni bin_dir সরান
+  * [`4f7de25abb`](https://github.com/containerd/containerd/commit/4f7de25abbb53c9bddd502e9cbafb3472430f55b) cri: enable_cdi কনফিগার অপশন সরান
+  * [`830b48d3fd`](https://github.com/containerd/containerd/commit/830b48d3fde3e769501566118708b40438453faa) cri: 2.7 এ রেজিস্ট্রি কনফিগার অপসারণে বিলম্ব করুন
+* v2.4.0-rc.0 ([#14115](https://github.com/containerd/containerd/pull/14115)) এর জন্য release notes প্রস্তুত করুন
+  * [`c02620e398`](https://github.com/containerd/containerd/commit/c02620e39811d200c69a85b34ed5d9a1f8107e64) v2.4.0-rc.0 এর জন্য release note প্রস্তুত করুন
+  * [`02c7c97f43`](https://github.com/containerd/containerd/commit/02c7c97f436c5b491edf4db0ee68f7dffe1472ee) 2.4.0 রিলিজের জন্য রিলিজ ডক আপডেট করুন
+  * [`484e5aba58`](https://github.com/containerd/containerd/commit/484e5aba58b906b0bdaa83fe86a7b0b994eeaa19) বিক্রেতা: github.com/containerd/containerd/api v1.12.0-rc.1
+  * [`67174d675c`](https://github.com/containerd/containerd/commit/67174d675c6c131e3638b2cd545e49445acdf056) মেইলম্যাপ: Paweł Gronowski যোগ করুন
+* ব্লব সোর্স রেকর্ড করতে এরফস স্ন্যাপশটার আপডেট করুন ([#14107](https://github.com/containerd/containerd/pull/14107))
+  * [`697a7571a4`](https://github.com/containerd/containerd/commit/697a7571a440ab462734c1c6bc69640791580559) erofs: একটি dm-verity ডিভাইসকে এর মাউন্টের অনন্য একটি নাম দিন
+  * [`f75817eb3b`](https://github.com/containerd/containerd/commit/f75817eb3b474447ff1977d69ce775ab0554895f) এরফস: লেয়ার ব্লব কোথায় তা রেকর্ড করুন
+  * [`d92088d822`](https://github.com/containerd/containerd/commit/d92088d822ccd00be95e4b4f9c8a511065be45f7) erofs: শুধুমাত্র পঠনযোগ্য স্ন্যাপশটে আবেদন করতে অস্বীকার করুন
+  * [`8cc0b076a6`](https://github.com/containerd/containerd/commit/8cc0b076a62a718f3f9babbc86963293a123503c) erofs: প্যারেন্টেড প্রিপারে লেয়ার কন্টেন্ট ক্যাশে পরিবেশন করুন
+* বিল্ড(ডিপস): 4টি আপডেটের সাথে গোলং-এক্স গ্রুপকে বাম্প করুন ([#14150](https://github.com/containerd/containerd/pull/14150))
+  * [`75138b3fda`](https://github.com/containerd/containerd/commit/75138b3fda925db55bd2896030c2090cdbb871ba) বিল্ড(ডিপস): 4টি আপডেট সহ গোলং-এক্স গ্রুপকে বাম্প করুন
+* বিল্ড(ডিপস): বাম্প github.com/klauspost/compress 1.19.2 থেকে 1.20.0 ([#14153](https://github.com/containerd/containerd/pull/14153))
+  * [`353342cae6`](https://github.com/containerd/containerd/commit/353342cae6848c28bd37616380e5372119bd23ab) বিল্ড(deps): বাম্প github.com/klauspost/compress 1.19.2 থেকে 1.20.0
+* pkg/oci: মাস্ক থার্মাল ইন্টারাপ্ট তথ্য ([#14090](https://github.com/containerd/containerd/pull/14090))
+  * [`c176f185b0`](https://github.com/containerd/containerd/commit/c176f185b08e14bde055d81dc509bd8f6bccf2a5) pkg/oci: মাস্ক থার্মাল ইন্টারাপ্ট তথ্য
+* বিক্রেতা: github.com/containerd/nri v0.12.3 ([#14065](https://github.com/containerd/containerd/pull/14065))
+  * [`69269c635b`](https://github.com/containerd/containerd/commit/69269c635b8fd424436ede8629ac7a57db149c64) বিক্রেতা: github.com/containerd/nri v0.12.3
+* cri: মাউন্টিং ব্যর্থ হলে শুধুমাত্র চিত্রের ভলিউম আনমাউন্ট করুন ([#14143](https://github.com/containerd/containerd/pull/14143))
+  * [`d13064937e`](https://github.com/containerd/containerd/commit/d13064937e13eb8bb2323e155da35641657bc2aa) cri: মাউন্টিং ব্যর্থ হলে শুধুমাত্র ইমেজ ভলিউম আনমাউন্ট করুন
+* github.com/urfave/cli/v3 ([#14095](https://github.com/containerd/containerd/pull/14095)) এ স্থানান্তরিত করুন
+  * [`f72829f36b`](https://github.com/containerd/containerd/commit/f72829f36b8ed0562644bf45b6c3397f52ad614b) github.com/urfave/cli/v3 এ স্থানান্তরিত করুন
+* shim-runc-v2: বান্ডিলে প্রস্থান অবস্থা রেকর্ড করুন ([#14113](https://github.com/containerd/containerd/pull/14113))
+  * [`3264a09dff`](https://github.com/containerd/containerd/commit/3264a09dff64cbbdd3a945be8fa88be58d23e935) shim-runc-v2: বান্ডেলে প্রস্থান অবস্থা রেকর্ড করুন
+* কোর/আনপ্যাক: প্রতিটি কনফিগার-শেয়ারিং ম্যানিফেস্টের স্তরগুলি আনুন ([#13966](https://github.com/containerd/containerd/pull/13966))
+  * [`3c5d9fefd8`](https://github.com/containerd/containerd/commit/3c5d9fefd84498de699fdc2f57c6682fe4599d00) কোর/আনপ্যাক: প্রতিটি কনফিগার-শেয়ারিং ম্যানিফেস্টের স্তরগুলি আনুন
+* v1.37.0 ([#14133](https://github.com/containerd/containerd/pull/14133)) এ cri-টুল আপডেট করার সময়
+  * [`5c957005ab`](https://github.com/containerd/containerd/commit/5c957005abfd3554cadb9acb4362162636a38db7) cgroups v1 এর জন্য কন্টেইনার_থ্রেড মেট্রিক নির্গমন যোগ করা হচ্ছে
+  * [`d038c4f1f9`](https://github.com/containerd/containerd/commit/d038c4f1f97bd40117336fe635c949cc6f0ec80b) v1.37.0 এ cri-টুল আপডেট করার সময়
+* v1.29.1 ([#14136](https://github.com/containerd/containerd/pull/14136)) এ ক্রুন আপডেট করুন
+  * [`64d7857d2b`](https://github.com/containerd/containerd/commit/64d7857d2bb996f070df88668abad2cb78ff8c75) v1.29.1 এ ক্রুন আপডেট করুন
+* বিক্রেতা: github.com/containerd/log main, লগ-লেভেলের জন্য log.Level consts ব্যবহার করুন ([#14019](https://github.com/containerd/containerd/pull/14019))
+  * [`b178103a4f`](https://github.com/containerd/containerd/commit/b178103a4fb0800491a0d850ef66acacc873b743) লগ ব্যবহার করে। লগ-লেভেলের জন্য লেভেল কন্সট
+  * [`a77089ba8e`](https://github.com/containerd/containerd/commit/a77089ba8ea2fecb75a064e86b2f6013de788bd4) বিক্রেতা: github.com/containerd/log v0.2.0
+  * [`0ca704384f`](https://github.com/containerd/containerd/commit/0ca704384f08c4389ecb3ded01527aa040f38aed) বিক্রেতা: github.com/containerd/log/otel v0.1.0
+* বিক্রেতা: github.com/moby/sys/userns v0.2.1 ([#14130](https://github.com/containerd/containerd/pull/14130))
+* [`f30398314f`](https://github.com/containerd/containerd/commit/f30398314f30f7674e248b35abd75a3c24cc027b) বিক্রেতা: github.com/moby/sys/userns v0.2.1
+* cri: ইমেজ মাউন্টের জন্য মাউন্ট ম্যানেজার সক্ষম করুন ([#13542](https://github.com/containerd/containerd/pull/13542))
+  * [`9224f17d7c`](https://github.com/containerd/containerd/commit/9224f17d7cf8a24aa7f32db02447663f45c0b537) cri: ইমেজ মাউন্টের জন্য মাউন্ট ম্যানেজার সক্ষম করুন
+* মাউন্ট অপশন হেল্পারগুলিতে ইনপুট মিউটেশন ঠিক করুন ([#13433](https://github.com/containerd/containerd/pull/13433))
+  * [`165abaf8fd`](https://github.com/containerd/containerd/commit/165abaf8fd955b7f5521e3e7514a638ecd09c392) কোর/মাউন্ট: ফিল্টার করা বিকল্পগুলির জন্য অলস কপি রাখুন
+  * [`674c3a1acb`](https://github.com/containerd/containerd/commit/674c3a1acb8f20200f9f1bdd61dbf78f844dfc9d) কোর/মাউন্ট: কপি করা ফিল্টার করা মাউন্ট বিকল্পগুলি ফেরত দিন
+  * [`79455dd4b0`](https://github.com/containerd/containerd/commit/79455dd4b0f07e6d19ba3350d0ace6279b901eeb) মাউন্ট: অলস বিকল্প ফিল্টারিং শেয়ার করুন
+  * [`b73b82f2af`](https://github.com/containerd/containerd/commit/b73b82f2af9f7df967526dc09d84606e8d9b9ca9) মাউন্ট: RemoveVolatileOption এবং RemoveIDMapOption-এ বিকল্পগুলির অগভীর অনুলিপি ঠিক করুন
+  * [`70cfd7796a`](https://github.com/containerd/containerd/commit/70cfd7796ac57a81eac0eaf90c7171b44ccb829d) মাউন্ট: রিডঅনলি মাউন্টে ইনপুট মিউটেশন ঠিক করুন
+  * [`35e919f329`](https://github.com/containerd/containerd/commit/35e919f3291219341c41c8fc91e66619aa1927ea) মাউন্ট: কপিমাউন্টকে স্লাইস দিয়ে প্রতিস্থাপন করুন। ক্লোন
+* cmd: urfave/cli/v3 মাইগ্রেশনের প্রস্তুতিতে রিফ্যাক্টর ([#14103](https://github.com/containerd/containerd/pull/14103))
+  * [`861dc7ed7a`](https://github.com/containerd/containerd/commit/861dc7ed7a50f3da6e7ec903d102cbba4bd34139) cmd: commands.NewClient: স্পষ্টভাবে প্রসঙ্গ পাস করুন
+  * [`324866a884`](https://github.com/containerd/containerd/commit/324866a8849ad0fd1cba879a0bb356af373569a5) cmd: commands.AppContext: স্পষ্টভাবে প্রসঙ্গ পাস করুন
+  * [`bd954e4e2c`](https://github.com/containerd/containerd/commit/bd954e4e2cf399c707e0d322949e23a1bc0fb86b) cmd: CLI অ্যাপ্লিকেশানগুলি স্ট্রাকট লিটারেল সহ শুরু করুন
+  * [`ba71234151`](https://github.com/containerd/containerd/commit/ba71234151c59205b8192f357151c525c535f34d) cmd: V3 মাইগ্রেশনের প্রস্তুতিতে cliContext -&gt; cmd নাম পরিবর্তন করুন
+  * [`de193f2059`](https://github.com/containerd/containerd/commit/de193f205965d9d9edf14750fe5894d42724d905) cmd: সম্পাদনা: cli এর পরিবর্তে সম্পাদকের নাম পাস করুন। প্রসঙ্গ
+  * [`2cc86cb07b`](https://github.com/containerd/containerd/commit/2cc86cb07bf0f0e5fb873b6721b01dc422fd4476) cmd: ছায়াযুক্ত কিছু ভার্সের নাম পরিবর্তন করুন
+  * [`e6be784a71`](https://github.com/containerd/containerd/commit/e6be784a71ddba6310d97ef6b3258382440d1f50) cmd: urfave/cli RunContext ব্যবহার করুন
+  * [`4d13856983`](https://github.com/containerd/containerd/commit/4d13856983cae56d2153a840499e0f75a15b8dad) cmd: অপ্রয়োজনীয় খালি স্লাইস পতাকার মানগুলি সরান
+  * [`211cde9039`](https://github.com/containerd/containerd/commit/211cde9039afbf2c8ed829d5c2f2948ac7760362) cmd: urfave/cli. Commands এর ব্যবহার সরিয়ে দিন
+  * [`c52e77eccd`](https://github.com/containerd/containerd/commit/c52e77eccd483d2626c53e3f19d560a0cbcfa0d0) cmd/ctr: অব্যবহৃত প্লাগইন Cmds সরান
+* আনপ্যাক: বিদ্যমান স্ন্যাপশটগুলির জন্য অপ্ট-ইন ফেচিং যোগ করুন ([#14126](https://github.com/containerd/containerd/pull/14126))
+  * [`2b0302fd85`](https://github.com/containerd/containerd/commit/2b0302fd85162056dd3ef351c97cd9a8d2c9d87b) আনপ্যাক: বিদ্যমান স্ন্যাপশটগুলির জন্য অপ্ট-ইন আনা যোগ করুন
+* ইন্টিগ্রেশন/client: TestContainerExecLargeOutputWithTTY ([#14120](https://github.com/containerd/containerd/pull/14120)) ঠিক করুন
+  * [`68f92da9fb`](https://github.com/containerd/containerd/commit/68f92da9fbb33d524179b9648459e5f4995dccb9) ইন্টিগ্রেশন/client: TestContainerExecLargeOutputWithTTY ঠিক করুন
+* বিক্রেতা: github.com/go-jose/go-jose/v4 v4.1.5 (নিরাপত্তা) ([#14116](https://github.com/containerd/containerd/pull/14116))
+  * [`0c4981cc2e`](https://github.com/containerd/containerd/commit/0c4981cc2ec56c74c2d8fa3d5c5ebf0f42b36837) বিক্রেতা: github.com/go-jose/go-jose/v4 v4.1.5
+* প্রত্যাবর্তন করুন &quot;মেটাডেটা: আবদ্ধ স্ন্যাপশটার আবর্জনা সংগ্রহের সময় সরান&quot; ([#14119](https://github.com/containerd/containerd/pull/14119))
+  * [`aeb095b175`](https://github.com/containerd/containerd/commit/aeb095b175442bb59bef5a01c2e23ea5da655f65) প্রত্যাবর্তন করুন &quot;মেটাডেটা: আবদ্ধ স্ন্যাপশটার আবর্জনা সংগ্রহের সময় সরান&quot;
+* বিল্ড(ডিপস): বাম্প অ্যাজুর/লগইন 3.0.1 থেকে 3.0.2 ([#14114](https://github.com/containerd/containerd/pull/14114))
+  * [`2bfdafac7b`](https://github.com/containerd/containerd/commit/2bfdafac7bba137e1406c3b2cddb135f6385b092) বিল্ড(deps): বাম্প অ্যাজুর/লগইন 3.0.1 থেকে 3.0.2
+* pkg/ট্রেসিং: log/otel এর পক্ষে Logrushook বর্জন করুন। Logrushook ([#14023](https://github.com/containerd/containerd/pull/14023))
+  * [`20fed5179a`](https://github.com/containerd/containerd/commit/20fed5179aea2fe62d7c441e1a03d625d4449ce7) pkg/ট্রেসিং: log/otel এর পক্ষে Logrushook বর্জন করুন। Logrushook
+* স্যান্ডবক্স: তারের কন্ট্রোলার। শিমের মাধ্যমে আপডেট করুন ([#14105](https://github.com/containerd/containerd/pull/14105))
+  * [`b971bac19f`](https://github.com/containerd/containerd/commit/b971bac19f6a563acb900d131501fe52903a859e) ডক্স: নথি ঐচ্ছিক স্যান্ডবক্স আপডেট
+  * [`40f84371c6`](https://github.com/containerd/containerd/commit/40f84371c6b5f1b7f200656f0c00963cc6ec3322) বিক্রেতা: আপডেট ধারক api
+  * [`2ea4ddb32f`](https://github.com/containerd/containerd/commit/2ea4ddb32f5855bf21680c4b2cdf5d0a23ffe552) স্যান্ডবক্স: UpdateSandbox RPC এবং ফরওয়ার্ড কন্ট্রোলার যোগ করুন। শিমে আপডেট করুন
+* বিক্রেতা: golang.org/x/crypto v0.56.0 ([#14093](https://github.com/containerd/containerd/pull/14093))
+  * [`977cb4bb0a`](https://github.com/containerd/containerd/commit/977cb4bb0a206319cd2cb8ccc552af2bb827bbaf) বিক্রেতা: golang.org/x/crypto v0.56.0
+  * [`8dd0970b3c`](https://github.com/containerd/containerd/commit/8dd0970b3c73e87efd21f4f6f942d808086e17ac) ফর্ক থেকে কমিট মার্জ করুন
+  * [`ff39a97236`](https://github.com/containerd/containerd/commit/ff39a972369e2f12fae561a58d658bbf8f2bc318) cri: প্রসঙ্গ বাতিলকরণে ExecSync IO ড্রেন বাতিল করুন
+  * [`65dcc83dad`](https://github.com/containerd/containerd/commit/65dcc83dad422213ca53b7868ae8881f44a4e0a5) ফর্ক থেকে কমিট মার্জ করুন
+  * [`e6ca378dcf`](https://github.com/containerd/containerd/commit/e6ca378dcfa610d06589a3ac96aa992de866e4f0) সংরক্ষণাগার: অপ্রয়োজনীয় অস্বচ্ছ হোয়াইটআউট ওয়াক এড়িয়ে যান
+* বিক্রেতা: tags.cncf.io/container-device-interface v1.1.1 ([#14109](https://github.com/containerd/containerd/pull/14109))
+* [`d1b8275dc2`](https://github.com/containerd/containerd/commit/d1b8275dc2951a85faaf0090a3c64b6971d3a2d8) বিক্রেতা: tags.cncf.io/container-device-interface v1.1.1
+* বিক্রেতা: বাম্প go-cni v1.1.14 এবং কন্টেইনারনেটওয়ার্কিং/cni v1.3.1 ([#14104](https://github.com/containerd/containerd/pull/14104))
+  * [`9ca93e5488`](https://github.com/containerd/containerd/commit/9ca93e548844ec8b3ce69384f6334792426133a7) বিক্রেতা: bump go-cni v1.1.14 এবং কন্টেইনারনেটওয়ার্কিং/cni v1.3.1
+* Go 1.26.8 এবং 1.27.1 ([#14087](https://github.com/containerd/containerd/pull/14087)) আপডেট করুন
+  * [`db128f8955`](https://github.com/containerd/containerd/commit/db128f89559613a6a3668b4a94b75fdec4b64d9b) go1.27.1-এ আপডেট করুন
+  * [`f257e6b98c`](https://github.com/containerd/containerd/commit/f257e6b98c6b125e0f2031e5d8765559f7c740cc) go1.26 তে go1.26.8 আপডেট করুন
+  * [`43f85c6b53`](https://github.com/containerd/containerd/commit/43f85c6b53a35e1703f58e5254325a1c6f091983) go1.26 তে go1.26.7 আপডেট করুন
+* gha: v2.13.2 ([#14089](https://github.com/containerd/containerd/pull/14089)) এ golangci-lint আপডেট করুন
+  * [`3c10e5f0be`](https://github.com/containerd/containerd/commit/3c10e5f0bef4781b89db40fb359b44f3301841e1) সব: ঠিকানা G702 কমান্ড কার্যকরী ফলাফল
+  * [`7797833d8e`](https://github.com/containerd/containerd/commit/7797833d8e92239934d807870cc20b0de98b97f8) gha: v2.13.2-এ golangci-lint আপডেট করুন
+  * [`2e587fd358`](https://github.com/containerd/containerd/commit/2e587fd358ceaa39edc48bf82f13af07ba576c21) ctr: প্রসঙ্গ-সচেতন pprof ডায়ালিং ব্যবহার করুন
+  * [`a0ea6a138b`](https://github.com/containerd/containerd/commit/a0ea6a138bc0bd798bf13fcde16855736732994d) রানটাইম: ব্যাকগ্রাউন্ড গোরুটিনে প্রসঙ্গ মান সংরক্ষণ করুন
+  * [`2c75374a2f`](https://github.com/containerd/containerd/commit/2c75374a2fc2d52e32ac73c8221bc8bfabbf6abb) সব: স্লাইস ব্যবহার করুন। বিপরীত পুনরাবৃত্তির জন্য পিছনের দিকে
+  * [`b7ae26eea7`](https://github.com/containerd/containerd/commit/b7ae26eea7af2a2cee16aec746d1f38eb015fa16) সব: ত্রুটি ব্যবহার করুন।
+* রানটাইম: শিম ডাকুন। সংযোগ বন্ধ হলে মুছুন ([#13309](https://github.com/containerd/containerd/pull/13309))
+  * [`e49a475d4a`](https://github.com/containerd/containerd/commit/e49a475d4a87d25513febbc2e625ddf0f1f447e0) রানটাইম: শিম আহ্বান করুন। সংযোগ বন্ধ হয়ে গেলে মুছুন
+* বাইট স্ট্রিম হেল্পারগুলিতে ডেটা রেস এবং একটি অচলাবস্থা ঠিক করুন ([#14085](https://github.com/containerd/containerd/pull/14085))
+  * [`3914a449d4`](https://github.com/containerd/containerd/commit/3914a449d46e5644b66dd0270299101ef0290158) বাইট স্ট্রিম হেল্পারগুলিতে ডেটা রেস এবং একটি অচলাবস্থা ঠিক করুন
+* erofs: অসমর্থিত বৈশিষ্ট্যগুলির জন্য fsview ফলব্যাক সক্ষম করুন ([#14077](https://github.com/containerd/containerd/pull/14077))
+  * [`9d804de10b`](https://github.com/containerd/containerd/commit/9d804de10bd5ecd6f29a744623676f4d56f16cf4) erofs: অসমর্থিত বৈশিষ্ট্যগুলির জন্য fsview ফলব্যাক সক্ষম করুন
+* সব: কোড মন্তব্যে টাইপ ভুল ঠিক করুন ([#14082](https://github.com/containerd/containerd/pull/14082))
+  * [`93b0eea04b`](https://github.com/containerd/containerd/commit/93b0eea04b072c3dc0d775c63d37f45fde3aedca) সব: কোড মন্তব্যে টাইপ ভুল ঠিক করুন
+* ঠিক করুন: ভুল রিস্টার্ট ঠিক করুন=সর্বদা রিস্টার্ট লজিক ([#13993](https://github.com/containerd/containerd/pull/13993))
+  * [`452b4d99cc`](https://github.com/containerd/containerd/commit/452b4d99cc5c15442b29f20c9ebbed88dd71bef1) ফিক্স: ভুল রিস্টার্ট ঠিক করুন=সর্বদা রিস্টার্ট লজিক
+* CriSignal চুক্তির জন্য অতিরিক্ত পরীক্ষা যোগ করুন ([#14073](https://github.com/containerd/containerd/pull/14073))
+  * [`961764f6b2`](https://github.com/containerd/containerd/commit/961764f6b20059c5da0f41b0078491b43f593851) মেটাডেটা প্রাক SIGNAL_ উপসর্গের জন্য CriSignal চুক্তির পরীক্ষা
+* বিল্ড(ডিপস): docker-অ্যাকশন গ্রুপে ([#14067](https://github.com/containerd/containerd/pull/14067)) 4.2.0 থেকে 4.3.0-এ বাম্প docker/setup-buildx-action
+  * [`6512b4caf1`](https://github.com/containerd/containerd/commit/6512b4caf103f35b1375116e002ffeb34956bf0d) বিল্ড(deps): docker-অ্যাকশন গ্রুপে বাম্প docker/সেটআপ-বিল্ডএক্স-অ্যাকশন
+* বিল্ড(ডিপস): বাম্প অ্যাজুর/লগইন 3.0.0 থেকে 3.0.1 ([#13964](https://github.com/containerd/containerd/pull/13964))
+  * [`59f415c7d6`](https://github.com/containerd/containerd/commit/59f415c7d690304df303844fe1d184ab985a978d) বিল্ড(deps): বাম্প অ্যাজুর/লগইন 3.0.0 থেকে 3.0.1
+* cri: চিত্র টান ফলাফলের বৈশিষ্ট্যগুলি ট্রেস করুন ([#13959](https://github.com/containerd/containerd/pull/13959))
+  * [`09997c13a4`](https://github.com/containerd/containerd/commit/09997c13a4ee2f0067e00deda1b31e9a2ef9b6da) cri: ট্রেস ইমেজ টান ফলাফল বৈশিষ্ট্য
+* অভ্যন্তরীণ/cri/সার্ভার: কন্টেইনার স্পেকের জন্য ডিবাগ লগ ফরম্যাটিং এড়িয়ে চলুন ([#13972](https://github.com/containerd/containerd/pull/13972))
+  * [`30cd464708`](https://github.com/containerd/containerd/commit/30cd4647085620557f2f2b31fa7ce1ecdfa16ad4) অভ্যন্তরীণ/cri/সার্ভার: কন্টেইনার স্পেকের জন্য ডিবাগ লগ ফরম্যাটিং এড়িয়ে চলুন
+* বিল্ড(ডিপস): github.com/google/certtstore থেকে 1.0.6 থেকে 1.0.7 ([#13919](https://github.com/containerd/containerd/pull/13919))
+  * [`f07b18490b`](https://github.com/containerd/containerd/commit/f07b18490b215bfb9d534dbd24a74852a7b4bd9c) বিল্ড(deps): বাম্প github.com/google/certtostore থেকে 1.0.6 থেকে 1.0.7
+* বিক্রেতা: github.com/docker/go-events v0.1.0 ([#14064](https://github.com/containerd/containerd/pull/14064))
+  * [`5333ee0952`](https://github.com/containerd/containerd/commit/5333ee0952bd60f4f3afa358b7da0b80d106054e) বিক্রেতা: github.com/docker/go-events v0.1.0
+* chore(deps): go.opentelemetry.io/otel v1.46.0, অবদান v0.71.0 ([#14058](https://github.com/containerd/containerd/pull/14058))
+  * [`bfe115abe8`](https://github.com/containerd/containerd/commit/bfe115abe84b9a10d108682ce2cae49e69963721) chore(deps): go.opentelemetry.io/otel v1.46.0, অবদান v0.71.0
+* বিক্রেতা: tags.cncf.io/container-device-interface 73444d1f71f2 ([#14060](https://github.com/containerd/containerd/pull/14060))
+  * [`ea60594619`](https://github.com/containerd/containerd/commit/ea60594619ffb201d59b304895ee8edf142c75df) বিক্রেতা: tags.cncf.io/container-device-interface 73444d1f71f2
+* প্লাগইন: কিছু বিপথগামী লগরাস আমদানি সরান ([#14057](https://github.com/containerd/containerd/pull/14057))
+* [`b845501327`](https://github.com/containerd/containerd/commit/b8455013273e511bf9c24e6ee1438fafa99fb228) প্লাগইন: কিছু বিপথগামী লগরাস আমদানি সরান
+* স্ন্যাপশট/এরফস: স্ন্যাপশটার প্লাগইন থেকে এরফস ওএস বৈশিষ্ট্যের বিজ্ঞাপন দিন ([#14012](https://github.com/containerd/containerd/pull/14012))
+  * [`988f113ab7`](https://github.com/containerd/containerd/commit/988f113ab7318457bf05836799ca50512b120fb2) স্ন্যাপশট/erofs: বিজ্ঞাপিত erofs বৈশিষ্ট্য প্ল্যাটফর্ম পরীক্ষা করুন
+  * [`5e083f8d43`](https://github.com/containerd/containerd/commit/5e083f8d43cab359c73e5eb07dd3e97008c60004) erofs: স্ন্যাপশটার থেকে erofs OS বৈশিষ্ট্য প্ল্যাটফর্মের বিজ্ঞাপন দিন
+* বিল্ড(ডিপস): বাম্প github.com/prometheus/client_golang থেকে 1.24.0 থেকে 1.24.1 ([#13883](https://github.com/containerd/containerd/pull/13883))
+  * [`5e89a2c119`](https://github.com/containerd/containerd/commit/5e89a2c1198354abf7f0489c9f8f4bcbc9b049ff) বিল্ড(deps): বাম্প github.com/prometheus/client_golang
+* api/v1.12.0-rc.0 রিলিজ প্রস্তুত করুন ([#14047](https://github.com/containerd/containerd/pull/14047))
+  * [`d767f44b52`](https://github.com/containerd/containerd/commit/d767f44b5227116479ebbf4145623f3500e4cc23) api/v1.12.0-rc.0 রিলিজ প্রস্তুত করুন
+* kubernetes থেকে v1.37.0 ([#14051](https://github.com/containerd/containerd/pull/14051)) আপডেট করুন
+  * [`67336d701d`](https://github.com/containerd/containerd/commit/67336d701ddbb3d2e8fa7b7259c053b998cd92a3) অতিরিক্ত cri SIGNAL_ উপসর্গগুলি সরাতে criSignalToOCIStopSignal সংশোধন করে
+  * [`00ecad3d7a`](https://github.com/containerd/containerd/commit/00ecad3d7a8f80e8b1702b94dfac2d5ffe2a0197) upstreamcri লিন্ট সমস্যা সমাধান করুন।NewRemoteImageService() বাতিল করা হয়েছে
+  * [`ee09726316`](https://github.com/containerd/containerd/commit/ee097263167d8db40d6c133e128b2e62f83a636f) cri api সিগন্যাল_ থেকে সিগন্যাল_SIGNAL_ এর জন্য সংশোধন করুন
+  * [`52be09ef1c`](https://github.com/containerd/containerd/commit/52be09ef1c526776140131d5f6cf406123c42eb8) kubernetes থেকে v1.37.0 আপডেট করুন
+* শিম থেকে রানক এবং হুক পর্যন্ত ট্রেসিং প্রসঙ্গ পাস করুন ([#14036](https://github.com/containerd/containerd/pull/14036))
+  * [`0b4ed79573`](https://github.com/containerd/containerd/commit/0b4ed795732b2b78fd03843af5b24c14022892e5) ইন্টিগ্রেশন: ট্রেস প্রসঙ্গ প্রচার যাচাই করতে e2e পরীক্ষা যোগ করুন
+  * [`5c25750dd5`](https://github.com/containerd/containerd/commit/5c25750dd52506940c8ee559b3a4cb0c5e3ca732) শিম: রানক এবং ওসিআই হুকগুলিতে ট্রেস প্রসঙ্গ প্রচার করুন
+  * [`beb23bc68d`](https://github.com/containerd/containerd/commit/beb23bc68d6f6063f6785d62647ecadd93e54f3e) বিক্রেতা: go.opentelemetry.io/contrib/propagators/envcar v0.70.0 যোগ করুন
+* রানটাইম: টাস্ক তৈরি করুন। API পুনরুদ্ধারযোগ্য মুছুন ([#14020](https://github.com/containerd/containerd/pull/14020))
+  * [`24dc6900ec`](https://github.com/containerd/containerd/commit/24dc6900ec0081ec80eb837cbc751c3e32c5351e) রানটাইম: টাস্ক তৈরি করুন। API পুনরুদ্ধারযোগ্য মুছুন
+* বিক্রেতা: google.golang.org/grpc v1.83.2 ([#14042](https://github.com/containerd/containerd/pull/14042))
+  * [`89ba8063e1`](https://github.com/containerd/containerd/commit/89ba8063e1b1a6b03c20b268128059fe926a46f0) বিক্রেতা: google.golang.org/grpc v1.83.2
+* বিক্রেতা: tags.cncf.io/container-device-interface 04278701a635 ([#14043](https://github.com/containerd/containerd/pull/14043))
+  * [`ab451b6de8`](https://github.com/containerd/containerd/commit/ab451b6de889ad449625fa4c34e747207632d81f) বিক্রেতা: tags.cncf.io/container-device-interface 04278701a635
+* শিম মাউন্ট হ্যান্ডলার প্রোটোকল ([#14002](https://github.com/containerd/containerd/pull/14002))
+  * [`fbd9f37c2d`](https://github.com/containerd/containerd/commit/fbd9f37c2dbd86bf4f8a15d6da2cf0b1c6d08b67) ডক্স: ট্রান্সফর্ম প্রত্যয় নিয়ম নথিভুক্ত করুন
+  * [`aedbd24669`](https://github.com/containerd/containerd/commit/aedbd246699e2db731b6c5ac22deb641d859eb3f) ডক্স: শিম মাউন্ট ক্ষমতা নথিভুক্ত করুন
+  * [`1ff0c13859`](https://github.com/containerd/containerd/commit/1ff0c138598109667fbbe8e451bb491f947f85d4) রানটাইম/v2: অগ্রসর হওয়া টীকাটির প্রাথমিক গ্রহণকারীদের স্থানান্তর করুন
+  * [`d3cc320650`](https://github.com/containerd/containerd/commit/d3cc3206501aecccaf0a5d19569d9196d546e1df) রানটাইম/v2: স্যান্ডবক্স সদস্যদের কাছে শিম মাউন্ট ক্ষমতা প্রচার করুন
+  * [`e8963fc32b`](https://github.com/containerd/containerd/commit/e8963fc32b62415165ec3ea62445f98298706dc3) রানটাইম/v2: শিম বুটস্ট্র্যাপ থেকে মাউন্ট ক্ষমতা নিয়ে আলোচনা করুন
+  * [`0b641f0099`](https://github.com/containerd/containerd/commit/0b641f00994f9cf037aa23e052d4114dc2d2c52d) মাউন্ট: একটি চেইন প্রত্যয় হিসাবে দাবিকৃত রূপান্তরকে সম্মান করুন
+  * [`8ba69faf06`](https://github.com/containerd/containerd/commit/8ba69faf067f82c47c6ad9dfe65bb5ead96eb4e0) মাউন্ট: নিষ্কাশন সক্রিয়করণ পরিকল্পনা
+  * [`00967ecf03`](https://github.com/containerd/containerd/commit/00967ecf03ba1016972a9b1125fac18051f84778) মাউন্ট: WithAllowTransform সক্রিয় বিকল্প যোগ করুন
+  * [`6d9307f346`](https://github.com/containerd/containerd/commit/6d9307f3465fd339a03a6695f5b6526d9ddaf0e2) রানটাইম/v2: JSON থেকে পুরো বুটস্ট্র্যাপ ফলাফল ডিকোড করুন
+  * [`65b4eb916e`](https://github.com/containerd/containerd/commit/65b4eb916e0cbd5e75d554caa2b563ae1b3adba0) বিক্রেতা: স্থানীয় api মডিউল ব্যবহার করুন এবং বিক্রেতা api আপডেট করুন
+  * [`a72247425b`](https://github.com/containerd/containerd/commit/a72247425b44e86a3790828dd11de5c5aecaf23d) api: শিম মাউন্ট ক্ষমতা যোগ করুন
+  * [`329998caa9`](https://github.com/containerd/containerd/commit/329998caa954b6fc2f066bfcabbc80233ecdb128) রানটাইম/v2: রানটাইম-অনুমতি-মাউন্ট টীকা সরিয়ে দিন
+* বিক্রেতা: github.com/docker/go-metrics v0.1.0 ([#14041](https://github.com/containerd/containerd/pull/14041))
+  * [`b44bea515c`](https://github.com/containerd/containerd/commit/b44bea515ca613f38b8fe3d7aeeb57bd6e592229) বিক্রেতা: github.com/docker/go-metrics v0.1.0
+* কাজ(api): github.com/sirupsen/logrus v1.10.2 ([#14037](https://github.com/containerd/containerd/pull/14037)) আপডেট করুন
+  * [`a28910b14f`](https://github.com/containerd/containerd/commit/a28910b14ffc8ff5098d14e2f776dfc6b1857afe) কাজ(api): github.com/sirupsen/logrus v1.10.2 আপডেট করুন
+* Go 1.27 ([#14033](https://github.com/containerd/containerd/pull/14033)) অন্তর্ভুক্ত করতে CI আপডেট করুন
+  * [`8d32443320`](https://github.com/containerd/containerd/commit/8d324433204e2191332f4ab43894c8591ebf7653) Go 1.27 অন্তর্ভুক্ত করতে CI আপডেট করুন
+* বিক্রেতা: github.com/containerd/go-runc v1.2.1 ([#14038](https://github.com/containerd/containerd/pull/14038))
+  * [`704ca21342`](https://github.com/containerd/containerd/commit/704ca21342b06de4828b6be7d8dddc0d46df9d77) বিক্রেতা: github.com/containerd/go-runc v1.2.1
+* এরফস: ইন্সট্রুমেন্ট ওয়ার্ম আপ ক্যাশে ([#13941](https://github.com/containerd/containerd/pull/13941))
+  * [`81c272b28d`](https://github.com/containerd/containerd/commit/81c272b28db4f810a113eb958388143a2cc40d61) erofs: স্তর বিষয়বস্তু ক্যাশে যন্ত্র এবং প্রযোজ্য
+* shim.command ফর্ম pkg সরান ([#13991](https://github.com/containerd/containerd/pull/13991))
+  * [`55c39f2516`](https://github.com/containerd/containerd/commit/55c39f25160a250814babbc018bb8c0b2f403f1a) শিম সরান। রানটাইমে কমান্ড করুন
+* pkg/ট্রেসিং: হ্যান্ডেল ত্রুটি এবং টাইপ করা-শূন্য স্ট্রিংগার বৈশিষ্ট্যগুলি ([#14013](https://github.com/containerd/containerd/pull/14013))
+  * [`442969ef0e`](https://github.com/containerd/containerd/commit/442969ef0e79fab04656b50aaf2e85789512315d) pkg/ট্রেসিং: হ্যান্ডেল ত্রুটি এবং টাইপ করা-শূন্য স্ট্রিংগার বৈশিষ্ট্য
+* docker আনয়নকারী: বর্ণনাকারী ইউআরএলগুলিতে সংবেদনশীল শিরোনাম ফালান ([#12889](https://github.com/containerd/containerd/pull/12889))
+  * [`51cf999e92`](https://github.com/containerd/containerd/commit/51cf999e92d6918aea835547d23de0e5fe49cab6) core/remotes/docker: বর্ণনাকারী URL এর উৎপত্তি স্বাভাবিক করুন
+  * [`5b3ce72589`](https://github.com/containerd/containerd/commit/5b3ce72589093bf122cfe3a7415ad447b28cc741) core/remotes/docker: desc.urls ফেচ এ স্ট্রিপ সংবেদনশীল হেডার
+* মেটাডেটা: আবর্জনা সংগ্রহের সময় আবদ্ধ স্ন্যাপশটার সরান ([#13799](https://github.com/containerd/containerd/pull/13799))
+  * [`a9d5caf7fc`](https://github.com/containerd/containerd/commit/a9d5caf7fc8488ec4ad9a2c006190cfcf6256515) মেটাডেটা: আবর্জনা সংগ্রহের সময় আবদ্ধ স্ন্যাপশটার সরান
+* বিল্ড(ডিপস): বাম্প github.com/checkpoint-restore/checkpointctl 1.5.0 থেকে 1.6.0 ([#14009](https://github.com/containerd/containerd/pull/14009))
+  * [`64f05273e3`](https://github.com/containerd/containerd/commit/64f05273e30ee724508aa9fbf9ab4ff24baeba65) বিল্ড(deps): বাম্প github.com/checkpoint-restore/checkpointctl
+* বিল্ড(ডিপস): moby-sys গ্রুপে 0.1.0 থেকে 0.2.0 পর্যন্ত github.com/moby/sys/userns বাম্প করুন ([#14008](https://github.com/containerd/containerd/pull/14008))
+  * [`0880064dea`](https://github.com/containerd/containerd/commit/0880064deac006004203eef8401950fdcb83342c) বিল্ড(deps): moby-sys গ্রুপে github.com/moby/sys/userns বাম্প
+* বিল্ড(ডিপস): 2টি আপডেট সহ 1টি ডিরেক্টরি জুড়ে k8s গ্রুপকে বাম্প করুন ([#14007](https://github.com/containerd/containerd/pull/14007))
+  * [`b86bc4be52`](https://github.com/containerd/containerd/commit/b86bc4be52671060f3eaf9942ebbbbad8e2c38a8) বিল্ড(deps): 2টি আপডেট সহ 1টি ডিরেক্টরি জুড়ে k8s গ্রুপকে বাম্প করুন
+* 1.2.0 ([#14006](https://github.com/containerd/containerd/pull/14006)) এ বাম্প গো-রাঙ্ক
+  * [`10cf7114e6`](https://github.com/containerd/containerd/commit/10cf7114e62f381d6e427e41498cea9525965f0d) 1.2.0 এ বাম্প গো-রাঙ্ক
+* বিক্রেতা: tags.cncf.io/container-device-interface 05ae4b5bb730 ([#14004](https://github.com/containerd/containerd/pull/14004))
+  * [`1448bcd8f0`](https://github.com/containerd/containerd/commit/1448bcd8f0a363e92bb3b3671bc729bb0a97a4e6) বিক্রেতা: tags.cncf.io/container-device-interface 05ae4b5bb730
+* বিল্ড(ডিপস): 4.1.1 থেকে 4.2.2 ([#13965](https://github.com/containerd/containerd/pull/13965)) বাম্প অ্যাকশন/প্রত্যয়িত-বিল্ড-প্রোভেন্যান্স
+  * [`0db88d7f83`](https://github.com/containerd/containerd/commit/0db88d7f836e30cb2298c4675b6902cf29aa4671) বিল্ড(ডিপস): 4.1.1 থেকে 4.2.2 পর্যন্ত বাম্প অ্যাকশন/প্রত্যয়িত-বিল্ড-প্রোভেন্যান্স
+* অভ্যন্তরীণ/cri/সার্ভার: k8s.io/utils এর অবশিষ্ট ব্যবহারগুলি সরান ([#14003](https://github.com/containerd/containerd/pull/14003))
+  * [`10e82fac8d`](https://github.com/containerd/containerd/commit/10e82fac8d87ac5eb2386cd01f83eb7ac817964e) অভ্যন্তরীণ/cri/সার্ভার: k8s.io/utils এর অবশিষ্ট ব্যবহারগুলি সরান
+* বিক্রেতা: github.com/sirupsen/logrus v1.10.1 ([#13294](https://github.com/containerd/containerd/pull/13294))
+  * [`f511928a11`](https://github.com/containerd/containerd/commit/f511928a111fa89fc3009e7b91a81c6ef2d7bc69) বিক্রেতা: github.com/sirupsen/logrus v1.10.1
+* বিক্রেতা: github.com/containerd/platforms v1.0.0-rc.5 ([#14001](https://github.com/containerd/containerd/pull/14001))
+  * [`0d797891bb`](https://github.com/containerd/containerd/commit/0d797891bb9a0fd67ef9450e5dbf36d6c35e2d31) বিক্রেতা: github.com/containerd/platforms v1.0.0-rc.5
+* বিক্রেতা: github.com/stretchr/testify v1.12.1 ([#13973](https://github.com/containerd/containerd/pull/13973))
+  * [`c351cf4682`](https://github.com/containerd/containerd/commit/c351cf4682e9d2bd53e919594dfa75dbcc4d94c4) বিক্রেতা: github.com/stretchr/testify v1.12.1
+* অভ্যন্তরীণ/cri/সার্ভার/ইভেন্ট: টেস্টিং/সিঙ্কটেস্ট ব্যবহার করুন ([#13997](https://github.com/containerd/containerd/pull/13997))
+  * [`f7e8f30a05`](https://github.com/containerd/containerd/commit/f7e8f30a05faf6e530db67f4830bea5e993b4062) অভ্যন্তরীণ/cri/সার্ভার/ইভেন্ট: টেস্টিং/সিঙ্কটেস্ট ব্যবহার করুন
+* pkg/shim: স্টার্টআপে বুটস্ট্র্যাপ API অমিলের প্রতিবেদন করুন ([#13910](https://github.com/containerd/containerd/pull/13910))
+  * [`85385a4c33`](https://github.com/containerd/containerd/commit/85385a4c339ff3ec371e9850f68a610e1a2c6c7e) pkg/shim: স্টার্টআপে বুটস্ট্র্যাপ API অমিলের প্রতিবেদন করুন
+* অভ্যন্তরীণ/cri/ব্যান্ডউইথ: মৃত কোড সরান ([#13996](https://github.com/containerd/containerd/pull/13996))
+  * [`fcb54dc5fa`](https://github.com/containerd/containerd/commit/fcb54dc5fac7daa5ae039d3484128549defcd89f) অভ্যন্তরীণ/cri/ব্যান্ডউইথ: মৃত কোড সরান
+* pkg/oci: ব্যবহারকারীর সন্ধানের জন্য rootfs সিমলিঙ্কগুলি সমাধান করুন ([#13818](https://github.com/containerd/containerd/pull/13818))
+  * [`a8fc3a0172`](https://github.com/containerd/containerd/commit/a8fc3a017297f9ac4a28b115f9b706a90f497851) pkg/oci: ব্যবহারকারীর সন্ধানের জন্য rootfs সিমলিংকগুলি সমাধান করুন
+* প্রত্যাবর্তন করুন &quot;কনফিগারে ড্রপ সংস্করণে চেক যোগ করুন&quot; ([#13939](https://github.com/containerd/containerd/pull/13939))
+  * [`c8da81e49b`](https://github.com/containerd/containerd/commit/c8da81e49b4d43c1cd67faf918cedce116b0547a) নিশ্চিত করুন যে চূড়ান্ত কনফিগার সংস্করণটি কনফিগার তালিকায় সর্বোচ্চ
+  * [`a8ed546687`](https://github.com/containerd/containerd/commit/a8ed546687310b39c3779a784333e5bad7e8b516) প্রত্যাবর্তন করুন &quot;কনফিগগুলিতে ড্রপ সংস্করণে চেক যোগ করুন&quot;
+* শিম: নতুন প্রকাশক তৈরি করার সময় PublisherOpts ব্যবহার করুন ([#13989](https://github.com/containerd/containerd/pull/13989))
+  * [`014e20a87f`](https://github.com/containerd/containerd/commit/014e20a87f662f7aa233f16ef24d009c0527842f) শিম: PublisherOpts প্রয়োগ করুন
+* স্ক্রিপ্ট/সেটআপ: v1.36.0 ([#13992](https://github.com/containerd/containerd/pull/13992)) এ ক্রিটুল আপডেট করুন
+  * [`920978fd61`](https://github.com/containerd/containerd/commit/920978fd61ff185b93931c045fa194b2718d2af2) স্ক্রিপ্ট/সেটআপ: v1.36.0 তে ক্রিটুল আপডেট করুন
+* বিল্ড(ডিপস): বাম্প github.com/klauspost/compress 1.19.1 থেকে 1.19.2 ([#13962](https://github.com/containerd/containerd/pull/13962))
+  * [`da7420a420`](https://github.com/containerd/containerd/commit/da7420a420c8dcb764f1cc860cbea298032ccbcc) বিল্ড(deps): বাম্প github.com/klauspost/compress 1.19.1 থেকে 1.19.2
+* v0.15.0-rc.4 ([#13984](https://github.com/containerd/containerd/pull/13984)) এ রানএইচসিএস আপডেট করুন
+  * [`4ad9d13181`](https://github.com/containerd/containerd/commit/4ad9d13181f7d49670c08dc302fd3f1bfa809522) v0.15.0-rc.4 এ রানএইচসিএস আপডেট করুন
+* বিক্রেতা: github.com/Microsoft/hcsshim v0.15.0-rc.4 ([#13985](https://github.com/containerd/containerd/pull/13985))
+  * [`972ef71c84`](https://github.com/containerd/containerd/commit/972ef71c84621d4d49883e01bd1983ee98b10f87) বিক্রেতা: github.com/Microsoft/hcsshim v0.15.0-rc.4
+  * [`6e6518a155`](https://github.com/containerd/containerd/commit/6e6518a1559f66e6ad491489a233a3bf629752c2) বিক্রেতা: go.opentelemetry.io/otel v1.45.0, go.opentelemetry.io/contrib v0.70.0
+  * [`9023b7eb12`](https://github.com/containerd/containerd/commit/9023b7eb120b2d6b9717f97b936ca9d7bbf5f5aa) বিক্রেতা: google.golang.org/protobuf v1.36.12
+  * [`ee2255275b`](https://github.com/containerd/containerd/commit/ee2255275b96ceafb65547768dbef0fa6cbcf9e1) বিক্রেতা: google.golang.org/genproto/* 6ac0973c030d
+  * [`389f75a955`](https://github.com/containerd/containerd/commit/389f75a9559b59247af28f624862a37d0a1f2f84) বিক্রেতা: google.golang.org/grpc v1.83.1
+  * [`444ecd0be0`](https://github.com/containerd/containerd/commit/444ecd0be093f588aec660aa715ab62e1afb830c) বিক্রেতা: github.com/go-logr/logr v1.4.4
+  * [`26c040fb40`](https://github.com/containerd/containerd/commit/26c040fb40c6f8dd23a316e038ecd7a735e57ec1) বিক্রেতা: github.com/felixge/httpsnoop v1.1.0
+  * [`d1df90fb51`](https://github.com/containerd/containerd/commit/d1df90fb51f13a0061fbf2c78a00dcf522b63dd0) বিক্রেতা: golang.org/x/mod v0.40.0
+  * [`e994dd627a`](https://github.com/containerd/containerd/commit/e994dd627a69de6cf95c8916265cc5fe066ab3f8) বিক্রেতা: golang.org/x/net v0.58.0
+  * [`4fb52e086c`](https://github.com/containerd/containerd/commit/4fb52e086c3f0ad7049d7a6fb69d972e2217bb44) বিক্রেতা: golang.org/x/crypto v0.55.0
+  * [`99178d1e2e`](https://github.com/containerd/containerd/commit/99178d1e2ee7c2417ace729673d262726c8d81e8) বিক্রেতা: golang.org/x/text v0.41.0
+  * [`f6b36c43af`](https://github.com/containerd/containerd/commit/f6b36c43aff61e5c5e43d212a545481ade3cae36) বিক্রেতা: golang.org/x/mod v0.39.0
+* cri, nri: কন্টেইনার মেটাডেটাতে সমাধান করা ছবির নাম এবং ডাইজেস্ট রেকর্ড করুন ([#13960](https://github.com/containerd/containerd/pull/13960))
+  * [`203578e2eb`](https://github.com/containerd/containerd/commit/203578e2eb817db3045b92091260a21f478aa252) cri,nri: কন্টেইনার মেটাডেটাতে সমাধান করা ছবির নাম এবং ডাইজেস্ট রেকর্ড করুন
+  * [`8c4ccd2984`](https://github.com/containerd/containerd/commit/8c4ccd2984663d90b814b7fcfafb942c60ed7405) বিল্ড: বাম্প github.com/containerd/nri
+* CRI প্লাগইনে কনফিগার রপ্তানি করুন ([#13940](https://github.com/containerd/containerd/pull/13940))
+  * [`93f38adbca`](https://github.com/containerd/containerd/commit/93f38adbca76f09ddb5bf9aa460cda502435c737) CRI প্লাগইনে কনফিগার রপ্তানি করুন
+* রানটাইম: প্রতিটি টাস্ক মুছে ফেলার পরে শাটডাউন আহ্বান করুন ([#13958](https://github.com/containerd/containerd/pull/13958))
+  * [`402eb3166e`](https://github.com/containerd/containerd/commit/402eb3166e088938090c759965f2ea7a3bbf22d4) রানটাইম: প্রতিটি টাস্ক মুছে ফেলার পরে শাটডাউন আহ্বান করুন
+* শিম সার্ভারের জন্য উইন্ডোজ সমর্থন প্রয়োগ করুন ([#13948](https://github.com/containerd/containerd/pull/13948))
+  * [`3bb3d8b7c6`](https://github.com/containerd/containerd/commit/3bb3d8b7c67ecc943e71cb87e150febe91b6df6b) কপিলট মন্তব্যের ঠিকানা
+  * [`983dcf4987`](https://github.com/containerd/containerd/commit/983dcf49877f4b20db8c303e30bc5534d9487558) [pkg/shim] উইন্ডোজ-নির্দিষ্ট অবাস্তব পদ্ধতি প্রয়োগ করুন
+* ফিক্স (রানটাইম): শিম লোড করতে লোড টাইমআউট প্রয়োগ করুন ([#13954](https://github.com/containerd/containerd/pull/13954))
+  * [`fd29ff1073`](https://github.com/containerd/containerd/commit/fd29ff1073de96f6c50ee2bdf92ae23edac2b567) ফিক্স(রানটাইম): লোড টাইমআউটের সাথে বাউন্ড শিম লোডিং
+* আপডেট করুন 1.26.6 ([#13957](https://github.com/containerd/containerd/pull/13957)) এ যান
+  * [`b665fde220`](https://github.com/containerd/containerd/commit/b665fde220ff77431f28671253329285542a37e0) আপডেট 1.26.6-এ যান
+* cri: ইমেজ টান এবং স্যান্ডবক্স সেটআপ পাথের জন্য ট্রেসিং স্প্যান যোগ করুন ([#12628](https://github.com/containerd/containerd/pull/12628))
+  * [`0d8883b6dc`](https://github.com/containerd/containerd/commit/0d8883b6dcb915bf5683f454b860cc9f90537e48) client: চিত্র টানার ধাপগুলি ট্রেস করুন
+* ctr: পরিষ্কার করার আগে exec আউটপুট ড্রেন করুন ([#13931](https://github.com/containerd/containerd/pull/13931))
+  * [`3778cc36f4`](https://github.com/containerd/containerd/commit/3778cc36f4cdecf0d8437c0c69cdeb33243492bc) ctr: পরিষ্কার করার আগে ড্রেন এক্সিক আউটপুট
+* স্ন্যাপশট/এরফস: স্ন্যাপশট স্টেজিংকে পরিষ্কার থেকে রক্ষা করুন ([#13932](https://github.com/containerd/containerd/pull/13932))
+  * [`e940b5ac18`](https://github.com/containerd/containerd/commit/e940b5ac18e8f9e31d7cb4fd3336b85a67557690) স্ন্যাপশট/এরফস: স্ন্যাপশট স্টেজিংকে পরিষ্কার থেকে রক্ষা করুন
+* বিল্ড(ডিপস): 1টি ডিরেক্টরি জুড়ে docker-অ্যাকশন গ্রুপে docker/লগইন-অ্যাকশন 4.4.0 থেকে 4.6.0 পর্যন্ত বাম্প করুন ([#13886](https://github.com/containerd/containerd/pull/13886))
+* [`3dd83f6774`](https://github.com/containerd/containerd/commit/3dd83f67748308c4a6aeb1f394064e5599d834af) বিল্ড(deps): বাম্প docker/লগইন-অ্যাকশন
+* বিল্ড(ডিপস): 3টি আপডেটের সাথে কোডকিউএল-অ্যাকশন গ্রুপকে বাম্প করুন ([#13922](https://github.com/containerd/containerd/pull/13922))
+  * [`cd9113b9d5`](https://github.com/containerd/containerd/commit/cd9113b9d5080672d16432d153894c043c6d4181) বিল্ড(deps): 3টি আপডেট সহ codeql-অ্যাকশন গ্রুপকে বাম্প করুন
+* বিল্ড(ডিপস): বাম্প অ্যাকশন/স্টেল 10.4.0 থেকে 11.0.0 ([#13923](https://github.com/containerd/containerd/pull/13923))
+  * [`c013c7df4d`](https://github.com/containerd/containerd/commit/c013c7df4de764b972093164811a3953e1625ee6) বিল্ড(deps): বাম্প অ্যাকশন/স্টেল 10.4.0 থেকে 11.0.0
+* এনআরআই, অবচয়: এনআরআই অবচয়নের জন্য সতর্কতা রেকর্ড করুন এবং নির্গত করুন। ([#13916](https://github.com/containerd/containerd/pull/13916))
+  * [`bf0111a9cc`](https://github.com/containerd/containerd/commit/bf0111a9cce941c99c347402da48b1ef85057ad3) nri, অবচয়: পুরানো NRI প্লাগইনগুলির জন্য সতর্কতা নির্গত করুন৷
+* শিম মুছে ফেলার ত্রুটিতে আরও প্রসঙ্গ যোগ করুন ([#13912](https://github.com/containerd/containerd/pull/13912))
+  * [`29058e6501`](https://github.com/containerd/containerd/commit/29058e6501b1db3a17072edcf92ecdab0ab010ee) শিম মুছে ফেলার ত্রুটিতে আরও প্রসঙ্গ যোগ করুন
+* `github.com/opencontainers/runtime-tools` ([#13519](https://github.com/containerd/containerd/pull/13519)) এর উপর নির্ভরতা সরান
+  * [`e01c004cc6`](https://github.com/containerd/containerd/commit/e01c004cc6edaf1c671d91dc303ec1e302373d95) `github.com/opencontainers/runtime-tools` এর উপর নির্ভরতা সরান
+* রানটাইম ফিচারের ডিফল্ট সেট করুন।UserNamespacesHostNetwork সত্য ([#13162](https://github.com/containerd/containerd/pull/13162))
+  * [`a909c305c4`](https://github.com/containerd/containerd/commit/a909c305c42acf2dea318f51ac8a4175be375ed7) রানটাইম ফিচারের ডিফল্ট সেট করুন। ইউজারনেমস্পেস হোস্টনেটওয়ার্ক সত্যে
+* ডক্স: erofs ডক্স আপডেট করুন ([#13907](https://github.com/containerd/containerd/pull/13907))
+  * [`0d21db6bf5`](https://github.com/containerd/containerd/commit/0d21db6bf5fb869f515a9b1ca26ecce172871ff0) ডক্স: এরফস টার ইনডেক্স মোড বিভাগে রিফ্লো করুন
+  * [`a23e4a127a`](https://github.com/containerd/containerd/commit/a23e4a127a580759c24138a96e45b32347ffd1f3) ডক্স: এরফস লেয়ার কন্টেন্ট ক্যাশে নথিভুক্ত করুন
+* প্যাক আনপ্যাক করুন: সমান্তরাল মোডে শীর্ষহাফ ত্রুটিগুলি ফেলে দেবেন না ([#13902](https://github.com/containerd/containerd/pull/13902))
+  * [`a35da471f3`](https://github.com/containerd/containerd/commit/a35da471f36265ff4e4c62c2a47aa230aba49bb3) আনপ্যাক: সমান্তরাল মোডে শীর্ষহাফ ত্রুটিগুলি ফেলে দেবেন না
+* cri: কন্টেইনার_স্টার্ট_টাইম_সেকেন্ড ইউনিট রূপান্তর ঠিক করুন ([#13897](https://github.com/containerd/containerd/pull/13897))
+  * [`71bc89b288`](https://github.com/containerd/containerd/commit/71bc89b2885fcb5c85e73457056a42c57b6d6897) cri: কন্টেইনার_স্টার্ট_টাইম_সেকেন্ড ইউনিট রূপান্তর ঠিক করুন
+* রিমোটস/docker: রেজিস্ট্রি সতর্কতাগুলি সমাধানকারীর কাছে প্রচার করুন ([#12698](https://github.com/containerd/containerd/pull/12698))
+  * [`80975e2c75`](https://github.com/containerd/containerd/commit/80975e2c75f4c72a5a4a7c6afbe320634f5e1ad4) রিমোট/docker: রেজিস্ট্রি সতর্কতাগুলি সমাধানকারীর কাছে প্রচার করুন
+* সেলিনাক্সকে v1.15.1 এ বাম্প করুন, SetProcessKind ব্যবহার করুন ([#13395](https://github.com/containerd/containerd/pull/13395))
+  * [`ba3a464b8d`](https://github.com/containerd/containerd/commit/ba3a464b8dbbae3481b8f5b9a6e8b665845caf40) oc/selinux-এ v1.15.1, SetProcessKind ব্যবহার করুন
+  * [`4167499888`](https://github.com/containerd/containerd/commit/416749988858ac217df215a27687f4acf4117068) deps: oc/selinux থেকে v1.14.1
+* erofs: একাধিক ক্যাশে ডিরেক্টরির অনুমতি দিন ([#13900](https://github.com/containerd/containerd/pull/13900))
+  * [`7df6bb0a67`](https://github.com/containerd/containerd/commit/7df6bb0a67eff453df5a7b753704edb574d8f326) erofs: একাধিক স্তর সামগ্রী ক্যাশে ডিরেক্টরির অনুমতি দিন
+* api সংস্করণ v1.12.0-beta.0 ([#13906](https://github.com/containerd/containerd/pull/13906)) এ আপডেট করুন
+  * [`a272df5685`](https://github.com/containerd/containerd/commit/a272df568584d45ccc559bd1019e748d604952cb) api সংস্করণ v1.12.0-beta.0 এ আপডেট করুন
+* বিল্ড(ডিপস): 3টি আপডেটের সাথে কোডকিউএল-অ্যাকশন গ্রুপকে বাম্প করুন ([#13885](https://github.com/containerd/containerd/pull/13885))
+  * [`406c8dc44a`](https://github.com/containerd/containerd/commit/406c8dc44af3e44017b146762ebddf2ec9be5afa) বিল্ড(deps): 3টি আপডেট সহ codeql-অ্যাকশন গ্রুপকে বাম্প করুন
+* release note-এর জন্য api/v1.12.0-beta.0 ([#13899](https://github.com/containerd/containerd/pull/13899)) প্রস্তুত করুন
+  * [`0ff04dc3f7`](https://github.com/containerd/containerd/commit/0ff04dc3f7934523f6a2001e67d9572d4a9d4885) api/v1.12.0-beta.0 এর জন্য release note প্রস্তুত করুন
+* erofs: সামগ্রী ক্যাশের সাথে সমান্তরাল আনপ্যাক সক্ষম করুন ([#13826](https://github.com/containerd/containerd/pull/13826))
+  * [`257a5900b0`](https://github.com/containerd/containerd/commit/257a5900b054c157ef87e85f889cd33887b342f9) কোর/আনপ্যাক: শুধুমাত্র-পঠন মাউন্টের মাধ্যমে স্টেজড লেয়ার সনাক্ত করুন
+  * [`1e001e6dfe`](https://github.com/containerd/containerd/commit/1e001e6dfe711e3d81582e94e30162bbd889ba48) erofs: সমান্তরাল আনপ্যাক সহ স্তর সামগ্রী ক্যাশে কাজ করে
+* cri: সম্পূর্ণ স্যান্ডবক্স মেট্রিক্স ড্রপ করার পরিবর্তে ব্যর্থ কন্টেইনার এড়িয়ে যান ([#13896](https://github.com/containerd/containerd/pull/13896))
+  * [`34524e8a68`](https://github.com/containerd/containerd/commit/34524e8a689107e8c6f1bfb844457d2f70b2db83) cri: সম্পূর্ণ স্যান্ডবক্স মেট্রিক্স ফেলে দেওয়ার পরিবর্তে ব্যর্থ কন্টেইনার এড়িয়ে যান
+* ctr: EROFS fsview নিবন্ধন করুন ([#13891](https://github.com/containerd/containerd/pull/13891))
+  * [`0d37ad2683`](https://github.com/containerd/containerd/commit/0d37ad2683f32544ac565e326746c2e76418ef28) ctr: রেজিস্টার EROFS fsview
+* v2.4.0-beta.0 ([#13865](https://github.com/containerd/containerd/pull/13865)) এর জন্য release notes প্রস্তুত করুন
+  * [`f46e608b9b`](https://github.com/containerd/containerd/commit/f46e608b9ba263dfd809b983f67f377c79d3c063) v2.4.0-beta.0 এর জন্য release note প্রস্তুত করুন
+* cri: CreateContainer এ পুনরুদ্ধার সরান ([#13871](https://github.com/containerd/containerd/pull/13871))
+  * [`91be73ba62`](https://github.com/containerd/containerd/commit/91be73ba6233ffcf6e652710bfec6b4127bdd5c2) cri: CreateContainer এ পুনরুদ্ধার সরান
+* ইন্টিগ্রেশন: স্থানীয়ভাবে হোয়াইটআউট-টেস্ট ইমেজ তৈরি করুন ([#13735](https://github.com/containerd/containerd/pull/13735))
+* [`f418688f2c`](https://github.com/containerd/containerd/commit/f418688f2ccf048f79b89dd634190db9054fce58) ইন্টিগ্রেশন: স্থানীয়ভাবে হোয়াইটআউট-টেস্ট ইমেজ তৈরি করুন
+* ডক্স/নিরাপত্তা: নিরাপত্তা রিপোর্ট ট্রাইজের মানদণ্ড আপডেট করুন ([#13873](https://github.com/containerd/containerd/pull/13873))
+  * [`fdf814c21a`](https://github.com/containerd/containerd/commit/fdf814c21a379caf5327141c28422ba06da92bd8) ডক্স/নিরাপত্তা: নিরাপত্তা প্রতিবেদন ট্রাইজের মানদণ্ড আপডেট করুন
+* স্ন্যাপশট/এরফস: একটি মার্জড fsmeta ([#13860](https://github.com/containerd/containerd/pull/13860)) এর উপরে লোয়ারগুলিকে স্ট্যাক করে রাখুন
+  * [`01f5087866`](https://github.com/containerd/containerd/commit/01f508786623f0fb49d50b42f3e3975155d24b80) স্ন্যাপশট/erofs: একটি মার্জ করা fsmeta উপরে স্তুপীকৃত রাখুন
+* বিল্ড(ডিপস): বাম্প github.com/containerd/imgcrypt/v2 থেকে 2.0.2 থেকে 2.0.3 ([#13862](https://github.com/containerd/containerd/pull/13862))
+  * [`fbbe206722`](https://github.com/containerd/containerd/commit/fbbe206722df93289a3ac31faa404a8ae12d5a77) বিল্ড(deps): বাম্প github.com/containerd/imgcrypt/v2 থেকে 2.0.2 থেকে 2.0.3
+* কর্মপ্রবাহ/বাসি: অব্যাহতি অগ্রাধিকার এবং স্থিতি লেবেল ([#13869](https://github.com/containerd/containerd/pull/13869))
+  * [`565606decf`](https://github.com/containerd/containerd/commit/565606decf292fcbb0c215ca6066732b9adbe7d9) কর্মপ্রবাহ/বাসি: অব্যাহতি অগ্রাধিকার এবং স্থিতি লেবেল
+* cri: CreateContainer ([#13838](https://github.com/containerd/containerd/pull/13838)) এ পুনরুদ্ধার বন্ধ করুন
+  * [`a3f99ba690`](https://github.com/containerd/containerd/commit/a3f99ba6900c4f3a25bfbc32e6f2fba84cd00468) cri: CreateContainer-এ পুনরুদ্ধার বন্ধ করুন
+* অভ্যন্তরীণ/ওম: স্টপ ([#13856](https://github.com/containerd/containerd/pull/13856)) ম্যাপ থেকে প্রহরী সরিয়ে মেমরি লিক ঠিক করুন
+  * [`7f9455628a`](https://github.com/containerd/containerd/commit/7f9455628a53c20e33956c49d33ef0ab65f6e071) অভ্যন্তরীণ/oom: স্টপে মানচিত্র থেকে প্রহরী সরিয়ে মেমরি লিক ঠিক করুন
+* বিল্ড(ডিপস): বাম্প github.com/klauspost/compress 1.19.0 থেকে 1.19.1 ([#13861](https://github.com/containerd/containerd/pull/13861))
+  * [`7fdc69ca0c`](https://github.com/containerd/containerd/commit/7fdc69ca0c70775aef6a7503c0e70e3edf0d01f5) বিল্ড(deps): বাম্প github.com/klauspost/compress 1.19.0 থেকে 1.19.1
+* বিল্ড(ডিপস): বাম্প github.com/prometheus/client_golang 1.23.2 থেকে 1.24.0 ([#13863](https://github.com/containerd/containerd/pull/13863))
+  * [`af9ded8e88`](https://github.com/containerd/containerd/commit/af9ded8e8873266e96587f8baec6e9a75ff96ce6) বিল্ড(deps): বাম্প github.com/prometheus/client_golang
+* বিল্ড(ডিপস): 3টি আপডেটের সাথে কোডকিউএল-অ্যাকশন গ্রুপকে বাম্প করুন ([#13864](https://github.com/containerd/containerd/pull/13864))
+  * [`ef89efe0d0`](https://github.com/containerd/containerd/commit/ef89efe0d0f280bf3626b4bd111f6190c1e77ae9) বিল্ড(deps): 3টি আপডেট সহ codeql-অ্যাকশন গ্রুপকে বাম্প করুন
+* ci: dependabot: গ্রুপ docker/* এবং কোডকিউএল অ্যাকশন আপডেট ([#13847](https://github.com/containerd/containerd/pull/13847))
+  * [`069df6c325`](https://github.com/containerd/containerd/commit/069df6c325876e18221da9059f2c8e5195b94f28) ci: dependabot: গ্রুপ docker/* এবং কোডকিউএল অ্যাকশন আপডেট
+* উইন্ডোজে ডিফল্টরূপে স্ক্রাবলগ ব্যবহার করুন ([#13837](https://github.com/containerd/containerd/pull/13837))
+  * [`18a01c0020`](https://github.com/containerd/containerd/commit/18a01c0020c5d9bdb6d6d4850ffb37b74e6959ee) ctr: উইন্ডোজের জন্য --scrub-logs পতাকা যোগ করুন
+  * [`f4e7944625`](https://github.com/containerd/containerd/commit/f4e79446256734cddf3f8178edb10a8323264307) cri/config: উইন্ডোজে ডিফল্টরূপে ScrubLogs ব্যবহার করুন
+* pkg/epoch: নেতিবাচক SOURCE_DATE_EPOCH মান প্রত্যাখ্যান করুন ([#13817](https://github.com/containerd/containerd/pull/13817))
+  * [`41f6f0e877`](https://github.com/containerd/containerd/commit/41f6f0e87705f15f273cc25107fd7c1dabd1431e) pkg/epoch: ঋণাত্মক SOURCE_DATE_EPOCH মান প্রত্যাখ্যান করুন
+* বিল্ড(ডিপস): বাম্প অ্যাকশন/চেকআউট 7.0.0 থেকে 7.0.1 ([#13844](https://github.com/containerd/containerd/pull/13844))
+  * [`4fa23707c8`](https://github.com/containerd/containerd/commit/4fa23707c89e8244878e12a1b98e3f59795082b0) বিল্ড(deps): 7.0.0 থেকে 7.0.1 পর্যন্ত বাম্প অ্যাকশন/চেকআউট
+* বিল্ড(ডিপস): বাম্প google.golang.org/grpc 1.82.0 থেকে 1.82.1 ([#13842](https://github.com/containerd/containerd/pull/13842))
+  * [`c8fdb63ea1`](https://github.com/containerd/containerd/commit/c8fdb63ea194f05bef962fb758a75641a3b8fcf0) বিল্ড(deps): বাম্প google.golang.org/grpc 1.82.0 থেকে 1.82.1
+* core/runtime/v2: ড্রপ চেকপয়েন্টসিটিএল মডিউল নির্ভরতা ([#13839](https://github.com/containerd/containerd/pull/13839))
+  * [`9c6b71c95c`](https://github.com/containerd/containerd/commit/9c6b71c95c8486226eb480bc1b316a0fca2255c4) core/runtime/v2: ড্রপ চেকপয়েন্টসিটিএল মডিউল নির্ভরতা
+* সামগ্রী তৈরি ইভেন্টে মিডিয়া প্রকার অন্তর্ভুক্ত করুন ([#13833](https://github.com/containerd/containerd/pull/13833))
+  * [`a452c2e230`](https://github.com/containerd/containerd/commit/a452c2e2304d43f48299ed2663ed82673b25be81) সামগ্রী তৈরি ইভেন্টে মিডিয়া প্রকার অন্তর্ভুক্ত করুন
+* বিল্ড(ডিপস): বাম্প github.com/fsnotify/fsnotify 1.9.0 থেকে 1.10.1 ([#13343](https://github.com/containerd/containerd/pull/13343))
+  * [`b1085e19b7`](https://github.com/containerd/containerd/commit/b1085e19b75310d2b480b07a83d99939b2941b98) বিল্ড(deps): বাম্প github.com/fsnotify/fsnotify 1.9.0 থেকে 1.10.1
+* cri: স্ট্রিমিং RPC যোগ করুন ([#13187](https://github.com/containerd/containerd/pull/13187))
+  * [`47c7085d22`](https://github.com/containerd/containerd/commit/47c7085d222160d8d944ef55251c963d62036e03) cri: স্ট্রিমিং RPC যোগ করুন
+* CRI ([#13453](https://github.com/containerd/containerd/pull/13453)) এর জন্য []বাইট envvar মান হ্যান্ডেল করুন
+  * [`b824ddc0b5`](https://github.com/containerd/containerd/commit/b824ddc0b5bc882ce0bad8564fc28c64e67458ab) হ্যান্ডেল []বাইট envvar মান
+* [`78abbfb7f7`](https://github.com/containerd/containerd/commit/78abbfb7f7c0459ffe5ee81ae2f2740b9de591ad) v0.36.x kubernetes নির্ভরতায় আপডেট করুন
+* বিল্ড(ডিপস): বাম্প github.com/erofs/go-erofs 0.3.0 থেকে 0.3.1 ([#13820](https://github.com/containerd/containerd/pull/13820))
+  * [`6e4c6acc0d`](https://github.com/containerd/containerd/commit/6e4c6acc0dc4b81b25f5008ec20e8ed6bc4cac5f) বিল্ড(deps): বাম্প github.com/erofs/go-erofs 0.3.0 থেকে 0.3.1
+* শিম_লোড: শিম ফাঁস হওয়ার কথা বিবেচনা করুন যদি আমরা পিডগুলি খুঁজে না পাই ([#13790](https://github.com/containerd/containerd/pull/13790))
+  * [`54a5a606cb`](https://github.com/containerd/containerd/commit/54a5a606cb8438cafe483507c8dbeedcfc963e8b) শিম_লোড: শিম ফাঁস বিবেচনা করুন শুধুমাত্র যদি আমরা পিড খুঁজে না পাই
+* উইন্ডোতে ফ্ল্যাকি সিআই ঠিক করুন ([#13827](https://github.com/containerd/containerd/pull/13827))
+  * [`dd654ecca0`](https://github.com/containerd/containerd/commit/dd654ecca04082541f953062f8008fa3e78d9ee7) ফিক্সে উইন্ডোজে \x00 নেই
+  * [`5c620e984f`](https://github.com/containerd/containerd/commit/5c620e984fdae621e910e74454dac2124f6a9903) উইন্ডোজে NET/নেটওয়ার্ক CI ব্যর্থতা ঠিক করুন
+* বিল্ড: বাম্প github.com/containerd/nri ([#13812](https://github.com/containerd/containerd/pull/13812))
+  * [`5d35f9ef97`](https://github.com/containerd/containerd/commit/5d35f9ef9774e64f012c801c12af6e5c2ff2d729) বিল্ড: বাম্প github.com/containerd/nri
+* বিল্ড(ডিপস): বাম্প golang.org/x/net 0.51.0 থেকে 0.55.0 এ /api ([#13819](https://github.com/containerd/containerd/pull/13819))
+  * [`52c5f1f64e`](https://github.com/containerd/containerd/commit/52c5f1f64e2184af56f3550940db29ccdb94e576) বিল্ড(deps): বাম্প golang.org/x/net থেকে 0.51.0 থেকে 0.55.0 এ /api
+* ডক্স: [ডিবাগ] ঠিকানার জন্য সঠিক ডিফল্ট ([#13821](https://github.com/containerd/containerd/pull/13821))
+  * [`1a7d78e0b9`](https://github.com/containerd/containerd/commit/1a7d78e0b9bbd5a756d316acf592ec619f506231) ডক্স: [ডিবাগ] ঠিকানার জন্য সঠিক ডিফল্ট
+* এরফস স্ন্যাপশটারের জন্য উষ্ণ চিত্র ক্যাশে সমর্থন করুন ([#13813](https://github.com/containerd/containerd/pull/13813))
+  * [`82a47efe92`](https://github.com/containerd/containerd/commit/82a47efe92a079b0cd9837a2e2a5fb1b6822e5c8) dmverity সমর্থন
+  * [`f52e748f16`](https://github.com/containerd/containerd/commit/f52e748f164d0a90fdea9effd1bcb90df9f64336) ctr: erofs লেয়ার ক্যাশে পপুলেট করতে build-erofs-cache যোগ করুন
+  * [`728093bdca`](https://github.com/containerd/containerd/commit/728093bdca8837673ed43eb17821a53c28d9ee80) স্ন্যাপশট/erofs: একটি বিষয়বস্তু ক্যাশে থেকে উৎস প্রাক-রূপান্তরিত স্তর
+* ডক্স: হুমকি মডেল এবং ট্রাইজ গাইড যোগ করুন ([#12942](https://github.com/containerd/containerd/pull/12942))
+  * [`3a3eddcbf9`](https://github.com/containerd/containerd/commit/3a3eddcbf99b741dda7b0b8aad1059cab6a251a6) ডক্স: হুমকি মডেল এবং ট্রায়াজ গাইড যোগ করুন
+* বিল্ড(ডিপস): গোলং-এক্স গ্রুপে ([#13806](https://github.com/containerd/containerd/pull/13806)) 0.37.0 থেকে 0.38.0 পর্যন্ত বাম্প golang.org/x/mod
+  * [`9ead7c087d`](https://github.com/containerd/containerd/commit/9ead7c087df39b1d07f0e24e28e76a8172d0fdf5) বিল্ড(deps): golang-x গ্রুপে golang.org/x/mod বাম্প
+* বিল্ড(ডিপস): 4.1.0 থেকে 4.1.1 ([#13688](https://github.com/containerd/containerd/pull/13688)) বাম্প অ্যাকশন/প্রত্যয়িত-বিল্ড-প্রোভেন্যান্স
+  * [`43866c6a3f`](https://github.com/containerd/containerd/commit/43866c6a3f8d311196ccd9e3131c06257dbc6103) বিল্ড(ডিপস): 4.1.0 থেকে 4.1.1 পর্যন্ত বাম্প অ্যাকশন/প্রত্যয়িত-বিল্ড-প্রোভেন্যান্স
+* fsmount: সেলিনাক্স মাউন্ট প্যারামিটার পার্সিং ঠিক করুন ([#13754](https://github.com/containerd/containerd/pull/13754))
+  * [`dd2bcfc643`](https://github.com/containerd/containerd/commit/dd2bcfc6438e51ca8eae7f72543fcfd7034cdd39) fsmount: সেলিনাক্স মাউন্ট প্যারামিটার পার্সিং ঠিক করুন
+* বিল্ড(ডিপস): বাম্প github/codeql-action/upload-sarif 4.36.2 থেকে 4.37.0 ([#13810](https://github.com/containerd/containerd/pull/13810))
+  * [`624c8e85bd`](https://github.com/containerd/containerd/commit/624c8e85bdf66985038097ec4e1a2539e3bf4055) বিল্ড(deps): বাম্প github/codeql-action/upload-sarif
+* বিল্ড(ডিপস): বাম্প docker/setup-buildx-action 4.1.0 থেকে 4.2.0 ([#13765](https://github.com/containerd/containerd/pull/13765))
+  * [`51355849a7`](https://github.com/containerd/containerd/commit/51355849a7299cadb066c8f42ad7987035429229) বিল্ড(deps): বাম্প docker/setup-buildx-action 4.1.0 থেকে 4.2.0
+* বিল্ড(ডিপস): বাম্প docker/লগইন-অ্যাকশন 4.2.0 থেকে 4.4.0 ([#13772](https://github.com/containerd/containerd/pull/13772))
+  * [`a9bb893ecb`](https://github.com/containerd/containerd/commit/a9bb893ecbefc861a66ce614d02a1ad35c3265ad) বিল্ড(deps): বাম্প docker/লগইন-অ্যাকশন 4.2.0 থেকে 4.4.0
+* বিল্ড(ডিপস): বাম্প github.com/pelletier/go-toml/v2 2.4.2 থেকে 2.4.3 ([#13807](https://github.com/containerd/containerd/pull/13807))
+  * [`10e0d68a94`](https://github.com/containerd/containerd/commit/10e0d68a948f1dcee27992e922bb1e0f98e9ba59) বিল্ড(deps): বাম্প github.com/pelletier/go-toml/v2 থেকে 2.4.2 থেকে 2.4.3
+* বিল্ড(ডিপস): বাম্প অ্যাকশন/স্টেল 10.3.0 থেকে 10.4.0 ([#13811](https://github.com/containerd/containerd/pull/13811))
+  * [`a4b1e9a44b`](https://github.com/containerd/containerd/commit/a4b1e9a44b319b68b4339411445ccf4af0b0d708) বিল্ড(deps): বাম্প অ্যাকশন/স্টেল 10.3.0 থেকে 10.4.0
+* README: গো রিপোর্ট কার্ড ব্যাজ সরান ([#13741](https://github.com/containerd/containerd/pull/13741))
+  * [`5de7b675c6`](https://github.com/containerd/containerd/commit/5de7b675c652181b2476ea3d7f8e6c51a82cfef2) README: Go Report Card ব্যাজ সরান
+* ওভারলে: কনফিগার করা সূচক মাউন্ট বিকল্পকে ওভাররাইড করবেন না ([#13805](https://github.com/containerd/containerd/pull/13805))
+  * [`5e25f36e5e`](https://github.com/containerd/containerd/commit/5e25f36e5e23fdd759cbc87fb3dad61e7742da10) ওভারলে: কনফিগার করা সূচক মাউন্ট বিকল্পকে ওভাররাইড করবেন না
+* কোর/মাউন্ট/ম্যানেজার: TestMkdirHandler ব্যর্থতার বার্তা উন্নত করুন ([#13800](https://github.com/containerd/containerd/pull/13800))
+  * [`807fbc13dc`](https://github.com/containerd/containerd/commit/807fbc13dcff3ecf77e0b9add9d575146e8256d3) কোর/মাউন্ট/ম্যানেজার: TestMkdirHandler ব্যর্থতার বার্তা উন্নত করুন
+* core/runtime/v2: প্রোটোবাফ শিম রেসপন্স বাইট সংরক্ষণ করুন ([#13801](https://github.com/containerd/containerd/pull/13801))
+  * [`dac4ea43f3`](https://github.com/containerd/containerd/commit/dac4ea43f366561df1931ef4a4b4cd7fd27f80c5) core/runtime/v2: প্রোটোবাফ শিম রেসপন্স বাইট সংরক্ষণ করুন
+* দেব শাখার বিরুদ্ধে CI চালান ([#13748](https://github.com/containerd/containerd/pull/13748))
+  * [`6c438b0479`](https://github.com/containerd/containerd/commit/6c438b0479adfe31c1b2e3420e905c858c4eac6b) দেব শাখার বিরুদ্ধে CI চালান
+* বাসি বট সীমা বাড়ান ([#13780](https://github.com/containerd/containerd/pull/13780))
+  * [`12f6a4d585`](https://github.com/containerd/containerd/commit/12f6a4d585448729e3101906087e08b31a33d26b) বাসি বটের সীমা বাড়ান
+* pkg/আর্কাইভ: লেয়ার হেডারে রেঞ্জের বাইরের ডিভাইস নম্বর প্রত্যাখ্যান করুন ([#13792](https://github.com/containerd/containerd/pull/13792))
+  * [`0205398ac2`](https://github.com/containerd/containerd/commit/0205398ac25d256ca90f76f4981e57e0dfb5a3aa) pkg/আর্কাইভ: লেয়ার হেডারে রেঞ্জের বাইরের ডিভাইস নম্বর প্রত্যাখ্যান করুন
+* ব্লকসিম কনফিগারেশন এবং প্লাগইন ইনিশিয়ালাইজেশন পরিবর্তন ([#13469](https://github.com/containerd/containerd/pull/13469))
+  * [`5ae5d993e6`](https://github.com/containerd/containerd/commit/5ae5d993e6edeffb94ef18a7f2270d805d1725e3) ব্লক সিআইএম প্লাগইন ইনিট চেকের জন্য IsBlockCimWriteSupported ব্যবহার করে
+  * [`8fbeab28d2`](https://github.com/containerd/containerd/commit/8fbeab28d263a3a0bbea4bbe398e449725f11015) ব্লক সিআইএম স্ন্যাপশটারের জন্য ভুল ডিফল্ট কনফিগার মান ঠিক করুন
+* v1.5.1 ([#13791](https://github.com/containerd/containerd/pull/13791)) এ রানক আপডেট করুন
+  * [`21efcf19a4`](https://github.com/containerd/containerd/commit/21efcf19a402cc15a45a00a94321c8e463a0d5e9) v1.5.1 তে রানক আপডেট করুন
+* ci: বাউন্ড গো ফাজিং বাই এক্সিকিউশন কাউন্ট ([#13757](https://github.com/containerd/containerd/pull/13757))
+  * [`c1b9b78f47`](https://github.com/containerd/containerd/commit/c1b9b78f473f2936fb5d3f06b147d0a01f7a12dc) ci: মৃত্যুদন্ডের সংখ্যা দ্বারা আবদ্ধ হয়ে যান
+* নন-রাঙ্ক রানটাইমের জন্য ইন্ট্রোস্পেক্ট OCI রানটাইম বৈশিষ্ট্য ([#13504](https://github.com/containerd/containerd/pull/13504))
+  * [`fd7819bcb7`](https://github.com/containerd/containerd/commit/fd7819bcb7d5fa60d2e05861b64eed758840020f) ফিক্স(cri): নন-রাঙ্ক রানটাইমের জন্য অন্তর্নিহিত OCI রানটাইম বৈশিষ্ট্য
+* বিল্ড(ডিপস): বাম্প github.com/klauspost/compress 1.18.6 থেকে 1.19.0 ([#13768](https://github.com/containerd/containerd/pull/13768))
+  * [`61a70e7ef2`](https://github.com/containerd/containerd/commit/61a70e7ef2d1fa611065fff1fdfd83505bb0f87a) বিল্ড(deps): বাম্প github.com/klauspost/compress 1.18.6 থেকে 1.19.0
+* বিল্ড(ডিপস): 2টি আপডেট সহ 1টি ডিরেক্টরি জুড়ে গোল্যাং-এক্স গ্রুপকে বাম্প করুন ([#13766](https://github.com/containerd/containerd/pull/13766))
+  * [`d5657dbf64`](https://github.com/containerd/containerd/commit/d5657dbf64242a74ce463e30119ecbf31130538e) বিল্ড(ডিপস): 2টি আপডেট সহ 1টি ডিরেক্টরি জুড়ে গোল্যাং-এক্স গ্রুপ বাম্প করুন
+* বিল্ড(ডিপস): বাম্প google.golang.org/grpc 1.81.1 থেকে 1.82.0 ([#13767](https://github.com/containerd/containerd/pull/13767))
+  * [`bfae6f3513`](https://github.com/containerd/containerd/commit/bfae6f35131f6c40a48001aa3af4d534b89dbe25) বিল্ড(deps): বাম্প google.golang.org/grpc থেকে 1.81.1 থেকে 1.82.0
+* বিল্ড(ডিপস): github.com/containerd/ttrpc থেকে v1.2.9 ([#13740](https://github.com/containerd/containerd/pull/13740))
+  * [`658a1c78b5`](https://github.com/containerd/containerd/commit/658a1c78b52e25002c9c26a504055c8d3af09ea3) বিল্ড(deps): বাম্প github.com/containerd/ttrpc থেকে v1.2.9
+* CI: ভ্যাগ্রান্টকে লিমাতে স্থানান্তর করুন ([#13728](https://github.com/containerd/containerd/pull/13728))
+  * [`a42b09aaa6`](https://github.com/containerd/containerd/commit/a42b09aaa6719d5956b72fd6a2c6c164970bece2) CI: ভ্যাগ্রান্টকে লিমাতে স্থানান্তর করুন
+* RELEASES.md: 2.1 EOL চিহ্নিত করুন এবং সর্বশেষ 1.7/2.0/2.1/2.2/2.3 ট্যাগগুলি আপডেট করুন ([#13739](https://github.com/containerd/containerd/pull/13739)
+  * [`617944babe`](https://github.com/containerd/containerd/commit/617944babe00b8d7df7db31fca7b3bd913bd6e0b) RELEASES.md: 2.1 EOL চিহ্নিত করুন এবং সর্বশেষ 1.7/2.0/2.1/2.2/2.3 ট্যাগ আপডেট করুন
+* রিমোটস: রেজিস্ট্রি 4xx প্রতিক্রিয়াগুলিতে সারফেস ওসিআই এরর বডি ([#13547](https://github.com/containerd/containerd/pull/13547))
+  * [`5c66703ee3`](https://github.com/containerd/containerd/commit/5c66703ee37a122f813f9cd1cb37c792e9f7097c) রিমোট: GET ফলব্যাকের মাধ্যমে HEAD 403-এ সারফেস OCI এরর বডি
+* CRIU ইনস্টল না থাকলে চেকপয়েন্ট পুনরুদ্ধার কোডপাথ অক্ষম করুন ([#13664](https://github.com/containerd/containerd/pull/13664))
+  * [`81350a5d9a`](https://github.com/containerd/containerd/commit/81350a5d9a7a4299ed88ce188062badc986b9e6c) github/ওয়ার্কফ্লোস: node-e2e-এ criu ইনস্টল করুন
+  * [`06495733b2`](https://github.com/containerd/containerd/commit/06495733b2c3b21433ec6e5d6e2e329726e3a181) cri: enable_criu কনফিগারেশন বিকল্প যোগ করুন
+  * [`186397511b`](https://github.com/containerd/containerd/commit/186397511b62120b4b99157005268339be84e796) cri: CRIU প্রাপ্যতা এবং সংস্করণ আগে থেকেই যাচাই করুন
+* আপডেট করুন 1.26.5 ([#13725](https://github.com/containerd/containerd/pull/13725)) এ যান
+  * [`2b017f12b5`](https://github.com/containerd/containerd/commit/2b017f12b5759e0298d13eb9c072ab652a7bf516) আপডেট 1.26.5-এ যান
+* কৃতিত্ব: loong64 (LoongArch) বিল্ড সমর্থন যোগ করুন ([#13642](https://github.com/containerd/containerd/pull/13642))
+  * [`48c841fe2d`](https://github.com/containerd/containerd/commit/48c841fe2d17d76619e81760e842b825c7f13b95) বৈশিষ্ট্য: loong64 (LoongArch) বিল্ড সমর্থন যোগ করুন
+* হোয়াইটআউট-টেস্ট পরীক্ষার চিত্রের জন্য docker ফাইল যোগ করুন ([#13704](https://github.com/containerd/containerd/pull/13704))
+* [`cb3c0f0665`](https://github.com/containerd/containerd/commit/cb3c0f0665266c3929f0bd0086d23bc653bacd56) হোয়াইটআউট-টেস্ট পরীক্ষার চিত্রের জন্য docker ফাইল যোগ করুন
+* বিল্ড(ডিপস): 5.0.5 থেকে 6.1.0 ([#13687](https://github.com/containerd/containerd/pull/13687)) বাম্প অ্যাকশন/ক্যাশে
+  * [`ee7e56cac7`](https://github.com/containerd/containerd/commit/ee7e56cac79aff6970b56931582fe87f9baa5da3) বিল্ড(deps): 5.0.5 থেকে 6.1.0 পর্যন্ত বাম্প অ্যাকশন/ক্যাশে
+* *: bbolt স্ট্যাট ব্যবহার নিষ্ক্রিয় করুন ([#13721](https://github.com/containerd/containerd/pull/13721))
+  * [`0b7466980e`](https://github.com/containerd/containerd/commit/0b7466980e90aec50e497b05a0a7ebc937395cd5) *: bbolt স্ট্যাট ব্যবহার অক্ষম করুন
+* বিল্ড(ডিপস): বাম্প github.com/pelletier/go-toml/v2 2.4.1 থেকে 2.4.2 ([#13672](https://github.com/containerd/containerd/pull/13672))
+  * [`fb80dbbf94`](https://github.com/containerd/containerd/commit/fb80dbbf9419e3bb15fb04590d865a5c8b23dd86) বিল্ড(deps): বাম্প github.com/pelletier/go-toml/v2 থেকে 2.4.1 থেকে 2.4.2
+* pkg/kernelversion: আপস্ট্রিমের সাথে লিন্টিং এবং সিঙ্ক ঠিক করুন ([#13701](https://github.com/containerd/containerd/pull/13701))
+  * [`296f917d5d`](https://github.com/containerd/containerd/commit/296f917d5da0eaae4c12037240faa2d40b14a84d) pkg/kernelversion: আপস্ট্রিম উৎসের লিঙ্ক আপডেট করুন
+  * [`c45f911980`](https://github.com/containerd/containerd/commit/c45f911980ca2e7582333898f28bc1086c09d3fd) pkg/kernelversion: সিঙ্ক সহ কোড সরল করুন।OnceValues
+  * [`5e3e05aec7`](https://github.com/containerd/containerd/commit/5e3e05aec7f54689f588166ee6bf790427a19e15) pkg/kernelversion: ছোটখাট লিন্টিং সমস্যা সমাধান করুন
+  * [`762b89ceeb`](https://github.com/containerd/containerd/commit/762b89ceebbea1fa58c68c24c748f268fcfbb08f) pkg/kernelversion: utsname ক্ষেত্রের জন্য unix.ByteSliceToString ব্যবহার করুন
+* বাসি পিআর নীতি আপডেট করুন ([#13716](https://github.com/containerd/containerd/pull/13716))
+  * [`4f9bae6776`](https://github.com/containerd/containerd/commit/4f9bae6776084facc8e3de384d0abd50731f0700) পুরানো PR নীতি আপডেট করুন
+* ci: পিন ফগ-json রত্ন দ্বন্দ্ব সমাধান করতে ([#13707](https://github.com/containerd/containerd/pull/13707))
+  * [`84112c78c1`](https://github.com/containerd/containerd/commit/84112c78c1f70e5f115ea777f0e878f59e1074d0) ci: পিন ফগ-json মণি দ্বন্দ্ব সমাধান করতে
+* cri: পজ ইমেজের জন্য অটো-অ্যাড প্রিফিক্স ([#13513](https://github.com/containerd/containerd/pull/13513))
+  * [`c7d4057d47`](https://github.com/containerd/containerd/commit/c7d4057d47dd8c8187e6c145d254e0db201c9198) cri: পজ ইমেজের জন্য স্বয়ংক্রিয়ভাবে প্রিফিক্স যোগ করুন
+* gha: অবশিষ্ট ক্রিয়াগুলি পিন করুন এবং জিজমোর থেকে শক্তকরণ প্রয়োগ করুন ([#13597](https://github.com/containerd/containerd/pull/13597))
+  * [`0f18307820`](https://github.com/containerd/containerd/commit/0f18307820499e8ef91b8bdb23fc25f0b12ee49a) gha: কিছু মান উদ্ধৃত করুন
+  * [`0274924d74`](https://github.com/containerd/containerd/commit/0274924d743e94f9efc802f8fc054e68e4049076) gha: &quot;পড়ুন-সমস্ত&quot; অনুমতির ব্যবহারগুলি সরিয়ে দিন
+  * [`072a34d648`](https://github.com/containerd/containerd/commit/072a34d64804081aa4694732b3edfdfce4009f4f) gha: ইচ্ছাকৃতভাবে আন-পিন করা ওয়ার্কফ্লোগুলির জন্য জিজমর সতর্কতা দমন করুন
+  * [`9f0bb640ce`](https://github.com/containerd/containerd/commit/9f0bb640ce2f8775a3ad0f1383dfcaef82f8b6fb) gha: জিজমার ফিক্স প্রয়োগ করুন
+  * [`8722c46313`](https://github.com/containerd/containerd/commit/8722c4631378261544e2e69d78b978e170a477df) ঘা: বাফ-ব্রেকিং: শা দ্বারা পিন অ্যাকশন
+* রানক চেকপয়েন্ট অপশনে প্যারেন্ট পাথ যোগ করুন ([#13699](https://github.com/containerd/containerd/pull/13699))
+  * [`ea0ed51e21`](https://github.com/containerd/containerd/commit/ea0ed51e2101448874215c0de945197a1cafdea4) শিম: চেকপয়েন্টিংয়ের সময় রানকের --প্যারেন্ট-পাথ নির্দিষ্ট করার অনুমতি দিন
+* NRI GetIPs ([#13683](https://github.com/containerd/containerd/pull/13683)) এ নিল পয়েন্টার ডিরেফারেন্স ঠিক করুন
+  * [`c2dae310af`](https://github.com/containerd/containerd/commit/c2dae310af03dec3654ecbf8a0b846e86372766d) NRI GetIP-এ শূন্য পয়েন্টার ডিরেফারেন্স ঠিক করুন
+* উইন্ডোজে ([#13667](https://github.com/containerd/containerd/pull/13667)) টেম্প কনফিগার করতে SystemTemp env var সেট করুন
+  * [`faff4d66ba`](https://github.com/containerd/containerd/commit/faff4d66ba60734cf309d442266cb9a1d061e8a8) Windows এ কনফিগার টেম্পে SystemTemp env var সেট করুন
+* v0.15.0-rc.3 ([#13691](https://github.com/containerd/containerd/pull/13691)) এ রানএইচসিএস আপডেট করুন
+  * [`7c9c25d649`](https://github.com/containerd/containerd/commit/7c9c25d649c5521daed619d5462a1d3ef347b1bc) v0.15.0-rc.3 এ রানএইচসিএস আপডেট করুন
+* বিল্ড(ডিপস): বাম্প github.com/Microsoft/hcsshim 0.15.0-rc.1 থেকে 0.15.0-rc.3 ([#13690](https://github.com/containerd/containerd/pull/13690))
+  * [`d763407d4a`](https://github.com/containerd/containerd/commit/d763407d4aba357cfd3cd42ccc5d1ec19bf7a3bb) বিল্ড(deps): বাম্প github.com/Microsoft/hcsshim
+* ডিকোডের জন্য klauspost/compress/gzip ব্যবহার করুন ([#13560](https://github.com/containerd/containerd/pull/13560))
+  * [`d8f13bf4cc`](https://github.com/containerd/containerd/commit/d8f13bf4cce8b8a99ae61457cb574696fcf475e5) pkg/আর্কাইভ/কম্প্রেশন: ডিকোডের জন্য klauspost/compress/gzip ব্যবহার করুন
+* cri: Controller.Metrics এর মাধ্যমে রুট স্যান্ডবক্স পরিসংখ্যান ([#13312](https://github.com/containerd/containerd/pull/13312))
+  * [`749d8fbe45`](https://github.com/containerd/containerd/commit/749d8fbe45e2217089e07a1aa5d084a4f03968cf) স্যান্ডবক্স পরিসংখ্যান নমুনার জন্য মেট্রিক টাইমস্ট্যাম্প ব্যবহার করুন
+  * [`e8dbd24ac5`](https://github.com/containerd/containerd/commit/e8dbd24ac5a83f9d19c4d076013c9862e5374edf) cri: কন্ট্রোলারের মাধ্যমে রুট পরিসংখ্যান সংগ্রাহকের স্যান্ডবক্স পাথ।মেট্রিক্স
+  * [`309aaba2a5`](https://github.com/containerd/containerd/commit/309aaba2a5396b42992ae52e9b68ebd00e972b4d) cri: Controller.Metrics-এর মাধ্যমে রুট স্যান্ডবক্স পরিসংখ্যান
+* ডক্স: আপডেট করা errdefs pkg-এ পয়েন্ট রানটাইম ([#13410](https://github.com/containerd/containerd/pull/13410))
+  * [`668e0681a4`](https://github.com/containerd/containerd/commit/668e0681a437d1da8339b468a3048669e9efb88c) ডক্স: আপডেট করা errdefs pkg-এ পয়েন্ট রানটাইম
+* : ফাজ পরীক্ষার সময় বাড়িয়ে 60 ([#13677](https://github.com/containerd/containerd/pull/13677))
+  * [`2121a44ce7`](https://github.com/containerd/containerd/commit/2121a44ce7feaf1821b0b2a51a02b9ab3d93e56f) ফাজ টাইমআউট 60 সেকেন্ডে বাড়ান
+* বিল্ড(ডিপস): 1টি ডিরেক্টরি জুড়ে moby-sys গ্রুপে 0.4.0 থেকে 0.4.1 থেকে github.com/moby/sys/user বাম্প করুন ([#13670](https://github.com/containerd/containerd/pull/13670))
+* [`6079844dae`](https://github.com/containerd/containerd/commit/6079844dae04c8ac9de6d4cd34e1d395ddeab13e) বিল্ড(deps): বাম্প github.com/moby/sys/user
+* স্ন্যাপশট/ডেভম্যাপার: mkfs ব্যর্থতার পরে শূন্য স্ট্যাটাস এড়িয়ে চলুন ([#13633](https://github.com/containerd/containerd/pull/13633))
+  * [`5e38aadc53`](https://github.com/containerd/containerd/commit/5e38aadc536518dfe3de789c20024a9aba48f96b) স্ন্যাপশট/ডেভম্যাপার: mkfs ব্যর্থতার পরে শূন্য অবস্থা deref এড়িয়ে চলুন
+* pkg/আর্কাইভ: অপ্রয়োজনীয় github.com/moby/sys/sequential নির্ভরতা সরিয়ে দিন ([#13675](https://github.com/containerd/containerd/pull/13675))
+  * [`35f753cc44`](https://github.com/containerd/containerd/commit/35f753cc4431b2c69f84a30ac62988810f37ff0a) pkg/আর্কাইভ: অপ্রয়োজনীয় github.com/moby/sys/sequential নির্ভরতা সরান
+* pkg/oci: নতুন লাইনযুক্ত ডেটা ব্যবহার করতে TestOpenUserFileCapsReads আপডেট করুন ([#13674](https://github.com/containerd/containerd/pull/13674))
+  * [`7a7aebfcbf`](https://github.com/containerd/containerd/commit/7a7aebfcbf6d3ce24d7b50eb2d7f9676b26c91d5) pkg/oci: নতুন লাইনযুক্ত ডেটা ব্যবহার করতে TestOpenUserFileCapsReads আপডেট করুন
+* cri: image_pulling_throughput_mibps ([#13245](https://github.com/containerd/containerd/pull/13245)) থেকে ক্যাশে করা লেয়ার বাইট বাদ দিন
+  * [`16ff70b861`](https://github.com/containerd/containerd/commit/16ff70b8614592cb379dccfb0376c54cbe0e147d) cri: image_pulling_throughput_mibps যোগ করুন এবং image_pulling_throughput অবমূল্যায়ন করুন
+  * [`1755053a78`](https://github.com/containerd/containerd/commit/1755053a786fd7f027e52ead3734e3966d502cb4) cri: image_pulling_throughput থেকে ক্যাশে করা লেয়ার বাইট বাদ দিন
+* রিলিজ: ডকুমেন্ট প্ল্যাটফর্ম সমর্থন নীতি ([#13655](https://github.com/containerd/containerd/pull/13655))
+  * [`d0b3819495`](https://github.com/containerd/containerd/commit/d0b381949517c2ecd4e2b94a60450279e9aeb016) রিলিজ: ডকুমেন্ট প্ল্যাটফর্ম সমর্থন নীতি
+* v1.5.0 ([#13673](https://github.com/containerd/containerd/pull/13673)) এ রানক আপডেট করুন
+  * [`8f2bbc77a4`](https://github.com/containerd/containerd/commit/8f2bbc77a416d7034855527f4633eb388037e08c) v1.5.0 এ রানক আপডেট করুন
+* ContainerWithCheckpoint ([#13482](https://github.com/containerd/containerd/pull/13482)) এ স্ন্যাপশটার ভেরিয়েবল চেক ঠিক করুন
+  * [`57fca66a60`](https://github.com/containerd/containerd/commit/57fca66a602440bfb42b61ec8b23c9c5da73c055) [Bugfix] ContainerWithCheckpoint এ স্ন্যাপশটার ভেরিয়েবল চেক ঠিক করুন
+* বিল্ড(ডিপস): বাম্প অ্যাকশন/চেকআউট 6 থেকে 7 পর্যন্ত ([#13648](https://github.com/containerd/containerd/pull/13648))
+  * [`38aaa269c7`](https://github.com/containerd/containerd/commit/38aaa269c7f7457e5ab551fc22278ea984fe091e) বিল্ড(deps): বাম্প অ্যাকশন/চেকআউট 6 থেকে 7 পর্যন্ত
+* cri: চেকপয়েন্ট আমদানিতে সদৃশ চিত্র env vars ঠিক করুন ([#13623](https://github.com/containerd/containerd/pull/13623))
+  * [`6a677e0fd6`](https://github.com/containerd/containerd/commit/6a677e0fd61fa0200a4aa5ba57c6c200433ee7d2) cri: চেকপয়েন্ট আমদানিতে ডুপ্লিকেট করা ছবি env vars ঠিক করুন
+* cri: যখন স্যান্ডবক্স চলছে না তখন CreateContainer প্রত্যাখ্যান করুন ([#13654](https://github.com/containerd/containerd/pull/13654))
+  * [`ae30a5cad2`](https://github.com/containerd/containerd/commit/ae30a5cad24925d2aec232d31fb390aa2c77d1ff) cri: যখন স্যান্ডবক্স চলছে না তখন CreateContainer প্রত্যাখ্যান করুন
+* বিল্ড(ডিপস): github.com/mdlayher/vsock 1.2.1 থেকে 1.3.0 ([#13493](https://github.com/containerd/containerd/pull/13493))
+  * [`3fdb9abcab`](https://github.com/containerd/containerd/commit/3fdb9abcabab47168fb2acd6e516dac78675d5eb) বিল্ড(deps): বাম্প github.com/mdlayher/vsock 1.2.1 থেকে 1.3.0
+* বিল্ড(ডিপস): বাম্প github.com/intel/goresctrl থেকে 0.12.0 থেকে 0.13.0 ([#13527](https://github.com/containerd/containerd/pull/13527))
+  * [`787bb3da64`](https://github.com/containerd/containerd/commit/787bb3da649b1a676fc6ba0fcf73fe797a0c0a41) বিল্ড(deps): বাম্প github.com/intel/goresctrl থেকে 0.12.0 থেকে 0.13.0
+* oci: path ব্যবহার করুন। CgroupsPath পূরণ করতে যোগ দিন ([#13661](https://github.com/containerd/containerd/pull/13661))
+  * [`51e3a8f4ab`](https://github.com/containerd/containerd/commit/51e3a8f4ab30363239cce0de9f4aaf3927b82887) oci: পাথ ব্যবহার করুন। CgroupsPath পূরণ করতে যোগ দিন
+* বিল্ড(ডিপস): 1টি ডিরেক্টরি জুড়ে moby-sys গ্রুপে 0.6.0 থেকে 0.7.0 পর্যন্ত বাম্প github.com/moby/sys/sequential ([#13557](https://github.com/containerd/containerd/pull/13557))
+  * [`ef32a6c8ac`](https://github.com/containerd/containerd/commit/ef32a6c8ac68ec43c05a95aaac6eb118cacf5937) বিল্ড(deps): বাম্প github.com/moby/sys/sequential
+* সংকেত পরিচালনা করার আগে ট্রেসিং লগ হুক নিবন্ধন করুন ([#13411](https://github.com/containerd/containerd/pull/13411))
+  * [`125c15bcd0`](https://github.com/containerd/containerd/commit/125c15bcd09972d754284693f26857517ef9869c) সংকেত পরিচালনার আগে ট্রেসিং লগ হুক নিবন্ধন করুন
+* বিষয়বস্তু: উইন্ডোজে শেয়ারিং লঙ্ঘন পরিচালনা করুন ([#13329](https://github.com/containerd/containerd/pull/13329))
+  * [`a26143af1e`](https://github.com/containerd/containerd/commit/a26143af1e314668ff7875c3893fc48b52b4f50f) বিষয়বস্তু: উইন্ডোজে শেয়ারিং লঙ্ঘন পরিচালনা করুন
+* v0.15.0-rc.2 ([#13659](https://github.com/containerd/containerd/pull/13659)) এ রানএইচসিএস আপডেট করুন
+  * [`ceee91ff5a`](https://github.com/containerd/containerd/commit/ceee91ff5a8e161330d367cb038025d10560c88f) v0.15.0-rc.2 এ রানএইচসিএস আপডেট করুন
+* বিল্ড(ডিপস): বাম্প go.etcd.io/bbolt 1.4.3 থেকে 1.5.0 ([#13649](https://github.com/containerd/containerd/pull/13649))
+  * [`7f3f8fffdd`](https://github.com/containerd/containerd/commit/7f3f8fffdd743b93450ada2fb50742131d4c6bc5) বিল্ড(deps): বাম্প go.etcd.io/bbolt থেকে 1.4.3 থেকে 1.5.0
+* cri: mutateImageMount() ব্যর্থ হলে নতুন মাউন্টটি ফাঁস করবেন না ([#13656](https://github.com/containerd/containerd/pull/13656))
+  * [`a88ce40fd1`](https://github.com/containerd/containerd/commit/a88ce40fd12e50de3c9252a88e79ba1cd3c51131) cri: mutateImageMount() ব্যর্থ হলে নতুন মাউন্ট ফাঁস করবেন না
+* বিল্ড(ডিপস): বাম্প সফটপ্রপস/অ্যাকশন-জিএইচ-রিলিজ 3.0.0 থেকে 3.0.1 ([#13650](https://github.com/containerd/containerd/pull/13650))
+  * [`d568ae9cb5`](https://github.com/containerd/containerd/commit/d568ae9cb5b435bec0666dddbbb9ffbdfbefd98e) বিল্ড(deps): বাম্প সফটপ্রপস/অ্যাকশন-জিএইচ-রিলিজ 3.0.0 থেকে 3.0.1
+* বিল্ড(ডিপস): বাম্প github.com/pelletier/go-toml/v2 2.3.1 থেকে 2.4.1 ([#13651](https://github.com/containerd/containerd/pull/13651))
+  * [`f407302bab`](https://github.com/containerd/containerd/commit/f407302bab3d993a508236805e196936a06f42b3) বিল্ড(deps): বাম্প github.com/pelletier/go-toml/v2 থেকে 2.3.1 থেকে 2.4.1
+* ডক্স: এনআরআই গাইডে ([#13618](https://github.com/containerd/containerd/pull/13618)) নকল শব্দ ঠিক করুন
+  * [`59ccb0029b`](https://github.com/containerd/containerd/commit/59ccb0029ba1e279c79f8870f316174861fe487c) ডক্স: NRI গাইডে ডুপ্লিকেট করা শব্দ ঠিক করুন
+* GC সংগ্রহের প্রসঙ্গে ফরোয়ার্ড রেফারেন্স যোগ করুন ([#13634](https://github.com/containerd/containerd/pull/13634))
+  * [`4be39f13f4`](https://github.com/containerd/containerd/commit/4be39f13f4545ae42117a033c2c4ec68442f7985) কোর/মেটাডেটা: GC সংগ্রহ প্রসঙ্গে ফরওয়ার্ড রেফারেন্স যোগ করুন
+* ইন্টিগ্রেশন: ডিবাগের জন্য http ট্রেস যোগ করুন ([#13518](https://github.com/containerd/containerd/pull/13518))
+  * [`3d80ce2881`](https://github.com/containerd/containerd/commit/3d80ce2881f6b24bc289a5e9fd00a57e2452208b) ইন্টিগ্রেশন: ডিবাগের জন্য HTTP ট্রেস যোগ করুন
+* পরীক্ষা: মোটা ঘড়িতে ফ্ল্যাকি ইমেজ টাইমস্ট্যাম্প পরীক্ষা ঠিক করুন ([#13588](https://github.com/containerd/containerd/pull/13588))
+  * [`e5e2190886`](https://github.com/containerd/containerd/commit/e5e219088632e67d1024e647fd9e9820619d3a1d) পরীক্ষা: মোটা ঘড়িতে ফ্ল্যাকি ইমেজ টাইমস্ট্যাম্প পরীক্ষা ঠিক করুন
+* মূল/সামগ্রী/প্রক্সি: পাঠক ত্রুটিগুলিকে নেটিভ errdefs এ রূপান্তর করুন ([#13585](https://github.com/containerd/containerd/pull/13585))
+  * [`d58c2c1aa4`](https://github.com/containerd/containerd/commit/d58c2c1aa4ddc2bd8bb27875e189cceaa64c4c80) কোর/কন্টেন্ট/প্রক্সি: পাঠক ত্রুটিগুলিকে নেটিভ errdefs-এ রূপান্তর করুন
+* প্যাচগুলি ([#13626](https://github.com/containerd/containerd/pull/13626))
+  * [`a0086cfcee`](https://github.com/containerd/containerd/commit/a0086cfceec8efcb17c64f6a3d03dbac0e59fd42) কাঁটাচামচ থেকে মার্জ কমিট
+  * [`861ffc1097`](https://github.com/containerd/containerd/commit/861ffc1097685f9ecf13adaa381aca5fdf7ef0b4) cri: চেকপয়েন্ট পুনরুদ্ধারের উপর CDI টীকা ফিল্টার করুন
+  * [`432a7af299`](https://github.com/containerd/containerd/commit/432a7af29942e0c7c8817a019d89aac4c0b32218) কাঁটাচামচ থেকে মার্জ কমিট
+  * [`0c0918fa8f`](https://github.com/containerd/containerd/commit/0c0918fa8fb4d997f889a3d811603995a3a2b68a) cri: পুনরুদ্ধার করা চেকপয়েন্টগুলিকে পুনরায় ট্যাগ করবেন না
+  * [`3977106b53`](https://github.com/containerd/containerd/commit/3977106b535137b1345279599ff80565b9542c66) কাঁটাচামচ থেকে মার্জ কমিট
+  * [`8196411f24`](https://github.com/containerd/containerd/commit/8196411f24065533093be4c7ad874c23b06178f3) cri: চেকপয়েন্টকে অপ্রত্যাশিত সংরক্ষণাগার সামগ্রীতে শক্তিশালী করুন
+  * [`5a91c99584`](https://github.com/containerd/containerd/commit/5a91c99584d9c7a4718d76944bbbfaee845dc1a8) কাঁটাচামচ থেকে মার্জ কমিট
+  * [`7b05ec421d`](https://github.com/containerd/containerd/commit/7b05ec421d0a07b33964c74145b6bf5dff58f476) আবদ্ধ ব্যবহারকারী-ডাটাবেস ফাইল openUserFile এ পড়া
+  * [`a834385de9`](https://github.com/containerd/containerd/commit/a834385de9eec8445afbfc6f4283919e08e1b413) কাঁটাচামচ থেকে মার্জ কমিট
+  * [`0ec1af4cae`](https://github.com/containerd/containerd/commit/0ec1af4cae1256d18719ca892bf66340499e8050) ইমেজ কনফিগারেশন থেকে সংরক্ষিত লেবেল প্রচার করবেন না
+* erofs: প্ল্যাটফর্ম জুড়ে ডিফল্ট mkfs ব্লক আকার সারিবদ্ধ করুন ([#13624](https://github.com/containerd/containerd/pull/13624))
+  * [`773d3517dd`](https://github.com/containerd/containerd/commit/773d3517ddfca4c03881ac0164a4ea9eaf7a1fe7) erofs: প্ল্যাটফর্ম জুড়ে ডিফল্ট mkfs ব্লক আকার সারিবদ্ধ করুন
+* ফিক্স(শিম/উইন্ডোজ): উইনিওতে পুনরায় চেষ্টা করুন। ওয়েটপাইপরিডিতে এর টাইমআউট ([#13536](https://github.com/containerd/containerd/pull/13536))
+  * [`be3fcf33e8`](https://github.com/containerd/containerd/commit/be3fcf33e81e5991ed239f9116f6482d571e50fd) ফিক্স(শিম/উইন্ডোজ): উইনিও-তে পুনরায় চেষ্টা করুন।
+* বিক্রেতা: golang.org/x/crypto v0.53.0 ([#13600](https://github.com/containerd/containerd/pull/13600))
+  * [`9838a323ed`](https://github.com/containerd/containerd/commit/9838a323ed8b310643a7a36dc758270676ed59c0) বিক্রেতা: golang.org/x/crypto v0.53.0
+* v1.4.3 ([#13590](https://github.com/containerd/containerd/pull/13590)) এ রানক বাইনারি আপডেট করুন
+  * [`ebef5893cc`](https://github.com/containerd/containerd/commit/ebef5893ccd74b7ffe8de855666cffdc9df5278b) v1.4.3 এ রানক বাইনারি আপডেট করুন
+* কোর/প্রক্সি: স্ট্রিম প্রক্সি ত্রুটিগুলিকে নেটিভ errdefs এ রূপান্তর করুন ([#13586](https://github.com/containerd/containerd/pull/13586))
+  * [`d3c143e8b4`](https://github.com/containerd/containerd/commit/d3c143e8b4904e22485b2c9e94b4d7b2db5eb07f) কোর/প্রক্সি: স্ট্রিম প্রক্সি ত্রুটিগুলিকে নেটিভ errdefs-এ রূপান্তর করুন
+* বিল্ড(ডিপস): 3টি আপডেটের সাথে গোলং-এক্স গ্রুপকে বাম্প করুন ([#13556](https://github.com/containerd/containerd/pull/13556))
+  * [`719088fbaa`](https://github.com/containerd/containerd/commit/719088fbaa3248cda723765fa3c7a33841170b17) বিল্ড(ডিপস): 3টি আপডেট সহ গোলং-এক্স গ্রুপকে বাম্প করুন
+* সমাধানকারী: ক্ষণস্থায়ী নেটওয়ার্ক ত্রুটির উপর পুনরায় চেষ্টা করুন ([#13323](https://github.com/containerd/containerd/pull/13323))
+  * [`20af2e324a`](https://github.com/containerd/containerd/commit/20af2e324a5fab7e1fed9b17ef0dbb42ecdc4596) সমাধানকারী: ক্ষণস্থায়ী নেটওয়ার্ক ত্রুটির জন্য পুনরায় চেষ্টা করুন
+* আপডেট করুন 1.26.4 ([#13575](https://github.com/containerd/containerd/pull/13575))
+  * [`3c37ceee46`](https://github.com/containerd/containerd/commit/3c37ceee46acd9d9557e88c5b6c9b282f09cd708) আপডেট 1.26.4 এ যান
+* বর্তমান সেটআপ-গো সংস্করণে আপডেট করুন ([#13516](https://github.com/containerd/containerd/pull/13516))
+  * [`80b3fe5c78`](https://github.com/containerd/containerd/commit/80b3fe5c78b93b56b496cdd10b15f2c0ee6d5bb9) বর্তমান সেটআপ-গো সংস্করণে আপডেট করুন
+* বিল্ড(ডিপস): বাম্প github/codeql-অ্যাকশন 4.36.0 থেকে 4.36.2 ([#13555](https://github.com/containerd/containerd/pull/13555))
+  * [`dfb00c4770`](https://github.com/containerd/containerd/commit/dfb00c477001dd4a82ac106b8e6beb10a8ab34bc) বিল্ড(deps): বাম্প github/codeql-অ্যাকশন 4.36.0 থেকে 4.36.2
+* রুট-পরীক্ষার জন্য udevd চিলড্রেন-ম্যাক্স কনফিগার করুন ([#13562](https://github.com/containerd/containerd/pull/13562))
+  * [`4adafdf7e1`](https://github.com/containerd/containerd/commit/4adafdf7e1c671bfe58a14d890d632a2d5c77fd1) রুট-পরীক্ষার জন্য udevd Children-max কনফিগার করুন
+* মাউন্ট লিক এড়াতে রানপডস্যান্ডবক্সে মিড-ফাংশন ব্যর্থতার ক্ষেত্রে ডিফার যোগ করুন ([#13399](https://github.com/containerd/containerd/pull/13399))
+  * [`2b2b80f558`](https://github.com/containerd/containerd/commit/2b2b80f558e592610dd2484f1dd8cb43246cce0e) ফাঁস এড়াতে শাটডাউন স্যান্ডবক্সে বিলম্বিত কল যোগ করুন
+* ব্যর্থ হলে go test -fuzz থেকে ক্র্যাশ আর্টিফ্যাক্ট আপলোড করুন ([#13503](https://github.com/containerd/containerd/pull/13503))
+  * [`0ffe456f1e`](https://github.com/containerd/containerd/commit/0ffe456f1eaddfe9df40668e024e59b658fed436) github: গো টেস্ট থেকে ক্র্যাশ আর্টিফ্যাক্ট আপলোড করুন -fuzz
+* github ওয়ার্কফ্লো ([#13434](https://github.com/containerd/containerd/pull/13434)) ব্যাশ স্ক্রিপ্ট রানারদের জন্য মধ্যবর্তী env ভেরিয়েবল ব্যবহার করুন
+  * [`d5b1a69dae`](https://github.com/containerd/containerd/commit/d5b1a69dae9d7ba122d8459414e159054ab17c1f) ব্যাশ স্ক্রিপ্ট রানারদের জন্য মধ্যবর্তী env ভেরিয়েবল ব্যবহার করুন
+* স্ন্যাপশটের জন্য সর্বোচ্চ আকারের লেবেল যোগ করুন ([#13520](https://github.com/containerd/containerd/pull/13520))
+  * [`f2b7791b23`](https://github.com/containerd/containerd/commit/f2b7791b23b42d702116aaea0c37757a2b85d1f5) স্ন্যাপশটের জন্য সর্বাধিক আকারের লেবেল যোগ করুন
+* CI: ফেডোরাকে 44 এ আপডেট করুন ([#13525](https://github.com/containerd/containerd/pull/13525))
+  * [`e37dfad050`](https://github.com/containerd/containerd/commit/e37dfad050b2431373a7dc63862638171a697310) CI: ফেডোরাকে 44-এ আপডেট করুন
+* রিমোট: EOF এ অবিলম্বে ফেচ রিডার বন্ধ করুন ([#13438](https://github.com/containerd/containerd/pull/13438))
+  * [`45cc0c578e`](https://github.com/containerd/containerd/commit/45cc0c578e8e636c55b9aa57bdfbd54de75ac8b2) ইন্টিগ্রেশন: স্ট্রিমিং ব্যবহার করুন টেস্ট মিরর লিমিটারে পড়ুন
+  * [`a989093a9c`](https://github.com/containerd/containerd/commit/a989093a9cd10df073e7e1fcb4e3359c1568a674) রিমোট: EOF এ অবিলম্বে ফেচ রিডার বন্ধ করুন
+* cri: নিষ্ক্রিয়→অ্যাক্টিভ ট্রানজিশনে পুল প্রোগ্রেস টাইমার রিসেট করুন ([#13304](https://github.com/containerd/containerd/pull/13304))
+  * [`6c396d050d`](https://github.com/containerd/containerd/commit/6c396d050dc75d64b35bced78b09069fdd03342c) cri: নিষ্ক্রিয় →অ্যাক্টিভ ট্রানজিশনে পুল প্রোগ্রেস টাইমার রিসেট করুন
+* রানক-শিম: রানক ক্রিয়েট জুড়ে সার্ভিস লকটি ধরে রাখবেন না ([#13483](https://github.com/containerd/containerd/pull/13483))
+  * [`dbcaa504c6`](https://github.com/containerd/containerd/commit/dbcaa504c6553f7f52b53b917d0f3c98416281c1) রানক-শিম: রানক ক্রিয়েট জুড়ে সার্ভিস লকটি ধরে রাখবেন না
+* ইন্টিগ্রেশন: ডিফ্লেক টেস্টফেলফাস্টওয়েনকানেক্টশিম ([#13471](https://github.com/containerd/containerd/pull/13471))
+  * [`a9fba66231`](https://github.com/containerd/containerd/commit/a9fba66231f2e55326e132aa29d0647b10be378f) ইন্টিগ্রেশন: deflake TestFailFastWhenConnectShim
+* অল্প সময়ের জন্য 2.1 শাখা পুনরুত্থিত করুন ([#13498](https://github.com/containerd/containerd/pull/13498))
+  * [`660e411a3a`](https://github.com/containerd/containerd/commit/660e411a3ad09faceb8e098747235ab874730208) অল্প সময়ের জন্য 2.1 শাখা পুনরুত্থিত করুন
+* বিল্ড(ডিপস): 8টি আপডেট সহ 1টি ডিরেক্টরি জুড়ে otel গ্রুপকে বাম্প করুন ([#13495](https://github.com/containerd/containerd/pull/13495))
+  * [`de9dcf6aa6`](https://github.com/containerd/containerd/commit/de9dcf6aa650b408d88efbcf5f822e5418376db6) বিল্ড(deps): 8টি আপডেট সহ 1টি ডিরেক্টরি জুড়ে otel গোষ্ঠীকে বাম্প করুন
+* gogo নির্ভরতা কমাতে Tyurl/v2 কে v2.3.0 তে আপডেট করুন ([#13490](https://github.com/containerd/containerd/pull/13490))
+  * [`ce39143249`](https://github.com/containerd/containerd/commit/ce39143249b595d2b275e47c279c129f67e3a2a9) gogo নির্ভরতা বাদ দিতে typeurl/v2 v2.3.0 তে আপডেট করুন
+* বিল্ড(ডিপস): বাম্প google.golang.org/grpc 1.81.0 থেকে 1.81.1 ([#13428](https://github.com/containerd/containerd/pull/13428))
+  * [`8f3c916a76`](https://github.com/containerd/containerd/commit/8f3c916a76a11eb7b3bbf22468c126c06ac733b0) বিল্ড(deps): বাম্প google.golang.org/grpc থেকে 1.81.0 থেকে 1.81.1
+* cri: শিম স্যান্ডবক্সারের জন্য পজ ইমেজ টান এড়িয়ে যান ([#13424](https://github.com/containerd/containerd/pull/13424))
+  * [`8f7c7fb447`](https://github.com/containerd/containerd/commit/8f7c7fb447056adaf0f274658b8b0dae2cccd32e) cri: নন-পডস্যান্ডবক্স স্যান্ডবক্সারদের জন্য পজ ইমেজ টান এড়িয়ে যান
+* Vagrantfile: DNF ক্যাশে আপডেট করুন ([#13487](https://github.com/containerd/containerd/pull/13487))
+  * [`8ef3b6a12b`](https://github.com/containerd/containerd/commit/8ef3b6a12bcde4653c3ec5f17a166c09ac14cf64) Vagrantfile: DNF ক্যাশে আপডেট করুন
+* বিল্ড(ডিপস): বাম্প docker/লগইন-অ্যাকশন 4.1.0 থেকে 4.2.0 ([#13476](https://github.com/containerd/containerd/pull/13476))
+  * [`4939e073d5`](https://github.com/containerd/containerd/commit/4939e073d54ad6323fbe48f8ff4bc0235d5b8f9b) বিল্ড(deps): বাম্প docker/লগইন-অ্যাকশন 4.1.0 থেকে 4.2.0
+* core/runtime/v2: রিড ([#13462](https://github.com/containerd/containerd/pull/13462)) এ Windows deferredPipeConnection.c-এ রেস ঠিক করুন
+  * [`88af11e081`](https://github.com/containerd/containerd/commit/88af11e081b3ef90e06b479c2b3da7769187211f) core/runtime/v2: রিড-এ Windows deferredPipeConnection.c-এ রেস ঠিক করুন
+* বিল্ড(ডিপস): 6টি আপডেট সহ 1টি ডিরেক্টরি জুড়ে k8s গ্রুপকে বাম্প করুন ([#13427](https://github.com/containerd/containerd/pull/13427))
+  * [`f19f84cfe0`](https://github.com/containerd/containerd/commit/f19f84cfe07bbdb4b771c1d1b578dad38182bbff) বিল্ড(deps): 6টি আপডেট সহ 1টি ডিরেক্টরি জুড়ে k8s গ্রুপকে বাম্প করুন
+* বিল্ড(ডিপস): বাম্প অ্যাকশন/স্টেল 10.2.0 থেকে 10.3.0 ([#13473](https://github.com/containerd/containerd/pull/13473))
+  * [`8baa17cced`](https://github.com/containerd/containerd/commit/8baa17ccedadd3abd6683550dccb85742b141ce3) বিল্ড(deps): বাম্প অ্যাকশন/স্টেল 10.2.0 থেকে 10.3.0
+* বিল্ড(ডিপস): গোলং-এক্স গ্রুপে ([#13474](https://github.com/containerd/containerd/pull/13474)) 0.44.0 থেকে 0.45.0 পর্যন্ত বাম্প golang.org/x/sys
+  * [`be9c7a8571`](https://github.com/containerd/containerd/commit/be9c7a85714b85141813f85af608a2461d18ff34) বিল্ড(deps): golang-x গ্রুপে golang.org/x/sys বাম্প
+* বিল্ড(ডিপস): বাম্প github/codeql-অ্যাকশন 4.35.2 থেকে 4.36.0 ([#13475](https://github.com/containerd/containerd/pull/13475))
+  * [`032232ac0b`](https://github.com/containerd/containerd/commit/032232ac0b299133388e9f9bfdd40d64900ced75) বিল্ড(deps): বাম্প github/codeql-অ্যাকশন 4.35.2 থেকে 4.36.0
+* বিল্ড(ডিপস): বাম্প গোলংসি/গোলাংসি-লিন্ট-অ্যাকশন 9.2.0 থেকে 9.2.1 ([#13477](https://github.com/containerd/containerd/pull/13477))
+  * [`95ccda2f23`](https://github.com/containerd/containerd/commit/95ccda2f2300672fde2f46bfb26a59dfdfc20ed6) বিল্ড(deps): বাম্প গোলংসি/গোলাংসি-লিন্ট-অ্যাকশন 9.2.0 থেকে 9.2.1
+* বিল্ড(ডিপস): বাম্প docker/setup-buildx-action 4.0.0 থেকে 4.1.0 ([#13478](https://github.com/containerd/containerd/pull/13478))
+  * [`db807068a7`](https://github.com/containerd/containerd/commit/db807068a7986b3996ed82cd7731882f11f107a9) বিল্ড(deps): বাম্প docker/setup-buildx-action 4.0.0 থেকে 4.1.0
+* pkg/oci: ব্যবহারকারীর সাথে: অপ্রয়োজনীয় isErrRange ইউটিলিটি সরান ([#13480](https://github.com/containerd/containerd/pull/13480))
+  * [`633a5be1c9`](https://github.com/containerd/containerd/commit/633a5be1c991e1d93d9a2ea730ecb8429a7915f5) pkg/oci: ব্যবহারকারীর সাথে: অপ্রয়োজনীয় isErrRange ইউটিলিটি সরান
+* ফ্ল্যাকি e2e পরীক্ষা ঠিক করুন ([#13470](https://github.com/containerd/containerd/pull/13470))
+  * [`8e0713454f`](https://github.com/containerd/containerd/commit/8e0713454f5b8e1e44c7dc78796d87a8fc2b943d) cri: ব্যাকগ্রাউন্ড পরিসংখ্যান সংগ্রহকারীতে প্রতি-মেট্রিক টাইমস্ট্যাম্প ব্যবহার করুন
+* ঠিক করুন: cgroups v1 হোস্টে TestCgroupNamespace ব্যর্থতা ([#13240](https://github.com/containerd/containerd/pull/13240))
+  * [`970b5d46bc`](https://github.com/containerd/containerd/commit/970b5d46bc30b5aafe16c4fbb245500f885cc9cd) cgroups v1 হোস্টে TestCgroupNamespace ব্যর্থতা ঠিক করুন
+* লাইনিং ত্রুটিগুলি লুকাবেন না ([#13423](https://github.com/containerd/containerd/pull/13423))
+  * [`7f10e9eb5f`](https://github.com/containerd/containerd/commit/7f10e9eb5fe3b6e89438fd4806f75bcddfbf576e) লাইনিং ত্রুটিগুলি লুকাবেন না
+* অবদান/চেকপয়েন্ট: সময়সীমা 30 সেকেন্ডে বৃদ্ধি করুন ([#13436](https://github.com/containerd/containerd/pull/13436))
+  * [`7515c32ea4`](https://github.com/containerd/containerd/commit/7515c32ea46a540809d50d182855ae1fb814d4d3) অবদান/চেকপয়েন্ট: সময়সীমা বাড়িয়ে 30
+* oci: রেঞ্জের বাইরের ব্যবহারকারীর মানগুলির জন্য স্পষ্ট ত্রুটি ফেরত দিন ([#13446](https://github.com/containerd/containerd/pull/13446))
+  * [`9439355c2b`](https://github.com/containerd/containerd/commit/9439355c2bffd12d9e15f1fa57cdd1c6da677cd2) oci: রেঞ্জের বাইরের USER মানগুলির জন্য সুস্পষ্ট ত্রুটি ফেরত দিন
+* সিআই-তে স্থানীয় গো টুলচেন ব্যবহার করুন নিশ্চিত করতে যে বিল্ড আসলে প্রয়োজন ব্যবহার করে... ([#13102](https://github.com/containerd/containerd/pull/13102))
+  * [`6a80f19a1c`](https://github.com/containerd/containerd/commit/6a80f19a1cfeaa6ef6998e7a395a093fc3edc876) সিআই-তে স্থানীয় গো টুলচেন ব্যবহার করে নিশ্চিত করতে যে বিল্ড আসলে অনুরোধ করা টুলচেন ব্যবহার করে
+* নন-রাঙ্ক রানটাইমের জন্য স্যান্ডবক্স টাস্ক API এন্ডপয়েন্ট ঠিক করুন ([#13360](https://github.com/containerd/containerd/pull/13360))
+  * [`b88ab5af4f`](https://github.com/containerd/containerd/commit/b88ab5af4fdfd17b626a7dc76b4d6a150af78adf) ওয়্যার টাস্ক ঠিকানা এবং সংস্করণ ক্ষেত্র
+  * [`ac01ae5c27`](https://github.com/containerd/containerd/commit/ac01ae5c2766961c3592523ab679dc06ca73c331) প্রোটো: CreateTaskRequest এ টাস্ক API ঠিকানা অন্তর্ভুক্ত করুন
+* CI বিল্ড থেকে 1.26.2 সরান কারণ এটি আর সমর্থিত নয়... ([#13419](https://github.com/containerd/containerd/pull/13419))
+  * [`d7a8346600`](https://github.com/containerd/containerd/commit/d7a8346600520943daac967eb9ff30ca25bb355c) CI বিল্ড থেকে 1.26.2 সরিয়ে দিন কারণ এটি নির্ভরতার কারণে আর সমর্থিত নয়
+* ci: একত্রিত সারিতে পরামর্শমূলক কাজগুলি এড়িয়ে যান ([#13404](https://github.com/containerd/containerd/pull/13404))
+  * [`342edf84ab`](https://github.com/containerd/containerd/commit/342edf84abe985f462224fb343491f516bcb7b64) ci: মার্জ সারিতে পরামর্শমূলক কাজগুলি এড়িয়ে যান
+* সিস্টেমড ডিবাগ বিজ্ঞপ্তি লগিং পরিষ্কার করুন ([#13400](https://github.com/containerd/containerd/pull/13400))
+  * [`7b1604739f`](https://github.com/containerd/containerd/commit/7b1604739f9c38a6f5ecc86b33c41e5bdb7f7939) সিস্টেমড ডিবাগ বিজ্ঞপ্তি লগিং পরিষ্কার করুন
+* RELEASES.md: 2.1 EOL (2026-05-05) ([#13376](https://github.com/containerd/containerd/pull/13376))
+  * [`bef924dcb7`](https://github.com/containerd/containerd/commit/bef924dcb7568f0be7af96c4ab1cf7d80aadc2c5) RELEASES.md: 2.1 EOL (2026-05-05)
+* বিল্ড(ডিপস): 2টি আপডেটের সাথে গোলং-এক্স গ্রুপকে বাম্প করুন ([#13384](https://github.com/containerd/containerd/pull/13384))
+  * [`8c2e686ffb`](https://github.com/containerd/containerd/commit/8c2e686ffbb4dd7fe361b2799b9467ca9539274a) বিল্ড(ডিপস): 2টি আপডেট সহ গোলং-এক্স গ্রুপকে বাম্প করুন
+* বিল্ড(ডিপস): বাম্প github.com/pelletier/go-toml/v2 2.3.0 থেকে 2.3.1 ([#13345](https://github.com/containerd/containerd/pull/13345))
+  * [`67121b9ab6`](https://github.com/containerd/containerd/commit/67121b9ab6dbd26b48fc135c4fd6fe0b20342da0) বিল্ড(deps): বাম্প github.com/pelletier/go-toml/v2 থেকে 2.3.0 থেকে 2.3.1
+* pkg: অব্যবহৃত নলিন্ট টীকাগুলি সরান ([#13391](https://github.com/containerd/containerd/pull/13391))
+  * [`899dee1f59`](https://github.com/containerd/containerd/commit/899dee1f59dadf21e8d3405c8253de763ede58f9) pkg: অব্যবহৃত নলিন্ট টীকাগুলি সরান
+* seccomp: ডিফল্ট সকেট নীতিতে AF_ALG ব্লক করুন ([#13327](https://github.com/containerd/containerd/pull/13327))
+* [`0c23e946a7`](https://github.com/containerd/containerd/commit/0c23e946a784ebd48cc53d5df9d16ec8199747a1) seccomp: ডিফল্ট সকেট নীতিতে AF_ALG ব্লক করুন
+  * [`ed061a08de`](https://github.com/containerd/containerd/commit/ed061a08de19ce99d223c60dfdbdf6054dd94290) seccomp: ডকুমেন্ট সকেট নিয়মের সুযোগ এবং সকেটকলের সীমাবদ্ধতা
+* ওভারলে: UserNS ([#13389](https://github.com/containerd/containerd/pull/13389)) এ চলাকালীন &quot;রিবেস&quot; ক্ষমতা অক্ষম করুন
+  * [`65d75e997b`](https://github.com/containerd/containerd/commit/65d75e997bbdde96e34d652045fce63fa7f7af63) ওভারলে: UserNS এ চলাকালীন &quot;রিবেস&quot; ক্ষমতা অক্ষম করুন
+* বিল্ড(ডিপস): বাম্প github.com/klauspost/compress 1.18.5 থেকে 1.18.6 ([#13344](https://github.com/containerd/containerd/pull/13344))
+  * [`d30223f09f`](https://github.com/containerd/containerd/commit/d30223f09f11e7c6911c2703afa97ac4f63da4b9) বিল্ড(deps): বাম্প github.com/klauspost/compress 1.18.5 থেকে 1.18.6
+* সার্ভার: শ্রোতাদের শুরু করার সময় ব্যর্থ gRPC প্লাগইন সহ্য করুন ([#13363](https://github.com/containerd/containerd/pull/13363))
+  * [`ef985f8628`](https://github.com/containerd/containerd/commit/ef985f8628344d803d511adf12e5af7cf4606aef) সার্ভার: শ্রোতাদের শুরু করার সময় ব্যর্থ gRPC প্লাগইন সহ্য করুন
+* ফিক্স(erofs): উইন্ডোজে mkfs.erofs এর জন্য TMPDIR সেট করুন ([#13008](https://github.com/containerd/containerd/pull/13008))
+  * [`1a6bd7020a`](https://github.com/containerd/containerd/commit/1a6bd7020a151263a5fe2320c33f16c6a21be2fa) ফিক্স(erofs): Windows এ mkfs.erofs এর জন্য TMPDIR সেট করুন
+* আপডেট করুন 1.26.3 ([#13361](https://github.com/containerd/containerd/pull/13361)) এ যান
+  * [`c4275193b6`](https://github.com/containerd/containerd/commit/c4275193b6bd4a7dd5a79f7434ddf94a69bc21f4) আপডেট 1.26.3-এ যান
+* বিল্ড(ডিপস): বাম্প google.golang.org/grpc 1.80.0 থেকে 1.81.0 ([#13342](https://github.com/containerd/containerd/pull/13342))
+  * [`f698202ed8`](https://github.com/containerd/containerd/commit/f698202ed81eb8ba11d6d13982870ef20e655b1e) বিল্ড(deps): বাম্প google.golang.org/grpc থেকে 1.80.0 থেকে 1.81.0
+* ঠিক করুন: মেটাডেটাতে বোল্টডিবি বন্ধ করুন এবং প্লাগইন মাউন্ট করুন ([#13348](https://github.com/containerd/containerd/pull/13348))
+  * [`3bc019ea3d`](https://github.com/containerd/containerd/commit/3bc019ea3d09ae1e4ce3da2b44f24e6c2dd1b0e1) ঠিক করুন: মেটাডেটাতে বোল্টডিবি বন্ধ করুন এবং প্লাগইন মাউন্ট করুন
+* ট্রান্সফার প্লাগইনে ঐচ্ছিক EROFS ডিফারেন্স সেটআপ ঠিক করুন ([#13328](https://github.com/containerd/containerd/pull/13328))
+  * [`f8a5f8d2c0`](https://github.com/containerd/containerd/commit/f8a5f8d2c04bde833d578f5dbbe215bffda6c83a) রিফ্যাক্টর ট্রান্সফার আনপ্যাক কনফিগারেশন সেটআপ
+  * [`5860534c35`](https://github.com/containerd/containerd/commit/5860534c355b9bb06246863cd6c60ad21698a968) ঐচ্ছিক স্থানান্তর ভিন্ন সেটআপ ঠিক করুন
+&lt;/p&gt;
+&lt;/বিস্তারিত&gt;
+### কন্টেইনারড/গো-সিএনআই থেকে পরিবর্তন
+&lt;বিস্তারিত&gt;সারাংশ&gt;৭টি কমিট&lt;/সারাংশ&gt;
+&lt;p&gt;
+* কৃতিত্ব: OpenTelemetry ট্রেসিং সহ ইনস্ট্রুমেন্ট CNI ইন্টারফেস ([containerd/go-cni#132](https://github.com/containerd/go-cni/pull/132))
+  * [`72f1253`](https://github.com/containerd/go-cni/commit/72f1253ad0b2843fe641ba8f91ee263765eae3b0) নথি cni. সেটআপ স্প্যান
+  * [`868ee13`](https://github.com/containerd/go-cni/commit/868ee1362d60cae05960656f80d4f58a161e44de) OpenTelemetry ট্রেসিং সহ ইনস্ট্রুমেন্ট CNI ইন্টারফেস
+* github.com/sirupsen/logrus থেকে 1.7.0 থেকে 1.8.3 এ /ইটিগ্রেশনে বাম্প করুন ([containerd/go-cni#134](https://github.com/containerd/go-cni/pull/134))
+  * [`c3cfd3d`](https://github.com/containerd/go-cni/commit/c3cfd3d804f5642f50f8de1b4bcf9162702dddd8) বাম্প github.com/sirupsen/logrus থেকে 1.7.0 থেকে 1.8.3 এ /ইটিগ্রেশন
+* ci: সর্বনিম্ন-সুবিধাপ্রাপ্ত কর্মপ্রবাহ-স্তরের বিষয়বস্তু ঘোষণা করুন: পড়ুন ([containerd/go-cni#138](https://github.com/containerd/go-cni/pull/138))
+  * [`871cf73`](https://github.com/containerd/go-cni/commit/871cf73559c43017e068ba1dbdcde36bdbf7adc3) ci: ওয়ার্কফ্লো-স্তরের বিষয়বস্তু ঘোষণা করুন: 1 ওয়ার্কফ্লোতে পড়ুন
+&lt;/p&gt;
+&lt;/বিস্তারিত&gt;
+### কন্টেইনারড/গো-রাঙ্ক থেকে পরিবর্তন
+&lt;বিস্তারিত&gt;সারাংশ&gt;৩০টি কমিট&lt;/সারাংশ&gt;
+&lt;p&gt;
+* chore(deps): v1.0.5 ([containerd/go-runc#119](https://github.com/containerd/go-runc/pull/119)) এ কনটেইনার/কনসোল আপডেট করুন
+  * [`d6ff02d`](https://github.com/containerd/go-runc/commit/d6ff02d636218eaf94df18669fb472440306b530) chore(deps): v1.0.5 তে কন্টেইনার/কনসোল আপডেট করুন
+* io: নন-লিনাক্স প্ল্যাটফর্মগুলিতে চাউনিং পাইপগুলি এড়িয়ে যান ([containerd/go-runc#117](https://github.com/containerd/go-runc/pull/117))
+  * [`2df5488`](https://github.com/containerd/go-runc/commit/2df548833308de623a33a056c1f37e72bcf21d86) io: নন-লিনাক্স প্ল্যাটফর্মে চাউনিং পাইপগুলি এড়িয়ে যান
+* README: পরিষ্কার করুন এবং লিঙ্কগুলি ঠিক করুন ([containerd/go-runc#122](https://github.com/containerd/go-runc/pull/122))
+  * [`c08ca30`](https://github.com/containerd/go-runc/commit/c08ca3014a5da540e3d9808daa91e25d45b13eae) README: পরিষ্কার করুন এবং লিঙ্কগুলি ঠিক করুন
+* ci: আপডেট অ্যাকশন, golangci-lint, এবং সবচেয়ে পুরনো (go.mod), oldstable, এবং stable ([containerd/go-runc#120](https://github.com/containerd/go-runc/pull/120)) এর বিরুদ্ধে পরীক্ষা
+  * [`87f213c`](https://github.com/containerd/go-runc/commit/87f213c6676be80ca1468f4e558ee9fd74270eda) ci: প্রাচীনতম (go.mod), oldstable এবং স্থিতিশীল Go সংস্করণগুলির বিরুদ্ধে পরীক্ষা
+  * [`1ef7086`](https://github.com/containerd/go-runc/commit/1ef7086d6003926f265d2adf3466a31cb11caea6) ci: কাস্টম ওয়ার্কিং-ডিরেক্টরি এবং GOPATH সরান
+  * [`af126fb`](https://github.com/containerd/go-runc/commit/af126fbcc16328941d44ac922c00dbc571b65c23) ci: জিজমার ফিক্স প্রয়োগ করুন, sha দ্বারা পিং অ্যাকশন
+  * [`c665434`](https://github.com/containerd/go-runc/commit/c66543435a7a641016af7f04b1b8978fa722e0de) ci: আপডেট অ্যাকশন এবং গোলংসি-লিন্ট
+  * [`4b025f9`](https://github.com/containerd/go-runc/commit/4b025f9c73313736c8eb0eabff9897dc6759c31e) লিন্টিং ঠিক করুন
+* ErrParseRuncVersion বাতিল করুন([containerd/go-runc#118](https://github.com/containerd/go-runc/pull/118))
+  * [ `e039ef4` ] ( https://github.com/containerd/go-runc/commit/e039ef45b4f7865ab9a0fb38fa7c63814e89caa1 ) ErrParseRuncVersion বর্জন করুন
+* runc-এর --pidfd-সকেট([containerd/go-runc#115](https://github.com/containerd/go-runc/pull/115)) এর জন্য সমর্থন যোগ করুন
+  * [`13e8412`](https://github.com/containerd/go-runc/commit/13e8412d52e9a435f456ffc368a5d5a5964f5a3d) runc এর --pidfd-সকেটের জন্য সমর্থন যোগ করুন
+* প্রতি আহ্বানে পরিবেশ সেট করতে WithExtraEnv যোগ করুন([containerd/go-runc#116](https://github.com/containerd/go-runc/pull/116))
+  * [`7a33975`](https://github.com/containerd/go-runc/commit/7a3397590825f65f9205059ea401f18844d68358) প্রতি আহ্বানে পরিবেশ সেট করতে WithExtraEnv যোগ করুন
+* CI-তে Go 1.22 যোগ করুন ([container/go-runc#107](https://github.com/containerd/go-runc/pull/107))
+  * [`41244b9`](https://github.com/containerd/go-runc/commit/41244b90879fabcc21aa755fa38e76c6ba8d9e65) CI তে 1.22 যোগ করুন
+* ওয়ার্কডিরকে রানক কমান্ড ইনভোকেশনে ওয়্যারিং করা ([containerd/go-runc#114](https://github.com/containerd/go-runc/pull/114))
+  * [`a43614f`](https://github.com/containerd/go-runc/commit/a43614f93d794b658fd33c03dc59f447f6e76270) রানক প্রক্রিয়ার কার্যকারী ডিরেক্টরি সেট করতে WorkDir বিকল্প যোগ করা হয়েছে
+* ক্রুন বৈশিষ্ট্য কমান্ড যোগ করা হয়েছে ([containerd/go-runc#103](https://github.com/containerd/go-runc/pull/103))
+  * [`21dc3de`] (https://github.com/containerd/go-runc/commit/21dc3debad4451a7b2946f164c4ac36c96f73c59) ক্রুন বৈশিষ্ট্য কমান্ড যোগ করা হয়েছে
+* exec: কাস্টম লগ পাথ সেট করার জন্য সমর্থন([containerd/go-runc#112](https://github.com/containerd/go-runc/pull/112))
+  * [ `df61552` ] ( https://github.com/containerd/go-runc/commit/df6155231d4a2b2b4cba30f2a03a76152212fb3a ) exec : কাস্টম লগ পাথ সেট করার জন্য সমর্থন
+* go.mod: বাম্প আপ([containerd/go-runc#98](https://github.com/containerd/go-runc/pull/98))
+  * [ `8f10d5c` ] ( https://github.com/containerd/go-runc/commit/8f10d5cc0fe49ee5dfccd4cc8160114e52e558c8 ) যান। মোড: বাম্প আপ
+* OCI runc এর সাথে সঙ্গতিপূর্ণ হতে go-runc পরিসংখ্যান আপডেট করা হচ্ছে। পরিসংখ্যান([containerd/go-runc#102](https://github.com/containerd/go-runc/pull/102))
+  * [`2642b42`](https://github.com/containerd/go-runc/commit/2642b42a08dc61babc674bc2a70e804be3e51119) OCI রানের সাথে সঙ্গতিপূর্ণ হতে গো-রান পরিসংখ্যান আপডেট করা হচ্ছে। পরিসংখ্যান
+&lt;/p&gt;
+&lt;/বিস্তারিত&gt;
+### কন্টেইনার/এনআরআই থেকে পরিবর্তন
+&lt;বিস্তারিত&gt;সারাংশ&gt;৫১টি কমিট&lt;/সারাংশ&gt;
+&lt;p&gt;
+* বর্তমান NRI সংস্করণে প্লাগইন আপডেট করুন ([containerd/nri#315](https://github.com/containerd/nri/pull/315))
+  * [`420e081`](https://github.com/containerd/nri/commit/420e0816e664ed282729ef27ccb97142abbe54d9) বর্তমান NRI সংস্করণে প্লাগইনগুলি আপডেট করুন
+* উদাহরণ: বর্তমান NRI এবং cgroups সংস্করণের জন্য আপডেট ([containerd/nri#314](https://github.com/containerd/nri/pull/314))
+  * [`492ff6c`] (https://github.com/containerd/nri/commit/492ff6c638c23fca8f717dc8411fdcb7c0d11763) উদাহরণ: বর্তমান NRI এবং cgroups সংস্করণের জন্য আপডেট
+* chore(deps): plugins/differ bump github.com/r3labs/diff/v3 v3.0.2, github.com/goccy/go-yaml v1.13.7 ([containerd/nriz1600ZZ)
+  * [ `d02a067` ] ( https://github.com/containerd/nri/commit/d02a067a3ec950dc8518541cfda9c0c0003e2807 ) chore ( deps ): প্লাগইন / ভিন্ন বাম্প github .com / goccy / go - yaml v1.13.7
+  * [ `b0ac9aa` ] ( https://github.com/containerd/nri/commit/b0ac9aaf6e62115b800af763cc1ceeb1b0f18034 ) chore ( deps ): প্লাগইন / ডিফ বাম্প github .com / r3labs / diff / v3 v3.0.2
+* chore(deps): bump google.golang.org/grpc v1.65.1([containerd/nri#312](https://github.com/containerd/nri/pull/312));
+  * [ `8db1158` ] ( https://github.com/containerd/nri/commit/8db1158c84ffa2e8bd619a3b9eb8ac4e723567c7 ) কাজ ( deps : : bump google . golang . org / grpc v1.65.1
+* chore(deps): বাম্প sigs.k8s.io/yaml v1.5.0([containerd/nri#311](https://github.com/containerd/nri/pull/311));
+  * [ `98d54e5` ] ( https://github.com/containerd/nri/commit/98d54e58757f0115de07002c99c1a14d4b7a6257 ) chore ( deps : : bump sigs . k8s .io / yaml v1.5.0
+* জিঙ্কগো ছাড়াই পরীক্ষাগুলি পুনরায় লিখুন ([container/nri#309](https://github.com/containerd/nri/pull/309))
+  * [ `6ed16f8` ] ( https://github.com/containerd/nri/commit/6ed16f86951e83cbbf3825eda9daa3d4eb5eba8f ) pkg / নেট / মাল্টিপ্লেক্স : জিঙ্কগো ছাড়াই পুনরায় লেখা পরীক্ষা
+  * [`5e53b31`](https://github.com/containerd/nri/commit/5e53b31afb6eeb828ca16fb33c6776f36c1832ab) pkg/অভিযোজন: জিঙ্কগো ছাড়াই পুনরায় লেখা পরীক্ষা
+  * [ `f0edf67` ] ( https://github.com/containerd/nri/commit/f0edf671ace63980107bb95fa0802b5b67b26e1e ) pkg / রানটাইম - টুলস / জেনারেট : জিঙ্কগো ছাড়াই পুনরায় লেখা পরীক্ষা
+* ফিক্স(অ্যাডাপ্টেশন): Linux.Sysctl([containerd/nri#300](https://github.com/containerd/nri/pull/300)) এ sysctl রিমুভাল মার্কার রেকর্ড করুন;
+  * [`f02bd69`](https://github.com/containerd/nri/commit/f02bd695ad3d18372a578db613836c2d88df9c3a) ফিক্স(অভিযোজন): Linux.Sysctl-এ sysctl রিমুভাল মার্কার রেকর্ড করুন
+* ci: অ্যাকশন আপডেট করুন, শা দ্বারা অ্যাকশন পিন করুন এবং জিজমার ফিক্স প্রয়োগ করুন এবং উবুন্টু 26.04 ([containerd/nri#306](https://github.com/containerd/nri/pull/306)) এ আপডেট করুন
+  * [ `d952523` ] ( https://github.com/containerd/nri/commit/d952523c228ec8120116837245720d14a84814d0 ) ci : উবুন্টুতে আপডেট করুন - 26.04
+  * [`d58850c`] (https://github.com/containerd/nri/commit/d58850caa8cd24ca33893dc543852dfe49e1596f) ci: sha দ্বারা সমস্ত ক্রিয়া পিন করুন
+  * [`8d07299`](https://github.com/containerd/nri/commit/8d0729900bcf9f09c1e08b8c0641ac1252d0b4d7) ci: ডিফল্ট অনুমতি সেট করুন, কনকারেন্সি এবং জিজমোর লিন্টিং ঠিক করুন
+  * [`b54c44f`](https://github.com/containerd/nri/commit/b54c44fb715a67278294f4b390d241034688c54c) পাঠান: codespell-project/actions-codespell@v2.2 আপডেট করুন
+* [`c2b379f`](https://github.com/containerd/nri/commit/c2b379ff45193e226bc05e3b0309b1f6d1320340) ci: github/codeql-অ্যাকশন v4.37.7 আপডেট করুন
+  * [`de3aa56`](https://github.com/containerd/nri/commit/de3aa56e53c9a1cb05e16d0da866258b61f218a3) ci: আপডেট করুন sigstore/cosign-installer@v4.1.2
+  * [`6597f73`](https://github.com/containerd/nri/commit/6597f73197f3be16f806d660459a7fedaf4a4798) ci: golangci/golangci-lint-action@v9.3.0 আপডেট করুন
+  * [`3d0359b`](https://github.com/containerd/nri/commit/3d0359bc626aa753952db6a4be6e27f5b777903b) ci: docker অ্যাকশন আপডেট করুন
+  * [`ebdebf6`](https://github.com/containerd/nri/commit/ebdebf68ef55b29478e421b0dd0686ce8b15589d) ci: update actions/setup-go@v7.0.0
+  * [`2a66ab2`](https://github.com/containerd/nri/commit/2a66ab245d06f969e8e5f723e51936b016f00e1e) ci: update actions/checkout@v7.0.1
+  * [`3bfe8b2`](https://github.com/containerd/nri/commit/3bfe8b27fa62cb0c25a83de7d741350e05c00a40) ci: পুনরায় ব্যবহারযোগ্য ইনস্টল-গো অ্যাকশন ব্যবহার করুন
+* chore(deps): go.yaml.in/yaml/v3 v3.0.5, v1.12.1, লগরাস v1.9.4 ([containerd/nri#308](https://github.com/containerd/nri/pull/308))
+  * [`9120181`](https://github.com/containerd/nri/commit/912018159cd10a0bf68269c6e6308916287041c1) chore(deps): github.com/sirupsen/logrus v1.9.4
+  * [`081b62d`](https://github.com/containerd/nri/commit/081b62d134fe33bc0b926cceb2914f1412da70fc) chore(deps): github.com/stretchr/testify v1.12.1
+  * [`1a657cf`](https://github.com/containerd/nri/commit/1a657cf628578b8221345dac2d028a183e415829) chore(deps): go.yaml.in/yaml/v3 v3.0.5
+* ci: বিষয়বস্তু ঘোষণা করুন: ci.yml এবং codespell.yml এ পড়ুন ([containerd/nri#296](https://github.com/containerd/nri/pull/296))
+  * [`925060e`](https://github.com/containerd/nri/commit/925060e9079425122c8f70968bfdf5e071661e2e) ci: বিষয়বস্তু ঘোষণা করুন: ci.yml এবং codespell.yml এ পড়ুন
+* ডক্স: nri ইমেজ কীগুলিতে প্রসঙ্গ যোগ করুন ([containerd/nri#307](https://github.com/containerd/nri/pull/307))
+  * [`03cfa9c`](https://github.com/containerd/nri/commit/03cfa9c2ba28faa83cc30ea979992d1b694bfb17) ডক্স: nri ইমেজ কীগুলিতে প্রসঙ্গ যোগ করুন
+* api, অভিযোজন: কন্টেইনার ছবির তথ্য যোগ করুন ([containerd/nri#302](https://github.com/containerd/nri/pull/302))
+  * [`6327012`](https://github.com/containerd/nri/commit/632701238ecc4681d9e88efad79c83b53afaacd5) api, অভিযোজন: কন্টেইনার ছবির তথ্য যোগ করুন
+* `github.com/opencontainers/runtime-tools` ([containerd/nri#305](https://github.com/containerd/nri/pull/305)) এর উপর নির্ভরতা সরান
+  * [`6113b94`](https://github.com/containerd/nri/commit/6113b94b794d8801dd5358d43e3ec59af6031844) `github.com/opencontainers/runtime-tools` এর উপর নির্ভরতা সরান
+  * [`a673378`](https://github.com/containerd/nri/commit/a6733780ad22adf81dd3b71e5a27966c00987ac0) ফিক্স লিন্টিং
+* অপ্রচলিত gopkg.in/yaml.v3 মডিউলের ব্যবহার প্রতিস্থাপন করুন ([containerd/nri#293](https://github.com/containerd/nri/pull/293))
+  * [`8c90b09`](https://github.com/containerd/nri/commit/8c90b09def280c839d3a3bf56faafdec5ef58bda) অবচিত gopkg.in/yaml.v3 মডিউলের ব্যবহার প্রতিস্থাপন করুন
+* অভিযোজন: রানটাইম আপডেট কলব্যাক জুড়ে লক রাখা এড়িয়ে চলুন ([containerd/nri#301](https://github.com/containerd/nri/pull/301))
+  * [`55afaa2`](https://github.com/containerd/nri/commit/55afaa25d2d7827cd51841a5cc2f09981544b894) অভিযোজন: রানটাইম আপডেট কলব্যাক জুড়ে লক রাখা এড়িয়ে চলুন
+* ডক্স: ডিফল্ট যাচাইকারীর জন্য কন্টেইনারড কনফিগারে টাইপো ঠিক করুন। ([containerd/nri#297](https://github.com/containerd/nri/pull/297))
+  * [`b7e479f`](https://github.com/containerd/nri/commit/b7e479f52f51be794ff24af3a5103f7db47ce08d) ডক্স: ডিফল্ট যাচাইকারীর জন্য কন্টেইনারড কনফিগারেশনে টাইপো ঠিক করুন।
+* .gitignore ঠিক করুন ([containerd/nri#290](https://github.com/containerd/nri/pull/290))
+  * [`0d37892`](https://github.com/containerd/nri/commit/0d37892494085e17e266a7643d8ac37fe6e7eea1) ঠিক করুন .gitignore info/none অন্তর্ভুক্ত করতে
+  * [`0a92ac9`](https://github.com/containerd/nri/commit/0a92ac958717b461fbf43d76fd56e0de6eef3115) ম্যানুয়ালি-সংযোজিত কোনো ফাইল মুছে ফেলুন
+&lt;/p&gt;
+&lt;/বিস্তারিত&gt;
+### কনটেইনার/প্ল্যাটফর্ম থেকে পরিবর্তন
+&lt;details&gt;&lt;summary&gt;2টি কমিট&lt;/summary&gt;
+&lt;p&gt;
+* সর্বশেষ LTSC ([containerd/platforms#34](https://github.com/containerd/platforms/pull/34)) এর আগে হোস্টগুলিতে WS2022 কম্প্যাট ঠিক করুন
+  * [`bacc690`](https://github.com/containerd/platforms/commit/bacc69061152115965f5b17fa59dc4e051ba8dc3) সাম্প্রতিক LTSC এর আগে হোস্টগুলিতে WS2022 কম্প্যাট ঠিক করুন
+&lt;/p&gt;
+&lt;/বিস্তারিত&gt;
+### কন্টেইনারড/ttrpc থেকে পরিবর্তন
+&lt;বিস্তারিত&gt;সারাংশ&gt;২৫টি কমিট&lt;/সারাংশ&gt;
+&lt;p&gt;
+* বিল্ড(ডিপস): 1টি ডিরেক্টরি জুড়ে গোল্যাং-এক্স গ্রুপে 0.42.0 থেকে 0.46.0 পর্যন্ত বাম্প golang.org/x/sys ([containerd/ttrpc#215](https://github.com/containerd/ttrpc/pull/215))
+  * [`093db7f`](https://github.com/containerd/ttrpc/commit/093db7f71f2dcdeee642719481ba5927a384fcbc) বিল্ড(deps): bump golang.org/x/sys
+* বিল্ড(ডিপস): বাম্প google.golang.org/grpc 1.69.2 থেকে 1.81.1 ([containerd/ttrpc#237](https://github.com/containerd/ttrpc/pull/237))
+  * [`651f052`](https://github.com/containerd/ttrpc/commit/651f052e274fd290e140243c349c25e12d91f6d6) বিল্ড(deps): বাম্প google.golang.org/grpc থেকে 1.69.2 থেকে 1.81.1
+* বিল্ড(ডিপস): বাম্প গোলংসি/গোলাংসি-লিন্ট-অ্যাকশন 9.2.0 থেকে 9.2.1 ([containerd/ttrpc#238](https://github.com/containerd/ttrpc/pull/238))
+  * [`ae8cc36`](https://github.com/containerd/ttrpc/commit/ae8cc36b9ec4bcc265f214c6407e54c4b668c09d) বিল্ড(deps): বাম্প golangci/golangci-lint-action 9.2.0 থেকে 9.2.1
+* বিল্ড(ডিপস): 6.0.2 থেকে 6.0.3 ([containerd/ttrpc#240](https://github.com/containerd/ttrpc/pull/240)) বাম্প অ্যাকশন/চেকআউট
+* [`abdb054`](https://github.com/containerd/ttrpc/commit/abdb0541a8053aec47e154c969c95162b85195a9) বিল্ড(deps): 6.0.2 থেকে 6.0.3 পর্যন্ত বাম্প অ্যাকশন/চেকআউট
+* গোগো ভ্যানিটি কমান্ড এবং গোগো নির্ভরতা সরান ([containerd/ttrpc#239](https://github.com/containerd/ttrpc/pull/239))
+  * [`5909255`](https://github.com/containerd/ttrpc/commit/5909255a26ba77df1a17448b2ef4f18beec22d22) gogo ভ্যানিটি কমান্ড সরান
+* স্ট্রিম ব্যবহার না হলে অচলাবস্থা ঠিক করুন ([containerd/ttrpc#229](https://github.com/containerd/ttrpc/pull/229))
+  * [`cc8699e`](https://github.com/containerd/ttrpc/commit/cc8699ea6f11f8d0ae818cb77645d71cf1707f19) টাইমারের তাত্ক্ষণিক GC-এর জন্য 1.23-এ ন্যূনতম গো ভার্সন বাম্প করুন
+  * [`61715d2`](https://github.com/containerd/ttrpc/commit/61715d2134168e0dd3eb6b1ad57dafd85ad5955e) স্ট্রিম ব্যবহার না হলে ডেডলক ফিক্স যোগ করুন
+  * [`25b19dd`](https://github.com/containerd/ttrpc/commit/25b19dd07e9b4c51f1a3c4e0ea5c0a65e4b3f729) অব্যবহৃত প্রবাহে অচলাবস্থা পরীক্ষা করতে ইউনিট পরীক্ষা যোগ করুন
+* সার্ভার: হ্যান্ডলার ফেরত গেলে প্রতি-স্ট্রিম প্রসঙ্গ বাতিল করুন ([containerd/ttrpc#231](https://github.com/containerd/ttrpc/pull/231))
+  * [`acefd00`](https://github.com/containerd/ttrpc/commit/acefd00e4c172a17a2f51250f76de7cea1674809) সার্ভার: হ্যান্ডলার ফিরে এলে প্রতি-স্ট্রীম প্রসঙ্গ বাতিল করুন
+* ফাইল থেকে buf সংস্করণ সেট করুন এবং ডেভ সংস্করণের সাথে মিল করুন ([containerd/ttrpc#233](https://github.com/containerd/ttrpc/pull/233))
+  * [`02f1a13`](https://github.com/containerd/ttrpc/commit/02f1a13e35a7d6ffb0d21c9a18e66aa57e72bfbd) ফাইল থেকে buf সংস্করণ সেট করুন এবং ডেভ সংস্করণের সাথে মিল করুন
+* প্রোটো জেনারেশন ঠিক করুন ([containerd/ttrpc#232](https://github.com/containerd/ttrpc/pull/232))
+  * [`45d5a6c`](https://github.com/containerd/ttrpc/commit/45d5a6c128a59e2d56371abcb24b81c305e39dd0) প্রোটো জেনারেশন ঠিক করুন
+* বিল্ড(ডিপস): বাম্প অ্যাকশন/সেটআপ-গো 6.3.0 থেকে 6.4.0 ([containerd/ttrpc#228](https://github.com/containerd/ttrpc/pull/228))
+  * [`f0dc2d5`](https://github.com/containerd/ttrpc/commit/f0dc2d5a3994af8f06a5e8befe420410d300c45a) বিল্ড(deps): বাম্প অ্যাকশন/সেটআপ-গো 6.3.0 থেকে 6.4.0
+* প্রোটোবিল্ড থেকে বুফে স্থানান্তর করুন ([containerd/ttrpc#226](https://github.com/containerd/ttrpc/pull/226))
+  * [`056f619`](https://github.com/containerd/ttrpc/commit/056f6193c49266cd49c71628cfe3a7380c877a93) প্রোটোবিল্ডের পরিবর্তে buf ব্যবহার করতে CI ওয়ার্কফ্লো আপডেট করুন
+  * [`4308a4e`](https://github.com/containerd/ttrpc/commit/4308a4e35ad3f738bf0c4efca169ac606875a303) প্রোটোবিল্ড থেকে বাফে স্থানান্তরিত করুন
+&lt;/p&gt;
+&lt;/বিস্তারিত&gt;
+### নির্ভরশীলতার পরিবর্তন
+* **cyphar.com/go-pathrs** v0.2.1 -&gt; v0.2.5
+* **github.com/Microsoft/hcsshim** v0.15.0-rc.1 -&gt; v0.15.0-rc.4
+* **github.com/ProtonMail/go-crypto** v1.4.1 **_new_**
+* **github.com/StackExchange/wmi** cbe66965904d -&gt; v1.2.1
+* **github.com/checkpoint-restore/checkpointctl** v1.5.0 -&gt; v1.6.0
+* **github.com/cilium/ebpf** v0.16.0 -&gt; v0.17.3
+* **github.com/cloudflare/circl** v1.6.3 **_new_**
+* **github.com/containerd/containerd/api** v1.11.0 -&gt; v1.12.0
+* **github.com/containerd/go-cni** v1.1.13 -&gt; v1.1.14
+* **github.com/containerd/go-runc** v1.1.0 -&gt; v1.2.1
+* **github.com/containerd/imgcrypt/v2** v2.0.2 -&gt; v2.0.3
+* **github.com/containerd/log/otel** v0.1.0 **_new_**
+* **github.com/containerd/nri** v0.12.0 -&gt; v0.12.3
+* **github.com/containerd/platforms** v1.0.0-rc.4 -&gt; v1.0.0-rc.5
+* **github.com/containerd/ttrpc** v1.2.8 -&gt; v1.2.9
+* **github.com/containerd/typeurl/v2** v2.2.3 -&gt; v2.3.0
+* **github.com/containernetworking/cni** v1.3.0 -&gt; v1.3.1
+* **github.com/containers/ocicrypt** v1.2.1 -&gt; v1.3.2
+* **github.com/cyphar/filepath-securejoin** v0.6.0 -&gt; v0.7.0
+* **github.com/docker/go-events** e31b211e4f1c -&gt; v0.1.0
+* **github.com/docker/go-metrics** v0.0.1 -&gt; v0.1.0
+* **github.com/erofs/go-erofs** v0.3.0 -&gt; v0.3.1
+* **github.com/felixge/httpsnoop** v1.0.4 -&gt; v1.1.0
+* **github.com/fsnotify/fsnotify** v1.9.0 -&gt; v1.10.1
+* **github.com/fxamacker/cbor/v2** v2.9.0 -&gt; v2.9.1
+* **github.com/go-jose/go-jose/v4** v4.1.4 -&gt; v4.1.5
+* **github.com/go-logr/logr** v1.4.3 -&gt; v1.4.4
+* **github.com/go-ole/go-ole** v1.2.6 -&gt; v1.3.0
+* **github.com/google/certtstore** v1.0.6 -&gt; v1.0.7
+* **github.com/google/deck** 105ad94aa8ae -&gt; v1.1.0
+* **github.com/grpc-ecosystem/grpc-gateway/v2** v2.28.0 -&gt; v2.30.0
+* **github.com/intel/goresctrl** v0.12.0 -&gt; v0.13.0
+* **github.com/klauspost/compress** v1.18.5 -&gt; v1.20.0
+* **github.com/mdlayher/socket** v0.5.1 -&gt; v0.6.0
+* **github.com/mdlayher/vsock** v1.2.1 -&gt; v1.3.0
+* **github.com/miekg/pkcs11** v1.1.1 -&gt; v1.1.2
+* **github.com/moby/sys/user** v0.4.0 -&gt; v0.4.1
+* **github.com/moby/sys/userns** v0.1.0 -&gt; v0.2.1
+* **github.com/opencontainers/selinux** v1.13.1 -&gt; v1.15.1
+* **github.com/pelletier/go-toml/v2** v2.3.0 -&gt; v2.4.3
+* **github.com/prometheus/client_golang** v1.23.2 -&gt; v1.24.1
+* **github.com/prometheus/common** v0.67.5 -&gt; v0.70.1
+* **github.com/prometheus/procfs** v0.19.2 -&gt; v0.21.1
+* **github.com/sirupsen/logrus** v1.9.4 -&gt; v1.10.2
+* **github.com/smallstep/pkcs7** v0.1.1 -&gt; v0.2.1
+* **github.com/stretchr/testify** v1.11.1 -&gt; v1.12.1
+* **github.com/urfave/cli-docs/v3** v3.1.0 **_new_**
+* **github.com/urfave/cli/v3** v3.11.0 **_new_**
+* **go.etcd.io/bbolt** v1.4.3 -&gt; v1.5.0
+* **go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc** v0.68.0 -&gt; v0.71.0
+* **go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp** v0.68.0 -&gt; v0.71.0
+* **go.opentelemetry.io/contrib/propagators/envcar** v0.71.0 **_new_**
+* **go.opentelemetry.io/otel** v1.43.0 -&gt; v1.46.0
+* **go.opentelemetry.io/otel/exporters/otlp/otlptrace** v1.43.0 -&gt; v1.46.0
+* **go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc** v1.43.0 -&gt; v1.46.0
+* **go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp** v1.43.0 -&gt; v1.46.0
+* **go.opentelemetry.io/otel/metric** v1.43.0 -&gt; v1.46.0
+* **go.opentelemetry.io/otel/sdk** v1.43.0 -&gt; v1.46.0
+* **go.opentelemetry.io/otel/trace** v1.43.0 -&gt; v1.46.0
+* **go.opentelemetry.io/proto/otlp** v1.10.0 -&gt; v1.11.0
+* **go.yaml.in/yaml/v2** v2.4.3 -&gt; v2.4.4
+* **go.yaml.in/yaml/v3** v3.0.5 **_new_**
+* **golang.org/x/crypto** v0.49.0 -&gt; v0.56.0
+* **golang.org/x/mod** v0.35.0 -&gt; v0.41.0
+* **golang.org/x/net** v0.52.0 -&gt; v0.58.0
+* **golang.org/x/oauth2** v0.35.0 -&gt; v0.36.0
+* **golang.org/x/sync** v0.20.0 -&gt; v0.23.0
+* **golang.org/x/sys** v0.43.0 -&gt; v0.48.0
+* **golang.org/x/term** v0.41.0 -&gt; v0.45.0
+* **golang.org/x/text** v0.35.0 -&gt; v0.41.0
+* **golang.org/x/time** v0.15.0 -&gt; v0.16.0
+* **google.golang.org/genproto/googleapis/api** 9d38bb4040a9 -&gt; da73d73af1c5
+* **google.golang.org/genproto/googleapis/rpc** 6f92a3bedf2d -&gt; da73d73af1c5
+* **google.golang.org/grpc** v1.80.0 -&gt; v1.83.2
+* **google.golang.org/protobuf** f2248ac996af -&gt; v1.36.12
+* **k8s.io/api** v0.36.0 -&gt; v0.37.0
+* **k8s.io/apiযন্ত্র** v0.36.0 -&gt; v0.37.0
+* **k8s.io/client-go** v0.36.0 -&gt; v0.37.0
+* **k8s.io/component-base** v0.36.0 -&gt; v0.37.0
+* **k8s.io/cri-api** v0.36.0 -&gt; v0.37.0
+* **k8s.io/cri-client** v0.36.0 -&gt; v0.37.0
+* **k8s.io/cri-streaming** v0.36.0 -&gt; v0.37.0
+* **k8s.io/kube-openapi** 5883c5ee87b9 -&gt; d427ff9ee9ad
+* **k8s.io/streaming** v0.36.0 -&gt; v0.37.0
+* **k8s.io/utils** 28399d86e0b5 -&gt; be93311217bd
+* **sigs.k8s.io/structured-merge-diff/v6** v6.3.2 -&gt; v6.4.2
+* **tags.cncf.io/container-device-interface** v1.1.0 -&gt; v1.1.1
+* **tags.cncf.io/container-device-interface/specs-go** v1.1.0 -&gt; v1.1.1
+পূর্ববর্তী প্রকাশ [v2.3.0](https://github.com/containerd/containerd/releases/tag/v2.3.0) এ পাওয়া যাবে
+### আমি কোন ফাইল ডাউনলোড করব?
+* `containerd-&lt;VERSION&gt;-&lt;OS&gt;-&lt;ARCH&gt;.tar.gz`: ✅ প্রস্তাবিত। glibc 2.35 (Ubuntu 22.04) এর সাথে গতিশীলভাবে সংযুক্ত।
+* `containerd-static-&lt;VERSION&gt;-&lt;OS&gt;-&lt;ARCH&gt;.tar.gz`: স্ট্যাটিক্যালি লিঙ্কড। glibc &gt;= 2.35 ব্যবহার করে না এমন লিনাক্স ডিস্ট্রিবিউশনগুলিতে ব্যবহার করা প্রত্যাশিত৷ অবস্থান-স্বাধীন নয়।
+কন্টেইনারড ছাড়াও, সাধারণত আপনাকে [runc](https://github.com/opencontainers/runc/releases) ইনস্টল করতে হবে
+এবং [CNI প্লাগইন](https://github.com/containernetworking/plugins/releases) তাদের অফিসিয়াল সাইট থেকেও।
+আরও দেখুন [শুরু করা](https://github.com/containerd/containerd/blob/m
+---
+&gt; **উৎস** [কন্টেইনারড/কন্টেইনারড](https://github.com/containerd/containerd) · `v2.4.0` · 2026-09-16 · [আপস্ট্রিম রিলিজ](https://github.com/containerd/containerd/releases/tag/v2.4.0)
+*সূচীকরণের জন্য মিরর করা শব্দগুচ্ছ। সমস্ত অধিকার আপস্ট্রিম প্রকল্পের অন্তর্গত।*</section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release notes আপস্ট্রিম প্রকল্প থেকে আসে এবং নীচে সম্পূর্ণ রাখা হয়। এই পৃষ্ঠায় আপগ্রেডের রায়, চিত্র এবং বিশ্লেষণগুলি STAGS দ্বারা লেখা হয়েছে৷ কপিরাইট আপস্ট্রিম লেখকদের সাথে থাকে। </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/containerd/1.7.36"> <span class="k">← পরবর্তী</span> <span class="t">v1.7.36</span> </a> <a href="/releases/containerd/1.12.0"> <span class="k">আগের →</span> <span class="t">v1.12.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/containerd/containerd/releases/tag/v2.4.0" target="_blank" rel="noopener"> <span>GitHub-এ আসল</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/containerd/containerd" target="_blank" rel="noopener"> <span>containerd/containerd</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">এই পৃষ্ঠায়</summary> <nav> <a href="#" class="lv3">হাইলাইট</a><a href="#" class="lv3">অবদানকারী</a><a href="#" class="lv3">পরিবর্তন</a><a href="#" class="lv3">কন্টেইনারড/গো-সিএনআই থেকে পরিবর্তন</a><a href="#" class="lv3">কন্টেইনারড/গো-রাঙ্ক থেকে পরিবর্তন</a><a href="#" class="lv3">কন্টেইনার/এনআরআই থেকে পরিবর্তন</a><a href="#" class="lv3">কনটেইনার/প্ল্যাটফর্ম থেকে পরিবর্তন</a><a href="#" class="lv3">কন্টেইনারড/ttrpc থেকে পরিবর্তন</a><a href="#" class="lv3">নির্ভরশীলতার পরিবর্তন</a><a href="#" class="lv3">আমি কোন ফাইল ডাউনলোড করব?</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">সংস্করণ ইতিহাস</summary> <ul class="rail-list"> <li> <a href="/releases/containerd/2.4.2"> <span class="v">v2.4.2</span> <span class="d">26-10-13</span> </a> </li><li> <a href="/releases/containerd/2.3.7"> <span class="v">v2.3.7</span> <span class="d">26-10-13</span> </a> </li><li> <a href="/releases/containerd/2.2.10"> <span class="v">v2.2.10</span> <span class="d">26-10-13</span> </a> </li><li> <a href="/releases/containerd/2.0.14"> <span class="v">v2.0.14</span> <span class="d">26-10-13</span> </a> </li><li> <a href="/releases/containerd/2.4.1"> <span class="v">v2.4.1</span> <span class="d">26-09-24</span> </a> </li><li> <a href="/releases/containerd/2.3.6"> <span class="v">v2.3.6</span> <span class="d">26-09-24</span> </a> </li><li> <a href="/releases/containerd/2.2.9"> <span class="v">v2.2.9</span> <span class="d">26-09-24</span> </a> </li><li> <a href="/releases/containerd/2.0.13"> <span class="v">v2.0.13</span> <span class="d">26-09-24</span> </a> </li> </ul> <a href="/bn/releases/containerd" class="mono rail-all"> সমস্ত 15 দেখুন →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/bn/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>ওপেন সোর্স রিলিজ ইন্টেলিজেন্স, প্রতিদিন প্রকাশিত।</p> </div> <div class="footer-col"> <h3>ট্র্যাক</h3> <ul> <li><a href="/bn/releases">মুক্তি দেয়</a></li> <li><a href="/bn/projects">প্রকল্প</a></li> <li><a href="/bn/releases.xml">আরএসএস ফিড</a></li> </ul> </div> <div class="footer-col"> <h3>সংরক্ষণাগার</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">চীনা সংরক্ষণাগার</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">প্রযুক্তিগত নোট</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>মেটা</h3> <ul> <li><a href="/privacy">গোপনীয়তা নীতি</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note তাদের আপস্ট্রিম প্রকল্পের অন্তর্গত।</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="অনুসন্ধান রিলিজ"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="রিলিজ, প্রকল্প, সংস্করণ অনুসন্ধান করুন..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

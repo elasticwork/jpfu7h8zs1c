@@ -1,0 +1,329 @@
+<!DOCTYPE html><html lang="da" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>vitess v24.0.0 — STAGS NextStack</title><meta name="description" content="Major Changes · New Support · Window function pushdown for sharded keyspaces · View Routing Rules"><meta name="keywords" content="open source release notes, release tracker, changelog aggregator, breaking change, deprecation tracker, Kafka releases, Spring Boot releases, Kubernetes releases"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/da/releases/vitess/24.0.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/da/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="vitess v24.0.0 — STAGS NextStack"><meta property="og:description" content="Major Changes · New Support · Window function pushdown for sharded keyspaces · View Routing Rules"><meta property="og:url" content="https://www.stags.cn/da/releases/vitess/24.0.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="da"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"da","description":"STAGS indekserer release note'er fra infrastruktur- og kunstig intelligens-projekter – brud på ændringer, udfasninger og migreringer – i ét engelsk-første feed.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/da/releases/vitess/24.0.0/#article","headline":"vitess v24.0.0 release notes","datePublished":"2026-04-30","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/vitessio/vitess"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Gå til indhold</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/da/" class="brand" aria-label="STAGS NextStack — Open source-udgivelsesintelligens"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/da/releases">Udgivelser</a><a href="/da/projects">Projekter</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/da/releases" class="navmenu-item">Udgivelser</a><a href="/da/projects" class="navmenu-item">Projekter</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Søg udgivelser"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Søge</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Sprog"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">DA</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Sprog"> <p class="langmenu-head">Sprog</p> <a class="langmenu-item" href="/releases/vitess/24.0.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/vitess/vitess_v24.0.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/vitess/24.0.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/vitess/24.0.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/vitess/24.0.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/vitess/24.0.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/vitess/24.0.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/vitess/24.0.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/vitess/24.0.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/vitess/24.0.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/vitess/24.0.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/vitess/24.0.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/vitess/24.0.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/vitess/24.0.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/vitess/24.0.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/vitess/24.0.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/vitess/24.0.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/vitess/24.0.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/vitess/24.0.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/vitess/24.0.0/" hreflang="da" lang="da" aria-current="true" data-on="true"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/vitess/24.0.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/vitess/24.0.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/vitess/24.0.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/vitess/24.0.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/vitess/24.0.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/vitess/24.0.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/vitess/24.0.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/vitess/24.0.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/vitess/24.0.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/vitess/24.0.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/vitess/24.0.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/vitess/24.0.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/vitess/24.0.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/vitess/24.0.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/vitess/24.0.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/da/">Hjem</a> <span class="sep">/</span> <a href="/da/releases">Udgivelser</a> <span class="sep">/</span> <a href="/da/releases/vitess">vitess</a> </nav> <h1 class="detail-title"> <span class="p">vitess</span> v24.0.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Redaktionel</span>  <span class="sep" aria-hidden="true"></span> <span>3129 oe · 15 min læst</span>  <span class="by-mode mode-mirror">Ordret spejl</span> </div> <div class="detail-meta"> <span class="chip chip--major">major</span> <span><span class="k">Udgivet</span>Apr 30, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/vitessio/vitess" target="_blank" rel="noopener"> <span class="k">Kilde</span>vitessio/vitess </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/vitess/24.0.0/"> Engelsk original </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/da/releases/vitess/24.0.0/">Kopiér link</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Denne side er maskinoversat. Den engelske originaltekst er referencen.</p>      <section data-strength="weak" class="prose analysis-body"><h1>vitess v24.0.0</h1>
+<h1>Udgivelse af Vitess v24.0.0</h1>
+<h2>Resumé</h2>
+<h3>Indholdsfortegnelse</h3>
+<ul>
+<li><strong>[Større ændringer](#større ændringer)</strong>
+<ul>
+<li><strong><a href="#new-support">Ny support</a></strong>
+<ul>
+<li><a href="#window-function-pushdown">Vindue funktion pushdown for sharded keyspaces</a></li>
+<li><a href="#view-routing-regler">Se routingregler</a></li>
+<li><a href="#tablet-targeting">Tablet-målretning via USE-erklæring</a></li>
+<li><a href="#vtgate-binlog-dump">VTGate Binlog Streaming Support</a></li>
+<li>[Struktureret logning](#struktureret logning)</li>
+</ul>
+</li>
+<li><strong><a href="#breaking-changes">Breaking Changes</a></strong>
+<ul>
+<li><a href="#vttablet-external-decompressor-manifest">Ekstern dekomprimering læses ikke længere fra Backup MANIFEST som standard</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong><a href="#mindre-%C3%A6ndringer">Mindre ændringer</a></strong>
+<ul>
+<li><strong><a href="#minor-changes-vreplication">VReplication</a></strong>
+<ul>
+<li><a href="#vreplication-shards-flag-start-stop"><code>--shards</code> flag for MoveTables/Reshard start og stop</a></li>
+<li><a href="#vreplication-tablet-error-retry">Automatisk tablet-forsøg igen for tablet-specifikke fejl</a></li>
+</ul>
+</li>
+<li><strong><a href="#minor-changes-vtgate">VTGate</a></strong>
+<ul>
+<li><a href="#vtgate-removed-grpc-send-session-in-streaming">Fjernet <code>--grpc-send-session-in-streaming</code> flag</a></li>
+<li><a href="#vtgate-new-default-legacy-replikation-lag-algorithm">Ny standard for <code>--legacy-replication-lag-algorithm</code> flag</a></li>
+<li><a href="#vtgate-session-balancer-mode">Ny &quot;session&quot;-tilstand for <code>--vtgate-balancer-mode</code>-flag</a></li>
+</ul>
+</li>
+<li><strong><a href="#minor-changes-query-serving">Forespørgselsvisning</a></strong>
+<ul>
+<li><a href="#query-serving-json-extract-dynamic-args">JSON_EXTRACT understøtter nu dynamiske sti-argumenter</a></li>
+</ul>
+</li>
+<li><strong><a href="#minor-changes-vttablet">VTTablet</a></strong>
+<ul>
+<li><a href="#vttablet-init-tablet-type-lookup">Nyt eksperimentelt flag <code>--init-tablet-type-lookup</code></a></li>
+<li><a href="#vttablet-querythrottler-metrics">QueryThrottler Observability Metrics</a></li>
+<li><a href="#vttablet-querythrottler-config-watch">QueryThrottler begivenhedsdrevne konfigurationsopdateringer</a></li>
+<li><a href="#vttablet-conn-pool-waiter-cap">Connection Pool Waiter Cap</a></li>
+</ul>
+</li>
+<li><strong><a href="#minor-changes-tracing">Tracing</a></strong>
+<ul>
+<li><a href="#tracing-opentelemetry">OpenTelemetry sporingsunderstøttelse</a></li>
+<li><a href="#tracing-opentracing-deprecation">Forældelse af OpenTracing-baserede sporings-backends</a></li>
+</ul>
+</li>
+<li><strong><a href="#minor-changes-vtorc">VTOrc</a></strong>
+<ul>
+<li><a href="#vtorc-celle-flag">Nyt <code>--cell</code> flag</a></li>
+<li><a href="#vtorc-ordered-recovery-semi-sync">Ordered Recovery Execution and Semi-Sync Rollout</a></li>
+<li><a href="#vtorc-deprecated-metric-removed">Deprecated VTOrc Metric Removed</a></li>
+<li><a href="#vtorc-snapshot-topology-deprecation">Deprecation of Snapshot Topology-funktion</a></li>
+<li><a href="#vtorc-replikationsanalyse-api-fjernet">Forældet <code>/api/replication-analysis</code>-endepunkt fjernet</a></li>
+</ul>
+</li>
+<li><strong><a href="#minor-changes-metrics">Metrics</a></strong>
+<ul>
+<li><a href="#metrics-extended-go-runtime">Extended Go Runtime Metrics via Prometheus</a></li>
+</ul>
+</li>
+<li><strong><a href="#minor-changes-backup-restore">Backup og gendannelse</a></strong>
+<ul>
+<li><a href="#mysql-clone-support">MySQL CLONE Support for Replica Provisioning</a></li>
+<li><a href="#restore-hook-backup-engine-env">Restore Hook Improvements</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h2>&lt;a id=&quot;major-changes&quot;/&gt;Større ændringer&lt;/a&gt;</h2>
+<h3>&lt;a id=&quot;new-support&quot;/&gt;Ny support&lt;/a&gt;</h3>
+<h4>&lt;a id=&quot;window-function-pushdown&quot;/&gt;Push-down til vinduesfunktion for shardede tastemellemrum&lt;/a&gt;</h4>
+<p>Denne udgivelse introducerer en optimering, der tillader vinduesfunktioner at blive skubbet ned til individuelle shards, når de er opdelt af en kolonne, der matcher en unik vindex.
+Tidligere krævede alle vinduesfunktionsforespørgsler enkelt-shard-routing, hvilket begrænsede deres anvendelighed på shardede tabeller. Med denne ændring kan forespørgsler, hvor <code>PARTITION BY</code>-klausulen stemmer overens med en unik vindex, nu skubbes ned og udføres på hvert shard.
+For eksempler og flere detaljer, se <a href="https://vitess.io/docs/24.0/reference/compatibility/mysql-compatibility/#window-functions">dokumentationen</a>.</p>
+<h4>&lt;a id=&quot;view-routing-rules&quot;/&gt;Se routingregler&lt;/a&gt;</h4>
+<p>Vitess understøtter nu routingregler for visninger og kan anvendes på samme måde som tabeller med <code>vtctldclient ApplyRoutingRules</code>. Når en visningsroutingregel er aktiv, omskriver VTGate forespørgsler, der refererer til kildevisningen, for i stedet at bruge målvisningens definition. For eksempel givet denne routingregel:</p>
+<pre><code class="language-json">{
+  &quot;rules&quot;: [
+    {
+      &quot;from_table&quot;: &quot;source_ks.my_view&quot;,
+      &quot;to_tables&quot;: [&quot;target_ks.my_view&quot;]
+    }
+  ]
+}
+</code></pre>
+<p>Og denne visningsdefinition:</p>
+<pre><code class="language-sql">CREATE VIEW target_ks.my_view AS SELECT id, name FROM user;
+</code></pre>
+<p>En forespørgsel som <code>SELECT * FROM source_ks.my_view</code> ville blive internt omskrevet til:</p>
+<pre><code class="language-sql">SELECT * FROM (SELECT id, name FROM target_ks.user) AS my_view;
+</code></pre>
+<p>Visningsrutingsregler kræver, at skemasporingen overvåger visninger, hvilket betyder, at VTGate skal startes med <code>--enable-views</code>-flaget og VTT-tablet med <code>--queryserver-enable-views</code>-flaget. Målvisningen skal eksistere i det angivne nøglerum, for at routingreglen fungerer korrekt. For flere detaljer, se <a href="https://vitess.io/docs/24.0/reference/features/schema-routing-rules/">Schema Routing Rules dokumentation</a>.</p>
+<h4>&lt;a id=&quot;tablet-targeting&quot;/&gt;Tabletmålretning via USE-erklæring&lt;/a&gt;</h4>
+<p>VTGate understøtter nu routing af forespørgsler til en specifik tablet ved alias ved hjælp af en udvidet <code>USE</code>-sætningssyntaks:</p>
+<pre><code class="language-sql">USE keyspace:shard@tablet_type|tablet_alias;
+</code></pre>
+<p>For at målrette mod en specifik replikatablet:</p>
+<pre><code class="language-sql">USE commerce:-80@replica|zone1-0000000100;
+</code></pre>
+<p>Når de er indstillet, rutes alle efterfølgende forespørgsler i sessionen til den angivne tablet, indtil de er ryddet med en standard <code>USE keyspace</code>- eller <code>USE keyspace@tablet_type</code>-sætning. Dette er nyttigt til fejlfinding, overvågning pr. tablet, cacheopvarmning og andre operationelle opgaver, hvor målretning mod en specifik tablet er påkrævet.
+Bemærk: Et shard skal angives, når du bruger tabletmålretning. Ligesom shard-målretning omgår dette vindex-baseret routing, så brug med forsigtighed.</p>
+<h4>&lt;a id=&quot;vtgate-binlog-dump&quot;/&gt;Binlog Streaming Support&lt;/a&gt;</h4>
+<p>VTGate understøtter nu GTID-baseret binlog-streaming gennem to protokoller:</p>
+<ul>
+<li><strong>MySQL-protokol</strong>: Clients kan oprette forbindelse ved hjælp af standard MySQL <code>COM_BINLOG_DUMP_GTID</code> replikeringsprotokolkommando - ingen specielle VStream-bevidste adaptere eller direkte MySQL-adgang påkrævet.</li>
+<li><strong>gRPC</strong>: Den nye <code>BinlogDumpGTID</code> streaming RPC i <code>vtgateservice</code> giver indbygget gRPC adgang til brugerdefinerede clients uden MySQL protokol afhængighed.
+Bemærk: Kun GTID-baseret streaming understøttes. Fil-/positionsbaseret streaming er ikke tilgængelig gennem hverken <code>COM_BINLOG_DUMP</code> eller <code>COM_BINLOG_DUMP_GTID</code> og returnerer en fejl.
+Denne funktion er deaktiveret som standard. Aktiver det med <code>--enable-binlog-dump</code>.
+<strong>Nye flag:</strong></li>
+<li><code>--enable-binlog-dump</code>: Aktiverer understøttelse af binlog-dump. Uden dette flag returnerer binlog-dump-anmodninger en fejl.</li>
+<li><code>--binlog-dump-authorized-users</code>: Kommasepareret liste over brugere, der er autoriseret til at udføre binlog-dump-operationer, eller <code>%</code> for at tillade alle brugere.
+<strong>Krav:</strong>
+Når du starter en binlog-dumpforbindelse, skal clients angive:</li>
+<li>Et tomt filnavn</li>
+<li>En filposition (<code>filepos</code>) på 4</li>
+<li>En GTID-stilling
+For gRPC clients skal du angive tasterummet, shard og eventuelt tablettypen eller tablet-aliaset direkte i <code>BinlogDumpGTIDRequest</code>.
+<strong>Begrænsninger:</strong></li>
+<li>Hver stream fungerer på en enkelt tablet – ingen dataaggregering på tværs af shards.</li>
+<li>Ingen automatisk failover – hvis den målrettede tablet bliver utilgængelig, mislykkes streamen, og client skal genoprette forbindelse til en anden tablet.</li>
+<li>Ikke kompatibel med <code>MoveTables</code> eller <code>Reshard</code> operationer. Brug VStream API til disse anvendelsestilfælde.</li>
+</ul>
+<h4>&lt;a id=&quot;structured-logging&quot;/&gt;Struktureret logning&lt;/a&gt;</h4>
+<p>Vitess bruger nu struktureret JSON-logning som standard. Log output udsendes som JSON til stderr. For at konfigurere minimumslogniveauet skal du bestå <code>--log-level</code> (en af ​​<code>debug</code>, <code>info</code>, <code>warn</code>, <code>error</code>; standard <code>info</code>). For et menneskelæsbart format med automatisk farvegenkendelse skal du bestå <code>--log-format=text</code>. For at vende tilbage til den forrige <code>glog</code>-backend skal du videregive <code>--log-structured=false</code>.
+<code>glog</code> er forældet fra v24 og vil blive fjernet i v25.</p>
+<h3>&lt;a id=&quot;breaking-changes&quot;/&gt;Brydende ændringer&lt;/a&gt;</h3>
+<h4>&lt;a id=&quot;vttablet-external-decompressor-manifest&quot;/&gt;Ekstern dekomprimering læses ikke længere fra Backup MANIFEST som standard&lt;/a&gt;</h4>
+<p>Den eksterne dekomprimeringskommando, der er gemt i en backups <code>MANIFEST</code>-fil, bruges som standard ikke længere ved gendannelsestidspunktet. Tidligere, når der ikke var angivet et <code>--external-decompressor</code>-flag, ville VTTablet falde tilbage til den kommando, der er angivet i <code>MANIFEST</code>. Dette udgjorde en sikkerhedsrisiko: en angriber med skriveadgang til backuplager kunne ændre <code>MANIFEST</code> til at udføre vilkårlige kommandoer på tabletten.
+Fra og med v24 ignoreres den <code>MANIFEST</code>-baserede dekomprimering, medmindre du udtrykkeligt tilmelder dig det nye <code>--external-decompressor-use-manifest</code>-flag. Hvis du stoler på denne adfærd, skal du tilføje flaget til din VTTablet-konfiguration, men vær opmærksom på sikkerhedsimplikationerne.
+Se <a href="https://github.com/vitessio/vitess/pull/19460">#19460</a> for detaljer.</p>
+<h2>&lt;a id=&quot;minor-changes&quot;/&gt;Mindre ændringer&lt;/a&gt;</h2>
+<h3>&lt;a id=&quot;minor-changes-vreplication&quot;/&gt;VReplication&lt;/a&gt;</h3>
+<h4>&lt;a id=&quot;vreplication-shards-flag-start-stop&quot;/&gt;<code>--shards</code> flag for MoveTables/Reshard start og stop&lt;/a&gt;</h4>
+<p><code>start</code>- og <code>stop</code>-kommandoerne til MoveTables og Reshard-arbejdsgange understøtter nu <code>--shards</code>-flaget, hvilket giver brugerne mulighed for at starte eller stoppe arbejdsgange på et specifikt undersæt af shards i stedet for alle shards på én gang.
+<strong>Eksempel på brug:</strong></p>
+<pre><code class="language-bash"># Start workflow on specific shards only
+vtctldclient MoveTables --target-keyspace customer --workflow commerce2customer start --shards=&quot;-80,80-&quot;
+
+# Stop workflow on specific shards only
+vtctldclient Reshard --target-keyspace customer --workflow cust2cust stop --shards=&quot;80-&quot;
+</code></pre>
+<h4>&lt;a id=&quot;vreplication-tablet-error-retry&quot;/&gt;Automatisk tablet-genforsøg for tablet-specifikke fejl&lt;/a&gt;</h4>
+<p>V-replikeringsarbejdsgange forsøger nu automatisk igen med forskellige tablets, når de støder på tabletspecifikke fejl. Tidligere ville arbejdsgange uden en cellepræference som standard være den lokale celle og kunne sidde fast ved at prøve den samme fejlende tablet på ubestemt tid.
+Når en tablet støder på fejl som binær logrensning (MySQL fejl 1236 eller 1789) eller GTID-sæt uoverensstemmelser, tilføjer VReplication den tablet til en ignoreringsliste og prøver andre tabletter på tværs af alle celler. Når alle matchende tablets er blevet prøvet, ryddes ignoreringslisten, og arbejdsgangen forsøger igen fra bunden.
+Dette er især nyttigt i multicelle-implementeringer, hvor en tablet i den lokale celle muligvis mangler de nødvendige binære logfiler, men tabletter i andre celler har dem stadig.</p>
+<h3>&lt;a id=&quot;minor-changes-vtgate&quot;/&gt;VTGate&lt;/a&gt;</h3>
+<h4>&lt;a id=&quot;vtgate-removed-grpc-send-session-in-streaming&quot;/&gt;Fjernet <code>--grpc-send-session-in-streaming</code> flag&lt;/a&gt;</h4>
+<p>VTGate-flaget <code>--grpc-send-session-in-streaming</code> er blevet fjernet. Dette flag blev forældet i v22 via <a href="https://github.com/vitessio/vitess/pull/17907">#17907</a> og standardindstillet til <code>true</code>.
+Sessionen sendes nu altid som den sidste pakke i streamingsvaret for <code>StreamExecute</code> og <code>StreamExecuteMulti</code> RPC'er. Denne adfærd er påkrævet for at understøtte transaktioner i streaming og kan ikke deaktiveres.
+<strong>Påvirkning</strong>: Fjern enhver brug af <code>--grpc-send-session-in-streaming</code>-flaget fra VTGate-startscripts eller -konfiguration.</p>
+<h4>&lt;a id=&quot;vtgate-new-default-legacy-replication-lag-algorithm&quot;/&gt;Ny standard for <code>--legacy-replication-lag-algorithm</code> flag&lt;/a&gt;</h4>
+<p>VTGate-flaget <code>--legacy-replication-lag-algorithm</code> er nu som standard <code>false</code>, hvilket som standard deaktiverer den ældre tilgang til håndtering af replikeringsforsinkelse.
+I stedet anvendes en enklere algoritme, der udelukkende er baseret på lav forsinkelse, høj forsinkelse og minimum antal tablets, som har vist sig at være mere stabil i mange produktionsmiljøer. En detaljeret forklaring af de to tilgange <a href="https://github.com/vitessio/vitess/blob/main/go/vt/discovery/replicationlag.go#L125-L149">er forklaret i denne kodekommentar</a>.
+I v25 vil dette flag blive forældet, og i den følgende udgivelse vil det blive fjernet. I mellemtiden kan den gamle adfærd bruges ved at indstille <code>--legacy-replication-lag-algorithm=true</code>. Denne udfasning spores i https://github.com/vitessio/vitess/issues/18914.</p>
+<h4>&lt;a id=&quot;vtgate-session-balancer-mode&quot;/&gt;Ny &quot;session&quot;-tilstand for <code>--vtgate-balancer-mode</code>-flag&lt;/a&gt;</h4>
+<p>VTGate-flaget <code>--vtgate-balancer-mode</code> understøtter nu en ny &quot;session&quot;-tilstand ud over de eksisterende &quot;celle&quot;, &quot;prefer-cell&quot; og &quot;random&quot; tilstande. Sessionstilstand dirigerer hver session konsekvent til den samme tablet i sessionens varighed.
+For at aktivere sessionstilstand skal du indstille flaget, når du starter VTGate:</p>
+<pre><code>--vtgate-balancer-mode=session
+</code></pre>
+<h3>&lt;a id=&quot;minor-changes-query-serving&quot;/&gt;Forespørgselsvisning&lt;/a&gt;</h3>
+<h4>&lt;a id=&quot;query-serving-json-extract-dynamic-args&quot;/&gt;JSON_EXTRACT understøtter nu dynamiske sti-argumenter&lt;/a&gt;</h4>
+<p><code>JSON_EXTRACT</code>-funktionen understøtter nu dynamiske sti-argumenter som bindevariabler eller resultater fra andre funktionskald. Tidligere arbejdede <code>JSON_EXTRACT</code> kun med statiske strengliteraler til stiargumenter.
+NULL-håndtering matcher nu MySQL-adfærd. Funktionen returnerer NULL, når enten dokument- eller sti-argumentet er NULL.
+Statiske sti-argumenter er stadig optimeret, selv når de er blandet med dynamiske argumenter, så eksisterende forespørgsler vil ikke se nogen præstationsregression.</p>
+<h3>&lt;a id=&quot;minor-changes-vttablet&quot;/&gt;VTTablet&lt;/a&gt;</h3>
+<h4>&lt;a id=&quot;vttablet-init-tablet-type-lookup&quot;/&gt;Nyt eksperimentelt flag <code>--init-tablet-type-lookup</code>&lt;/a&gt;</h4>
+<p>Det nye eksperimentelle flag <code>--init-tablet-type-lookup</code> til VTTablet giver tablets mulighed for automatisk at gendanne deres tidligere tablettype ved genstart ved at slå den eksisterende topologipost op i stedet for altid at bruge den statiske <code>--init-tablet-type</code>-værdi.
+Når den er aktiveret, bruger tabletten sit alias til at slå tablettypen op fra den eksisterende topologipost ved genstart. Dette gør det muligt for tablets at bevare deres ændrede roller (f.eks. RDONLY/DRAINED) på tværs af genstarter uden manuel rekonfiguration. Hvis den er deaktiveret, eller hvis der ikke findes nogen topologipost, bruges standardværdien <code>--init-tablet-type</code> i stedet.
+<strong>Bemærk</strong>: Vitess Operator-administrerede implementeringer opbevarer generelt ikke matchende tablet-registreringer i topoen på tværs af pod-udskiftninger, så denne funktion vil have en mere begrænset effekt i disse miljøer.</p>
+<h4>&lt;a id=&quot;vttablet-querythrottler-metrics&quot;/&gt;QueryThrottler Observability Metrics&lt;/a&gt;</h4>
+<p>VTTablet afslører nu nye metrics for at spore QueryThrottler-adfærd.
+Fire nye metrics er blevet tilføjet:</p>
+<ul>
+<li><strong>QueryThrottlerRequests</strong>: Samlet antal anmodninger evalueret af forespørgsels-throttleren</li>
+<li><strong>QueryThrottlerThrottled</strong>: Antallet af anmodninger, der blev dæmpet</li>
+<li><strong>QueryThrottlerTotalLatencyNs</strong>: Samlet tid, hver anmodning tager i forespørgselsregulering, inklusive evaluering, metriske kontroller og andre overhead (i nanosekunder)</li>
+<li><strong>QueryThrottlerEvaluateLatencyNs</strong>: Tiden det tager at træffe reguleringsbeslutningen (i nanosekunder)
+Alle målinger inkluderer etiketter for <code>Strategy</code>, <code>Workload</code> og <code>Priority</code>. <code>QueryThrottlerThrottled</code>-metrikken har yderligere etiketter for <code>MetricName</code>, <code>MetricValue</code> og <code>DryRun</code> for at identificere, hvilken metrik, der udløste droslingen, og om den fandt sted i tørløbstilstand.
+Disse metrics hjælper med at overvåge reguleringsmønstre, identificere, hvilke arbejdsbelastninger der dæmpes, måle ydeevneoverhead og validere adfærd i tørløbstilstand før konfigurationsændringer.</li>
+</ul>
+<h4>&lt;a id=&quot;vttablet-querythrottler-config-watch&quot;/&gt;QueryThrottler begivenhedsdrevne konfigurationsopdateringer&lt;/a&gt;</h4>
+<p>QueryThrottler-konfigurationen udbredes nu til og lagres i <code>SrvKeyspace</code>-posten på topologiserveren og administreres ved hjælp af standardtopologiværktøjer. Tidligere blev tablets, der blev spurgt til konfiguration, ændret hvert 60. sekund. Tablets bruger nu hændelsesdrevne ure (<code>WatchSrvKeyspace</code>) til at modtage opdateringer med det samme, når forespørgselsreguleringskonfigurationen ændres. Alle tablets i et nøglerum ser konfigurationsændringer på nogenlunde samme tid, og topologiserverændringer er versionerede og kan revideres.
+Denne ændring erstatter den tidligere filbaserede konfigurationsindlæser med en protobuf-defineret konfigurationsstruktur gemt i topologien. Den nye konfiguration inkluderer felter til at aktivere/deaktivere regulering, valg af reguleringsstrategi og konfiguration af strategispecifikke regler.</p>
+<h4>&lt;a id=&quot;vttablet-conn-pool-waiter-cap&quot;/&gt;Tabletforbindelse Pool-tjenerhætte&lt;/a&gt;</h4>
+<p>VTTablet giver nu brugerne mulighed for at sætte en grænse for antallet af anmodninger, der venter på at få en forbindelse fra forbindelsespuljen, f.
+forespørgsels-, stream- og transaktionsforbindelsespuljerne. Grænserne er sat med følgende flag:</p>
+<ul>
+<li><code>--queryserver-config-query-pool-waiter-cap</code></li>
+<li><code>--queryserver-config-stream-pool-waiter-cap</code></li>
+<li><code>--queryserver-config-txpool-waiter-cap</code>
+Alle ovenstående har en standardværdi på <code>0</code>, hvilket betyder ingen grænse, hvilket bevarer den tidligere versions adfærd.</li>
+</ul>
+<h3>&lt;a id=&quot;minor-changes-tracing&quot;/&gt;Sporing&lt;/a&gt;</h3>
+<h4>&lt;a id=&quot;tracing-opentelemetry&quot;/&gt;OpenTelemetry-sporingsunderstøttelse&lt;/a&gt;</h4>
+<p>Vitess understøtter nu <a href="https://opentelemetry.io/">OpenTelemetry</a> som en sporingsbackend. For at bruge det skal du indstille <code>--tracer opentelemetry</code> på en hvilken som helst Vitess binær. Spor eksporteres via OTLP/gRPC, der kan konfigureres med følgende flag:</p>
+<ul>
+<li><code>--otel-endpoint</code>: OpenTelemetry samlerendepunkt. Hvis tom, bruges <code>OTEL_EXPORTER_OTLP_ENDPOINT</code> env var; hvis det også er deaktiveret, er OTel SDK som standard <code>localhost:4317</code>.</li>
+<li><code>--otel-insecure</code> (standard <code>false</code>): brug usikker forbindelse til opsamleren.</li>
+<li><code>--tracing-sampling-rate</code> (standard <code>0.1</code>): Samplinghastighed for spor (delt på tværs af alle sporingsbackends).
+Enhver OTLP-kompatibel backend (Jaeger v1.35+, Grafana Tempo, Datadog Agent osv.) kan modtage disse spor.</li>
+</ul>
+<h4>&lt;a id=&quot;tracing-opentracing-deprecation&quot;/&gt;Udvikling af OpenTracing-baserede sporingsbackends&lt;/a&gt;</h4>
+<p>Følgende sporingsbackends er forældet fra v24 og vil blive fjernet i v25:</p>
+<ul>
+<li><code>opentracing-jaeger</code> — Bruger biblioteket <a href="https://github.com/uber/jaeger-client-go">Jaeger client-go</a>, som er blevet arkiveret. Jaeger-projektet <a href="https://www.jaegertracing.io/docs/next-release/getting-started/#migrating-from-jaeger-clients-to-opentelemetry-sdk">anbefaler migrering til OpenTelemetry</a>. Brugere bør migrere til <code>--tracer opentelemetry</code> med et OTLP-kompatibelt Jaeger-slutpunkt (v1.35+).</li>
+<li><code>opentracing-datadog</code> — Bruger OpenTracing-broen i <code>dd-trace-go</code>. Brugere bør migrere til <code>--tracer opentelemetry</code> med Datadog Agents OTLP-indtagelsesslutpunkt.
+Indstillingerne <code>--tracer opentracing-jaeger</code> og <code>--tracer opentracing-datadog</code> fortsætter med at fungere i v24, men vil logge en advarsel om udfasning ved opstart. Følgende Jaeger-specifikke flag er også forældet og vil blive fjernet i v25:</li>
+<li><code>--jaeger-agent-host</code></li>
+<li><code>--tracing-sampling-type</code>
+<strong>Migration</strong>: Udskift <code>--tracer opentracing-jaeger</code> med <code>--tracer opentelemetry</code> og <code>--jaeger-agent-host host:port</code> med <code>--otel-endpoint host:4317</code>. Sørg for, at din Jaeger-implementering accepterer OTLP (Jaeger v1.35+ lytter på port 4317 som standard).</li>
+</ul>
+<h3>&lt;a id=&quot;minor-changes-vtorc&quot;/&gt;VTOrc&lt;/a&gt;</h3>
+<h4>&lt;a id=&quot;vtorc-cell-flag&quot;/&gt;Nyt <code>--cell</code> flag&lt;/a&gt;</h4>
+<p>VTOrc understøtter nu et <code>--cell</code>-flag, der specificerer, hvilken Vitess-celle VTOrc-processen kører i. Flaget er valgfrit i v24, men vil være påkrævet i v25+, svarende til VTGates <code>--cell</code>-flag.
+Når det leveres, validerer VTOrc, at cellen eksisterer i topologitjenesten ved opstart. Uden flaget logger VTOrc en advarsel om v25+ flagkravet.
+Dette muliggør fremtidig validering af problem på tværs af celler, hvor VTOrc vil være i stand til at bede en anden celle om at validere opdagede problemer, før de udfører gendannelseshandlinger. Flaget er i øjeblikket valideret, men endnu ikke brugt i VTOrc-gendannelseslogikken.
+<strong>Bemærk</strong>: Hvis du kører VTOrc i en multicelle-implementering, skal du begynde at bruge <code>--cell</code>-flaget nu for at forberede dig til v25-kravet.</p>
+<h4>&lt;a id=&quot;vtorc-ordered-recovery-semi-sync&quot;/&gt;Beordret gendannelsesudførelse og semi-synkronisering udrulning&lt;/a&gt;</h4>
+<p>VTOrc udfører nu gendannelser per-shard med en defineret rækkefølge, snarere end per-tablet isoleret. Problemer, der har ordreafhængigheder (f.eks. semi-synkroniseringskonfiguration) udføres serielt først, mens uafhængige problemer udføres samtidigt. Dette sikrer, at afhængige gendannelser sker i den korrekte rækkefølge i et shard.
+Den vigtigste brugervendte forbedring er til semi-synkroniseringsudrulning: VTOrc sikrer nu, at replikaer har semi-synkronisering aktiveret, før den primære opdateres. Tidligere kunne aktivering af semi-synkronisering på den primære, før nok replikaer var klar, standse skrivninger, mens den primære ventede på semi-sync-bekræftelser, som ingen replika var parat til at sende.
+Se <a href="https://github.com/vitessio/vitess/pull/19427">#19427</a> for detaljer.</p>
+<h4>&lt;a id=&quot;vtorc-deprecated-metric-removed&quot;/&gt;Forældet VTOrc-metrik fjernet&lt;/a&gt;</h4>
+<p><code>DiscoverInstanceTimings</code>-metrikken er blevet fjernet fra VTOrc i v24. Denne metric blev udfaset i v23.
+<strong>Migration</strong>: Brug <code>DiscoveryInstanceTimings</code> i stedet, som giver de samme timingoplysninger for f.eks. opdagelseshandlinger (Backend, Instance, Other).
+<strong>Påvirkning</strong>: Overvågningsdashboards eller alarmsystemer, der bruger <code>DiscoverInstanceTimings</code>, skal opdateres for at bruge <code>DiscoveryInstanceTimings</code>.</p>
+<h4>&lt;a id=&quot;vtorc-snapshot-topology-deprecation&quot;/&gt;Forældelse af Snapshot Topology-funktionen&lt;/a&gt;</h4>
+<p>VTOrcs Snapshot Topology-funktion, som aktiveres ved at indstille <code>--snapshot-topology-interval</code> til en værdi, der ikke er nul, er forældet fra v24, og logikken er planlagt til fjernelse i v25.
+Manglen på faciliteter til at læse snapshots skabt af denne funktion kombineret med in-memory karakteren af ​​VTOrcs backend betyder, at denne logik har begrænset anvendelighed. Denne afskrivning er forklaret og sporet i detaljer i https://github.com/vitessio/vitess/issues/18691.
+<strong>Migration</strong>: Fjern VTOrc-flaget <code>--snapshot-topology-interval</code> før v25.
+<strong>Påvirkning</strong>: VTOrc kan ikke længere oprette snapshots af topologien i dens backend-database.</p>
+<h4>&lt;a id=&quot;vtorc-replication-analysis-api-removed&quot;/&gt;Forældet <code>/api/replication-analysis</code>-endepunkt fjernet&lt;/a&gt;</h4>
+<p><code>/api/replication-analysis</code>-endepunktet er blevet fjernet fra VTOrc i v24. Brug i stedet <code>/api/detection-analysis</code>, som giver den samme funktionalitet.
+<strong>Migration</strong>: Opdater alle scripts, overvågningssystemer eller automatisering, der kalder <code>/api/replication-analysis</code> for at bruge <code>/api/detection-analysis</code> i stedet. Erstatningsslutpunktet accepterer de samme forespørgselsparametre (<code>keyspace</code>, <code>shard</code>) og returnerer det samme JSON-svarformat.
+<strong>Påvirkning</strong>: HTTP-anmodninger til <code>/api/replication-analysis</code> vil returnere en 404 Not Found-fejl.</p>
+<h3>&lt;a id=&quot;minor-changes-metrics&quot;/&gt;Metrics&lt;/a&gt;</h3>
+<h4>&lt;a id=&quot;metrics-extended-go-runtime&quot;/&gt;Udvidet Go Runtime Metrics via Prometheus&lt;/a&gt;</h4>
+<p>Vitess afslører nu det fulde sæt af Go runtime-metrics via Prometheus. Standard Prometheus <code>GoCollector</code> viser kun tre <code>runtime/metrics</code> (<code>/gc/gogc:percent</code>, <code>/gc/gomemlimit:bytes</code>, <code>/sched/gomaxprocs:threads</code>) plus det gamle <code>go_memstats_*</code> sæt. Fra og med v24 afslører alle Vitess-komponenter cirka 150 yderligere metrics fra Go's <code>runtime/metrics</code>-pakke.
+<strong>Nye metrics omfatter:</strong></p>
+<ul>
+<li>Heap-allokeringshistogrammer</li>
+<li>GC cyklus tæller og pause histogrammer</li>
+<li>Hukommelsesklassenedbrud</li>
+<li>Goroutine-tilstandssammenbrud</li>
+<li>Scheduler latency histogrammer</li>
+<li>CPU-tidsopdelinger efter klasse (bruger, GC, scavenge, inaktiv)
+En ny <code>go_info_ext</code>-måler er også tilføjet med <code>compiler</code>-, <code>GOARCH</code>- og <code>GOOS</code>-etiketter, hvilket giver udvidede byggemiljøoplysninger ud over standard-<code>go_info</code>-metrikken.
+<strong>Berørte komponenter</strong>: vtgate, vttablet, vtctld, vtorc, vtbackup, mysqlctld
+<strong>Ingen konfiguration påkrævet</strong> — metrikken vises automatisk på <code>/metrics</code>-slutpunktet for alle komponenter, der bruger Prometheus-backend.</li>
+</ul>
+<h3>&lt;a id=&quot;minor-changes-backup-restore&quot;/&gt;Sikkerhedskopiering og gendannelse&lt;/a&gt;</h3>
+<h4>&lt;a id=&quot;mysql-clone-support&quot;/&gt;MySQL CLONE Understøttelse af replika-provisionering&lt;/a&gt;</h4>
+<p>VTTablet og VTBackup understøtter nu brug af MySQLs oprindelige <a href="https://dev.mysql.com/doc/refman/en/clone-plugin.html">CLONE plugin</a> til at klargøre nye replikaer ved at kopiere data direkte fra en donor-tablet over netværket. Datakopiering på fysisk niveau er betydeligt hurtigere end logisk sikkerhedskopiering og gendannelse, især for store datasæt. Kræver MySQL 8.0.17+ og InnoDB-kun tabeller.
+<strong>Nye flag:</strong>
+| Flag | Beskrivelse |
+|------|-------------|
+| <code>--mysql-clone-enabled</code> | Aktiver MySQL CLONE plugin og opret klonbrugeren under MySQL initialisering. Påkrævet for alle tablets, der vil deltage i CLONE-operationer. |
+| <code>--clone-from-primary</code> | Klon data fra shard's primære tablet i stedet for at gendanne fra backup. Gensidigt udelukkende med <code>--clone-from-tablet</code>. |
+| <code>--clone-from-tablet</code> | Klon data fra en specifik tablet ved alias (f.eks. <code>zone1-123</code>) i stedet for at gendanne fra backup. Gensidigt udelukkende med <code>--clone-from-primary</code>. |
+| <code>--restore-with-clone</code> | Brug MySQL CLONE til gendannelsesfasen i stedet for at gendanne fra backup. Kræver enten <code>--clone-from-primary</code> eller <code>--clone-from-tablet</code>. |
+| <code>--clone-restart-wait-timeout</code> | Timeout for at vente på, at MySQL genstarter, efter at CLONE REMOTE er fuldført. Standard: 5 minutter. |
+<strong>Klon brugerkonfiguration:</strong>
+| Flag | Beskrivelse |
+|------|-------------|
+| <code>--db-clone-user</code> | MySQL brugernavn til CLONE-operationer (donorgodkendelse). |
+| <code>--db-clone-password</code> | Adgangskode til CLONE-brugeren. |
+| <code>--db-clone-use-ssl</code> | Brug SSL, når du opretter forbindelse til donoren til CLONE-operationer. |
+<strong>Eksempel på brug:</strong>
+Klon fra shardens primære:</p>
+<pre><code class="language-bash">vttablet \
+  --mysql-clone-enabled \
+  --restore-with-clone \
+  --clone-from-primary \
+  ...
+</code></pre>
+<p>Klon fra en bestemt tablet:</p>
+<pre><code class="language-bash">vtbackup \
+  --mysql-clone-enabled \
+  --restore-with-clone \
+  --clone-from-tablet=zone1-0000000100 \
+  ...
+</code></pre>
+<p><strong>Bemærk:</strong> Alle tablets, der deltager i CLONE-operationer (både donorer og modtagere) skal have <code>--mysql-clone-enabled</code> indstillet under MySQL-initialisering for at sikre, at CLONE-pluginnet er indlæst, og at klonbrugeren eksisterer.</p>
+<h4>&lt;a id=&quot;restore-hook-backup-engine-env&quot;/&gt;Forbedringer af gendannelse af hook&lt;/a&gt;</h4>
+<h2><strong>Udvidet krogdækning</strong>: <code>vttablet_restore_done</code> krogen udløses nu, når gendannelser udløses via <code>vtctldclient RestoreFromBackup</code>. Tidligere kørte denne krog kun under tabletopstart eller klonoperationer.
+<strong>Ny miljøvariabel</strong>: Krogen indstiller nu <code>TM_RESTORE_DATA_BACKUP_ENGINE</code> til at angive, hvilken backup-motor der blev brugt. Værdien kommer fra backup-manifestets <code>BackupMethod</code>-felt.
+<code>TM_RESTORE_DATA_BACKUP_ENGINE</code> er kun indstillet, når en gendannelse læser fra en faktisk sikkerhedskopi – ikke til klonbaserede gendannelser, eller når der ikke bruges nogen sikkerhedskopi. Hook-scripts kan bruge dette til at udføre motorspecifikke handlinger baseret på, om gendannelsen brugte <code>builtin</code>, <code>xtrabackup</code> eller en anden motor.</h2>
+<h2>Hele changelog for denne udgivelse kan findes <a href="https://github.com/vitessio/vitess/blob/main/changelog/24.0/24.0.0/changelog.md">her</a>.
+Udgivelsen inkluderer 460 sammenlagte Pull Requests.
+Tak til alle vores bidragydere: @ChaitanyaD48, @Devanshusharma2005, @MargaretMorehead, @anujagrawal380, @aparajon, @app/dependabot, @app/promptless, @app/vitess-bot, @arthurber, @c-r-dev, @connorolschreiu,d, @connorolschreiu,d @demmer, @derekperkins, @ejortegau, @esignorelli, @farhann-saleem, @frouioui, @ghostframe, @harshit-gangal, @jdoupe, @khkim6040, @lizztheblizz, @maksimov, @mattlord, @maxenglander, @mcpherrin1, @mcpherrinm, @mcpherrinm,,, @pourtorabehsan, @rjlaine, @rvrangel, @sbaker617, @shlomi-noach, @siddharth16396, @stefanb, @stutibiyani, @systay, @tanjinx, @tetsuro-ohyama, @timvaillancourt, @ttran397,,,tundbotthornini,,,tund @yushuqin</h2>
+<blockquote>
+<p><strong>Kilde</strong> <a href="https://github.com/vitessio/vitess">hastighed</a> · <code>v24.0.0</code> · 30-04-2026 · <a href="https://github.com/vitessio/vitess/releases/tag/v24.0.0">upstream release</a>
+<em>Ordret spejlet til indeksering. Alle rettigheder forbeholdes.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note&#39;er kommer fra opstrømsprojektet og opbevares i sin helhed nedenfor. Opgraderingsdommen, diagrammet og analysen på denne side er skrevet af STAGS. Ophavsretten forbliver hos upstream-forfatterne. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/vitess/23.0.4"> <span class="k">← Næste</span> <span class="t">v23.0.4</span> </a> <a href="/releases/vitess/23.0.3"> <span class="k">Tidligere →</span> <span class="t">v23.0.3</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/vitessio/vitess/releases/tag/v24.0.0" target="_blank" rel="noopener"> <span>Original på GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/vitessio/vitess" target="_blank" rel="noopener"> <span>vitessio/vitess</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">På denne side</summary> <nav> <a href="#" class>Resumé</a><a href="#" class="lv3">Indholdsfortegnelse</a><a href="#" class>&lt;a id=&quot;major-changes&quot;/&gt;Større ændringer&lt;/a&gt;</a><a href="#" class="lv3">&lt;a id=&quot;new-support&quot;/&gt;Ny support&lt;/a&gt;</a><a href="#" class="lv3">&lt;a id=&quot;breaking-changes&quot;/&gt;Brydende ændringer&lt;/a&gt;</a><a href="#" class>&lt;a id=&quot;minor-changes&quot;/&gt;Mindre ændringer&lt;/a&gt;</a><a href="#" class="lv3">&lt;a id=&quot;minor-changes-vreplication&quot;/&gt;VReplication&lt;/a&gt;</a><a href="#" class="lv3">&lt;a id=&quot;minor-changes-vtgate&quot;/&gt;VTGate&lt;/a&gt;</a><a href="#" class="lv3">&lt;a id=&quot;minor-changes-query-serving&quot;/&gt;Forespørgselsvisning&lt;/a&gt;</a><a href="#" class="lv3">&lt;a id=&quot;minor-changes-vttablet&quot;/&gt;VTTablet&lt;/a&gt;</a><a href="#" class="lv3">&lt;a id=&quot;minor-changes-tracing&quot;/&gt;Sporing&lt;/a&gt;</a><a href="#" class="lv3">&lt;a id=&quot;minor-changes-vtorc&quot;/&gt;VTOrc&lt;/a&gt;</a><a href="#" class="lv3">&lt;a id=&quot;minor-changes-metrics&quot;/&gt;Metrics&lt;/a&gt;</a><a href="#" class="lv3">&lt;a id=&quot;minor-changes-backup-restore&quot;/&gt;Sikkerhedskopiering og gendannelse&lt;/a&gt;</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Versionshistorik</summary> <ul class="rail-list"> <li> <a href="/releases/vitess/24.0.5"> <span class="v">v24.0.5</span> <span class="d">26-10-13</span> </a> </li><li> <a href="/releases/vitess/23.0.8"> <span class="v">v23.0.8</span> <span class="d">26-10-13</span> </a> </li><li> <a href="/releases/vitess/24.0.4"> <span class="v">v24.0.4</span> <span class="d">26-10-01</span> </a> </li><li> <a href="/releases/vitess/23.0.7"> <span class="v">v23.0.7</span> <span class="d">26-10-01</span> </a> </li><li> <a href="/releases/vitess/24.0.3"> <span class="v">v24.0.3</span> <span class="d">26-09-03</span> </a> </li><li> <a href="/releases/vitess/23.0.6"> <span class="v">v23.0.6</span> <span class="d">26-09-03</span> </a> </li><li> <a href="/releases/vitess/24.0.2"> <span class="v">v24.0.2</span> <span class="d">26-06-24</span> </a> </li><li> <a href="/releases/vitess/23.0.5"> <span class="v">v23.0.5</span> <span class="d">26-06-24</span> </a> </li> </ul> <a href="/da/releases/vitess" class="mono rail-all"> Se alle 20 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/da/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Open-source release intelligence, udgivet dagligt.</p> </div> <div class="footer-col"> <h3>Se</h3> <ul> <li><a href="/da/releases">Udgivelser</a></li> <li><a href="/da/projects">Projekter</a></li> <li><a href="/da/releases.xml">RSS feed</a></li> </ul> </div> <div class="footer-col"> <h3>Arkiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">kinesisk arkiv</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Tekniske noter</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Privatlivspolitik</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note&#39;er tilhører deres upstream-projekter.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Søg udgivelser"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Søg efter udgivelser, projekter, versioner..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

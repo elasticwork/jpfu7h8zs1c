@@ -1,0 +1,256 @@
+<!DOCTYPE html><html lang="da" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>trl v1.11.0 — STAGS NextStack</title><meta name="description" content="trl vllm-serve used to run a custom FastAPI app around vLLM's LLM, with its own data-parallel fan-out and a worker extension for weight sync. vLLM's own server covers all of that."><meta name="keywords" content="open source release notes, release tracker, changelog aggregator, breaking change, deprecation tracker, Kafka releases, Spring Boot releases, Kubernetes releases"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/da/releases/trl/1.11.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/da/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="trl v1.11.0 — STAGS NextStack"><meta property="og:description" content="trl vllm-serve used to run a custom FastAPI app around vLLM's LLM, with its own data-parallel fan-out and a worker extension for weight sync. vLLM's own server covers all of that."><meta property="og:url" content="https://www.stags.cn/da/releases/trl/1.11.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="da"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"da","description":"STAGS indekserer release note'er fra infrastruktur- og kunstig intelligens-projekter – brud på ændringer, udfasninger og migreringer – i ét engelsk-første feed.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/da/releases/trl/1.11.0/#article","headline":"trl v1.11.0 release notes","datePublished":"2026-08-26","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/huggingface/trl"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Gå til indhold</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/da/" class="brand" aria-label="STAGS NextStack — Open source-udgivelsesintelligens"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/da/releases">Udgivelser</a><a href="/da/projects">Projekter</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/da/releases" class="navmenu-item">Udgivelser</a><a href="/da/projects" class="navmenu-item">Projekter</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Søg udgivelser"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Søge</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Sprog"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">DA</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Sprog"> <p class="langmenu-head">Sprog</p> <a class="langmenu-item" href="/releases/trl/1.11.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/trl/trl_v1.11.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/trl/1.11.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/trl/1.11.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/trl/1.11.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/trl/1.11.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/trl/1.11.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/trl/1.11.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/trl/1.11.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/trl/1.11.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/trl/1.11.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/trl/1.11.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/trl/1.11.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/trl/1.11.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/trl/1.11.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/trl/1.11.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/trl/1.11.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/trl/1.11.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/trl/1.11.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/trl/1.11.0/" hreflang="da" lang="da" aria-current="true" data-on="true"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/trl/1.11.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/trl/1.11.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/trl/1.11.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/trl/1.11.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/trl/1.11.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/trl/1.11.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/trl/1.11.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/trl/1.11.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/trl/1.11.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/trl/1.11.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/trl/1.11.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/trl/1.11.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/trl/1.11.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/trl/1.11.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/trl/1.11.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/da/">Hjem</a> <span class="sep">/</span> <a href="/da/releases">Udgivelser</a> <span class="sep">/</span> <a href="/da/releases/trl">trl</a> </nav> <h1 class="detail-title"> <span class="p">trl</span> v1.11.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Redaktionel</span>  <span class="sep" aria-hidden="true"></span> <span>2374 oe · 11 min læst</span>  <span class="by-mode mode-mirror">Ordret spejl</span> </div> <div class="detail-meta"> <span class="chip chip--minor">mindre</span> <span><span class="k">Udgivet</span>Aug 26, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/huggingface/trl" target="_blank" rel="noopener"> <span class="k">Kilde</span>huggingface/trl </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/trl/1.11.0/"> Engelsk original </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/da/releases/trl/1.11.0/">Kopiér link</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Denne side er maskinoversat. Den engelske originaltekst er referencen.</p>      <section data-strength="weak" class="prose analysis-body"><h1>trl v1.11.0</h1>
+<h2>Funktioner</h2>
+<h3>Brug vLLM's egen server i stedet for TRL'er</h3>
+<p><code>trl vllm-serve</code> plejede at køre en brugerdefineret FastAPI-app omkring vLLM's <code>LLM</code> med sin egen dataparallelle fan-out og en arbejderudvidelse til vægtsynkronisering. vLLM's egen server dækker alt dette. Den brugerdefinerede server er væk: <code>trl/scripts/vllm_serve.py</code> falder fra <strong>1218 til ~130 linjer</strong> og oversætter nu sine flag til <code>vllm serve</code>, udskriver den tilsvarende kommando, videresender ethvert ekstra argument og indstiller de tre indstillinger, TRL har brug for (<code>--weight-transfer-config</code>, <code>--logprobs-mode processed_logprobs</code>, <code>--max-logprobs -1</code>). <code>fastapi</code>, <code>uvicorn</code> og <code>pydantic</code> forlader <code>vllm</code> ekstra.
+Vægtsynkronisering bruger nu vLLM's NCCL-vægtoverførselsmotor - tensorer annonceres én gang og streames i en enkelt pakket udsendelse i stedet for én HTTP-anmodning + udsendelse pr. tensor. Destillationslærerlogprobs kommer fra <code>prompt_logprobs</code>.
+<strong>Benchmark</strong> (GRPO-servertilstand på H100, Qwen2.5-1.5B / Qwen2.5-VL-3B, samme seed, samme data):
+| Opsætning | før | efter | fremskynde |
+| --- | --- | --- | --- |
+| Tekst, TP=1 | 1.08, 0.91 s/trin | <strong>0.63, 0.62 s/trin</strong> | <strong>1.59×</strong> |
+| Tekst, TP=2 | 0.96, 0.96 s/trin | <strong>0.62, 0.60 s/trin</strong> | <strong>1.57×</strong> |
+| VLM, TP=1 | 2.14, 2.13 s/trin | <strong>1.48, 1.48 s/trin</strong> | <strong>1.44×</strong> |
+Bit-identiske fuldførelser i forhold til den gamle server (16/16 over 4 prompter × n=4, logprobs identiske med 0.0 over 499 tokens). <code>trl vllm-serve</code> accepterer stadig de samme flag - den sender bare videre til <code>vllm serve</code> nu.
+af @qgallouedec i https://github.com/huggingface/trl/pull/6765</p>
+<h3>Ny eksperimentel <code>AsyncDistillationTrainer</code> (+ multi-teacher MOPD)</h3>
+<p>Async on-policy destillation, opbygget som <code>AsyncGRPOTrainer</code>: en baggrundsudrulningsarbejder genererer elevens egne fuldførelser og scorer dem i forhold til en lærer, der betjenes via HTTP, så generation og træning overlapper hinanden i stedet for at veksle. Læreren indlæses aldrig lokalt - kun en vLLM-server-URL.
+Understøtter også <strong>MOPD (multi-teacher on-policy destillation)</strong>: send mere end én post i <code>teacher_server_urls</code> og diriger hver prøve til en lærer via en <code>teacher_id</code> kolonne (f.eks. en matematiklærer og en kodelærer, hver serveret uafhængigt).</p>
+<pre><code class="language-python">from trl.experimental.async_distillation import AsyncDistillationConfig, AsyncDistillationTrainer
+
+trainer = AsyncDistillationTrainer(
+    model=&quot;Qwen/Qwen3-4B&quot;,
+    args=AsyncDistillationConfig(
+        teacher_server_urls=[&quot;http://teacher-math:8000&quot;, &quot;http://teacher-code:8000&quot;],
+        teacher_top_k=16,
+    ),
+    train_dataset=dataset,  # rows carry a `teacher_id` column for MOPD
+)
+trainer.train()
+</code></pre>
+<p>af @kashif i https://github.com/huggingface/trl/pull/6705</p>
+<h3>Understøttelse af ny model og skabelon</h3>
+<ul>
+<li><strong>Muse Glimmer</strong> (+ chatskabelon) af @qgallouedec i https://github.com/huggingface/trl/pull/6738 og https://github.com/huggingface/trl/pull/6739</li>
+<li><strong>Nemotron 3.5 Lightning</strong> af @qgallouedec i https://github.com/huggingface/trl/pull/6736</li>
+<li><strong>LFM2.5-VL</strong> af @qgallouedec i https://github.com/huggingface/trl/pull/6737</li>
+<li><strong>Qwen3.8</strong> af @qgallouedec i https://github.com/huggingface/trl/pull/6764</li>
+<li><strong>DeepSeek-R1-Distill chatskabelon</strong> af @qgallouedec i https://github.com/huggingface/trl/pull/6766</li>
+</ul>
+<h3>Eksempler omorganiseret i mapper pr. eksempel</h3>
+<p><code>examples/</code> blev opdelt efter format (<code>scripts/</code> vs <code>notebooks/</code>), som spredte relaterede filer (fx eksisterede <code>sft_nemotron_3</code> som både et script <em>og</em> en notesbog, i forskellige mapper; OpenEnv-notesbøger levede adskilt fra OpenEnv-scripts). Alt er nu <strong>én mappe pr. historie</strong> — navnet siger metoden og opgaven (<code>grpo_wordle</code>, <code>sft_gpt_oss</code>, <code>ppo_tldr</code>), og mappen indeholder alle de filer, eksemplet har brug for (scripts, notesbøger, prompter, chatskabeloner, eval-kode). Tynde enkelt-træner-demoscripts fjernes (de lever i <code>trl/scripts/</code>, og hver træner-doc-side har et uddrag, der kan køres). Gamle <code>examples/scripts/…</code> og <code>examples/notebooks/…</code> GitHub / Colab links vil 404 — værd at markere i downstream-indlæg.
+af @qgallouedec i https://github.com/huggingface/trl/pull/6820</p>
+<h3>AsyncGRPO: omarbejdning af metrics, dtype-kontrol og oprydning</h3>
+<ul>
+<li><strong>Rework AsyncGRPO-metrics + docs</strong> af @AmineDiro i https://github.com/huggingface/trl/pull/6715</li>
+<li><strong>Træning dtype i <code>AsyncGRPOConfig</code></strong> af @AmineDiro i https://github.com/huggingface/trl/pull/6774</li>
+<li><strong>Simplify <code>AsyncGRPOTrainer</code></strong> — slip redundante metriske vagter, flet tog-begyndende tilbagekald fra @qgallouedec i https://github.com/huggingface/trl/pull/6378</li>
+<li><strong>Ret kontrolpunkt-genoptagelse, der udløser unødvendig vLLM-inferens</strong> af @AmmarHassona i https://github.com/huggingface/trl/pull/5911</li>
+</ul>
+<h3>Omskrevet TRL-færdighed (Python-API først) + drop <code>trl skills install</code></h3>
+<p>TRL-færdigheden er nu skrevet omkring Python API — trænervalg, datasætformat, bærende konfigurationsfelter, GRPO-belønningsfunktionskontrakt — med CLI som fodnote. <code>trl skills install</code> droppes, og færdighedskilden flyttes ud af pakken.</p>
+<ul>
+<li>Omskriv TRL-færdigheden omkring Python API af @qgallouedec i https://github.com/huggingface/trl/pull/6794</li>
+<li>Drop <code>trl skills install</code> og flyt færdighedskilden ud af pakken af @qgallouedec i https://github.com/huggingface/trl/pull/6793</li>
+</ul>
+<h3><code>DistillationTrainer</code> understøtter værktøjsopkald</h3>
+<p>Fortsætter gradueringscyklussen fra v1.10.
+af @qgallouedec i https://github.com/huggingface/trl/pull/6723</p>
+<h3>Foreslå migrering til <code>DistillationTrainer</code>, når GKD-konfigurationen er fuldt dækket</h3>
+<p><code>GKDTrainer</code> udsender nu et hint, når konfigurationen er fuldt dækket af den stabile <code>DistillationTrainer</code> — ingen adfærdsændring, kun et skub til brugere, der stadig er på den ældre API.
+af @qgallouedec i https://github.com/huggingface/trl/pull/6847</p>
+<h3>Andet</h3>
+<ul>
+<li>Tillad, at dict config-felter indstilles fra kommandolinjen af @qgallouedec i https://github.com/huggingface/trl/pull/6792</li>
+<li>Hæv, når pakning kombineres med kontekstparallelisme af @qgallouedec i https://github.com/huggingface/trl/pull/6843</li>
+<li>Udsender <code>position_ids</code> fra SFT-kollatoren, når sekvensparallelisme er aktiveret af @qgallouedec i https://github.com/huggingface/trl/pull/6812</li>
+<li>Fjern én værtssynkronisering fra SFT <code>chunked_nll</code>-tab af @qgallouedec i https://github.com/huggingface/trl/pull/6842</li>
+<li>Juster chunked-loss config-adgangen mellem SFT og Destillation af @qgallouedec i https://github.com/huggingface/trl/pull/6744</li>
+<li>Føj <code>dataset_source</code> til telemetri af @qgallouedec i https://github.com/huggingface/trl/pull/6599</li>
+<li>Fremhæv en klar fejl, når generation ikke returnerer nogen fuldførelser af @albertvillanova i https://github.com/huggingface/trl/pull/6714</li>
+<li>Flyt GPU CI fra T4 til L40S af @qgallouedec i https://github.com/huggingface/trl/pull/6741</li>
+<li>Tilføj on-policy multimodal GKD-regressionstest af @sergiopaniego i https://github.com/huggingface/trl/pull/6342</li>
+</ul>
+<h3>vLLM versionssweep</h3>
+<ul>
+<li>Tilføj understøttelse af vLLM 0.27.0 og 0.27.1 af @qgallouedec i https://github.com/huggingface/trl/pull/6742</li>
+<li>Drop vLLM 0.17 af @qgallouedec i https://github.com/huggingface/trl/pull/6722</li>
+<li>Drop vLLM 0.18 af @qgallouedec i https://github.com/huggingface/trl/pull/6844</li>
+<li>Kræv <code>liger-kernel</code> 0.8.2 og slip SAPO-advarselsfilteret af @albertvillanova i https://github.com/huggingface/trl/pull/6768</li>
+</ul>
+<h2>Rettelser</h2>
+<ul>
+<li><strong>Ret GRPO/RLOO-træning med flere billeder til VLM'er uden gittermetadata</strong> af @qgallouedec i https://github.com/huggingface/trl/pull/6570</li>
+<li><strong>Ret GRPO/RLOO med dynamisk flisebelægning VLM'er (InternVL)</strong> af @qgallouedec i https://github.com/huggingface/trl/pull/6619</li>
+<li><strong>Håndter <code>None</code> token-logprobs fra vLLM i GRPO-vigthedsprøvetagning</strong> af @behroozazarkhalili i https://github.com/huggingface/trl/pull/6693</li>
+<li><strong><code>[GRPO]</code> Match Liger <code>dapo</code> / <code>cispo</code> / <code>vespo</code>-normalisatoren til ikke-Liger-stien</strong> — fuldender rettelsen fra v1.10 (#6024) på Liger-stien. Af @kashif i https://github.com/huggingface/trl/pull/5890</li>
+<li><strong><code>[SFT]</code> Behandl <code>past_key_values</code> og <code>attentions</code> som valgfrit på modeludgangen</strong> af @Hakureirm i https://github.com/huggingface/trl/pull/6686</li>
+<li><strong>Ret <code>AsyncGRPOTrainer</code>, der går ned på miljøejede datasæt</strong> af @albertvillanova i https://github.com/huggingface/trl/pull/6824</li>
+<li><strong>Ret SDPO <code>scale_rewards</code> CLI-parsing</strong> og advar om ignoreret feedback fra @sergiopaniego i https://github.com/huggingface/trl/pull/6341</li>
+<li>Ret <code>opencode.py</code> proxy sporing / log stier efter OpenEnv flyttede dem til funktioner af @sergiopaniego i https://github.com/huggingface/trl/pull/6672</li>
+</ul>
+<h2>Dokumentation og eksempler</h2>
+<ul>
+<li>Omarbejd AsyncGRPO-dokumenter sammen med metric-omarbejdning (@AmineDiro, #6715)</li>
+<li>Omorganiser eksempler i selvstændige mapper pr. eksempel (se ovenfor)</li>
+<li>Foreslå migrering til <code>DistillationTrainer</code>, når GKD-konfiguration er dækket (se ovenfor)</li>
+</ul>
+<h2>CI</h2>
+<p>Stor CI-hygiejnecyklus af @albertvillanova. Højdepunkter:</p>
+<ul>
+<li>Test en Python-version på PR'er, matrix hver aften af @qgallouedec i https://github.com/huggingface/trl/pull/6763</li>
+<li>Giv Slack besked, når testene af den seneste udgivelse mislykkes af @albertvillanova i https://github.com/huggingface/trl/pull/6900</li>
+<li>Send Docker-billedbygningsresultaterne til den delte CI Slack-kanal af @albertvillanova i https://github.com/huggingface/trl/pull/6903</li>
+<li>Indregn Slack-meddelelsen i en lokal sammensat handling af @albertvillanova i https://github.com/huggingface/trl/pull/6895 (+ opdateringer i #6896, #6897, #6908, #6934, #6936)</li>
+<li>Flyt slow-test jobstatushåndtering, afhængigheder og rapportering til Slack af @albertvillanova i https://github.com/huggingface/trl/pull/6752, https://github.com/huggingface/trl/pull/6754, https://github.com/huggingface/trl/pull/6756</li>
+<li>Fastgør TruffleHog-scannerbilledet efter digest + stram hemmelig scanning af @albertvillanova i https://github.com/huggingface/trl/pull/6677, https://github.com/huggingface/trl/pull/6757, https://github.com/huggingface/trl/pull/6758, https://github.com/huggingface/trl/pull/6759</li>
+<li>Forskellige hotfix-stifter og reverter på tværs af cyklussen (bitsandbytes / liger-kernel / peft dev builds / transformers dev) af @albertvillanova i https://github.com/huggingface/trl/pull/6517, https://github.com/huggingface/trl/pull/6835, https://github.com/huggingface/trl/pull/6840, https://github.com/huggingface/trl/pull/6841, https://github.com/huggingface/trl/pull/6838, https://github.com/huggingface/trl/pull/6915, ZZZ</li>
+<li>Bump handlingsgruppen på tværs af 1 mappe med 8 opdateringer af @dependabot[bot] i https://github.com/huggingface/trl/pull/6727 og https://github.com/huggingface/trl/pull/6902</li>
+<li>Gendan Liger Kernels globale patches mellem test af @albertvillanova i https://github.com/huggingface/trl/pull/6783</li>
+<li>Stop vægtoverførslen i AsyncGRPO epokestop-testen af @albertvillanova i https://github.com/huggingface/trl/pull/6826</li>
+<li>Juster AsyncDistillationTrainer med AsyncGRPOTrainer på pre-init argumenter af @albertvillanova i https://github.com/huggingface/trl/pull/6825</li>
+<li>Brug Flash Attention-kompatible modeller i den kontinuerlige batching-test / async trainer-test af @albertvillanova i https://github.com/huggingface/trl/pull/6853 og https://github.com/huggingface/trl/pull/6854</li>
+<li>Udled <code>head_dim</code>, når modelkonfigurationen ikke erklærer den af @albertvillanova i https://github.com/huggingface/trl/pull/6855</li>
+<li>Byg GRPO VLM-testbillederne som PIL-billeder for at undgå en datasæt nedkastet advarsel fra @albertvillanova i https://github.com/huggingface/trl/pull/6889</li>
+<li>Fjern den langsomme GRPO VLM træningstest af @albertvillanova i https://github.com/huggingface/trl/pull/6912</li>
+<li>Ignorer godartet NumPy <code>__array_wrap__</code>-afskrivning og brænderinduktor TF32 rådgivende advarsler i CI af @albertvillanova i https://github.com/huggingface/trl/pull/6850 og https://github.com/huggingface/trl/pull/6851</li>
+<li>Stop med at ekskludere TruffleHog <code>lob</code> / <code>postgres</code>-detektorerne af @albertvillanova i https://github.com/huggingface/trl/pull/6920, https://github.com/huggingface/trl/pull/6921 (+ #6926)</li>
+<li>Ret vildledende SFT-trinnavne, fejljusterede overskrifter for mislykkede testrapporter, brug indbygget <code>GITHUB_ACTIONS</code> af @albertvillanova i https://github.com/huggingface/trl/pull/6726, https://github.com/huggingface/trl/pull/6753, https://github.com/huggingface/trl/pull/6749</li>
+<li>Fastgør Python-versionen i publicerings-workflowet / juster Python-versionen i den eksperimentelle test-workflow af @albertvillanova i https://github.com/huggingface/trl/pull/6883, https://github.com/huggingface/trl/pull/6881, https://github.com/huggingface/trl/pull/6882, https://github.com/huggingface/trl/pull/6884</li>
+<li>Bump doc-builder pre-commit revision + drop ruff workaround af @albertvillanova i https://github.com/huggingface/trl/pull/6784, https://github.com/huggingface/trl/pull/6790</li>
+<li>Fjern den overflødige <code>VERSION</code>-env fra Docker build-trinet / ret Slack-titlen på TRL Docker-billedbyggejobbet af @albertvillanova i https://github.com/huggingface/trl/pull/6931, https://github.com/huggingface/trl/pull/6932</li>
+<li>Fjern ubrugt <code>RUN_SLOW</code> env-variabel fra workflowet for langsomme test af @albertvillanova i https://github.com/huggingface/trl/pull/6748</li>
+<li>Fjern unødvendig <code>docstyle-ignore</code> tag fra docstrings af @albertvillanova i https://github.com/huggingface/trl/pull/6785</li>
+<li>Inline pre-commit-handlingen i kodekvalitetsjob af @albertvillanova i https://github.com/huggingface/trl/pull/6886</li>
+</ul>
+<h2>Nye bidragydere</h2>
+<ul>
+<li>@Hakureirm lavede deres første bidrag i https://github.com/huggingface/trl/pull/6686</li>
+<li>@AmmarHassona lavede deres første bidrag i https://github.com/huggingface/trl/pull/5911</li>
+</ul>
+<h2>Hvad er ændret</h2>
+<ul>
+<li>⬆️ Bump dev version af @qgallouedec i https://github.com/huggingface/trl/pull/6725</li>
+<li>Hotfix CI: Spring over transformere kontinuerlig batching-test på pre-Ampere GPU'er af @albertvillanova i https://github.com/huggingface/trl/pull/6712</li>
+<li>Fremhæv en klar fejl, når generation ikke returnerer fuldførelser af @albertvillanova i https://github.com/huggingface/trl/pull/6714</li>
+<li>Fastgør TruffleHog-scannerbilledet efter digest af @albertvillanova i https://github.com/huggingface/trl/pull/6677</li>
+<li>Håndter ingen token-logprobs fra vLLM i GRPO-vigthedsprøvetagning af @behroozazarkhalili i https://github.com/huggingface/trl/pull/6693</li>
+<li>Drop vLLM 0.17 support af @qgallouedec i https://github.com/huggingface/trl/pull/6722</li>
+<li>Ret vildledende SFT-trinnavne i langsomme tests CI-workflow af @albertvillanova i https://github.com/huggingface/trl/pull/6726</li>
+<li>Bump handlingsgruppen på tværs af 1 mappe med 8 opdateringer af @dependabot[bot] i https://github.com/huggingface/trl/pull/6727</li>
+<li>[SFT] Behandl past_key_values og opmærksomhed som valgfrit på modeloutputtet af @Hakureirm i https://github.com/huggingface/trl/pull/6686</li>
+<li>Tilføj understøttelse af vLLM 0.27.0 og 0.27.1 af @qgallouedec i https://github.com/huggingface/trl/pull/6742</li>
+<li>Fjern ubrugt RUN_SLOW env-variabel fra langsom test workflow af @albertvillanova i https://github.com/huggingface/trl/pull/6748</li>
+<li>Kør ikke langsomme tests, når opsætningstrinnene mislykkedes af @albertvillanova i https://github.com/huggingface/trl/pull/6752</li>
+<li>Ret forkert justerede overskrifter i rapporten med fejlbehæftede tests af @albertvillanova i https://github.com/huggingface/trl/pull/6753</li>
+<li>Brug den indbyggede GITHUB_ACTIONS-variabel i stedet for brugerdefineret IS_GITHUB_CI af @albertvillanova i https://github.com/huggingface/trl/pull/6749</li>
+<li>Ret opencode.py proxy-sporings-/logstier efter OpenEnv flyttede dem til funktioner af @sergiopaniego i https://github.com/huggingface/trl/pull/6672</li>
+<li>Tilføj DeepSeek-R1-Distill chatskabelon af @qgallouedec i https://github.com/huggingface/trl/pull/6766</li>
+<li>Rapporter langsomme testresultater til Slack baseret på jobstatus af @albertvillanova i https://github.com/huggingface/trl/pull/6754</li>
+<li>Erklære testrapportens afhængigheder i testen ekstra af @albertvillanova i https://github.com/huggingface/trl/pull/6756</li>
+<li>Send pytest-rapportlogflaget fra arbejdsgangen i stedet for Makefilen af @albertvillanova i https://github.com/huggingface/trl/pull/6750</li>
+<li>Tilføj Muse Glimmer-understøttelse og test af @qgallouedec i https://github.com/huggingface/trl/pull/6738</li>
+<li>Tilføj Nemotron 3.5 Lightning support og test af @qgallouedec i https://github.com/huggingface/trl/pull/6736</li>
+<li>Tilføj LFM2.5-VL support og test af @qgallouedec i https://github.com/huggingface/trl/pull/6737</li>
+<li>Tilføj Qwen3.8 support og test af @qgallouedec i https://github.com/huggingface/trl/pull/6764</li>
+<li>Tilføj Muse Glimmer chatskabelon af @qgallouedec i https://github.com/huggingface/trl/pull/6739</li>
+<li>Gendan Liger Kernels globale patches mellem test af @albertvillanova i https://github.com/huggingface/trl/pull/6783</li>
+<li>Bump doc-builder pre-commit revision af @albertvillanova i https://github.com/huggingface/trl/pull/6784</li>
+<li>Begræns tokenadgang i det hemmelige scanningsworkflow af @albertvillanova i https://github.com/huggingface/trl/pull/6757</li>
+<li>Mislykkes det hemmelige scanningsjob, når scanningsfejl ude af @albertvillanova i https://github.com/huggingface/trl/pull/6758</li>
+<li>Fjern unødvendig docstyle-ignore tag fra docstrings af @albertvillanova i https://github.com/huggingface/trl/pull/6785</li>
+<li>Omarbejde AsyncGRPO-metrics og dokumenter af @AmineDiro i https://github.com/huggingface/trl/pull/6715</li>
+<li>Scan de pushede commits i det hemmelige scanningsworkflow af @albertvillanova i https://github.com/huggingface/trl/pull/6759</li>
+<li>Drop ruff-løsning fra doc-builder pre-commit hook af @albertvillanova i https://github.com/huggingface/trl/pull/6790</li>
+<li>Kræv liger-kernel 0.8.2 og slip SAPO advarselsfilteret af @albertvillanova i https://github.com/huggingface/trl/pull/6768</li>
+<li>AsyncGRPOConfig: dtype asyncgrpo træning af @AmineDiro i https://github.com/huggingface/trl/pull/6774</li>
+<li>Tilføj AsyncDistillationTrainer af @kashif i https://github.com/huggingface/trl/pull/6705</li>
+<li>Forenkle AsyncGRPOTrainer: slip redundante metriske vagter, flet tog-begynd tilbagekald fra @qgallouedec i https://github.com/huggingface/trl/pull/6378</li>
+<li>[GRPO] Match Liger dapo/cispo/vespo-normalisatoren til ikke-Liger-stien af @kashif i https://github.com/huggingface/trl/pull/5890</li>
+<li>Ret genoptagelse af AsyncGRPO kontrolpunkt, der udløser unødvendig vLLM-inferens af @AmmarHassona i https://github.com/huggingface/trl/pull/5911</li>
+<li>Ret AsyncGRPOTrainer, der går ned på miljøejede datasæt af @albertvillanova i https://github.com/huggingface/trl/pull/6824</li>
+<li>Flyt GPU CI fra T4 til L40S af @qgallouedec i https://github.com/huggingface/trl/pull/6741</li>
+<li>Juster chunked-loss config-adgangen mellem SFT og Destillation af @qgallouedec i https://github.com/huggingface/trl/pull/6744</li>
+<li>Tillad, at dict config-felter indstilles fra kommandolinjen af @qgallouedec i https://github.com/huggingface/trl/pull/6792</li>
+<li>Hotfix CI: xfail transformatorernes kontinuerlige batchingtest af @albertvillanova i https://github.com/huggingface/trl/pull/6835</li>
+<li>Hotfix CI: Spring over aflastningstesten, når flere acceleratorer er synlige af @albertvillanova i https://github.com/huggingface/trl/pull/6840</li>
+<li>Hotfix CI: xfejler de test, som DataParallel bryder på flere GPU'er af @albertvillanova i https://github.com/huggingface/trl/pull/6841</li>
+<li>Føj <code>dataset_source</code> til telemetri af @qgallouedec i https://github.com/huggingface/trl/pull/6599</li>
+<li>Test en Python-version på PR'er, matrix hver aften af @qgallouedec i https://github.com/huggingface/trl/pull/6763</li>
+<li>Ret GRPO/RLOO-træning med flere billeder til VLM'er uden gittermetadata af @qgallouedec i https://github.com/huggingface/trl/pull/6570</li>
+<li>Hotfix CI: xfail de eksperimentelle async-trænertræningstest af @albertvillanova i https://github.com/huggingface/trl/pull/6838</li>
+<li>Ret GRPO/RLOO med dynamisk flisebelægning VLM'er (InternVL) af @qgallouedec i https://github.com/huggingface/trl/pull/6619</li>
+<li>Ignorer godartet NumPy <code>__array_wrap__</code>-udskrivningsadvarsel i CI af @albertvillanova i https://github.com/huggingface/trl/pull/6850</li>
+<li>Ignorer godartet fakkelinduktor TF32 rådgivende advarsel i CI af @albertvillanova i https://github.com/huggingface/trl/pull/6851</li>
+<li>Brug Flash Attention-kompatible modeller i den kontinuerlige batching-test af @albertvillanova i https://github.com/huggingface/trl/pull/6853</li>
+<li>Stop vægtoverførslen i AsyncGRPO epokestop-testen af @albertvillanova i https://github.com/huggingface/trl/pull/6826</li>
+<li>Udled head_dim, når modelkonfigurationen ikke erklærer den af @albertvillanova i https://github.com/huggingface/trl/pull/6855</li>
+<li>Brug en Flash Attention-kompatibel model i async trainer-testene af @albertvillanova i https://github.com/huggingface/trl/pull/6854</li>
+<li>Ret SDPO scale_rewards CLI-parsing og advar om ignoreret feedback fra @sergiopaniego i https://github.com/huggingface/trl/pull/6341</li>
+<li>Tilføj on-policy multimodal GKD-regressionstest af @sergiopaniego i https://github.com/huggingface/trl/pull/6342</li>
+<li>Juster AsyncDistillationTrainer med AsyncGRPOTrainer på pre-init argumenter af @albertvillanova i https://github.com/huggingface/trl/pull/6825</li>
+<li>Juster Python-versionen i den eksperimentelle test-workflow af @albertvillanova i https://github.com/huggingface/trl/pull/6881</li>
+<li>Citer python-versionsværdien i test-workflowet af @albertvillanova i https://github.com/huggingface/trl/pull/6882</li>
+<li>Konfigurer Python eksplicit i langsomme tests workflow af @albertvillanova i https://github.com/huggingface/trl/pull/6884</li>
+<li>Fastgør den foranderlige post-slack handling reference til en commit SHA af @albertvillanova i https://github.com/huggingface/trl/pull/6891</li>
+<li>Bump den fastgjorte post-slack action SHA til den nuværende main af @albertvillanova i https://github.com/huggingface/trl/pull/6892</li>
+<li>Udsend position_id'er fra SFT-kollatoren, når sekvensparallelisme er aktiveret af @qgallouedec i https://github.com/huggingface/trl/pull/6812</li>
+<li>Inline pre-commit handlingen i kodekvalitetsjob af @albertvillanova i https://github.com/huggingface/trl/pull/6886</li>
+<li>Fastgør Python-versionen i publicerings-workflowet af @albertvillanova i https://github.com/huggingface/trl/pull/6883</li>
+<li>Giv Slack besked, når testene af den seneste udgivelse mislykkes af @albertvillanova i https://github.com/huggingface/trl/pull/6900</li>
+<li>Omorganiser eksempler til selvstændige mapper pr. eksempel af @qgallouedec i https://github.com/huggingface/trl/pull/6820</li>
+<li>[DistillationTrainer refactor] Supportværktøj kalder af @qgallouedec i https://github.com/huggingface/trl/pull/6723</li>
+<li>Indregn Slack-meddelelsen til en lokal sammensat handling af @albertvillanova i https://github.com/huggingface/trl/pull/6895</li>
+<li>Opdater slack-github-action fra v1 til v4 i den lokale Slack-handling af @albertvillanova i https://github.com/huggingface/trl/pull/6896</li>
+<li>Lad Dependabot opdatere handlinger fastgjort i lokale sammensatte handlinger af @albertvillanova i https://github.com/huggingface/trl/pull/6897</li>
+<li>Byg GRPO VLM-testbillederne som PIL-billeder for at undgå en datasæt nedkastet advarsel fra @albertvillanova i https://github.com/huggingface/trl/pull/6889</li>
+<li>Hotfix CI: Xfail MoE LoRA tester mod en ødelagt peft dev bygget af @albertvillanova i https://github.com/huggingface/trl/pull/6915</li>
+<li>Bump handlingsgruppen på tværs af 1 mappe med 8 opdateringer af @dependabot[bot] i https://github.com/huggingface/trl/pull/6902</li>
+<li>Gendan xfail for MoE LoRA-tests nu, hvor peft#3602 rettede autocast dtype-fejlen af @albertvillanova i https://github.com/huggingface/trl/pull/6919</li>
+<li>Stop med at ekskludere trøffelsvin-lobdetektoren af @albertvillanova i https://github.com/huggingface/trl/pull/6920</li>
+<li>Stop med at ekskludere trøffelsvin-postgres-detektoren af @albertvillanova i https://github.com/huggingface/trl/pull/6921</li>
+<li>Fjern den uaktuelle detektor-ekskluderingskommentar af @albertvillanova i https://github.com/huggingface/trl/pull/6926</li>
+<li>Fjern den langsomme GRPO VLM træningstest af @albertvillanova i https://github.com/huggingface/trl/pull/6912</li>
+<li>Send Docker-billedbygningsresultaterne til den delte CI Slack-kanal af @albertvillanova i https://github.com/huggingface/trl/pull/6903</li>
+<li>Ret Slack-titlen på TRL Docker-billedbyggejobbet af @albertvillanova i https://github.com/huggingface/trl/pull/6931</li>
+<li>Fjern den redundante VERSION env fra Docker build trin af @albertvillanova i https://github.com/huggingface/trl/pull/6932</li>
+<li>Læs jobstatus fra jobkonteksten i den lokale Slack-aktion af @albertvillanova i https://github.com/huggingface/trl/pull/6908</li>
+<li>Drop vLLM 0.18 support af @qgallouedec i https://github.com/huggingface/trl/pull/6844</li>
+<li>Brug vLLM's egen server i stedet for TRL'er af @qgallouedec i https://github.com/huggingface/trl/pull/6765</li>
+<li>Drop <code>trl skills install</code> og flyt færdighedskilden ud af pakken af @qgallouedec i https://github.com/huggingface/trl/pull/6793</li>
+<li>Gør Slack CI-rapporten læsbar med et øjeblik af @qgallouedec i https://github.com/huggingface/trl/pull/6934</li>
+<li>Ret Slack-rapporten to gange af @qgallouedec i https://github.com/huggingface/trl/pull/6936</li>
+<li>Omskriv TRL-færdigheden omkring Python API af @qgallouedec i https://github.com/huggingface/trl/pull/6794</li>
+<li>Hæv, når pakning kombineres med kontekstparallelisme af @qgallouedec i https://github.com/huggingface/trl/pull/6843</li>
+<li>Foreslå migrering til DestillationTrainer, når GKD-konfigurationen er fuldt dækket af @qgallouedec i https://github.com/huggingface/trl/pull/6847</li>
+<li>Fjern én værtssynkronisering fra SFT chunked_nll-tab af @qgallouedec i https://github.com/huggingface/trl/pull/6842</li>
+<li>Udgivelse: v1.11 af @qgallouedec i https://github.com/huggingface/trl/pull/6937
+<strong>Fuld Changelog</strong>: https://github.com/huggingface/trl/compare/v1.10.0...v1.11.0</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Kilde</strong> <a href="https://github.com/huggingface/trl">huggingface/trl</a> · <code>v1.11.0</code> · 26-08-2026 · <a href="https://github.com/huggingface/trl/releases/tag/v1.11.0">upstream release</a>
+<em>Ordret spejlet til indeksering. Alle rettigheder tilhører upstream-projektet.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note&#39;er kommer fra opstrømsprojektet og opbevares i sin helhed nedenfor. Opgraderingsdommen, diagrammet og analysen på denne side er skrevet af STAGS. Ophavsretten forbliver hos upstream-forfatterne. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/trl/1.12.0"> <span class="k">← Næste</span> <span class="t">v1.12.0</span> </a> <a href="/releases/trl/1.10.0"> <span class="k">Tidligere →</span> <span class="t">v1.10.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/huggingface/trl/releases/tag/v1.11.0" target="_blank" rel="noopener"> <span>Original på GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/huggingface/trl" target="_blank" rel="noopener"> <span>huggingface/trl</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">På denne side</summary> <nav> <a href="#" class>Funktioner</a><a href="#" class="lv3">Brug vLLM&#39;s egen server i stedet for TRL&#39;er</a><a href="#" class="lv3">Ny eksperimentel AsyncDistillationTrainer (+ multi-teacher MOPD)</a><a href="#" class="lv3">Understøttelse af ny model og skabelon</a><a href="#" class="lv3">Eksempler omorganiseret i mapper pr. eksempel</a><a href="#" class="lv3">AsyncGRPO: omarbejdning af metrics, dtype-kontrol og oprydning</a><a href="#" class="lv3">Omskrevet TRL-færdighed (Python-API først) + drop trl skills install</a><a href="#" class="lv3">DistillationTrainer understøtter værktøjsopkald</a><a href="#" class="lv3">Foreslå migrering til DistillationTrainer, når GKD-konfigurationen er fuldt dækket</a><a href="#" class="lv3">Andet</a><a href="#" class="lv3">vLLM versionssweep</a><a href="#" class>Rettelser</a><a href="#" class>Dokumentation og eksempler</a><a href="#" class>CI</a><a href="#" class>Nye bidragydere</a><a href="#" class>Hvad er ændret</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Versionshistorik</summary> <ul class="rail-list"> <li> <a href="/releases/trl/1.18.2"> <span class="v">v1.18.2</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/trl/1.18.1"> <span class="v">v1.18.1</span> <span class="d">26-11-17</span> </a> </li><li> <a href="/releases/trl/1.18.0"> <span class="v">v1.18.0</span> <span class="d">26-11-13</span> </a> </li><li> <a href="/releases/trl/1.17.1"> <span class="v">v1.17.1</span> <span class="d">26-10-30</span> </a> </li><li> <a href="/releases/trl/1.17.0"> <span class="v">v1.17.0</span> <span class="d">26-10-29</span> </a> </li><li> <a href="/releases/trl/1.16.0"> <span class="v">v1.16.0</span> <span class="d">26-10-15</span> </a> </li><li> <a href="/releases/trl/1.15.0"> <span class="v">v1.15.0</span> <span class="d">26-10-08</span> </a> </li><li> <a href="/releases/trl/1.14.2"> <span class="v">v1.14.2</span> <span class="d">26-10-06</span> </a> </li> </ul> <a href="/da/releases/trl" class="mono rail-all"> Se alle 20 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/da/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Open-source release intelligence, udgivet dagligt.</p> </div> <div class="footer-col"> <h3>Se</h3> <ul> <li><a href="/da/releases">Udgivelser</a></li> <li><a href="/da/projects">Projekter</a></li> <li><a href="/da/releases.xml">RSS feed</a></li> </ul> </div> <div class="footer-col"> <h3>Arkiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">kinesisk arkiv</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Tekniske noter</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Privatlivspolitik</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note&#39;er tilhører deres upstream-projekter.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Søg udgivelser"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Søg efter udgivelser, projekter, versioner..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

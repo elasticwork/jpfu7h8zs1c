@@ -1,0 +1,306 @@
+<!DOCTYPE html><html lang="da" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ray 2.60.0 — STAGS NextStack</title><meta name="description" content="Ray Data shuffle and Parquet reads: In this Ray release, shuffle v2 is the default shuffle strategy for joins, aggregations (\\#66260)."><meta name="keywords" content="open source release notes, release tracker, changelog aggregator, breaking change, deprecation tracker, Kafka releases, Spring Boot releases, Kubernetes releases"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/da/releases/ray/2.60.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/da/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="ray 2.60.0 — STAGS NextStack"><meta property="og:description" content="Ray Data shuffle and Parquet reads: In this Ray release, shuffle v2 is the default shuffle strategy for joins, aggregations (\\#66260)."><meta property="og:url" content="https://www.stags.cn/da/releases/ray/2.60.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="da"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"da","description":"STAGS indekserer release note'er fra infrastruktur- og kunstig intelligens-projekter – brud på ændringer, udfasninger og migreringer – i ét engelsk-første feed.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/da/releases/ray/2.60.0/#article","headline":"ray 2.60.0 release notes","datePublished":"2026-11-04","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/ray-project/ray"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Gå til indhold</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/da/" class="brand" aria-label="STAGS NextStack — Open source-udgivelsesintelligens"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/da/releases">Udgivelser</a><a href="/da/projects">Projekter</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/da/releases" class="navmenu-item">Udgivelser</a><a href="/da/projects" class="navmenu-item">Projekter</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Søg udgivelser"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Søge</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Sprog"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">DA</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Sprog"> <p class="langmenu-head">Sprog</p> <a class="langmenu-item" href="/releases/ray/2.60.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/ray/ray_2.60.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/ray/2.60.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/ray/2.60.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/ray/2.60.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/ray/2.60.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/ray/2.60.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/ray/2.60.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/ray/2.60.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/ray/2.60.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/ray/2.60.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/ray/2.60.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/ray/2.60.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/ray/2.60.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/ray/2.60.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/ray/2.60.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/ray/2.60.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/ray/2.60.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/ray/2.60.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/ray/2.60.0/" hreflang="da" lang="da" aria-current="true" data-on="true"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/ray/2.60.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/ray/2.60.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/ray/2.60.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/ray/2.60.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/ray/2.60.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/ray/2.60.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/ray/2.60.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/ray/2.60.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/ray/2.60.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/ray/2.60.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/ray/2.60.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/ray/2.60.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/ray/2.60.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/ray/2.60.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/ray/2.60.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/da/">Hjem</a> <span class="sep">/</span> <a href="/da/releases">Udgivelser</a> <span class="sep">/</span> <a href="/da/releases/ray">ray</a> </nav> <h1 class="detail-title"> <span class="p">ray</span> 2.60.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Redaktionel</span>  <span class="sep" aria-hidden="true"></span> <span>3128 oe · 15 min læst</span>  <span class="by-mode mode-mirror">Ordret spejl</span> </div> <div class="detail-meta"> <span class="chip chip--minor">mindre</span> <span><span class="k">Udgivet</span>Nov 4, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/ray-project/ray" target="_blank" rel="noopener"> <span class="k">Kilde</span>ray-project/ray </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/ray/2.60.0/"> Engelsk original </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/da/releases/ray/2.60.0/">Kopiér link</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Denne side er maskinoversat. Den engelske originaltekst er referencen.</p>      <section data-strength="weak" class="prose analysis-body"><h1>ray ray-2.60.0</h1>
+<h1>Højdepunkter</h1>
+<ul>
+<li><strong>Ray Data shuffle og Parket lyder:</strong> I denne Ray-udgivelse er shuffle v2 standard shuffle-strategien for joins, aggregeringer (#66260). Parket læser nu størrelseslæsningsopgaver fra rækkegruppens metadata i hver fils sidefod i stedet for at estimere fra filstørrelse, så læseopgaver pakkes til et nøjagtigt bytebudget (#65596, #65806, #65821).</li>
+<li><strong>Ray Serve rullende opdateringer:</strong> Vi har tilføjet <code>max_surge_percent</code>, som starter erstatningsreplikaer, før de stopper gamle, så en rullende opdatering ikke reducerer visningskapaciteten (#66267). En rullende opdatering, hvis nye replikaer bliver ved med at svigte, stopper nu ved <code>DEPLOY_FAILED</code> og lader de resterende gamle replikaer rutes i stedet for at erstatte alle sunde replikaer (#66252, #66290).</li>
+<li><strong>Sikkerhed:</strong> Ray Data afviser nu syltede objektkolonner i alle læsere, der deserialiserer Arrow-data fra eksternt input, og lukker en ekstern kodeudførelsessti i LeRobot, Databricks, Iceberg, Hugging Face, ClickHouse, BigQuery og Delta Sharing-læserne (#665476, #660476, #665476, #665476, #660476, #660476, #665476, #665476, #660476, #660476, #660476, #660476, #660476, #660476, #66047, Iceberg, Iceberg, Iceberg, Hugging Face, Iceberg, Iceberg, Face Face and Ice). Strålebilleder og hjulbyggerstift <code>certifi</code> 2026.10.19 og pip 26.2.2 efter eMudhra CA-kompromiset, og <code>aiohttp</code> flytter til 3.14.4 for CVE-2026-111064 og CVE-2026-1110765 (\29,#6,# #67301, #67304, #67305, #67350).</li>
+</ul>
+<h1>Stråledata</h1>
+<h3>🎉 Nye funktioner</h3>
+<ul>
+<li>Tilføj <code>Dataset.write_orc()</code> til at skrive ORC-filer (#65453)</li>
+<li>Tilføj et <code>unnest()</code>-udtryk, der udvider et udtryk eller kolonne med strukturværdi til én kolonne pr. felt (#65241)</li>
+<li>Tilføj <code>min_bytes_per_file</code> til <code>write_parquet</code> for at kombinere små blokke mod en måloutputfilstørrelse (#65636)</li>
+<li>Understøtter indlejret skemaudvikling i <code>write_delta</code> til <code>schema_mode</code> (#65858)</li>
+<li>Understøttelse af tilføjelse af et undersæt af kolonner til et eksisterende Lance-datasæt (#64474)</li>
+<li>Tilføj en hastighedsbaseret cluster autoscaler, der skalerer fra målt operatørgennemløb, nu standard (#65954)</li>
+<li>Tilføj en efterslæb-bevidst skuespiller-pool autoscaler, nu standard; <code>RAY_DATA_ACTOR_AUTOSCALER=DEFAULT</code> gendanner den gamle (#66035)</li>
+<li>Gør kontrolpunktgendannelse tilslutbar gennem <code>CheckpointConfig.checkpoint_manager_cls</code> og <code>checkpoint_filter_cls</code> (#65676)</li>
+<li>Tilføj <code>ray.data.list_stats_summaries()</code>-udvikleren API for udførelsesstatistikker for færdige datasæt (#66294)</li>
+<li>Tilføj et logisk hukommelsesbrugsdiagram til Ray Data-dashboardet (#66044)</li>
+</ul>
+<h3>💫 Forbedringer</h3>
+<ul>
+<li>Hold pandaernes metadata på pileblokke, der kan parseres af pandaer (#67576)<br />
+Gør shuffle v2 til standard, tilføj opgavebaseret shuffle v2 til <code>sort</code>, og omdøb ekstern shuffle til disk shuffle (#66260, #64875, #66367)</li>
+<li>Læs parketfødder for at samle læseopgaver efter rækkegruppe, og brug én læsetråd pr. fragment (#65596, #65806, #65821, #65169)</li>
+<li>Brug Polars streaming joins til in-partition joins med én Polars tråd pr. reducer og Polars i <code>hash_partitions</code> (#66075, #66341, #66269)</li>
+<li>Gør skuespillerpuljer node-bevidste: Spring over skuespillere på drænende noder, og opdater skuespillerplaceringer efter genstart (#66109)</li>
+<li>Tæl slægtrekonstruktionsopgaver i opgavepuljens ressourceforbrug, så data ikke oversender under objekttab (#66217)</li>
+<li>Standard GPU-kortoperatører til <code>num_cpus=1</code>, når <code>num_cpus</code> er uspecificeret; indstil <code>num_cpus=0</code> til at fravælge (#66202)</li>
+<li>Fremskynd sammenlægninger, sorteringer, rækkeadgang og tensor-til-panda-konvertering ved at skære per række arbejde og kopier (#66194, #66120, #66246, #66254, #66116, #66219, #64915, \9,6#)</li>
+<li>Opdel <code>ds.stats()</code> UDF-tid i inputforberedelse, funktionstekst og output build, eventuelt pr. smeltet trin (#65807, #65810)</li>
+<li>Advar, når en operatørs konfigurerede <code>memory</code> er under 1,25x dens observerede max USS (#65512)</li>
+<li>Tilføj et opt-in-frigivelsesinterval pr. operatør for <code>OutputBackpressureGuard</code> (#65202)</li>
+<li>Spor autoskaleringskoordinatorreservationer pr. node (#66001, #66370)</li>
+<li>Udsæt indlæsning af <code>pyarrow.dataset</code> på <code>import ray.data</code> (#66463)</li>
+<li>Hent kun hver læst opgaves rodbundter i <code>read_lerobot</code> (#65284)</li>
+<li>Tydeligere fejl for S3 <code>ACCESS_DENIED</code>-skrivninger, partitionsværdicasts og V1-læsninger, der ikke finder nogen filer (#66033, #66078, #65256)</li>
+<li>Udfase <code>RandomAccessDataset</code> (#61287)</li>
+<li>Grundlag for datafejltolerance: afstamningssporing til fan-out og fan-in opgaver (#65642, #66136)</li>
+<li>Reorganiser DataSourceV2, så ikke-Parquet og katalogunderstøttede kilder såsom Iceberg kan bygge videre på det (#65908, #66244, #66066, #66312, #66357, #66390, #66398, #66646, #66646, ,#66647, ,#66647, ,9)</li>
+</ul>
+<h3>🔨 Rettelser</h3>
+<ul>
+<li>Ret tavs datatab, når en fillæsning forsøger igen halvvejs gennem en fil (#66011)</li>
+<li>Ret <code>ResourceBudget</code>-modtryk, der stopper en rørledning på ubestemt tid (#64601)</li>
+<li>Stop med at skubbe filtre forbi <code>limit()</code>, hvilket ændrede rækkerne <code>limit().filter()</code> returnerede (#66143)</li>
+<li>Ret beskæring af partitioner: hold de nedsænkede grænser korrekte, hæv på filtre, der ikke kan evalueres, håndter fuldt beskærede manifester (#66010, #65990, #65955)</li>
+<li>Returner et resultat for globale aggregeringer over et tomt datasæt, og ret duplikerede aggregeringskolonnenavne (#66218)</li>
+<li>Bevar anti-sammenføjningsrækker, når den anden side er tom, og dens skema er ukendt (#66126)</li>
+<li>Ret hash-shuffle efter arbejdernes skalering til nul (#66043)</li>
+<li>Lad være med at fusionere en <code>MapOperator</code> med ikke-nul samtidighed til en efterfølgende <code>AllToAllOperator</code> (#66350)</li>
+<li>Respekter <code>target_max_block_size=None</code> i shuffle reduce (#66451)</li>
+<li>Ret dobbelttællet UDF-tid i sammensmeltede kortoperatører (#65776)</li>
+<li>Ret forprocessorer, der gik i stykker på manglende værdier i pilestøttede pandaer (#65272)</li>
+<li>Bevar indlejrede <code>TorchInference</code>-output ved enhed-til-vært-overførsel (#65997)</li>
+<li>Afvis ukendte LeRobot <code>delta_timestamps</code> nøgler og en nul højde eller bredde i <code>read_images</code> (#65857, #65967)</li>
+</ul>
+<h3>📖 Dokumentation</h3>
+<ul>
+<li>Dokumentdiskbaseret blanding i Ray Data internals guide (#66488)</li>
+<li>Ret <code>write_webdataset</code>-dokumenterne og encoder-indtastning og et ødelagt PyArrow-link i <code>write_parquet</code> (#65278, #66154)</li>
+<li>Tilføj fællesskabsforbindelser til Apache Doris og Kinetica (#65844)</li>
+<li>Konverter Ray Data-dokumenterne til MyST Markdown med et stil- og grammatikpas (#66352, #66375, #66381, #66412, #66413)</li>
+</ul>
+<h1>Ray Serve</h1>
+<h3>🎉 Nye funktioner</h3>
+<ul>
+<li><strong>Søjle-autoskaleringsmetrik.</strong> Routere sender nu håndtags-metriske rapporter som flade numeriske arrays i stedet for syltede Python-objekter som standard, og controlleren slår dem sammen i én vektoriseret passage, hvilket reducerer controllersløjfeomkostningerne med 2,8x-13,5x ved 64-4.096 replikaer pr. håndtag; sæt <code>RAY_SERVE_COLUMNAR_AUTOSCALING_METRICS=0</code> til at vende tilbage (<a href="https://github.com/ray-project/ray/pull/64281">#64281</a>, <a href="https://github.com/ray-project/ray/pull/66104">#66104</a>, <a href="https://github.com/ray-project/ray/pull/66105">#66105</a>, <a href="https://github.com/ray-project/ray/pull/66070">#66070</a>, [#ZZZ)PH14]). Controllerens helbredsskema rapporterer også, hvor meget af hver kontrolløkke, der går til indlæsning af metrics (<a href="https://github.com/ray-project/ray/pull/66106">#66106</a>).</li>
+<li><strong>Surge rullende opdateringer.</strong> Den nye <code>max_surge_percent</code> implementeringsmulighed starter nye replikaer, før de stopper gamle, og holder kapaciteten på målet under en rullende opdatering; standarden for <code>0</code> beholder den eksisterende stop-så-start-adfærd (<a href="https://github.com/ray-project/ray/pull/66267">#66267</a>).</li>
+<li><strong>Knudekomprimering til pakkeplanlægning.</strong> Med <code>RAY_SERVE_USE_PACK_SCHEDULING_STRATEGY=1</code>, når alle implementeringer er stabile, migrerer controlleren replikaer fra en delvist brugt node, så autoscaleren kan frigive den, og starter udskiftninger, før den stopper originalerne, så kapaciteten aldrig falder; tune den med <code>RAY_SERVE_NODE_COMPACTION_DELAY_S</code> og relaterede indstillinger (<a href="https://github.com/ray-project/ray/pull/66108">#66108</a>).</li>
+<li><strong>gRPC-serverreflektion.</strong> Værktøjer såsom <code>grpcurl</code>, <code>grpcui</code> og Postman kan nu opdage og kalde Serve gRPC-tjenester gennem gRPC-proxyen uden lokale protofiler; refleksion er slået til som standard og kan deaktiveres med <code>gRPCOptions(enable_reflection=False)</code> eller <code>--grpc-disable-reflection</code> (<a href="https://github.com/ray-project/ray/pull/65854">#65854</a>).</li>
+<li><strong>Modelmultipleksing til direkte indgang og <code>RoundRobinRouter</code>.</strong> Direkte indgangsimplementeringer accepterer multipleksede model-id'er over både HTTP og gRPC (<a href="https://github.com/ray-project/ray/pull/65678">#65678</a>), og <code>RoundRobinRouter</code> foretrækker replikaer, der allerede er vært for den anmodede model (<a href="65ZZPH19">4</a>.</li>
+<li><strong>Tilpassede autoskaleringspolitikker når beta.</strong> Funktionen uddanner sig fra eksperimentel (<a href="https://github.com/ray-project/ray/pull/66058">#66058</a>), og en ny alpha <code>PrometheusQueryMixin</code> lader politikker skalere på Prometheus-metrics ved at holde PromQL-forespørgselsresultaterne friske i en baggrundstråd, så læsninger blokerer aldrig på netværket (<a href="https://github.com/ray-project/ray/pull/65884">#65884</a>).</li>
+</ul>
+<h3>💫 Forbedringer</h3>
+<ul>
+<li><strong>Synkroniseringsmetoder kører som standard i en trådpulje.</strong> Blokering af synkron I/O i synkroniseringsimplementeringsmetoder stopper ikke længere replikaens hændelsesløkke; implementeringer, hvis delte tilstand ikke er trådsikker, kan gendanne den gamle adfærd med <code>RAY_SERVE_RUN_SYNC_IN_THREADPOOL=0</code> (<a href="https://github.com/ray-project/ray/pull/66436">#66436</a>).</li>
+<li><strong>Ikke-blokerende <code>_to_object_ref()</code>.</strong> <code>DeploymentResponse._to_object_ref()</code> vender nu tilbage, så snart anmodningen er tildelt en replika i stedet for at vente på replikaens resultat (<a href="https://github.com/ray-project/ray/pull/65243">#65243</a>).</li>
+<li><strong>Sikkere mislykkede rullende opdateringer.</strong> Når en rullende opdatering mislykkes, fortsætter overlevende gamle replikaer med at betjene trafik (<a href="https://github.com/ray-project/ray/pull/66252">#66252</a>), og opdateringen stopper ved opstartsfejlstærsklen og forbliver <code>DEPLOY_FAILED</code> (inklusive på tværs af controllere genstarter) i stedet for at erstatte alle sunde gamle repliker; fravælg med <code>RAY_SERVE_STOP_FAILED_ROLLING_UPDATES=0</code> (<a href="https://github.com/ray-project/ray/pull/66290">#66290</a>).</li>
+<li><strong>Produktions-HAProxy-standarder.</strong> Forbindelsesforsøg er nu begrænset til 5 sek. og live trafik markerer døde replikaer uden at vente på et sundhedstjek, så genforsøg når en sund replika hurtigere (<a href="https://github.com/ray-project/ray/pull/65729">#65729</a>). Indgangsbufferen vokser fra 256 KiB til 8 MiB, så kropsbevidst LLM-ruting ser fulde million-token-anmodninger med <code>maxconn</code> sænket fra 20.000 til 4.096 for at begrænse bufferhukommelsen (<a href="https://github.com/ray-project/ray/pull/66360">#66360</a>).</li>
+<li><strong>Graceful HAProxy-replika-dræning.</strong> Når afregistreringsvinduet slutter, lukker en drænende direkte-ingress-replika bag HAProxy sin HTTP-lytter, så sene anmodninger fra forældede HAProxy-arbejdere afvises og prøves igen på en anden replika i stedet for at mislykkes midt under flyvningen; dette fjernede ~40 client-fejl pr. spot-afbrydelseshændelse i en mellemstationsflåde (<a href="https://github.com/ray-project/ray/pull/65698">#65698</a>).</li>
+<li><strong>Graceful dræning på node preemption.</strong> Controlleren ser nu noder, som Ray har markeret som drænende (f.eks. når <code>ray start --block</code> modtager SIGTERM), så Serves eksisterende logik migrerer replikaer og proxyer fra dem i stedet for at mislykkes under flyvningen (<a href="ZZPH156">#65502</a>).</li>
+<li><strong>Kontroller-kun-metrik-aggregering.</strong> Autoskalerings-metrics er nu altid aggregeret på controlleren, hvilket er korrekt på tværs af kilder og for <code>max</code>/<code>min</code>-aggregation; <code>RAY_SERVE_AGGREGATE_METRICS_AT_CONTROLLER</code>-flaget er fjernet, og fordi det som standard er slået fra, ændres standardadfærden (<a href="https://github.com/ray-project/ray/pull/65714">#65714</a>). Controlleren re-aggregerer heller ikke længere anmodninger blot for at skrive skaleringsloglinjen (<a href="https://github.com/ray-project/ray/pull/64654">#64654</a>).</li>
+</ul>
+<h3>🔨 Rettelser</h3>
+<ul>
+<li><strong>ASGI-kompatibel <code>root_path</code> (brud).</strong> <code>root_path</code> følger nu ASGI-specifikationen i hver indgangstilstand, og fikserer direkte indgang, der returnerer 404 for hver anmodning (inklusive <code>/-/healthz</code>) og HAProxy fjerner præfikset to gange; uvicorn er opgraderet til 0.53 (minimum 0.26). Forespørgsler, der stadig indeholder <code>root_path</code>-præfikset, returnerer nu 404, så fjern det, når du kommer ind eller deaktiver <code>root_path</code> (<a href="https://github.com/ray-project/ray/pull/66446">#66446</a>).</li>
+<li><strong><code>jinja2</code> importregression.</strong> <code>from ray import serve</code> fejler ikke længere på slanke billeder uden <code>jinja2</code> (en 2.57 regression); jinja2 er nu importeret dovent og erklæret i <code>serve</code> ekstra (<a href="https://github.com/ray-project/ray/pull/65542">#65542</a>).</li>
+<li><strong>Strandede anmodninger i routing.</strong> Routing-opgaver forbliver nu i live, indtil de tildeler den anmodning, de ejer; tidligere kunne en tidlig exit lade anmodninger vente evigt med eksakt matchende routere såsom <code>KVAwareRouter</code> (<a href="https://github.com/ray-project/ray/pull/66325">#66325</a>).</li>
+<li><strong>Multiplexed routing rettelser.</strong> Routing gennem en ingress request router forsøger nu igen i stedet for at returnere HTTP 503, mens modelplaceringsmetadata forplanter sig (<a href="https://github.com/ray-project/ray/pull/66170">#66170</a>), og døde replikaer slettes fra det multipleksede modelkort, hvilket forhindrer en <code>KeyError</code>, der stilles til at strande (<a href="https://github.com/ray-project/ray/pull/66358">#66358</a>).</li>
+<li><strong>Retninger til bandeplanlægning.</strong> En bandes delte placeringsgruppe fjernes nu kun, når dens sidste medlem stopper, i stedet for at dræbe søskende, der stadig tjente (<a href="https://github.com/ray-project/ray/pull/66221">#66221</a>), og controlleren går ikke længere ned ved genopretning, når Ray-tilstanden API er utilgængelig under registrering af placeringsgruppelækage (<a href="https://github.com/ray-project/ray/pull/66149">#66149</a>).</li>
+<li><strong>Proxy nodefrigivelse for skala-til-nul.</strong> Ingress request-router-replikater holder ikke længere deres proxy-knude i live, efter at applikationens replikaer stopper, så skala-til-nul-apps kan frigive noden (<a href="https://github.com/ray-project/ray/pull/65824">#65824</a>).</li>
+<li><strong>Redeployment og implementering-fjernelsesrettelser.</strong> Geninstallation af en implementering, mens dens tidligere version stadig rives ned, udløser ikke længere falske <code>DeploymentUnavailableError</code>-afvisninger (<a href="https://github.com/ray-project/ray/pull/66323">#66323</a>), og fjernelse af en implementering fra en app med applikationsniveau, som ikke længere hæver ZPHZ-sløjfe-kontrol2 ZZZ-kontrol. (<a href="https://github.com/ray-project/ray/pull/66438">#66438</a>).</li>
+<li><strong>Fjernelse af konfigurationstilsidesættelse.</strong> Fjernelse af en indstilling fra en installations konfiguration gendanner nu værdien defineret i koden i stedet for at beholde den gamle tilsidesættelse (<a href="https://github.com/ray-project/ray/pull/66266">#66266</a>).</li>
+<li><strong>Sikkert urskævt håndtagsmetrik.</strong> Håndtagsmetrisk forældet måles nu fra det tidspunkt, hvor controlleren modtog rapporten, så urskævhed mellem noder falder ikke længere friske metrikker tidligt eller holder forældede håndtag i live (<a href="https://github.com/ray-project/ray/pull/66307">#66307</a>).</li>
+<li><strong>Proxy-nedluknings-metrik.</strong> Proxy-nedluknings-varighed-metrikken registreres nu for hver stoppet proxy og måler hele nedlukningen i stedet for en enkelt kontrol-loop-iteration (<a href="https://github.com/ray-project/ray/pull/66151">#66151</a>).</li>
+<li><strong>grpcio behandlere med registrerede metoder.</strong> gRPC-proxyen dirigerer nu tjenester, der er registreret gennem grpcios nyere registrerede-metode-handler API, som tidligere omgik Serves anmodningsruting (<a href="ZZPH172ZPH172Z">#66502</a>).</li>
+</ul>
+<h3>📖 Dokumentation</h3>
+<ul>
+<li><strong>Fristående server CLI-side.</strong> <code>serve</code> CLI-referencen blev flyttet til sin egen side, der matcher, hvordan de andre bibliotekers API-referencer er organiseret (<a href="https://github.com/ray-project/ray/pull/65943">#65943</a>).</li>
+<li><strong><code>metrics_interval_s</code> advarsel.</strong> Autoskaleringsguiden advarer nu om, at meget lave værdier kan overbelaste controlleren, og eksemplerne bruger standardindstillingerne (<a href="https://github.com/ray-project/ray/pull/65972">#65972</a>).</li>
+<li><strong>KubeRay-eksempler på <code>ray.io/v1</code>.</strong> Eksemplerne, inklusive Serve-fejltoleranceguiden, blev flyttet fra <code>ray.io/v1alpha1</code>, og et RayService-eksempel, der brugte det ikke-understøttede <code>serveConfig</code>-felt (og dermed implementerede nul-applikationer) blev rettet (<a href="ZZPH175Z">#65336</a>.</li>
+</ul>
+<h3>🏗 Refaktorering af arkitektur:</h3>
+<ul>
+<li><strong>Fjernet asynkron-inferenskømonitor.</strong> Dette fjerner den ubrugte <code>QueueMonitorActor</code>, dens controller-side-metrik og <code>AutoscalingContext.total_pending_async_requests</code> (som altid var 0); <code>AsyncInferenceAutoscalingPolicy</code> poller allerede mægleren direkte (<a href="https://github.com/ray-project/ray/pull/66405">#66405</a>).</li>
+<li><strong>Fuldstændig <code>serve/_private</code>-typekontrol.</strong> mypy og pyrefly scanner nu hele <code>serve/_private</code>-træet i stedet for en håndholdt filliste, så nye moduler er dækket som standard (<a href="https://github.com/ray-project/ray/pull/65653">#65653</a>).</li>
+<li><strong>Test deflaking.</strong> Retter span routing, metrics, gruppeplanlægning, direkte indgang og implementeringstests (<a href="https://github.com/ray-project/ray/pull/65654">#65654</a>, <a href="https://github.com/ray-project/ray/pull/65725">#65725</a>, <a href="ZZ11%5D#6ZZ8">#65995</a>, <a href="6ZZZ">Z111</a>, [ <a href="https://github.com/ray-project/ray/pull/65836">#65836</a>, <a href="https://github.com/ray-project/ray/pull/66000">#66000</a>, <a href="https://github.com/ray-project/ray/pull/66037">#66037</a>, <a href="https://github.com/ray-project/ray/pull/65664">#65664</a>, <a href="https://github.com/ray-project/ray/pull/658220">#65822</a>, [#65664] <a href="https://github.com/ray-project/ray/pull/66101">#66101</a>, <a href="https://github.com/ray-project/ray/pull/66150">#66150</a>, <a href="https://github.com/ray-project/ray/pull/66195">#66195</a>, <a href="https://github.com/ray-project/ray/pull/66317">#66317</a>, <a href="ZZPH192Z6">#66296</a>, <a href="https://github.com/ray-project/ray/pull/662963">#66296</a>, <a href="66317">#66195</a> <a href="https://github.com/ray-project/ray/pull/66071">#66071</a>, <a href="https://github.com/ray-project/ray/pull/66395">#66395</a>, <a href="https://github.com/ray-project/ray/pull/66206">#66206</a>, <a href="https://github.com/ray-project/ray/pull/66455">#66455</a>, <a href="ZZPH198Z4">#66482</a> <a href="https://github.com/ray-project/ray/pull/66492">#66492</a>, <a href="https://github.com/ray-project/ray/pull/67165">#67165</a>); controllerens benchmark reserverer nu også hukommelse pr. replika, så kontrolpunktet med 8.192 replikaer ikke længere rammer OOM-dræb (<a href="https://github.com/ray-project/ray/pull/65847">#65847</a>).</li>
+</ul>
+<h1>Ray Train</h1>
+<h3>🎉 Nye funktioner</h3>
+<ul>
+<li>Tilføj et opt-in NCCL RAS-sundhedsopkald, der registrerer hængte kollektiver med RAS-historie i hængningsdiagnostik (#64928, #66228)</li>
+<li>Understøtter TorchTPU multi-slice distribueret træning i <code>TorchTrainer</code> (#66055)</li>
+</ul>
+<h3>💫 Forbedringer</h3>
+<ul>
+<li>Slap af Ray Train-kollektiver på forkøbsret, så overlevende rækker kan begå et just-in-time checkpoint (#66225)</li>
+<li>Afvis V1-rammekontrolpunktklasserne <code>TorchCheckpoint</code>, <code>TensorflowCheckpoint</code> og <code>XGBoostCheckpoint</code> (#66179)</li>
+</ul>
+<h3>🔨 Rettelser</h3>
+<ul>
+<li>Ring til <code>record_stream</code> på indlejrede tensorer i <code>_WrappedDataLoader</code> (#66344)</li>
+<li>Ret enkeltfil-uploads i <code>_upload_to_fs_path</code> (#65959)</li>
+<li>Stop med at bruge wandb's fjernede <code>RunDisabled</code>-klasse, så integrationen fungerer med kommende wandb-udgivelser (#65736)</li>
+</ul>
+<h3>📖 Dokumentation</h3>
+<ul>
+<li>Flaskehalse ved dokumentfinding af dataindlæsning med Grafana dataindlæsningspaneler (#66034)</li>
+<li>Gem tilpassede Lightning-kontrolpunkter på alle rækker, og installer <code>evaluate</code> og <code>scikit-learn</code> i de eksempler, der bruger dem (#65838, #65849)</li>
+</ul>
+<h1>Ray Tune</h1>
+<h3>🔨 Rettelser</h3>
+<ul>
+<li>Sample <code>qrandint</code> og <code>qlograndint</code> ensartet, og kvantiser, når <code>q</code> er 1 (#65864, #65535)</li>
+<li>PBT: rund i stedet for at afkorte forstyrrede heltal, og vælg ingen forsøg, når <code>quantile_fraction</code> er 0 (#65747, #65790)</li>
+<li>Ret et <code>Repeater</code>-nedbrud, når søgningen afsluttes (#65960)</li>
+<li>Tæl ikke en prøveperiode uden en brugbar kørende middelværdi som en <code>MedianStoppingRule</code>-prøve (#65957)</li>
+<li>Giv hver gittervariant sin egen <code>resolved_vars</code> (#65991)</li>
+<li>Fjern Windows-reserverede tegn fra prøvebiblioteksnavne (#65286)</li>
+<li>Ret <code>set_search_properties</code>-faldback for brugerdefinerede planlæggere på Python 3.10+ (#65250)</li>
+<li>Ret <code>flatten_dict</code>, der hæver <code>UnboundLocalError</code> for lister med <code>prevent_delimiter=True</code> (#65621)</li>
+</ul>
+<h1>Ray LLM</h1>
+<h3>🎉 Nye funktioner</h3>
+<ul>
+<li>Aktiver LoRA for direkte streaming af aggregerede og prefill/decode disaggregerede implementeringer (#65680)</li>
+</ul>
+<h3>💫 Forbedringer</h3>
+<ul>
+<li>Opgrader til vLLM 0.29.0 (#65756)</li>
+</ul>
+<h3>📖 Dokumentation</h3>
+<ul>
+<li>Opdater vLLM-dokumentationslinks til aktuelle URL'er (#65726)</li>
+</ul>
+<h1>Ray RLlib</h1>
+<h3>💫 Forbedringer</h3>
+<ul>
+<li>Fjern den forældede <code>mujoco-py</code>-motor og flyt MuJoCo-miljøer til v4 og v5 (#65616)</li>
+</ul>
+<h3>🔨 Rettelser</h3>
+<ul>
+<li>Ret en enhedsmismatch i DQN-udforskning (#66198)</li>
+<li>Send de rigtige argumenter til <code>_update_add_metrics</code> i genafspilningsbufferne (#66102)</li>
+</ul>
+<h3>📖 Dokumentation</h3>
+<ul>
+<li>Konverter RLlib-dokumenterne til MyST Markdown, slip <code>rllib-</code>-filpræfikset, anvend et stilpas, og ret brudte links (#66062, #66060, #66214, #66239, #66338, #66234)</li>
+</ul>
+<h1>Ray Core</h1>
+<h3>🎉 Nye funktioner</h3>
+<ul>
+<li>Ray Sandbox (eksperimentel): Tilføj en HTTP API-tjeneste og en token-godkendt gRPC-facade til eksterne clients (#65633, #65839, #66675)</li>
+<li>Tilføj <code>local://</code> runtime_env URI'er, der allerede bruger kode på noden uden at uploade den (#65245, #66302)</li>
+<li>Tilføj en eksperimentel mulighed per job for at deaktivere Ray Core-afstamningsrekonstruktion (#65487)</li>
+<li>Understøtter <code>.tar.xz</code> runtime_env-arkiver, med arkivvalidering samlet på tværs af upload- og downloadstier (#65742)</li>
+<li>Udvid <code>$VAR</code> og <code>${VAR}</code> i uv-pakkeindgange og <code>uv_pip_install_options</code> (#65767)</li>
+<li>Eksporter Redis-bytedata for nyttelast efter kommando og GCS-tabel (#65554)</li>
+<li>TPU: oversæt fysiske chipmasker på multi-enhedschips, bevar eksplicitte grænser, omdøb <code>dispatch</code> til <code>run_on_slice</code> (#65723, #66400, #65442)</li>
+<li>Autoscaler: tilføj Spark-nodeudbyderen til V2 og node-id'er som SSH-proxy-mål via <code>auth.ssh_proxy_use_node_id</code> (#65579, #65797)</li>
+<li>KubeRay: understøtter <code>idleTerminationOptions</code>, og føj <code>--gcs-address</code> til <code>ray kuberay-autoscaler</code> (#65763, #65894)</li>
+<li>Autoscaler V2 kan nedskalere ventende noder uden behov for ressourcebehov; deaktiveret som standard (#67102)</li>
+<li>Behold tidligere arbejder-id'er på <code>ActorTableData</code> på tværs af genstarter, så tidligere logfiler forbliver tilgængelige (#64497)</li>
+<li>GCS aktiv-passiv (deaktiveret som standard): RPC-indgang til ledervalg og det passive hovedlivscyklus (#65711, #66222)</li>
+</ul>
+<h3>💫 Forbedringer</h3>
+<ul>
+<li>Ray Sandbox: EROFS-billedcache, afgrænset LRU-billedcache, Docker Hub-spejl, per-sandbox-netværksnavneområder (#65992, #66407, #66468, #65748, #65745, #65820, #660)</li>
+<li>Ray Sandbox: per-exec bruger, tilføjelse af skrivninger og Docker-paritet <code>/etc/hosts</code> og <code>/tmp</code> håndtering (#65942, #65744)</li>
+<li>RDT: Tilføj en NIXL-hukommelsespulje på afsendersiden, der kun kopierer de anmodede visninger og skjuler overførselsbeskrivelser (#65205, #66772)</li>
+<li>Tilfældig tildeling af arbejderporte, så raylets, der deler et netværksnavneområde, ikke kolliderer (#65448)</li>
+<li>Fremskynd autoscaler V2-planlægningsløkken for store klynger (#65282, #65171)</li>
+<li>Stop med at skrive placeringsgruppeformaterede ressourcer til GCS-klyngressourcevisningen (#66061)</li>
+<li>Spring over publicering af objektplacering for objekter, der aldrig har haft en abonnent (#66112)</li>
+<li>Tøm OpenTelemetry-metrics før procesafslutning (#66180)</li>
+<li>Advar om arbejder-gRPC-tråde på noder med mere end 16 CPU'er og om ugyldige numeriske miljøvariabler (#65637, #65889)</li>
+</ul>
+<h3>🔨 Rettelser</h3>
+<ul>
+<li>Ret et løb for en placeringsgruppebekræftelse, der efterlod et bundt på en død node (#66769)</li>
+<li>Gratis objekter, hvis placeringsrapport ankommer, efter at referencen blev slettet (#66383)</li>
+<li>Ret slægtsrekonstruktion, der ikke udløses for spildte genstande efter en forældet spildmeddelelse (#65660)</li>
+<li>Forstyr ikke GCS-initialiseringen, når en skuespiller mangler sin opgavespecifikation (#66073)</li>
+<li>Frigiv runtime env-agentens per-job logfil-håndtag, hvilket udtømte filbeskrivelser (#65452)</li>
+<li>Aktiver token-godkendelse i C++ og Java-drivere, der starter deres egen lokale klynge (#66778)</li>
+<li>Ray Client: Spring over genafspillede bidder af afsluttede anmodninger efter en genforbindelse (#66476)</li>
+<li>Ret histogram-bucket-skemakollisioner, der faldt metrics (#65893)</li>
+<li>Brug den arbejder-lokale GCS client i <code>JobSupervisor</code> (#65686)</li>
+<li>Ret fantom KubeRay-arbejdernoder, når <code>maxReplicas</code>-grænsen er nået (#65705)</li>
+<li>Ret <code>file://</code> runtime_env URI'er på Windows (#66365)</li>
+</ul>
+<h3>📖 Dokumentation</h3>
+<ul>
+<li>Tilføj en planlægningsoversigt med standardindstillinger, og dokumentets standardobjektlagerhukommelsesstørrelse (#65264, #66022)</li>
+<li>Dokumenter, at arbejdernoder har brug for <code>RAY_AUTH_MODE=token</code> for at tilslutte sig et token-godkendelseshoved (#67096)</li>
+<li>Tydeliggør generatorens API-valg, og dokumenter JVM-signalkonflikter med PyArrow HDFS (#65127, #65445)</li>
+<li>Konfiguration af lokal udbyderklynge for dokument (#65980)</li>
+<li>Anbefal <code>network=&quot;none&quot;</code> for untrusted sandbox-kode, og tilføj et agent-sandbox-suspenderingseksempel (#65876, #65863, #65779)</li>
+</ul>
+<h1>Dashboard</h1>
+<h3>🎉 Nye funktioner</h3>
+<ul>
+<li>Brug Kubernetes EventSeries tællinger og tidsstempler i platformsbegivenheder (#66076)</li>
+</ul>
+<h3>💫 Forbedringer</h3>
+<ul>
+<li>Hold sundhedstjek lydhøre under OTLP-metrikeksport (#65915)</li>
+<li>Gå tilbage til forespørgslen API for Prometheus-sundhedstjek på administrerede tjenester (#63428)</li>
+<li>Vis jobbets eget tidsinterval i panelet Jobdetaljer nodetælling (#65926)</li>
+<li>Afklar det urapporterede opgavetip (#65761)</li>
+</ul>
+<h3>🔨 Rettelser</h3>
+<ul>
+<li>Ret et nedbrud på hvid skærm, når GPU-metrics er nul (#65591)</li>
+<li>Spring over processen GPU-udnyttelse API på NVML-kompatible biblioteker, der går ned på den (#65417)</li>
+</ul>
+<h1>Ray-hjul og billeder</h1>
+<h3>🎉 Nye funktioner</h3>
+<ul>
+<li>Byg <code>ray-torch</code>-billedet til Python 3.11 (#65774)</li>
+</ul>
+<h3>💫 Forbedringer</h3>
+<ul>
+<li>Pin <code>certifi</code> 2026.10.19, pip 26.2.2, uv 0.13.4 og virtualenv 21.14.12 for eMudhra CA-kompromiset (#67295, #67298, #67301, #6735, #6735, #6735, #6735, #6735, #6735, #6735, #6735)</li>
+<li>Bump <code>aiohttp</code> til 3.14.4 for CVE-2026-111064, CVE-2026-111066 og GHSA-2g87-pp6c-29x5 (#67304)</li>
+<li>Bump Anyscale CLI i Ray-billeder til 0.26.110 (#67011)</li>
+<li>Kilde <code>torch-scatter</code> fra Astrals GPU-indeks, og ret DeepSpeed cu128-indekset for lommelygte 2.9 (#65899, #66713, #65936)</li>
+<li>Gør Bazel-versionen til et gulv i stedet for en nøjagtig stift, og flyt <code>rules_python</code> 0.9.0 (#66160, #66207)</li>
+<li>Bestå <code>--skip-existing</code>, når du uploader hjul til PyPI og TestPyPI (#67254)</li>
+</ul>
+<h1>Dokumentation</h1>
+<h3>📖 Dokumentation</h3>
+<ul>
+<li>Tilføj Python 3.13 og 3.14 natlige hjul til Linux, macOS og Windows til installationssiden (#66099, #66100)</li>
+<li>Fjern installationsvejledningen til Apples silicium (#65813)</li>
+<li>KubeRay: Tilføj guider til mTLS- og GCS-fejltolerance med opgraderinger uden nedetid (#65107, #66057)</li>
+<li>KubeRay: dokumentoperatørstyret <code>rayStartParams</code>, flyt eksempler til <code>ray.io/v1</code> og synkroniser CRD-referencen (#65710, #65336, #65932, #66347, #65708)</li>
+<li>Live-klyngeadgang til Document History Server (#65845)</li>
+<li>Tilføj nye committers til styringssiden (#66163)</li>
+</ul>
+<h3>💫 Forbedringer</h3>
+<ul>
+<li>Konverter Ray Core-brugervejledningen og doctest-kablede sider til MyST Markdown (#66430, #66461)</li>
+<li>Gengiv Jobs API-specifikationen med <code>sphinxcontrib-openapi</code> i stedet for ReDoc (#65460, #65456)</li>
+<li>Anvend docs.ray.io-omdirigeringer automatisk, og omdiriger skabelon-URL'er, der 404 (#66024, #66427, #66459)</li>
+<li>Stilvejledning og rettelser til overskrifter, advarsler om brudte links og opdateringer af afhængighed af dokumenter (#65526, #65568, #65468, #65869, #65728, #65758, #65944, #65947)</li>
+</ul>
+<h1>Byg og afhængigheder</h1>
+<ul>
+<li>Ray 2.60.0 er den sidste udgivelse, der vil udgive Python 3.10 (-py310) billeder.
+#Tak
+Mange tak til alle dem, der har bidraget til denne udgivelse!
+@1fanwang, @NightWing1998, @abhishekverma-ray, @chipspeak, @klueska, @XuQianJin-Stars, @zhjwpku, @justinyeh1995, @bveeramani, @richabanker, @eicherseiji, @catamartins, @tttjohn,3,3e,ee,3,3 @lonexreb, @lindicaphxag-tech, @GNITOAHC, @ankushbbbr, @HuyTran28, @vineethsaivs, @viiccwen, @ps2181, @CrossManger, @celinaky, @Sanskarzz, @ShockYoungCHN, @dancingactor, @wufeiye, @machim,Gim, @machim, @yuhuan130, @qadeptrai123, @sampan-s-nayak, @xuxiaoqiang666, @ryanaoleary, @dmitryduev, @Arnavsharma2, @JasonLi1909, @hungle123-dev, @rayhhome, @rueian, @aypseudo-sr. @wingkitlee0, @nataliekung, @YashwanthRanjanSingaravel, @michaelloewenstein, @xyuzh, @owenowenisme, @nikitagrover19, @ArturNiederfahrenhorst, @win5923, @makop-atos, @400Ping, @goutamvenkat-cmoryscale, @goutamvenkat-cmoryham, @goutamvenkat-cmoryham, @ @elliot-barn, @justinvyu, @mguida22, @marwan116, @martinlhw, @iamjustinhsu, @AarryaSaraf, @Jade07-1, @mottopanikeiku, @mitanshu7, @vicentefb, @onlinerj, @laysfire, @harshit-hengdtmanscale, @harshit-any @manhld0206, @TingXuanChen, @OneSizeFitsQuorum, @Sparks0219, @moiz-naeem, @spencer-p, @MortalHappiness, @richardliaw, @stantheman0128, @Duy-Tuyen, @dragongu, @YoyinZydsc @Whning0513, @Kunchd, @Hyunoh-Yeo, @zupengwang, @Yicheng-Lu-llll, @kevin85421, @sai-miduthuri, @maithilijoshi20, @abrarsheikh, @ai-yang, @zzchun, @liulehui, @jeffwangreyanda8, @</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Kilde</strong> <a href="https://github.com/ray-project/ray">ray-project/ray</a> · <code>ray-2.60.0</code> · 2026-11-04 · <a href="https://github.com/ray-project/ray/releases/tag/ray-2.60.0">upstream release</a>
+<em>Ordret spejlet til indeksering. Alle rettigheder tilhører upstream-projektet.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note&#39;er kommer fra opstrømsprojektet og opbevares i sin helhed nedenfor. Opgraderingsdommen, diagrammet og analysen på denne side er skrevet af STAGS. Ophavsretten forbliver hos upstream-forfatterne. </p> <nav class="pager" aria-label="Release navigation"> <span></span> <a href="/releases/ray/2.59.1"> <span class="k">Tidligere →</span> <span class="t">2.59.1</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/ray-project/ray/releases/tag/2.60.0" target="_blank" rel="noopener"> <span>Original på GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/ray-project/ray" target="_blank" rel="noopener"> <span>ray-project/ray</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">På denne side</summary> <nav> <a href="#" class="lv3">🎉 Nye funktioner</a><a href="#" class="lv3">💫 Forbedringer</a><a href="#" class="lv3">🔨 Rettelser</a><a href="#" class="lv3">📖 Dokumentation</a><a href="#" class="lv3">🎉 Nye funktioner</a><a href="#" class="lv3">💫 Forbedringer</a><a href="#" class="lv3">🔨 Rettelser</a><a href="#" class="lv3">📖 Dokumentation</a><a href="#" class="lv3">🏗 Refaktorering af arkitektur:</a><a href="#" class="lv3">🎉 Nye funktioner</a><a href="#" class="lv3">💫 Forbedringer</a><a href="#" class="lv3">🔨 Rettelser</a><a href="#" class="lv3">📖 Dokumentation</a><a href="#" class="lv3">🔨 Rettelser</a><a href="#" class="lv3">🎉 Nye funktioner</a><a href="#" class="lv3">💫 Forbedringer</a><a href="#" class="lv3">📖 Dokumentation</a><a href="#" class="lv3">💫 Forbedringer</a><a href="#" class="lv3">🔨 Rettelser</a><a href="#" class="lv3">📖 Dokumentation</a><a href="#" class="lv3">🎉 Nye funktioner</a><a href="#" class="lv3">💫 Forbedringer</a><a href="#" class="lv3">🔨 Rettelser</a><a href="#" class="lv3">📖 Dokumentation</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Versionshistorik</summary> <ul class="rail-list"> <li> <a href="/releases/ray/2.60.0" aria-current="true"> <span class="v">2.60.0</span> <span class="d">26-11-04</span> </a> </li><li> <a href="/releases/ray/2.59.1"> <span class="v">2.59.1</span> <span class="d">26-11-04</span> </a> </li><li> <a href="/releases/ray/2.58.1"> <span class="v">2.58.1</span> <span class="d">26-10-21</span> </a> </li> </ul> <a href="/da/releases/ray" class="mono rail-all"> Se alle 3 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/da/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Open-source release intelligence, udgivet dagligt.</p> </div> <div class="footer-col"> <h3>Se</h3> <ul> <li><a href="/da/releases">Udgivelser</a></li> <li><a href="/da/projects">Projekter</a></li> <li><a href="/da/releases.xml">RSS feed</a></li> </ul> </div> <div class="footer-col"> <h3>Arkiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">kinesisk arkiv</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Tekniske noter</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Privatlivspolitik</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note&#39;er tilhører deres upstream-projekter.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Søg udgivelser"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Søg efter udgivelser, projekter, versioner..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

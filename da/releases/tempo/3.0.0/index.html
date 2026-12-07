@@ -1,0 +1,247 @@
+<!DOCTYPE html><html lang="da" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>tempo v3.0.0 — STAGS NextStack</title><meta name="description" content="Tempo 3.0 is a major release that completes the transition to the new ingest/write architecture, removes deprecated 2.x components, graduates TraceQL metrics to general availability, and adds migration tooling for Tempo…"><meta name="keywords" content="open source release notes, release tracker, changelog aggregator, breaking change, deprecation tracker, Kafka releases, Spring Boot releases, Kubernetes releases"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/da/releases/tempo/3.0.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/da/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="tempo v3.0.0 — STAGS NextStack"><meta property="og:description" content="Tempo 3.0 is a major release that completes the transition to the new ingest/write architecture, removes deprecated 2.x components, graduates TraceQL metrics to general availability, and adds migration tooling for Tempo…"><meta property="og:url" content="https://www.stags.cn/da/releases/tempo/3.0.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="da"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"da","description":"STAGS indekserer release note'er fra infrastruktur- og kunstig intelligens-projekter – brud på ændringer, udfasninger og migreringer – i ét engelsk-første feed.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/da/releases/tempo/3.0.0/#article","headline":"tempo v3.0.0 release notes","datePublished":"2026-05-28","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/grafana/tempo"},"opinion":"要新摄取或指标的可升并按迁移指南；实验特性评估后用，其余可等"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Gå til indhold</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/da/" class="brand" aria-label="STAGS NextStack — Open source-udgivelsesintelligens"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/da/releases">Udgivelser</a><a href="/da/projects">Projekter</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/da/releases" class="navmenu-item">Udgivelser</a><a href="/da/projects" class="navmenu-item">Projekter</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Søg udgivelser"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Søge</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Sprog"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">DA</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Sprog"> <p class="langmenu-head">Sprog</p> <a class="langmenu-item" href="/releases/tempo/3.0.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/tempo/tempo_v3.0.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/tempo/3.0.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/tempo/3.0.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/tempo/3.0.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/tempo/3.0.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/tempo/3.0.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/tempo/3.0.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/tempo/3.0.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/tempo/3.0.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/tempo/3.0.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/tempo/3.0.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/tempo/3.0.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/tempo/3.0.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/tempo/3.0.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/tempo/3.0.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/tempo/3.0.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/tempo/3.0.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/tempo/3.0.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/tempo/3.0.0/" hreflang="da" lang="da" aria-current="true" data-on="true"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/tempo/3.0.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/tempo/3.0.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/tempo/3.0.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/tempo/3.0.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/tempo/3.0.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/tempo/3.0.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/tempo/3.0.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/tempo/3.0.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/tempo/3.0.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/tempo/3.0.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/tempo/3.0.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/tempo/3.0.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/tempo/3.0.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/tempo/3.0.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/tempo/3.0.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/da/">Hjem</a> <span class="sep">/</span> <a href="/da/releases">Udgivelser</a> <span class="sep">/</span> <a href="/da/releases/tempo">tempo</a> </nav> <h1 class="detail-title"> <span class="p">tempo</span> v3.0.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Redaktionel</span>  <span class="sep" aria-hidden="true"></span> <span>2349 oe · 11 min læst</span>  <span class="by-mode mode-analysis">STAGS analyse</span> </div> <div class="detail-meta"> <span class="chip chip--major">major</span> <span><span class="k">Udgivet</span>May 28, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/grafana/tempo" target="_blank" rel="noopener"> <span class="k">Kilde</span>grafana/tempo </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/tempo/3.0.0/"> Engelsk original </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/da/releases/tempo/3.0.0/">Kopiér link</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Denne side er maskinoversat. Den engelske originaltekst er referencen.</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">STAGS ANALYSE</p> <div class="verdict-hd"> <h2 id="verdict-h">Opgrader dom</h2> <span class="verdict-level level-upgrade">Anbefalet opgradering</span> </div> <p class="verdict-text">要新摄取或指标的可升并按迁移指南；实验特性评估后用，其余可等</p> <div class="verdict-row"> <span class="verdict-k">Hvem skal bekymre sig</span> <span class="verdict-tags"> <span class="tag">摄取架构</span><span class="tag">TraceQL指标</span><span class="tag">编辑</span><span class="tag">读取路径</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">Risikonotat</span> <span>按迁移指南规划，警报与更快读取仍实验</span> </div>  </section>    <section data-strength="strong" class="prose analysis-body"><h1>tempo v3.0.0</h1>
+<p>Tempo 3.0 er en større udgivelse, der fuldender overgangen til den nye indtag/skrive-arkitektur, fjerner forældede 2.x-komponenter, graduerer TraceQL-metrics til generel tilgængelighed og tilføjer migreringsværktøjer til Tempo 2.x-brugere.
+Denne udgivelse indeholder brud på konfigurations- og implementeringsændringer. Gennemgå migreringsvejledningen før opgradering, især hvis du bruger ældre indlæsere, ældre tilsidesættelser, v2-blokke, OpenCensus, lokale blokeringer eller tilpassede live-store/forespørgselsfrontend-indstillinger.</p>
+<h2>Højdepunkter</h2>
+<ul>
+<li>Ny indtag/skriv-arkitektur erstatter ældre indtagere.</li>
+<li>TraceQL-metrics er generelt tilgængelige; alarmering på TraceQL-metrics og den hurtigere læsesti forbliver eksperimenterende.</li>
+<li>vParquet5-forbedringer og hurtigere metric-forespørgselsstier.</li>
+<li>Udvidede metric-generator kontroller til kardinalitetsstyring.</li>
+<li>Understøttelse af sporredaktion.</li>
+<li>Understøttelse af spændviddeprofilering via otelpyroskop.</li>
+<li>Rettelser til korrekthed og observerbarhed i live-butik og blokbygger.
+Nyttige links:</li>
+<li>Release notes: https://grafana.com/docs/tempo/latest/release-notes/v3-0/</li>
+<li>Migrationsvejledning: https://grafana.com/docs/tempo/latest/set-up-for-tracing/setup-tempo/migrate-to-3/</li>
+<li>Opgraderingsvejledning: https://grafana.com/docs/tempo/latest/set-up-for-tracing/setup-tempo/upgrade/</li>
+<li>Changelog: https://github.com/grafana/tempo/blob/v3.0.0/CHANGELOG.md#v300</li>
+</ul>
+<h2>Funktioner</h2>
+<ul>
+<li>Gør individuelle AST-transformationer, der kan springes over via config og forespørgselstip af @stoewer i #7012</li>
+<li>Tilføj støtte til spændviddeprofilering via otelpyroskop. Aktiver med <code>span_profiling: true</code>- eller <code>-span-profiling</code> CLI-flag for at vedhæfte pprof-etiketter til OTel-spænd af @simonswine i #7063</li>
+<li>Tilføj <code>tempo-cli migrate config</code>-kommando til at migrere Tempo 2.x-konfigurationer til 3.0 af @mapno i #6982</li>
+<li>jsonnet: Tilføj KEDA-baseret horisontal pod-autoskaleringsunderstøttelse til implementering af mikrotjenester af @mapno i #6970</li>
+<li>Tilføj automemlimit-understøttelse for automatisk GOMEMLIMIT-konfiguration. Aktiver med <code>memory.automemlimit_enabled: true</code> af @oleg-kozlyuk-grafana i #6313</li>
+<li>Understøtte sammenligningsoperatører i TraceQL Metrics-forespørgsler af @ruslan-mikhailov i #6474</li>
+<li>metrics-generator: Tilføj span-filtrering til servicegrafer gennem <code>filter_policies</code> af @javiermolinar i #6453</li>
+<li>Tilføj ny <code>include_any</code>-filterpolitik for spanmetrisk filter af @javiermolinar i #6392</li>
+<li>Tilføj <code>span_multiplier_key</code> for at tilsidesætte. Dette gør det muligt for lejere at specificere den attributnøgle, der bruges til span multiplikatorværdier for at kompensere for hovedbaseret sampling af @carles-grafana i #6260</li>
+<li>metrics-generator: Tilføj per-label limiter for at kontrollere kardinalitet af @electron0zero i #6414
+<ul>
+<li>Tilføjer <code>max_cardinality_per_label</code> pr. lejer tilsidesættelse og nye metrics for at estimere efterspørgsel efter kardinalitet pr.</li>
+</ul>
+</li>
+<li>Tilføj en forlængelsesmekanisme for per-lejer tilsidesættelser af @stoewer i #6758</li>
+<li>Udvid <code>TraceRedactor</code>-grænsefladen for at understøtte at skjule komplette spor via <code>ErrTraceHidden</code> af @stoewer i #6811</li>
+<li>Enkelt-binær tilstand: skub distributør lokal indtagelse direkte til live-butik og metric-generator uden Kafka af @javiermolinar i #6729</li>
+<li>Tilføj eksperimentel afløbsbegrænser / spændvidde-sanering til metrikgeneratoren for at reducere metrikkardinalitet ved at gruppere lignende spændviddenavne af @Logiraptor i #6098</li>
+</ul>
+<h2>Forbedringer</h2>
+<ul>
+<li>Forespørgselsfrontend: Opdel streamede søgninger og metric-svar i mindre gRPC-pakker for bedre standard client-kompatibilitet, og ret endelige streamingopdateringer, efter at metric-seriegrænserne er nået af @mdisibio i #6607 / #7239</li>
+<li>live-butik: låsefri blok læser via <code>atomic.Pointer[blockSnapshot]</code>; bloksletning er to-faset og nedbrudssikker af @zhxiaogg i #7132</li>
+<li>Understøtter ELLER-betingelser for autofuldførelse af tagnavn og tagværdi (søgetags v2) af @ie-pham i #6827</li>
+<li>Vis MinIO genforsøgsindstillinger via S3 config af @rwhitty i #6561</li>
+<li>Reducer standard livestore WAL-størrelse og juster forespørgselsstandarder: <code>max_block_duration</code> 1m til 30s, <code>max_block_bytes</code> 100MiB til 50MiB, <code>complete_block_timeout</code> 1h til 20m, metrics <code>query_backend_after</code> 30m til 15m i @ zhxiaogg</li>
+<li>Aktiver native histogram emission for alle promauto-registrerede histogrammer, inklusive <code>tempo_request_duration_seconds</code>. Både klassiske og native formater udsendes samtidigt; eksisterende skrabere er upåvirket af @zalegrala i #6910</li>
+<li>tempo-cli: Tilføj <code>--header</code>-flag for at forespørge om api-kommandoer til brugerdefinerede overskrifter af @Nouuu i #6768</li>
+<li>tempo-cli: tilføj <code>redact</code>-kommando for at sende sporredaktionsjob til backend-planlæggeren af @zalegrala i #6832</li>
+<li>Blokbygger: dedupliker spænd inden for spor under oprettelse af blok og spor fjernede dubletter via <code>tempo_block_builder_spans_deduped_total</code>-metrik af @zhxiaogg i #6539</li>
+<li>metrics-generator: Understøtter udtrækning af span multiplikator fra W3C tracestate OTel sandsynlighedsprøveudtagningstærskel via <code>enable_tracestate_span_multiplier</code> konfigurationsmulighed af @csmarchbanks i #6684</li>
+<li>Tilføj nye advarsler og runbook-poster af @javiermolinar i #6276</li>
+<li>Dobbelt det maksimale antal dedikerede strengkolonner i vParquet5 og opdater tempo-cli for at bestemme det optimale antal for dataene af @mdisibio i #6282</li>
+<li>TraceQL-metrics: eksperimentel hurtigere læsesti for de fleste metric-forespørgsler, tilgængelig bag forespørgselshintet <code>spanonly_fetch=true</code>, når <code>unsafe_query_hints</code> er aktiveret af @mdisibio i #6359</li>
+<li>TraceQL-metrics: tilføj ny per-lejer-tilsidesættelse for at til- eller fravælge den nye eksperimentelle hurtigere læsesti for de fleste metric-forespørgsler fra @mdisibio i #6849</li>
+<li>Vulture: Udvid datakonsistenstjek til at inkludere flere strenge, heltal og klatter ved ressource/span/hændelsesomfang, og udfør dybere kontrol af sporingsindhold af @mdisibio i #6731</li>
+<li>Forbedre observerbarheden til afkortning af attributter af @javiermolinar i #6400</li>
+<li>Log trunkerede overdimensionerede attributter af @carles-grafana i #6467</li>
+<li>livestore: gør <code>trace_too_large</code> loglinje til et indblik af @carles-grafana i #6371</li>
+<li>Fjern ejeren af live-butikspartitionen fra ringen ved nedlukning for at forhindre forældede ejerindtastninger af @oleg-kozlyuk-grafana i #6409</li>
+<li>Forbedret live butiksberedskabskontrol og tilføjet <code>readiness_target_lag</code> og <code>readiness_max_wait</code> konfigurationsparametre. Live butik vil nu, hvis <code>readiness_target_lag</code> er indstillet, ikke rapportere <code>/ready</code>, før Kafka lag er bragt under den angivne værdi af @oleg-kozlyuk-grafana og @ruslan-mikhailov i #6238 og #6405</li>
+<li>Eksponer en ny histogram-metrik for at spore jobs pr. forespørgselsfordeling af @javiermolinar i #6343</li>
+<li>Udfør dyb validering for filterpolitikker i brugerkonfigurerbare tilsidesættelser API af @electron0zero i #6407</li>
+<li>Tillad, at <code>span_name_sanitization</code> indstilles via brugerkonfigurerbare tilsidesættelser API af @Logiraptor i #6411</li>
+<li>Tilføj <code>fail_on_high_lag</code>-parameter for at tillade, at live-butik mislykkes, hvis den haltes af @ruslan-mikhailov og @carles-grafana i #6363, #6567 og #7066</li>
+<li>Tilføj understøttelse af per-lejer venstre polstring af sporings-id'er af @mapno i #6489</li>
+<li>Tilføj ny metrisk til generatorringstørrelse: <code>tempo_distributor_metrics_generator_tenant_ring_size</code> af @zalegrala i #5686</li>
+<li>Fjern eksplicitte <code>runtime.GC()</code>-kald i vParquet5-komprimator/blokoprettelse og CLI af @oleg-kozlyuk-grafana i #6603</li>
+<li>Reducer allokeringer i <code>extendReuseSlice</code> vækststi under WAL-skrivning og blokering af @mapno i #6863</li>
+<li>Implementeret anti-affinitet for bælg i samme livestore-zone af @zhxiaogg i #6757</li>
+<li>Livestore: sprunget over WAL komplet op under nedlukning af @zhxiaogg i #6839</li>
+<li>Tilføj metrik for at spore årsager til blokering af livestore af @zhxiaogg i #6922</li>
+<li>Aktiver asynkron parketlæsetilstand for WAL-fuldførelsessti af @zhxiaogg i #6967</li>
+<li>metrics-generator: tilføj <code>leave_consumer_group_on_shutdown</code> for at sende LeaveGroup ved nedlukning til øjeblikkelig partitionstildeling i stedet for at vente på sessionstimeout af @zalegrala i #6575</li>
+</ul>
+<h2>Brydende ændringer</h2>
+<p>Tempo 3.0 inkluderer adskillige operatørpåvirkende fjernelser og standardændringer. Gennemgå migrationsvejledningen før opgradering.</p>
+<ul>
+<li>Den ældre indlæser-baserede skrivesti er blevet fjernet. Implementeringer skal migrere til 3.0 indtage/skrive-arkitekturen.
+<ul>
+<li>Fjernede indtagere og indtagermodulet af @javiermolinar i #6504 / #6959</li>
+<li>Fjernede resterende app-indtager-konfiguration og <code>ingest.enabled</code> af @javiermolinar i #6667 / #6873</li>
+<li>Fjernet partitionsring livestore config af @javiermolinar i #6981</li>
+<li>Fjernede indtager- og komprimatoradvarsler af @javiermolinar i #6369</li>
+</ul>
+</li>
+<li>Fjernet v2-blokkodning og den ældre v2-komprimatorkomponent af @joe-elliott i #6273
+<ul>
+<li>Fjernede v2-specifikke CLI-kommandoer: <code>list block</code>, <code>list index</code>, <code>view index</code>, <code>gen index</code> og <code>gen bloom</code>.</li>
+</ul>
+</li>
+<li>Centraliseret blok og WAL-konfiguration: <code>block_builder</code> og <code>live_store</code> bruger nu altid <code>storage.trace.block</code>-indstillinger; pr-modul blok config felter fjernes af @stoewer i #6647</li>
+<li>Nylige dataforespørgsler garanterer nu komplette resultater ved at fejle, når en forekomst halter. Standard <code>query_frontend.query_end_cutoff</code> til <code>30s</code> og <code>live_store.fail_on_high_lag</code> til <code>true</code> af @mapno i #7210 / #7232</li>
+<li>Deaktiveret legacy (flad, unscoped) tilsidesætter som standard. Tempo nægter at starte, hvis ældre tilsidesættelser opdages. Indstil <code>enable_legacy_overrides: true</code> eller <code>-config.enable-legacy-overrides=true</code> til midlertidigt at tilmelde dig igen. Ældre tilsidesættelser vil blive fjernet i en fremtidig udgivelse af @electron0zero i #6741</li>
+<li>Brugerkonfigurerbare tilsidesættelser config <code>metrics_generator.processors</code> fusionerer ikke længere med runtime-tilsidesættelser. <code>metrics_generator.processors</code> har nu forrang over runtime-tilsidesættelser, der matcher hver anden konfiguration i brugerkonfigurerbare tilsidesættelser. Indstilling af <code>processors: []</code> deaktiverer alle processorer for lejeren af @electron0zero i #7176 / #7185</li>
+<li>Aktiveret GentryInfo som standard. <code>distributor.retry_after_on_resource_exhausted</code> er nu standard til <code>5s</code> (var <code>0</code>), så OTLP clients modtager et nyt tip om ResourceExhausted-fejl af @electron0zero i #7088
+<ul>
+<li>Indstil til <code>0</code> for at deaktivere hele klyngen, eller indstil per-lejer tilsidesættelsen <code>ingestion.retry_info_enabled: false</code> til at deaktivere for en enkelt lejer.</li>
+</ul>
+</li>
+<li>Fjernet dublet <code>compaction</code> præfiks fra CompactorConfig CLI flag af @electron0zero i #6909
+<ul>
+<li><code>compaction.compaction.block-retention</code> → <code>compaction.block-retention</code></li>
+<li><code>compaction.compaction.max-objects-per-block</code> → <code>compaction.max-objects-per-block</code></li>
+<li><code>compaction.compaction.max-block-bytes</code> → <code>compaction.max-block-bytes</code></li>
+<li><code>compaction.compaction.compaction-window</code> → <code>compaction.compaction-window</code></li>
+</ul>
+</li>
+<li>Fjernet OpenCensus-modtager af @javiermolinar i #6523</li>
+<li>Fjernet det gamle <code>mem-ballast-size-mbs</code> CLI flag af @orkhan-huseyn i #6403</li>
+<li>tempo-cli: Understøtter relativ tid (<code>now</code>, <code>now-1h</code>) for start/slut args og standardiser på RFC3339 i alle kommandoer af @electron0zero i #6458
+<ul>
+<li><code>query search</code>-kommandoen accepterer ikke længere tidsstempler uden tidszone, for eksempel <code>2024-01-01T00:00:00</code>; brug RFC3339, for eksempel <code>2024-01-01T00:00:00Z</code>, eller relativ tid i stedet.</li>
+</ul>
+</li>
+<li>Konsolideret læsekonfiguration for seneste data cutoff. <code>query_frontend.search.query_ingesters_until</code> er fjernet til fordel for kun <code>query_frontend.search.query_backend_after</code> af @mapno i #6507</li>
+<li>Fjernet forældet <code>querier.query_live_store</code>-konfiguration. Dette felt skal fjernes fra konfigurationer ved opgradering af @javiermolinar i #7048</li>
+<li>Optimeret TraceQL AST ved at omskrive betingelser på den samme attribut til deres array-ækvivalent af @stoewer i #6353
+<ul>
+<li>Ændrer en smule array-matching-semantikken for <code>!=</code>- og <code>!~</code>-operatorer og introducerer strengere regler for regex-literal.</li>
+</ul>
+</li>
+<li>Fjernede span-metrics rester og lazy-init generator clients af @javiermolinar i #6618</li>
+<li>Dekommissioneret livestore MetricsGenerator forespørgselstjeneste af @javiermolinar i #6615</li>
+<li>Fjernet metric-generator localblocks-processor og tilhørende lokal bloklagrings VVS af @javiermolinar i #6555</li>
+<li><code>SpanMetricsSummary</code> er fjernet og forespørgselskode forenklet af @javiermolinar i #6496 og #6510</li>
+<li>Indstil <code>all</code> målet til at være 3.0-compatible og fjernede <code>scalable-single-binary</code> målet af @joe-elliott i #6283</li>
+<li>Ryddede op i virksomheden jsonnet af @javiermolinar i #6505</li>
+</ul>
+<h2>Ændringer</h2>
+<ul>
+<li>Stop med at udgive 32-bit ARM binære arkiver. Udgivelsesartefakter inkluderer fortsat amd64 og arm64 binære filer af @javiermolinar i #7106</li>
+<li>Opgrader Tempo til Go 1.26.2 af @stoewer i #6443</li>
+<li>Tillad dublerede dimensioner for spændvidde-metrics og servicegrafer. Dette er en gyldig use case, hvis du bruger forskellige instrumenteringsbiblioteker, med spænd med <code>deployment.environment</code> og andre <code>deployment_environment</code>, for eksempel af @carles-grafana i #6288</li>
+<li>Opdater standard maks. varighed for TraceQL-metrics-forespørgsler op til én dag af @javiermolinar i #6285</li>
+<li>Indstil TraceQL-forespørgselsmetrik-tjek som standard i Vulture by @javiermolinar i #6275</li>
+<li>Få Tempo enkelt-binært eksempel til at bruge den lokale backend af @javiermolinar i #7033</li>
+<li>Bump indtagelsesgrænser af @javiermolinar i #7034</li>
+<li>Bumpede udgivelseseksempler og genereret operationskonfiguration til <code>grafana/tempo:3.0.0</code> af @javiermolinar i #7291</li>
+<li>TraceQL-metrics: skift standardtrinintervaller for at tilpasse sig nye vParquet5-tidsstempelkolonner af @mdisibio i #6413</li>
+<li>Fjern alle spor af indtagere fra dashboards af @javiermolinar i #6352</li>
+<li>jsonnet: Tilføj emptyDir-datavolumen til blokbygger StatefulSet af @mapno i #6648</li>
+<li>Tilføj hurtige kontroller til tempo mixin runbook af @javiermolinar i #6696</li>
+<li>Afvis metrics-generator no-local-blocks af @javiermolinar i #6707</li>
+<li>Egne lokale blok- og skillevægsringhjælpere af @javiermolinar i #6808</li>
+<li>Spor ugyldig sporing og span-id, der kasseres af @javiermolinar i #6799</li>
+<li>Fraskriv <code>query_frontend.rf1_after</code>, og forespørg alle blokke uanset replikeringsfaktor for stier uden metrics. Forenkler 2.x til 3.0 migrering af @mapno i #6969</li>
+<li>Skyl blokke til backend-lagring fra Live-butikken i enkelt binær tilstand af @javiermolinar i #6941</li>
+<li>Fjern gammel konfiguration fra eksemplerne af @javiermolinar i #6980</li>
+<li>tempo-cli: Omskriv <code>migrate overrides-config</code> og tilføj <code>migrate overrides-per-tenant</code>-kommando for at hjælpe med at migrere ældre flade tilsidesættelser til det nye scoped format af @electron0zero i #6793</li>
+<li>Afkoble livestore fra metrics-generator af @javiermolinar i #6506 og #6535</li>
+<li>Vis OTLP HTTP- og gRPC-porte for Docker-eksempler af @javiermolinar i #6296</li>
+</ul>
+<h2>Sikkerhedsrettelser</h2>
+<ul>
+<li>Opdateret <code>golang.org/x/net</code> til v0.55.0 af @renovate-sh-app[bot] i #7267</li>
+<li>Opdateret <code>golang.org/x/crypto</code> til v0.52.0 af @renovate-sh-app[bot] i #7266</li>
+<li>Opdateret <code>github.com/apache/thrift</code> til v0.23.0 af @renovate-sh-app[bot] i #7265</li>
+<li>Rettet division med nul fejl i TraceQL-udtryk af @Proximyst i #6580</li>
+<li>Fixed <code>intPow</code> hængende for visse input af @Proximyst i #6581</li>
+<li>Rettet heltalsoverløb i forespørgselsparametre ved at bruge <code>strconv.ParseUint</code> i stedet for <code>strconv.Atoi</code>/<code>strconv.ParseInt</code> for usignerede heltalsfelter af @ricardbejarano i #6612</li>
+</ul>
+<h2>Fejlrettelser</h2>
+<ul>
+<li>Rettede panik i live-butik i legacy tag-baseret søgning mod vParquet5-blokke ved matchende attributter gemt i heltals dedikerede kolonner af @mdisibio i #7135</li>
+<li>Fixed livestore panikhåndtering i <code>iterateBlocks</code> per-blok stier, så forkerte parketværdier returnerer en fejl i stedet for at crashe processen af @zhxiaogg i #7134</li>
+<li>Fast tempo-grib ignorerer <code>-tempo-push-tls</code> flag i normal driftstilstand af @zachfi i #6976</li>
+<li>livestore: tjek beredskab før forsinkelse for SearchRecent og QueryRange-forespørgsler af @zhxiaogg i #6911</li>
+<li>Ret live-store SearchTagValuesV2 diskcache, der aldrig bliver udfyldt på komplette blokke af @mapno i #6858</li>
+<li>Ret dedikerede søjler-backup i <code>block_builder</code> og <code>live_store</code> for at bruge <code>storage.trace.block.parquet_dedicated_columns</code>, når de ikke er indstillet via tilsidesættelser af @stoewer i #6647</li>
+<li>Tving live-butikken til at rehydrere fra Kafka-tilbagebliksperioden, når lokale data mangler, såsom PVC-tørring eller ny node, i stedet for at genoptage fra den engagerede forbrugergruppe opvejet af @oleg-kozlyuk-grafana i #6428</li>
+<li>Ret genindlæsning af <code>span_name_sanitization</code>-tilsidesættelser under kørsel af @electron0zero i #6435</li>
+<li>live butik respekterer konfigurationsmulighederne for blok- og WAL-versioner af @mdisibio i #6509</li>
+<li>blokbygger ærer den globale lagerblokkonfiguration for blok- og WAL-versioner af @Harry-kp i #6532</li>
+<li>Normaliser tilladelseslisteoverskrifter, når du bygger tilladelseslistekortet af @javiermolinar i #6481</li>
+<li>Ret fejl relateret til dedikeret kolonnefiltrering af @stoewer i #6586</li>
+<li>Ret komprimator dedupede spændvidde metrisk ved hjælp af den forkerte type, måler i stedet for tæller, af @bejaratommy i #6576</li>
+<li>metrics-generator: Ret aktiv-serie-tællerunderløb i lokal seriebegrænser, når overløbsserier slettes af @carles-grafana i #6568</li>
+<li>Spring over per-label limiter og desinfektionsmiddel for mål_info og host_info metrics i metrics-generator af @electron0zero i #6660</li>
+<li>Ret forkerte søgeresultater for nogle forespørgsler på nye klatkolonner af @mdisibio i #6815</li>
+<li>Ret vParquet5 buffer-genbrugsfejl, hvor hændelsesattributter i dedikerede kolonner kunne opretholdes på yderligere spænd og hændelser af @mdisibio i #6914</li>
+<li>Ret løbstilstanden, hvor <code>remove_owner_on_shutdown</code>-flaget blev sat for sent, hvilket fik partitionsejeren til at forblive i ringen af @oleg-kozlyuk-grafana i #6693</li>
+<li>Returner 400 i stedet for 500, når query_range eller query_instant-anmodninger har unparseable start/slut parametre af @ruslan-mikhailov i #6694</li>
+<li>Korrekt blokbygger-hentningsmetrik for at bruge tællere i stedet for målere af @WinterCabbage i #6578</li>
+<li>Log lejer på modtagerens push-fejl af @javiermolinar i #6780</li>
+<li>Fix løbsbetingelser i WAL-blok af @ruslan-mikhailov i #6773</li>
+<li>metrics-generator: Ret target_info, der springes over, når ressourceattributter har tomme værdier af @carles-grafana i #6774</li>
+<li>metrics-generator: Dræn gammel serie om metrisk udskiftning for at forhindre begrænserlækage og permanent overløb af @carles-grafana i #6653</li>
+<li>live-butik: rettet mislykket afmelding fra medlemskab/partition ringer under nedlukning af @zhxiaogg i #6848</li>
+<li>Respekter kontekstannullering, når du læser WAL-blokiterator af @zhxiaogg i #6928</li>
+<li>Fuldfør lifecycler-nedlukning på fejl af @javiermolinar i #6906</li>
+<li>livestore: reparer samtidige WAL-skrivninger fra periodiske og shutdown flushes af @zhxiaogg i #6972</li>
+<li>live-butik: fix race betingelser for tag værdier slutpunkt af @ruslan-mikhailov i #7000</li>
+<li>live-store: korrekt tilbagebetalingsvarighedsberegning af @ruslan-mikhailov i #6999</li>
+<li>grib: rettelse for nylige spor, når <code>query_end_cutoff</code> er aktiveret af @ruslan-mikhailov i #7018</li>
+<li>Ret live-store producerende WAL-blokke, der overstiger <code>max_block_bytes</code>, når du skyller store partier af tomgangsspor af @ruslan-mikhailov i #6971</li>
+<li>live-butik: spring tilbagebliksgentagelse over, når partitionen er inaktiv under nedskalering af @zhxiaogg i #7101</li>
+</ul>
+<h2>Nye bidragydere</h2>
+<p>Tak til følgende førstegangsbidragydere:</p>
+<ul>
+<li>@evan361425 gav deres første bidrag i #5968</li>
+<li>@mihaelmiklec lavede deres første bidrag i #6442</li>
+<li>@Harry-kp lavede deres første bidrag i #6532</li>
+<li>@bejaratommy lavede deres første bidrag i #6576</li>
+<li>@jasuade lavede deres første bidrag i #6610</li>
+<li>@antonio-mazzini lavede deres første bidrag i #6609</li>
+<li>@orkhan-huseyn lavede deres første bidrag i #6403</li>
+<li>@ricardbejarano lavede deres første bidrag i #6612</li>
+<li>@rwhitty lavede deres første bidrag i #6561</li>
+<li>@WinterCabbage gav deres første bidrag i #6578</li>
+<li>@csmarchbanks gav deres første bidrag i #6684</li>
+<li>@gounthar lavede deres første bidrag i #6756</li>
+<li>@Nouuu lavede deres første bidrag i #6768</li>
+<li>@EoinTrial gav deres første bidrag i #6905</li>
+<li>@sethmccombs gav deres første bidrag i #7108
+Fuld Changelog: https://github.com/grafana/tempo/compare/v2.10.5...v3.0.0</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Kilde</strong> <a href="https://github.com/grafana/tempo">grafana/tempo</a> · <code>v3.0.0</code> · 28-05-2026 · <a href="https://github.com/grafana/tempo/releases/tag/v3.0.0">upstream release</a>
+<em>Ordret spejlet til indeksering. Alle rettigheder tilhører upstream-projektet.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note&#39;er kommer fra opstrømsprojektet og opbevares i sin helhed nedenfor. Opgraderingsdommen, diagrammet og analysen på denne side er skrevet af STAGS. Ophavsretten forbliver hos upstream-forfatterne. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/tempo/2.10.6"> <span class="k">← Næste</span> <span class="t">v2.10.6</span> </a> <a href="/releases/tempo/2.9.2"> <span class="k">Tidligere →</span> <span class="t">v2.9.2</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/grafana/tempo/releases/tag/v3.0.0" target="_blank" rel="noopener"> <span>Original på GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/grafana/tempo" target="_blank" rel="noopener"> <span>grafana/tempo</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">På denne side</summary> <nav> <a href="#" class>Højdepunkter</a><a href="#" class>Funktioner</a><a href="#" class>Forbedringer</a><a href="#" class>Brydende ændringer</a><a href="#" class>Ændringer</a><a href="#" class>Sikkerhedsrettelser</a><a href="#" class>Fejlrettelser</a><a href="#" class>Nye bidragydere</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Versionshistorik</summary> <ul class="rail-list"> <li> <a href="/releases/tempo/3.1.1"> <span class="v">v3.1.1</span> <span class="d">26-10-21</span> </a> </li><li> <a href="/releases/tempo/3.0.5"> <span class="v">v3.0.5</span> <span class="d">26-10-21</span> </a> </li><li> <a href="/releases/tempo/2.10.10"> <span class="v">v2.10.10</span> <span class="d">26-10-21</span> </a> </li><li> <a href="/releases/tempo/2.10.9"> <span class="v">v2.10.9</span> <span class="d">26-10-20</span> </a> </li><li> <a href="/releases/tempo/3.0.4"> <span class="v">v3.0.4</span> <span class="d">26-10-16</span> </a> </li><li> <a href="/releases/tempo/3.1.0"> <span class="v">v3.1.0</span> <span class="d">26-09-29</span> </a> </li><li> <a href="/releases/tempo/3.0.3"> <span class="v">v3.0.3</span> <span class="d">26-08-13</span> </a> </li><li> <a href="/releases/tempo/2.9.5"> <span class="v">v2.9.5</span> <span class="d">26-08-13</span> </a> </li> </ul> <a href="/da/releases/tempo" class="mono rail-all"> Se alle 20 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/da/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Open-source release intelligence, udgivet dagligt.</p> </div> <div class="footer-col"> <h3>Se</h3> <ul> <li><a href="/da/releases">Udgivelser</a></li> <li><a href="/da/projects">Projekter</a></li> <li><a href="/da/releases.xml">RSS feed</a></li> </ul> </div> <div class="footer-col"> <h3>Arkiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">kinesisk arkiv</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Tekniske noter</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Privatlivspolitik</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note&#39;er tilhører deres upstream-projekter.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Søg udgivelser"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Søg efter udgivelser, projekter, versioner..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

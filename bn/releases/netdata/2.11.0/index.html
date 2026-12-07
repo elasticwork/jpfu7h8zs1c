@@ -1,0 +1,800 @@
+<!DOCTYPE html><html lang="bn" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>netdata v2.11.0 — STAGS NextStack</title><meta name="description" content="Summary · Highlights · Network Monitor Dashboard (Technical Preview) · Network Flows: NetFlow, IPFIX and sFlow (Technical Preview)"><meta name="keywords" content="ওপেন সোর্স release note, রিলিজ ট্র্যাকার, changelog অ্যাগ্রিগেটর, ব্রেকিং চেঞ্জ, অবচয় ট্র্যাকার, কাফকা রিলিজ, Spring Boot রিলিজ, Kubernetes রিলিজ"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/bn/releases/netdata/2.11.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/bn/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="netdata v2.11.0 — STAGS NextStack"><meta property="og:description" content="Summary · Highlights · Network Monitor Dashboard (Technical Preview) · Network Flows: NetFlow, IPFIX and sFlow (Technical Preview)"><meta property="og:url" content="https://www.stags.cn/bn/releases/netdata/2.11.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="bn"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"bn","description":"STAGS ইনফ্রাস্ট্রাকচার এবং AI প্রকল্পগুলি থেকে release noteগুলিকে সূচী করে — ব্রেকিং পরিবর্তন, অবচয় এবং মাইগ্রেশন — একটি ইংরেজি-প্রথম ফিডে৷","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/bn/releases/netdata/2.11.0/#article","headline":"netdata v2.11.0 release notes","datePublished":"2026-08-12","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/netdata/netdata"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">বিষয়বস্তু এড়িয়ে যান</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/bn/" class="brand" aria-label="STAGS NextStack — ওপেন সোর্স রিলিজ ইন্টেলিজেন্স"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/bn/releases">মুক্তি দেয়</a><a href="/bn/projects">প্রকল্প</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/bn/releases" class="navmenu-item">মুক্তি দেয়</a><a href="/bn/projects" class="navmenu-item">প্রকল্প</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="অনুসন্ধান রিলিজ"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">অনুসন্ধান করুন</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="ভাষা"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">BN</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="ভাষা"> <p class="langmenu-head">ভাষা</p> <a class="langmenu-item" href="/releases/netdata/2.11.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/netdata/netdata_2.11.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/netdata/2.11.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/netdata/2.11.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/netdata/2.11.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/netdata/2.11.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/netdata/2.11.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/netdata/2.11.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/netdata/2.11.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/netdata/2.11.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/netdata/2.11.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/netdata/2.11.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/netdata/2.11.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/netdata/2.11.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/netdata/2.11.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/netdata/2.11.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/netdata/2.11.0/" hreflang="bn" lang="bn" aria-current="true" data-on="true"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/netdata/2.11.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/netdata/2.11.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/netdata/2.11.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/netdata/2.11.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/netdata/2.11.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/netdata/2.11.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/netdata/2.11.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/netdata/2.11.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/netdata/2.11.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/netdata/2.11.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/netdata/2.11.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/netdata/2.11.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/netdata/2.11.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/netdata/2.11.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/netdata/2.11.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/netdata/2.11.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/netdata/2.11.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/netdata/2.11.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/bn/">বাড়ি</a> <span class="sep">/</span> <a href="/bn/releases">মুক্তি দেয়</a> <span class="sep">/</span> <a href="/bn/releases/netdata">netdata</a> </nav> <h1 class="detail-title"> <span class="p">netdata</span> v2.11.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">সম্পাদকীয়</span>  <span class="sep" aria-hidden="true"></span> <span>11794 শব্দ · 54 মিনিট পড়া</span>  <span class="by-mode mode-mirror">শব্দগুচ্ছ আয়না</span> </div> <div class="detail-meta"> <span class="chip chip--minor">নাবালক</span> <span><span class="k">প্রকাশিত হয়েছে</span>Aug 12, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/netdata/netdata" target="_blank" rel="noopener"> <span class="k">Source</span>netdata/netdata </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/netdata/2.11.0/"> ইংরেজি মূল </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/bn/releases/netdata/2.11.0/">লিঙ্ক কপি করুন</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">এই পৃষ্ঠাটি যান্ত্রিকভাবে অনূদিত। ইংরেজি মূল পাঠই নির্ভরযোগ্য।</p>      <section data-strength="weak" class="prose analysis-body"><h1>নেটডেটা v2.11.0</h1>
+<h2>হাইলাইট</h2>
+<ul>
+<li><strong>নেটডাটা &quot;মেশিনের ভিতরে&quot; থেকে নেটওয়ার্কে প্রসারিত হয়</strong> — v2.11.0 নেটওয়ার্ক মনিটর, নেটওয়ার্ক ফ্লোস (NetFlow v5/v9, IPFIX, sFlow), নেটওয়ার্ক টপোলজি এবং অ্যাপ্লিকেশন ডিপেন্ডেন্সি ম্যাপিংকে <em>প্রযুক্তিগত পূর্বরূপ</em> হিসেবে প্রবর্তন করে, এছাড়াও একটি SNMP ট্র্যাপ লিসেনার এবং SNMP ট্র্যাপ লিসেনার এবং SNMP ট্র্যাপ প্রোফাইল এবং 00এমপি গ্রোয়িং ডিভাইস 229 থেকে 273টি প্রোফাইল। এটি গুরুত্বপূর্ণ কারণ নেটওয়ার্ক দৃশ্যমানতা এখন হোস্ট মেট্রিক্স হিসাবে একই প্রতি-সেকেন্ড, স্ব-হোস্টেড, শূন্য-কনফিগ মডেলে অবতরণ করে — তবে পূর্বরূপগুলি স্পষ্টভাবে এখনও স্কোপ, প্যাকেজিং এবং সমর্থনের মধ্যে চলে, তাই সেগুলিকে প্রোডাকশন-চুক্তির পরিবর্তে মূল্যায়নযোগ্য হিসাবে বিবেচনা করুন।</li>
+<li><strong>লগগুলি একটি ইঞ্জিনে একটি প্রথম-শ্রেণীর স্তম্ভ হয়ে ওঠে</strong> — OTLP লগ ইনজেশন, স্টোরেজ এবং কোয়েরি <code>journald</code>, <code>filelog</code> এবং <code>syslog</code> রিসিভারের পাশাপাশি বিদ্যমান <strong>লগস</strong> ট্যাবে যোগ করা হয়েছে, কনফিগারযোগ্য ধারণ এবং লগ-টু-মেট্রিক রূপান্তর সহ। মূল পরিবর্তনটি হল আর্কিটেকচারাল: একমুখী, উচ্চ-কার্ডিনালিটি ইঞ্জিন এখন সিস্টেমড জার্নাল, উইন্ডোজ ইভেন্ট, OpenTelemetry লগ, SNMP ফাঁদ এবং নেটওয়ার্ক প্রবাহকে সমর্থন করে — একটি একক ক্যোয়ারী সারফেসে পাঁচটি সিগন্যাল প্রকার, সবই আপনার নিজস্ব অবকাঠামোতে সংরক্ষিত।</li>
+<li><strong>সংগ্রাহক এবং API স্থানান্তরের প্রভাবের সাথে পরিবর্তনগুলি</strong> — একটি নতুন AWS ক্লাউডওয়াচ সংগ্রাহক (47 পরিষেবা প্রোফাইল, 800+ মেট্রিক্স, ট্যাগ-ফিল্টার করা আবিষ্কার, API খরচ ক্যাপ করার জন্য কোয়েরি নীতি) প্রধান-ক্লাউড সেটটি সম্পূর্ণ করে; Prometheus সংগ্রাহক একটি সম্পূর্ণ রিবেলিং ইঞ্জিন, জব-লেভেল মেট্রিক রিবেলিং এবং একটি একক-পাস পার্সার V2 সংগ্রাহক ফ্রেমওয়ার্কে স্থানান্তরিত করে পুনর্নির্মাণ করা হয়েছে, তাই কাস্টম Prometheus প্রোফাইলের সাথে তাদের নতুন <code>prometheus-profile-format</code> এর বিপরীতে পুনরায় পরীক্ষা করা উচিত। API ক্যোয়ারী শীর্ষ-N মাত্রার প্রশ্নের জন্য <code>limit</code> লাভ করে এবং একটি <code>latest</code> কালেক্টর-ক্যাশে ফাস্ট পাথের সাথে টাইম-গ্রুপিং, প্লাস কার্ডিনালিটি/গ্রুপ-বাই শুদ্ধতা সংশোধন করে।</li>
+<li><strong>ক্লাউড এবং এজেন্টে স্কেল, এআই এবং নিরাপত্তা শক্ত করা</strong> — আপনি নেটডাটা এআই (শুধুমাত্র পড়ার জন্য টুলস, নেটডেটা দ্বারা প্রয়োগকৃত), নতুন ফ্লিট ম্যানেজমেন্ট ভিউ এবং নোড00/0000/Nodes-এর জন্য একটি স্থানের সাথে আপনার নিজস্ব MCP সার্ভার (GitHub, PagerDuty, Atlassian Cloud, কাস্টম) সংযুক্ত করতে পারেন। রুম, DST-নিরাপদ টাইমজোন-অ্যাঙ্করড সাইলেন্সিং নিয়ম, এবং মোবাইল অ্যাপ বিনামূল্যের প্ল্যানের জন্য খোলা হয়েছে। নীচে, MCP এন্ডপয়েন্টগুলি একটি ডেডিকেটেড ACL এবং বহনকারী টোকেন পায়, এবং একটি 87-অংশের স্থিতিশীলতা/মেমরি-নিরাপত্তা প্রচেষ্টা ডাটাবেস ইঞ্জিন, স্ট্রিমিং, ACLK, স্বাস্থ্য, ML এবং libnetdata-কে বিস্তৃত করে — আপনি যদি বড় বা নিরাপত্তা-সংবেদনশীল স্থাপনা চালান তাহলে প্রাসঙ্গিক৷</li>
+<li><strong>আপগ্রেড নির্দেশিকা: বেশিরভাগের জন্য শক্তিশালী, সুস্পষ্ট প্ল্যাটফর্ম সতর্কতা সহ</strong> — নেটওয়ার্ক/SNMP বা লগ ব্যবহারকারীদের এবং বৃহৎ-বহরের বা মাল্টি-ক্লাউড পাথে যে কেউ আপগ্রেড করার জন্য উপযুক্ত। সমর্থন পরিবর্তনের জন্য কল করুন: v2.11.0 RHEL 7.x, CentOS 7.x এবং Amazon Linux 2** এর জন্য **সম্পূর্ণ সমর্থনের সমাপ্তি চিহ্নিত করেছে (প্লাস একটি অবচয় বিজ্ঞপ্তি), তাই এই ব্যবহারকারীদের অবশ্যই এটি গ্রহণ করার আগে একটি স্থানান্তরের পরিকল্পনা করতে হবে। নেটিভ macOS পুনঃনির্মাণ এবং পুনরায় কাজ করা উইন্ডোজ পারফ্লিব লেয়ারের অর্থ হল সেই OS-এর এন্ডপয়েন্ট ব্যবহারকারীদের তাদের সংগ্রাহক যাচাই করা উচিত। এখানে কোন কিছুই নো-অপ বা মেটাডেটা-শুধু রিলিজ নির্দেশ করে।</li>
+</ul>
+<h2>সূচিপত্র</h2>
+<ul>
+<li><a href="#v2110-%E0%A6%B0%E0%A6%BF%E0%A6%B2%E0%A6%BF%E0%A6%9C-%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%82%E0%A6%B6">সারাংশ</a></li>
+<li><a href="#v2110-%E0%A6%B0%E0%A6%BF%E0%A6%B2%E0%A6%BF%E0%A6%9C-%E0%A6%B9%E0%A6%BE%E0%A6%87%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%9F">হাইলাইটস</a>
+<ul>
+<li><a href="#v2110-%E0%A6%B9%E0%A6%BE%E0%A6%87%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%9F-%E0%A6%A8%E0%A7%87%E0%A6%9F%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%95-%E0%A6%AE%E0%A6%A8%E0%A6%BF%E0%A6%9F%E0%A6%B0">নেটওয়ার্ক মনিটর ড্যাশবোর্ড (প্রযুক্তিগত পূর্বরূপ)</a></li>
+<li><a href="#v2110-highlight-network-flows">নেটওয়ার্ক প্রবাহ: NetFlow, IPFIX এবং sFlow (প্রযুক্তিগত পূর্বরূপ)</a></li>
+<li><a href="#v2110-%E0%A6%B9%E0%A6%BE%E0%A6%87%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%9F-%E0%A6%9F%E0%A6%AA%E0%A7%8B%E0%A6%B2%E0%A6%9C%E0%A6%BF">নেটওয়ার্ক টপোলজি এবং অ্যাপ্লিকেশন নির্ভরতা (প্রযুক্তিগত পূর্বরূপ)</a></li>
+<li><a href="#v2110-%E0%A6%B9%E0%A6%BE%E0%A6%87%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%9F-%E0%A6%8F%E0%A6%B8%E0%A6%8F%E0%A6%A8%E0%A6%8F%E0%A6%AE%E0%A6%AA%E0%A6%BF-%E0%A6%9F%E0%A7%8D%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AA">SNMP ট্র্যাপ লিসেনার</a></li>
+</ul>
+</li>
+<li><a href="#v2110-%E0%A6%B9%E0%A6%BE%E0%A6%87%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%9F-snmp-%E0%A6%95%E0%A6%AD%E0%A6%BE%E0%A6%B0%E0%A7%87%E0%A6%9C">সম্প্রসারিত SNMP ডিভাইস কভারেজ</a>
+<ul>
+<li><a href="#v2110-highlight-otel-logs">লগ: OpenTelemetry ইনজেশন এবং একটি ইউনিফাইড লগ ইঞ্জিন</a></li>
+<li><a href="#v2110-%E0%A6%B9%E0%A6%BE%E0%A6%87%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%9F-%E0%A6%95%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%89%E0%A6%A1%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%9A">AWS ক্লাউডওয়াচ কালেক্টর</a></li>
+<li><a href="#v2110-%E0%A6%B9%E0%A6%BE%E0%A6%87%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%9F-%E0%A6%A8%E0%A6%A4%E0%A7%81%E0%A6%A8-%E0%A6%B8%E0%A6%82%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%B9%E0%A6%95">নতুন সংগ্রাহক</a></li>
+<li><a href="#v2110-%E0%A6%B9%E0%A6%BE%E0%A6%87%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%9F-%E0%A6%8F%E0%A6%A8%E0%A7%8D%E0%A6%A1%E0%A6%AA%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F">এন্ডপয়েন্ট মনিটরিং: macOS, Windows, FreeBSD এবং Linux</a></li>
+<li><a href="#v2110-%E0%A6%B9%E0%A6%BE%E0%A6%87%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%9F-prometheus">Prometheus কালেক্টর ওভারহল</a></li>
+<li><a href="#v2110-%E0%A6%B9%E0%A6%BE%E0%A6%87%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%9F-%E0%A6%95%E0%A7%8B%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B0%E0%A6%BF">কোয়েরি ইঞ্জিন এবং API</a></li>
+<li><a href="#v2110-%E0%A6%B9%E0%A6%BE%E0%A6%87%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%9F-%E0%A6%95%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%89%E0%A6%A1-%E0%A6%8F%E0%A6%86%E0%A6%87">নেটডেটা ক্লাউড: এআই ট্রাবলশুটিং এবং এমসিপি</a></li>
+<li><a href="#v2110-%E0%A6%B9%E0%A6%BE%E0%A6%87%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%9F-%E0%A6%95%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%89%E0%A6%A1-%E0%A6%B8%E0%A6%A4%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A6%A4%E0%A6%BE">নেটডেটা ক্লাউড: সতর্কতা এবং বিজ্ঞপ্তি</a></li>
+<li><a href="#v2110-highlight-Cloud-nav">নেটডেটা ক্লাউড: ফ্লিট ম্যানেজমেন্ট অ্যান্ড স্কেল</a></li>
+<li><a href="#v2110-%E0%A6%B9%E0%A6%BE%E0%A6%87%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%9F-%E0%A6%95%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%89%E0%A6%A1-%E0%A6%A1%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%AC%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%A1">নেটডেটা ক্লাউড: ড্যাশবোর্ড এবং চার্ট</a></li>
+<li><a href="#v2110-%E0%A6%B9%E0%A6%BE%E0%A6%87%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%9F-%E0%A6%A8%E0%A6%BF%E0%A6%B0%E0%A6%BE%E0%A6%AA%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A6%BE">নিরাপত্তা হার্ডনিং</a></li>
+<li><a href="#v2110-highlight-rhel7-eol">RHEL 7.x, CentOS 7.x, এবং Amazon Linux 2 এর জন্য সম্পূর্ণ সমর্থনের সমাপ্তি</a></li>
+</ul>
+</li>
+<li><a href="#v2110-%E0%A6%B8%E0%A7%8D%E0%A6%AC%E0%A7%80%E0%A6%95%E0%A7%83%E0%A6%A4%E0%A6%BF">স্বীকৃতি</a></li>
+<li><a href="#v2110-%E0%A6%85%E0%A6%AC%E0%A6%A6%E0%A6%BE%E0%A6%A8">অবদান</a>
+<ul>
+<li><a href="#v2110-%E0%A6%85%E0%A6%AC%E0%A6%A6%E0%A6%BE%E0%A6%A8-%E0%A6%B8%E0%A6%82%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%B9%E0%A6%95">সংগ্রাহক</a></li>
+<li><a href="#v2110-%E0%A6%85%E0%A6%AC%E0%A6%A6%E0%A6%BE%E0%A6%A8-%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%95%E0%A7%87%E0%A6%9C%E0%A6%BF%E0%A6%82">প্যাকেজিং/ইনস্টলেশন</a></li>
+<li><a href="#v2110-%E0%A6%85%E0%A6%AC%E0%A6%A6%E0%A6%BE%E0%A6%A8-%E0%A6%A1%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A7%87%E0%A6%B6%E0%A6%A8">ডকুমেন্টেশন</a></li>
+<li><a href="#v2110-%E0%A6%85%E0%A6%AC%E0%A6%A6%E0%A6%BE%E0%A6%A8-%E0%A6%85%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%AF">অন্যান্য উল্লেখযোগ্য পরিবর্তন</a></li>
+</ul>
+</li>
+<li><a href="#v2110-%E0%A6%85%E0%A6%AC%E0%A6%9A%E0%A6%A8-%E0%A6%A8%E0%A7%8B%E0%A6%9F%E0%A6%BF%E0%A6%B8">বঞ্চনার বিজ্ঞপ্তি</a></li>
+<li><a href="#v2110-%E0%A6%B8%E0%A6%AE%E0%A6%B0%E0%A7%8D%E0%A6%A5%E0%A6%A8-%E0%A6%AC%E0%A6%BF%E0%A6%95%E0%A6%B2%E0%A7%8D%E0%A6%AA">সহায়তা বিকল্প</a></li>
+</ul>
+<h2>প্রকাশের সারাংশ &lt;a id=&quot;v2110-release-summary&quot;&gt;&lt;/a&gt;</h2>
+<p>নেটডেটা সবসময়ই একটি বিশেষ বিষয়ে অসাধারণভাবে ভালো হয়েছে: আপনাকে বলছি, প্রতি সেকেন্ডে এবং কোনো কনফিগারেশন ছাড়াই,
+কি ঘটছে ** ভিতরে ** একটি মেশিন. v2.11.0 হল রিলিজ যেখানে এটি সীমানা হওয়া বন্ধ করে।
+এখানে দুটি জিনিস ঘটে, এবং তারা একসাথে নেটডাটা <em>কি</em> তা পরিবর্তন করে।
+<strong>প্রথম, নেটডেটা নেটওয়ার্ক শিখে।</strong> একটি নতুন <strong>নেটওয়ার্ক মনিটর</strong> ড্যাশবোর্ড ডিভাইস ইনভেন্টরি, মেট্রিক্স, টপোলজি,
+প্রবাহ, ফাঁদ এবং সতর্কতা এক জায়গায়। এর পিছনে, <strong>Network Flows</strong> আপনার রাউটার থেকে NetFlow, IPFIX এবং sFlow গ্রহণ করে,
+সুইচ এবং ফায়ারওয়াল এবং কে কার সাথে কথা বলছে তার একটি মুখী দৃশ্যে কাঁচা রেকর্ড পরিণত করে। <strong>নেটওয়ার্ক টপোলজি</strong> চলে
+আপনার ডিভাইসগুলি SNMP এর উপর দিয়ে এবং লেয়ার 2 এবং লেয়ার 3 মানচিত্র আঁকে — LLDP প্রতিবেশী, ফরওয়ার্ডিং ডেটাবেস, OSPF এবং BGP
+সংলগ্নতা — যখন <strong>অ্যাপ্লিকেশন নির্ভরতা ম্যাপিং</strong> আপনার সফ্টওয়্যারের জন্য একই কাজ করে, আপনার লিনাক্স হোস্টগুলি পড়ে
+প্রতিটি প্রক্রিয়া, কন্টেইনার এবং Kubernetes কাজের চাপের সাথে কথা বলার জন্য কার্নেলগুলি ম্যাপ করে, কোনো উপকরণ ছাড়াই। <strong>SNMP ফাঁদ
+লিসেনার</strong> নেটডেটাকে একটি ট্র্যাপ রিসিভার করে যা 800+ ভেন্ডর প্রোফাইল থেকে ফাঁদ ডিকোড করে
+কাঁচা OID এর পরিবর্তে চার্ট এবং পঠনযোগ্য বার্তা। এই সমস্ত কিছু খাওয়ানোর জন্য, SNMP ডিভাইসের কভারেজ <strong>229 থেকে 273 এ বেড়েছে
+প্রোফাইল</strong>। স্বাভাবিক Netdata নিয়ম এখনও প্রযোজ্য: প্রোফাইলগুলি ইতিমধ্যেই লেখা আছে, সংগ্রহ এবং সঞ্চয়স্থান আপনার নিজের উপর থাকবে
+পরিকাঠামো, এবং ডিভাইসগুলি কোথায় আছে Netdata বলার বাইরে কনফিগার করার মতো কিছু নেই। নেটওয়ার্ক মনিটর, নেটওয়ার্ক
+<strong>প্রযুক্তিগত পূর্বরূপ</strong> হিসেবে ফ্লোস এবং নেটওয়ার্ক টপোলজি শিপ — আজ চালানোর জন্য যথেষ্ট সম্পূর্ণ, প্রতিটি Netdata ব্যবহারকারীর জন্য উন্মুক্ত
+প্রিভিউ চলাকালীন, এবং এখনও দ্রুত চলমান।
+<strong>দ্বিতীয়, এবং ঠিক তেমনই গুরুত্বপূর্ণ, লগগুলি প্ল্যাটফর্মের একটি প্রথম-শ্রেণীর স্তম্ভ হয়ে ওঠে।</strong> এই রিলিজটি যোগ করে <strong>OpenTelemetry
+লগ</strong> — OTLP লগ রেকর্ডগুলি একই <strong>লগ</strong> ট্যাব থেকে ইনজেস্ট করা, সংরক্ষণ করা এবং জিজ্ঞাসা করা হয় যা ইতিমধ্যেই সিস্টেমড জার্নাল পরিবেশন করে
+এবং উইন্ডোজ ইভেন্ট, <code>journald</code>, <code>filelog</code> এবং <code>syslog</code> রিসিভার সহ, কনফিগারযোগ্য ধারণ, লগ-টু-মেট্রিক রূপান্তর
+এবং অসংগঠিত লাইনের জন্য পার্সিং। গভীর পরিবর্তন হল স্থাপত্য: একই মুখী, উচ্চ-কার্ডিনালিটি লগ ইঞ্জিন এখন
+ব্যাক <strong>সিস্টেমড জার্নাল, উইন্ডোজ ইভেন্ট, OpenTelemetry লগ, SNMP ফাঁদ এবং নেটওয়ার্ক প্রবাহ</strong> একইভাবে। পাঁচটি খুব আলাদা
+সংকেত প্রকার, একটি ক্যোয়ারী পৃষ্ঠ, সব আপনার নিজস্ব পরিকাঠামোতে সংরক্ষিত।
+এই দুটির আশেপাশে, এই রিলিজটি একটি নতুন <strong>AWS ক্লাউডওয়াচ সংগ্রাহক</strong> সহ মেজর-ক্লাউড সেট সম্পূর্ণ করে — এর প্রতিরূপ
+v2.10.0-এ Azure মনিটর সংগ্রাহক যোগ করা হয়েছে — এবং <strong>Prometheus সংগ্রাহক</strong>কে একটি বাস্তব রিবেলিং ইঞ্জিনের চারপাশে পুনর্নির্মাণ করে
+অ্যাপ্লিকেশন প্রোফাইল সহ। এর সবকটির নীচে আমাদের পাঠানো সবচেয়ে বড় স্থিতিশীলতা এবং মেমরি-নিরাপত্তা প্রচেষ্টা রয়েছে
+একটি একক প্রকাশে: ডাটাবেস ইঞ্জিন, স্ট্রিমিং, ACLK, স্বাস্থ্য, ML এবং libnetdata জুড়ে 87টি বর্ধিত অংশ।
+Netdata এর শক্তিশালী এন্ডপয়েন্ট মনিটরিং ক্ষমতা উন্নত করা হয়েছে। <strong>macOS পর্যবেক্ষণ স্থানীয়ভাবে পুনর্নির্মাণ করা হয়েছিল</strong>: একীভূত
+অ্যাপলের OSLog ফ্রেমওয়ার্ক, GPU, SMC এবং IOHID সেন্সর, ফ্যান, পাওয়ার এবং ব্যাটারি, তাপীয় চাপ এবং NVMe এর মাধ্যমে লগ করে
+স্বাস্থ্য, যার কোনটিই আগে হাত দিয়ে <code>log show</code> এবং <code>powermetrics</code>-এ ড্রপ না করে পৌঁছানো সম্ভব ছিল না। উইন্ডোজ যোগ করা হয়েছে
+<strong>অ্যাকটিভ ডিরেক্টরি</strong> এবং <strong>SMB</strong> একটি পুনর্নির্মাণ করা পারফ্লিব স্তরে পর্যবেক্ষণ, FreeBSD যোগ করেছে <strong>সিস্টেম-কল মনিটরিং</strong>, এবং
+Linux যোগ করেছে <strong>অডিট সাবসিস্টেম পর্যবেক্ষণ</strong>। একটি এজেন্ট, চারটি এন্ডপয়েন্ট অপারেটিং সিস্টেম, প্রতিটিতে প্রতি সেকেন্ড রেজোলিউশন।
+<strong>নেটডেটা ক্লাউড</strong>-এ, এআই সমস্যা সমাধান আরও সঠিক এবং আরও প্রাসঙ্গিক হয়ে উঠেছে: আপনি এখন আপনার নিজের MCP সার্ভারগুলিকে সংযুক্ত করতে পারেন
+আপনার নেটডেটা স্পেসে — GitHub, PagerDuty এবং Atlassian, এবং আপনার নিজস্ব কাস্টম সার্ভারগুলিতে — এবং Netdata AI সেগুলি ব্যবহার করবে যখন
+তদন্ত এর পাশাপাশি, নতুন <strong>ফ্লিট ম্যানেজমেন্ট</strong> ভিউ নোডকে স্ট্যাটাস হেক্সাগন হিসাবে রেন্ডার করে, নোড এবং অ্যালার্ট ভিউ ছিল
+<strong>50,000-নোড রুম</strong>-এ সাবলীল থাকার জন্য পুনর্নির্মাণ করা হয়েছে, নীরবতার নিয়মগুলি টাইমজোন-অ্যাঙ্কর করা সময়সূচী এবং মোবাইল অ্যাপ লাভ করেছে
+বিনামূল্যে প্ল্যানে সবার জন্য উন্মুক্ত।
+| বৈশিষ্ট্য | হাইলাইট | বিস্তারিত |
+|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| নেটওয়ার্ক মনিটর ড্যাশবোর্ড | পুরো নেটওয়ার্কের জন্য এক জায়গা&lt;br/&gt;<em>প্রযুক্তিগত পূর্বরূপ</em> | • ডিভাইস ইনভেন্টরি, ভেন্ডর, হেলথ এবং টপ টকার্স এক নজরে&lt;br/&gt;• ওভারভিউ, ডিভাইস, মেট্রিক্স, টপোলজি, নেটফ্লো, ট্র্যাপস এবং অ্যালার্ট সাব-ট্যাব&lt;br/&gt;• প্রতি-ডিভাইস এবং প্রতি-ইন্টারফেস ট্র্যাফিক, গতি এবং ত্রুটির হার |
+| <a href="https://learn.netdata.cloud/docs/network-performance-monitoring/network-flows">নেটওয়ার্ক প্রবাহ</a> | NetFlow v5/v9, IPFIX, sFlow&lt;br/&gt;<em>প্রযুক্তিগত পূর্বরূপ</em> | • নিজস্ব চার-স্তরের জার্নাল সহ নতুন হাই-থ্রুপুট ফ্লো-বিশ্লেষণ প্লাগইন&lt;br/&gt;• Cisco ASA NSEL অ্যাকাউন্টিং&lt;br/&gt;• ক্লাউড প্রদানকারী আইপি রেঞ্জ, BGP/RIPE RIS ডেটা, এবং প্রাইভেট-আইপি লেবেলিংয়ের সাথে সমৃদ্ধকরণ |
+| <a href="https://learn.netdata.cloud/docs/network-performance-monitoring/topologies">নেটওয়ার্ক টপোলজি</a> | L2 এবং L3 টপোলজি আবিষ্কার&lt;br/&gt;<em>প্রযুক্তিগত পূর্বরূপ</em> | • LLDP, FDB এবং STP ভিত্তিক লেয়ার 2 টপোলজি&lt;br/&gt;• L3 সাবনেট সেগমেন্ট প্লাস OSPF এবং BGP সংলগ্নতা&lt;br/&gt;• MAC OUI ভেন্ডর লুকআপ এবং রিভার্স DNS সমৃদ্ধকরণ |
+| <a href="https://learn.netdata.cloud/docs/network-performance-monitoring/topologies/application-dependency-mapping">অ্যাপ্লিকেশন নির্ভরতা ম্যাপিং</a> | প্রতি-হোস্ট পরিষেবা মানচিত্র, কোনো উপকরণ নেই&lt;br/&gt;<em>প্রযুক্তিগত পূর্বরূপ</em> | • প্রতিটি প্রক্রিয়া যা কথা বলে, কার্নেল সকেট টেবিল থেকে পড়ুন&lt;br/&gt;• প্রতি কন্টেইনার, ইমেজ, সিস্টেমড ইউনিট এবং Kubernetes পড/ওয়ার্কলোড (লিনাক্স) অ্যাট্রিবিউট করা হয়েছে&lt;br/&gt;• প্রক্রিয়ার নাম, কন্টেইনার বা পিআইডি দ্বারা মানচিত্রটিকে পুনরায় গোষ্ঠীবদ্ধ করুন |
+| <a href="https://learn.netdata.cloud/docs/network-performance-monitoring/snmp-traps">SNMP ট্র্যাপ লিসেনার</a> | 800+ বিক্রেতা ফাঁদ প্রোফাইল | • চার্ট এবং লগ এন্ট্রিতে প্রোফাইল-ভিত্তিক ট্র্যাপ ডিকোডিং&lt;br/&gt;• ট্র্যাপ সমৃদ্ধকরণ এবং এসআইইএম-এ ফরওয়ার্ডিং&lt;br/&gt;• ডায়নামিক কনফিগারেশন UI এর মাধ্যমে কনফিগারযোগ্য |
+| প্রসারিত SNMP ডিভাইস কভারেজ | 229টি থেকে 273টি ডিভাইস প্রোফাইল | • Cisco Catalyst, Cisco Nexus, FortiGate এবং Check Point উন্নতি&lt;br/&gt;• BGP সেশন মনিটরিং এবং নেটওয়ার্ক-ডিভাইস লাইসেন্স মনিটরিং&lt;br/&gt;• SNMPv3 প্রসঙ্গ নাম, বিটমাস্ক মান ম্যাপিং, <code>ping_only</code> মোড |
+| লগ | একটি ইঞ্জিন, পাঁচ ধরনের সংকেত | • OpenTelemetry (OTLP) লগ ইনজেশন, ক্যোয়ারী এবং ধরে রাখা&lt;br/&gt;• জার্নাল্ড, ফাইললগ এবং সিসলগ রিসিভার; লগ-টু-মেট্রিক রূপান্তর&lt;br/&gt;• একই দিকের ইঞ্জিন এখন জার্নাল, উইন্ডোজ ইভেন্ট, ফাঁদ এবং প্রবাহকে সমর্থন করে |
+| <a href="https://learn.netdata.cloud/docs/collecting-metrics/collectors/cloud-and-devops/amazon-cloudwatch">AWS ক্লাউডওয়াচ কালেক্টর</a> | 47টি পরিষেবা প্রোফাইল, 800+ মেট্রিক্স | • ট্যাগ ফিল্টারিং এবং মাল্টি-অ্যাকাউন্ট সমর্থন সহ স্বয়ংক্রিয় সম্পদ আবিষ্কার&lt;br/&gt;• স্টক স্বাস্থ্য সতর্কতা, সহ। লোড-ব্যালেন্সার টার্গেট হেলথ এবং MSK&lt;br/&gt;• স্পার্স মেট্রিক্সে API খরচ নিয়ন্ত্রণ করার জন্য কোয়েরি পলিসি |
+| নতুন সংগ্রাহক | Cato নেটওয়ার্ক, PAN-OS, এবং আরও অনেক কিছু | • Cato নেটওয়ার্ক এবং Palo Alto PAN-OS-এর জন্য SASE এবং ফায়ারওয়াল মনিটরিং&lt;br/&gt;• macOS, Windows, Linux এবং FreeBSD-এর জন্য নতুন এন্ডপয়েন্ট কালেক্টর&lt;br/&gt;• HTTP পরিষেবা আবিষ্কার, রেঞ্জ হিটম্যাপ এবং চার্ট সিরিজের সমষ্টি |
+| এন্ডপয়েন্ট মনিটরিং | macOS, Windows, FreeBSD, Linux | • নেটিভ ম্যাকোস লগ, জিপিইউ, সেন্সর, ফ্যান, পাওয়ার, থার্মাল এবং এনভিএমই স্বাস্থ্য&lt;br/&gt;• উইন্ডোজ অ্যাক্টিভ ডিরেক্টরি এবং এসএমবি একটি পুনর্গঠিত পারফ্লিব স্তরে&lt;br/&gt;• ফ্রিবিএসডি সিস্টেম কল; লিনাক্স অডিট সাবসিস্টেম এবং <code>nfds</code> পর্যবেক্ষণ |
+| <a href="https://learn.netdata.cloud/docs/collecting-metrics/prometheus-profile-format">Prometheus কালেক্টর ওভারহল</a> | রিলেবেলিং এবং অ্যাপ প্রোফাইল | • জব-লেভেল মেট্রিক রিবেলিং সহ সম্পূর্ণ রিলেবেলিং ইঞ্জিন&lt;br/&gt;• চার্ট প্রসঙ্গের জন্য প্রোফাইল-চালিত অ্যাপ্লিকেশন সনাক্তকরণ&lt;br/&gt;• একক-পাস স্ট্রিম পার্সার, V2 সংগ্রাহক কাঠামোতে স্থানান্তরিত |
+| কোয়েরি ইঞ্জিন এবং API | শীর্ষ-এন প্রশ্ন এবং সঠিকতা | • টপ-এন ডাইমেনশন কোয়েরির জন্য নতুন <code>limit</code> প্যারামিটার&lt;br/&gt;• নতুন <code>latest</code> কালেক্টর-ক্যাশে ফাস্ট পাথ সহ টাইম গ্রুপিং&lt;br/&gt;• ডিটারমিনিস্টিক কার্ডিনালিটি লিমিটিং এবং গ্রুপ-বাই অ্যাগ্রিগেশন ফিক্স |
+| নেটডেটা ক্লাউড: এআই ট্রাবলশুটিং এবং এমসিপি | আপনার নিজস্ব MCP সার্ভার আনুন | • GitHub, PagerDuty এবং Atlassian ক্লাউডকে OAuth-এ একটি স্পেস দিয়ে সংযুক্ত করুন&lt;br/&gt;• Netdata AI কথোপকথন এবং প্রতিবেদনে সংযুক্ত টুল ব্যবহার করে&lt;br/&gt;• শুধুমাত্র পঠনযোগ্য সরঞ্জাম, Netdata দ্বারা প্রয়োগ করা হয়&lt;br/&gt;• স্বয়ংক্রিয় নির্বাচন সহ বহু-অ্যালগরিদম ক্ষমতা পূর্বাভাস |
+| Netdata ক্লাউড: সতর্কতা এবং বিজ্ঞপ্তি | সাইলেন্সিং, লেবেল, ভুল কনফিগারেশন | • টাইমজোন-অ্যাঙ্কর করা, স্বয়ংক্রিয় মেয়াদ শেষ হওয়ার সাথে DST-নিরাপদ সাইলেন্সিং নিয়ম&lt;br/&gt;• প্রতিটি বিজ্ঞপ্তি চ্যানেলে হোস্ট লেবেল অন্তর্ভুক্ত করা হয়েছে&lt;br/&gt;• স্পেস অ্যাডমিনদের ভুল কনফিগার করা সতর্কতা সম্পর্কে অবহিত করা হয়েছে&lt;br/&gt;• শেয়ার করা মেইলিং তালিকার জন্য নতুন গ্রুপ ইমেল ইন্টিগ্রেশন&lt;br/&gt;• মোবাইল অ্যাপ এখন সবার জন্য বিনামূল্যে |
+| নেটডেটা ক্লাউড: ফ্লিট ম্যানেজমেন্ট এবং স্কেল | 50,000-নোড রুম | • নোড-গ্রুপ হেক্সাগন সহ নতুন নোডস ফ্লিট ম্যানেজমেন্ট ভিউ&lt;br/&gt;• একটি ভৌগলিক ফ্লিট ম্যাপ সহ হোম পেজ পুনর্নির্মাণ করুন&lt;br/&gt;• নোড এবং সতর্কতাগুলি খুব উচ্চ কার্ডিনালিটিতে সাবলীল থাকে |
+| নেটডাটা ক্লাউড: ড্যাশবোর্ড এবং চার্ট | নতুন কার্ড এবং সমষ্টি | • স্টেট টাইমলাইন, হিটম্যাপ, সতর্কতা-গণনা, নোড-ব্রেকডাউন এবং ইনভেন্টরি কার্ড&lt;br/&gt;• ড্যাশবোর্ড প্লেলিস্ট, প্লাস আমদানি এবং রপ্তানি&lt;br/&gt;• গ্রুপের শতাংশ এবং <code>latest</code> সময় একত্রীকরণ |
+| স্থিতিশীলতা, নিরাপত্তা এবং কর্মক্ষমতা | উৎপাদন নির্ভরযোগ্যতা | • অপ্টিমাইজ করা হোস্ট-প্রসঙ্গ লোডিংয়ের মাধ্যমে দ্রুত এজেন্ট স্টার্টআপ&lt;br/&gt;• একটি ডেডিকেটেড ACL এবং বাহক টোকেন দ্বারা সুরক্ষিত MCP এন্ডপয়েন্ট&lt;br/&gt;• ডাটাবেস ইঞ্জিন, স্ট্রিমিং এবং ACLK জুড়ে বৃহৎ মেমরি-নিরাপত্তা প্রচেষ্টা |</p>
+<h2>রিলিজ হাইলাইট &lt;a id=&quot;v2110-release-highlights&quot;&gt;&lt;/a&gt;</h2>
+<h3>নেটওয়ার্ক মনিটর ড্যাশবোর্ড — প্রযুক্তিগত পূর্বরূপ &lt;a id=&quot;v2110-highlight-network-monitor&quot;&gt;&lt;/a&gt;</h3>
+<blockquote>
+<p>[!দ্রষ্টব্য]
+<strong>প্রযুক্তিগত পূর্বরূপ।</strong> যে ক্ষমতাগুলি অনুসরণ করে — <strong>নেটওয়ার্ক মনিটর</strong>, <strong>নেটওয়ার্ক ফ্লোস</strong>, <strong>নেটওয়ার্ক টপোলজি</strong> এবং
+<strong>অ্যাপ্লিকেশন নির্ভরতা ম্যাপিং</strong> — প্রযুক্তিগত প্রিভিউ হিসাবে প্রেরণ করুন। এখানে বর্ণিত সবকিছুই আজ কাজ করে এবং এর জন্য উন্মুক্ত
+প্রিভিউ থাকাকালীন প্রতিটি Netdata ব্যবহারকারী। এখনও যা চলছে তা হল তাদের চারপাশে আকৃতি: আমরা কভারেজ প্রসারিত করছি,
+ইন্টারফেসগুলিকে পরিমার্জন করা, এবং কীভাবে এই ক্ষমতাগুলি শেষ পর্যন্ত প্যাকেজ এবং সমর্থিত হয় তা নিয়ে কাজ করা, তাই তাদের প্রত্যাশা করুন
+পরবর্তী কয়েকটি রিলিজে বিকশিত হতে থাকার সুযোগ এবং উপলব্ধতা। পূর্বরূপ প্রতিক্রিয়া প্রকৃত ওজন বহন করে, দয়া করে বলুন
+নীচের যে কোনো <a href="#v2110-support-options">সমর্থন চ্যানেল</a> মাধ্যমে আপনার যা প্রয়োজন তা আমাদের জানান।
+নীচের সমস্ত কিছু ইন্টারফেসের একটি নতুন জায়গার মাধ্যমে প্রকাশিত হয়েছে: একটি ডেডিকেটেড <strong>নেটওয়ার্ক মনিটর</strong> ট্যাব যা নিয়ে আসে
+ডিভাইস ইনভেন্টরি, মেট্রিক্স, টপোলজি, ফ্লোস এবং ফাঁদগুলিকে আলাদা টুল হিসাবে না রেখে একসাথে।
+<img src="https://raw.githubusercontent.com/netdata/docs-images/refs/heads/master/release-notes/v2.11.0/network-monitor-dashboard.png" alt="নেটওয়ার্ক মনিটর ড্যাশবোর্ড ধরন, নেটওয়ার্ক স্বাস্থ্য, ত্রুটি এবং ড্রপ, বিক্রেতার দ্বারা ডিভাইস, ট্র্যাফিক অনুসারে শীর্ষ ডিভাইস এবং ডিভাইস ইনভেন্টরি অনুসারে ডিভাইসের সংখ্যা দেখাচ্ছে" />
+| সাব-ট্যাব | এটা কি দেখায় |
+|:---------------|:---------------------------------------------------------------------------------------------------------
+| <strong>ওভারভিউ</strong> | প্রকার, নেটওয়ার্ক স্বাস্থ্য, ত্রুটি এবং ড্রপ, বিক্রেতার দ্বারা ডিভাইস, ট্র্যাফিক দ্বারা শীর্ষ ডিভাইস, এবং একটি সম্পূর্ণ ডিভাইস ইনভেন্টরি দ্বারা ডিভাইস গণনা |
+| <strong>ডিভাইস</strong> | প্রতিটি আবিষ্কৃত নেটওয়ার্ক ডিভাইস, বিক্রেতা, প্রকার এবং ঠিকানা সহ |
+| <strong>মেট্রিক্স</strong> | প্রতি-ডিভাইস এবং প্রতি-ইন্টারফেস মেট্রিক্স: ট্র্যাফিক ইন/আউট, ইন্টারফেসের গতি, ত্রুটি এবং বাতিল হার |
+| <strong>টপোলজি</strong> | আবিষ্কৃত স্তর 2 এবং স্তর 3 মানচিত্র |
+| <strong>নেটফ্লো</strong> | ফ্লো বিশ্লেষণ, নীচে বর্ণিত পূর্ণাঙ্গ অনুসন্ধান সহ |
+| <strong>ফাঁদ</strong> | চার্ট এবং অনুসন্ধানযোগ্য লগ এন্ট্রি হিসাবে ডিকোডেড SNMP ফাঁদ |
+| <strong>সতর্কতা</strong> | নেটওয়ার্ক ডিভাইসে উত্থাপিত সতর্কতা |
+ফলাফল হল যে একজন প্রকৌশলী একটি নেটওয়ার্ক সমস্যার তদন্ত শুরু করেন <em>&quot;আমার কাছে কোন ডিভাইস আছে এবং সেগুলি কি
+সুস্থ&quot;</em> এবং পৃষ্ঠাটি না রেখে প্রবাহ, টপোলজি বা ফাঁদে ড্রিল করে।</p>
+</blockquote>
+<h3>নেটওয়ার্ক প্রবাহ: NetFlow, IPFIX এবং sFlow — প্রযুক্তিগত পূর্বরূপ &lt;a id=&quot;v2110-highlight-network-flows&quot;&gt;&lt;/a&gt;</h3>
+<p>Netdata এখন নেটওয়ার্ক প্রবাহের রেকর্ড গ্রহণ এবং বিশ্লেষণ করতে পারে। নতুন
+<a href="https://learn.netdata.cloud/docs/network-performance-monitoring/network-flows">নেটওয়ার্ক ফ্লোস</a> প্লাগইন <strong>NetFlow v5/v9, IPFIX এবং sFlow</strong> গ্রহণ করে
+রাউটার, সুইচ এবং ফায়ারওয়াল, এবং এগুলিকে আপনার নেটওয়ার্কে কে কার সাথে কথা বলছে তা অনুসন্ধানযোগ্য, মুখী দৃষ্টিতে পরিণত করে।
+!
+ফ্লোগুলিকে যেকোন ক্ষেত্রে গোষ্ঠীবদ্ধ এবং বাছাই করা যেতে পারে এবং একটি টেবিল, সানকি ডায়াগ্রাম, সময় সিরিজ, বা দেশ, রাজ্য এবং
+শহরের মানচিত্র।</p>
+<h4>আপনি যা পান</h4>
+<p>| বৈশিষ্ট্য | বিস্তারিত |
+|:----------------------------|:------------------------------------------------------------------------------------------------------------
+| <strong>মাল্টি-প্রটোকল ইনজেশন</strong> | NetFlow v5 এবং v9, IPFIX, এবং কনফিগারযোগ্য শ্রোতাদের উপর sFlow |
+| <strong>সিসকো এএসএ এনএসইএল</strong> | ফায়ারওয়াল অ্যাকাউন্টিং রেকর্ড, সংযোগ এবং NAT ইভেন্ট সহ |
+| <strong>চার-স্তর স্থানীয় জার্নাল</strong> | কাঁচা রেকর্ড প্লাস 1-মিনিট, 5-মিনিট এবং 1-ঘন্টা রোলআপ, এজেন্টে সংরক্ষিত |
+| <strong>সমৃদ্ধকরণ</strong> | ক্লাউড-প্রদানকারী আইপি রেঞ্জ, BGP/RIPE RIS রাউটিং ডেটা, প্রাইভেট-আইপি লেবেলিং, এবং বিপরীত DNS |
+| <strong>মুখী অনুসন্ধান</strong> | ফিল্টার এবং গ্রুপ <strong>লাইভ</strong> ট্যাব থেকে ইন্টারেক্টিভভাবে প্রবাহিত হয় |
+| <strong>অ্যাকাউন্টিং চার্ট</strong> | প্রাপ্ত, প্রক্রিয়াকৃত এবং বাদ দেওয়া রেকর্ডের প্রতি-শ্রোতা এবং প্রতি-উৎস মেট্রিক্স |</p>
+<h4>যেখানে ডেটা বাস করে</h4>
+<p>ফ্লো ডেটা এজেন্টে থাকে। সংগ্রহ এবং চার-স্তরের জার্নাল কনফিগার করা <code>journal_dir</code>-এর অধীনে স্থানীয় থাকে।
+ডিফল্টরূপে <code>${NETDATA_CACHE_DIR}/flows</code>, সাধারণত স্থানীয় প্যাকেজের জন্য <code>/var/cache/netdata/flows/</code>।</p>
+<blockquote>
+<p>[!গুরুত্বপূর্ণ]
+<strong>টেক প্রিভিউ</strong> চলাকালীন, <strong>নেটওয়ার্ক ফ্লো</strong> বিনামূল্যে কমিউনিটি টিয়ারেও পাওয়া যায় এবং নেটডাটা ক্লাউডের সাথে সংযুক্ত একজন এজেন্ট এবং একটি &gt; সাইন-ইন করা ব্যবহারকারীর প্রয়োজন যার স্পেস রোল সংবেদনশীল ফাংশনগুলিকে অনুমতি দেয়। আপনি যদি দেখেন <strong>এই ফাংশনটি ব্যবহার করার জন্য এই এজেন্টটিকে Netdata-এর সাথে সংযুক্ত করুন</strong>, প্লাগইনটি &gt; কাজ করছে — ব্লকটি অ্যাক্সেস নিয়ন্ত্রণ, ব্যর্থতা নয়।  এজেন্টকে সংযুক্ত করলে এর প্রবাহ সঞ্চয়স্থান সরানো বা অফলোড হয় না। দেখুন
+<a href="https://learn.netdata.cloud/docs/network-performance-monitoring/network-flows/installation">অ্যাক্সেস প্রয়োজনীয়তা</a> বিস্তারিত জানার জন্য।
+প্লাগইনটি স্ট্যাটিক এবং Docker বিল্ডে পাঠানো হয়।</p>
+</blockquote>
+<h3>নেটওয়ার্ক টপোলজি এবং অ্যাপ্লিকেশন নির্ভরতা — প্রযুক্তিগত পূর্বরূপ &lt;a id=&quot;v2110-highlight-topology&quot;&gt;&lt;/a&gt;</h3>
+<p>Netdata এখন আপনার পরিকাঠামো আঁকছে — দুবার। একটি নতুন SNMP টপোলজি ইঞ্জিন তৈরি করে <strong>লেয়ার 2 এবং লেয়ার 3 মানচিত্র</strong>
+ডিভাইস থেকে নিজেদের নেটওয়ার্ক. আপনার লিনাক্স হোস্টে, নেটওয়ার্ক ভিউয়ার একটি দ্বিতীয় মানচিত্র তৈরি করে: **কি প্রতিটি প্রক্রিয়া,
+কন্টেইনার এবং Kubernetes কাজের চাপ ** এর সাথে কথা বলছে, সরাসরি কার্নেল থেকে পড়ুন।
+!</p>
+<h4>টপোলজি আবিষ্কার</h4>
+<p>| স্তর | থেকে আবিষ্কৃত | উত্পাদন করে |
+|:---------------|:------------------------------------------------------------|:-------------------------------------------------------------------------
+| <strong>স্তর 2</strong> | এলএলডিপি প্রতিবেশী, ফরওয়ার্ডিং ডেটাবেস (এফডিবি), এসটিপি | সুইচ-টু-সুইচ এবং সুইচ-টু-হোস্ট সংলগ্ন |
+| <strong>স্তর 3</strong> | ইন্টারফেস অ্যাড্রেসিং এবং সাবনেট ডেটা | L3 সাবনেট সেগমেন্ট এবং সাবনেট সংলগ্ন |
+| <strong>রাউটিং</strong> | OSPF প্রতিবেশী টেবিল, BGP পিয়ার টেবিল | রাউটারের মধ্যে ওএসপিএফ এবং বিজিপি সংলগ্ন সংযোগ |
+আবিষ্কৃত ডিভাইসগুলি MAC OUI ভেন্ডর লুকআপ এবং রিভার্স ডিএনএস দিয়ে সমৃদ্ধ করা হয়েছে, তাই মানচিত্রটি প্রকৃত বিক্রেতার সাথে লেবেল করা হয়েছে এবং
+কাঁচা ঠিকানার পরিবর্তে হোস্ট নাম।</p>
+<h4>অ্যাপ্লিকেশন নির্ভরতা ম্যাপিং</h4>
+<p>একই টপোলজি ভিউ যা আপনার সুইচগুলিকে আঁকে তা আপনার সফ্টওয়্যারকেও আঁকে। একটি নিরীক্ষণ করা হোস্টে, Netdata পড়ে
+কার্নেলের লাইভ সকেট টেবিল এবং এটিকে একটি নির্ভরতা মানচিত্রে পরিণত করে: প্রতিটি প্রক্রিয়া কিসের সাথে কথা বলছে, কোন পোর্টে —
+লিনাক্সে <strong>কন্টেইনার, ইমেজ, সিস্টেমড ইউনিট, বা Kubernetes পড, নেমস্পেস এবং ওয়ার্কলোড</strong> কে দায়ী করা হয়েছে যা এটির মালিক।
+যন্ত্র বলতে কিছুই নেই। <strong>কোন ভাষা এজেন্ট নেই, সাইডকার নেই, কোড পরিবর্তন নেই, সার্ভিস মেশ নেই।</strong> এগুলো হল
+আপনার কার্নেলের সকেটগুলি ইতিমধ্যেই রয়েছে, প্রতিবার যখন আপনি মানচিত্র খুলবেন এবং গ্রাফ হিসাবে অঙ্কন করবেন তখন তাজা গণনা করা হবে — হোস্টে আপনি
+ইতিমধ্যেই মনিটরিং, কোন সেটআপ ছাড়াই।</p>
+<ul>
+<li><strong>ওয়ার্কলোডের নিচে অ্যাট্রিবিউশন</strong> — মানচিত্রের প্রতিটি প্রক্রিয়া তার কমান্ড লাইন বহন করে এবং এটি যে ব্যবহারকারী হিসাবে চালায়,
+প্লাস কন্টেইনার, ইমেজ, সিস্টেমড ইউনিট বা Kubernetes পড, নেমস্পেস এবং এর পিছনে কাজের চাপ।</li>
+<li><strong>আপনি যেভাবে ভাবেন সেইভাবে মানচিত্রটিকে গোষ্ঠীবদ্ধ করুন</strong> — প্রক্রিয়ার নাম, ধারক বা পিআইডি দ্বারা সঙ্কুচিত করুন৷ আট কর্মী চালিত একটি পরিষেবা
+আপনি যখন আর্কিটেকচার চান তখন প্রসেস একটি বাক্স, এবং যখন আপনার একজন দুর্ব্যবহারকারী কর্মী প্রয়োজন তখন আটটি।</li>
+<li><strong>একত্রিত বা বিস্তারিত</strong> — ডিফল্টরূপে নির্ভরতা গ্রাফ, অথবা একই গ্রাফ এবং পৃথক সকেট প্রমাণ
+প্রতিটি লিঙ্কের পিছনে।</li>
+<li><strong>Linux, FreeBSD এবং macOS</strong> — কন্টেইনার এবং Kubernetes অ্যাট্রিবিউশন শুধুমাত্র লিনাক্সের জন্য; FreeBSD এবং macOS-এ মানচিত্রটি রয়েছে
+প্রক্রিয়া এবং শেষ পয়েন্ট থেকে আঁকা. উইন্ডোজে, নেটওয়ার্ক সংযোগ এবং নেটওয়ার্ক প্রোটোকল টেবিল রয়ে গেছে
+উপলব্ধ, পরেরটি SMB বহন করে।
+আজ প্রতিটি হোস্ট তার নিজস্ব মানচিত্র আঁকে: একই হোস্টের প্রক্রিয়াগুলি একে অপরের সাথে সরাসরি লিঙ্ক করা হয়, এবং অন্যত্র সহকর্মী
+তারা ঠিকানা হিসাবে প্রদর্শিত.</li>
+</ul>
+<blockquote>
+<p>[!টিপ]
+<a href="https://learn.netdata.cloud/docs/network-performance-monitoring/topologies">নেটওয়ার্ক টপোলজি</a> ডকুমেন্টেশন দেখুন
+সেটআপ এবং সমর্থিত ডিভাইসের জন্য, এবং
+<a href="https://learn.netdata.cloud/docs/network-performance-monitoring/topologies/application-dependency-mapping">অ্যাপ্লিকেশন নির্ভরতা ম্যাপিং</a>
+সংযোগ মানচিত্র কি কভার করে এবং কোন প্ল্যাটফর্মে।</p>
+</blockquote>
+<h3>SNMP ট্র্যাপ লিসেনার &lt;a id=&quot;v2110-highlight-snmp-traps&quot;&gt;&lt;/a&gt;</h3>
+<p>Netdata এখন <strong>SNMP ট্র্যাপ রিসিভার</strong> হিসেবে কাজ করতে পারে। নতুন
+<a href="https://learn.netdata.cloud/docs/network-performance-monitoring/snmp-traps">SNMP ট্র্যাপ লিসেনার</a> নেটওয়ার্ক ডিভাইসগুলি থেকে ফাঁদ গ্রহণ করে, তাদের ডিকোড করে
+প্রোফাইল ব্যবহার করে, এবং সেগুলোকে চার্ট এবং অনুসন্ধানযোগ্য লগ এন্ট্রিতে পরিণত করে।
+!
+একটি অস্বচ্ছ OID এর পরিবর্তে, একটি ফাঁদ <code>IF-MIB::linkDown</code> বার্তা সহ আসে <em>&quot;ইন্টারফেস 30-এ লিঙ্ক ডাউন করুন
+MikroTik-রাউটার&quot;</em> — ফাঁদের নাম দ্বারা চার্ট করা হয়েছে, ফিল্টারযোগ্য, এবং আপনার অন্যান্য লগের পাশাপাশি অনুসন্ধানযোগ্য।
+| বৈশিষ্ট্য | বিস্তারিত |
+|:-----------------------------------------|:--------------------------------------------------------------------------------------------
+| <strong>800+ বিক্রেতা প্রোফাইল</strong> | ট্র্যাপ সংজ্ঞা নেটওয়ার্ক-সরঞ্জাম বিক্রেতাদের একটি বিস্তৃত পরিসর কভার করে |
+| <strong>প্রোফাইল-ভিত্তিক ডিকোডিং</strong> | ফাঁদগুলি প্রোফাইলের সাথে মিলে যায় এবং অর্থপূর্ণ চার্ট এবং ক্ষেত্র হিসাবে রেন্ডার করা হয়, কাঁচা OID নয় |
+| <strong>সমৃদ্ধকরণ</strong> | ফাঁদ উত্সগুলি সমৃদ্ধ এবং অনুরূপ |
+| <strong>SIEM ফরওয়ার্ডিং</strong> | ডিকোড করা ফাঁদগুলিকে একটি SIEM-তে এগিয়ে দিন |
+| <strong>UI কনফিগারেশন</strong> | ডায়নামিক কনফিগারেশন UI এর মাধ্যমে শ্রোতাদের কনফিগার করুন |</p>
+<blockquote>
+<p>[!টিপ]
+শ্রোতা কনফিগারেশনের জন্য <a href="https://learn.netdata.cloud/docs/network-performance-monitoring/snmp-traps">SNMP ট্র্যাপ ডকুমেন্টেশন</a> দেখুন, ক্ষেত্রটি
+রেফারেন্স, সমৃদ্ধি, এবং SIEM ফরওয়ার্ডিং।</p>
+</blockquote>
+<h3>প্রসারিত SNMP ডিভাইস কভারেজ &lt;a id=&quot;v2110-highlight-snmp-coverage&quot;&gt;&lt;/a&gt;</h3>
+<p>এই রিলিজে SNMP ডিভাইস প্রোফাইলগুলি <strong>229 থেকে 273</strong> বৃদ্ধি পেয়েছে এবং প্রোফাইল ইঞ্জিন বেশ কিছু ক্ষমতা অর্জন করেছে।</p>
+<ul>
+<li><strong>বিক্রেতার উন্নতি</strong>: সিসকো ক্যাটালিস্ট, সিসকো নেক্সাস, ফোরটিনেট ফোরটিগেট, চেক পয়েন্ট এবং নেটগিয়ার (টপোলজি আবিষ্কার)।</li>
+<li>নেটওয়ার্ক ডিভাইসের জন্য <strong>বিজিপি সেশন পর্যবেক্ষণ</strong>।</li>
+<li><strong>নেটওয়ার্ক-ডিভাইস লাইসেন্স মনিটরিং</strong>, যাতে আপনি লাইসেন্স শেষ হওয়ার আগে সতর্ক করতে পারেন।</li>
+<li><strong>SNMPv3 প্রসঙ্গ নাম</strong> সমর্থন।</li>
+<li><strong>স্ট্রাকচার্ড ম্যাপিং কনফিগারেশন</strong> এবং <strong>বিটমাস্ক ভ্যালু ম্যাপিং</strong>, তাই ভেন্ডর স্ট্যাটাস বিটফিল্ড পঠনযোগ্য স্টেটে পরিণত হয়।</li>
+<li><strong><code>ping_only</code> মোড</strong> ডিভাইসগুলির জন্য আপনি সম্পূর্ণ SNMP হাঁটা ছাড়াই পৌঁছাতে চান৷</li>
+<li>আরও নির্ভরযোগ্য সংগ্রহ: প্রাথমিক আপটাইম উত্স হিসাবে <code>snmpEngineTime</code>, 20 এর একটি নিম্ন ডিফল্ট <code>MaxOIDs</code>, সংশোধন করা হয়েছে
+ক্রমিককরণ পুনরায় চেষ্টা করুন, এবং অবৈধ ঐচ্ছিক টাইপ করা সারি মানগুলির জন্য সহনশীলতা।</li>
+</ul>
+<h3>লগস: OpenTelemetry ইনজেশন এবং একটি ইউনিফাইড লগ ইঞ্জিন &lt;a id=&quot;v2110-highlight-otel-logs&quot;&gt;&lt;/a&gt;</h3>
+<p>নেটডেটা ইতিমধ্যেই OpenTelemetry <strong>মেট্রিক্স</strong> OTLP-এর মাধ্যমে গ্রহণ করেছে। v2.11.0 যোগ করে <strong>লগ</strong>: OTLP লগ রেকর্ড গৃহীত হয়,
+একটি ডেডিকেটেড স্টোরেজ পাথের মাধ্যমে সঞ্চিত, এবং সিস্টেমড জার্নাল এবং উইন্ডোজ ইভেন্টের পাশাপাশি <strong>লগ</strong> ট্যাব থেকে জিজ্ঞাসা করা হয়েছে
+লগ ধারণ এবং স্টোরেজ ডিফল্ট কনফিগারযোগ্য, এবং <code>otel-plugin</code> এখন <strong>macOS</strong>-এ তৈরি এবং সক্ষম করা হয়েছে।
+অনুশীলনে, একজন OpenTelemetry সংগ্রাহক <code>journald</code>, <code>filelog</code> এবং <code>syslog</code> থেকে নেটডেটাতে লগ ফরোয়ার্ড করতে পারেন
+রিসিভার, এবং আপনি সেগুলিকে আকৃতি দিতে পারেন — লগগুলিকে মেট্রিক্সে রূপান্তরিত করা, বা অসংগঠিত লাইনগুলিকে ক্ষেত্রগুলিতে পার্স করা
+আপনি তারপর ফিল্টার করতে পারেন.</p>
+<h4>একটি ইঞ্জিন, পাঁচটি সংকেত প্রকার</h4>
+<p>আরও ফলস্বরূপ পরিবর্তন হল যা এখন নীচে বসেছে। Netdata এর মুখী, উচ্চ-কার্ডিনালিটি লগ ইঞ্জিন — জার্নাল
+ফাইল, ফেসেট এক্সট্রাকশন, এবং ইন্টারেক্টিভ ফিল্টারিং — লগ আকৃতির সবকিছুর জন্য সাধারণ সাবস্ট্রেট হয়ে উঠেছে:
+| উৎস | v2.11.0 এ স্থিতি |
+|:-----------------------------------------|:---------------------------------------------------------------------------------------------------------
+| <strong>সিস্টেমড জার্নাল</strong> | প্রতিষ্ঠিত; এই রিলিজটি প্রশ্ন এবং জার্নাল অ্যাক্সেস যাচাইকরণের পরে মেমরি ধারণকে ঠিক করে |
+| <strong>উইন্ডোজ ইভেন্ট</strong> | প্রতিষ্ঠিত; এই রিলিজে সারি রেন্ডারিং সংশোধন করা হয়েছে |
+| <strong>OpenTelemetry লগ</strong> | <strong>নতুন</strong> — নিজস্ব সঞ্চয়স্থান এবং ক্যোয়ারী পাথ সহ OTLP ইনজেশন |
+| <strong>SNMP ফাঁদ</strong> | <strong>নতুন</strong> — ডিকোড করা ফাঁদগুলি অনুসন্ধানযোগ্য লগ এন্ট্রিতে পরিণত হয়, শুধু চার্ট নয় |
+| <strong>নেটওয়ার্ক প্রবাহ</strong> | <strong>নতুন</strong> — একই দিকের অনুসন্ধানের সাথে চার-স্তরের জার্নালে প্রবাহ রেকর্ড করে |
+এই কারণেই একটি নেটফ্লো রেকর্ড, একটি ডিকোডেড <code>IF-MIB::linkDown</code> ফাঁদ এবং একটি অ্যাপ্লিকেশন লগ লাইন সমস্ত ফিল্টার, গ্রুপ এবং অনুসন্ধান
+একই ভাবে এর অর্থ ইঞ্জিনের উন্নতিও — সূচীকরণ, ধরে রাখার অ্যাকাউন্টিং, মেমরি আচরণ — সকলের উপকার করে৷
+একবারে পাঁচটি। ভার্চুয়াল লগ ফাংশনগুলির জন্য ভিত্তি এই রিলিজেও এসেছে।</p>
+&lt;!-- পাঁচটি নতুন ডক্স/opentelemetry/ পৃষ্ঠা (otlp-ইনজেসন, মেট্রিক্স-সংগ্রহ, লগ-সংগ্রহ, লগ-টু-মেট্রিক্স,
+     রূপান্তর) 2026-08-10 তারিখে #23321 এ একত্রিত হয়েছে এবং লেখার সময় learn.netdata.cloud-এ এখনও 404 ছিল।
+     শিখে নেওয়ার পরে এখানে লিঙ্ক যোগ করুন। --&gt;
+<h3>AWS ক্লাউডওয়াচ কালেক্টর &lt;a id=&quot;v2110-highlight-cloudwatch&quot;&gt;&lt;/a&gt;</h3>
+<p>নতুনের সাথে Netdata থেকে আপনার AWS এস্টেট নিরীক্ষণ করুন
+<a href="https://learn.netdata.cloud/docs/collecting-metrics/collectors/cloud-and-devops/amazon-cloudwatch">ক্লাউডওয়াচ সংগ্রাহক</a>। এটা পড়ে
+<strong>স্বয়ংক্রিয় সম্পদ আবিষ্কার</strong> সহ CloudWatch API থেকে প্ল্যাটফর্ম মেট্রিক্স: এটি আপনার অ্যাকাউন্টগুলিতে নির্দেশ করুন এবং এটি খুঁজে পায়
+আপনার সম্পদ, বিল্ট-ইন প্রোফাইলের সাথে তাদের মেলে এবং সংগ্রহ করা শুরু করে।
+এটি মেজর-ক্লাউড সেট সম্পূর্ণ করে — Netdata v2.10.0 Azure মনিটর যোগ করেছে, এবং এই রিলিজটি এর AWS প্রতিরূপ যোগ করেছে।</p>
+<h4>আপনি যা পান</h4>
+<p>| বৈশিষ্ট্য | বিস্তারিত |
+|:-----------------------------------|:---------------------------------------------------------------------------------------------------------
+| <strong>47 অন্তর্নির্মিত পরিষেবা প্রোফাইল</strong> | কম্পিউট, কন্টেইনার, ডাটাবেস, নেটওয়ার্কিং, স্টোরেজ, মেসেজিং, AI/ML এবং বিলিং জুড়ে 800+ মেট্রিক্স |
+| <strong>স্বয়ংক্রিয় আবিষ্কার</strong> | সম্পদ আবিষ্কার করে এবং প্রতি-সম্পদ কনফিগারেশন ছাড়াই মিলিত প্রোফাইল সক্ষম করে |
+| <strong>মাল্টি-অ্যাকাউন্ট</strong> | একটি একক সংগ্রাহকের কাজে বেশ কয়েকটি AWS অ্যাকাউন্ট থেকে সংগ্রহ করুন |
+| <strong>রিসোর্স ট্যাগ ফিল্টারিং</strong> | রিসোর্স ট্যাগ দ্বারা স্কোপ আবিষ্কার, এবং ঐচ্ছিকভাবে ট্যাগগুলিকে চার্ট লেবেল হিসাবে সংযুক্ত করুন |
+| <strong>স্পষ্ট লক্ষ্য</strong> | আপনি যখন আবিষ্কার করতে চান না তখন সঠিক লক্ষ্য, সংগ্রহের নিয়ম এবং সঠিক মেট্রিক নির্বাচন ঘোষণা করুন |
+| <strong>কোয়েরি নীতি</strong> | ক্লাউডওয়াচ API খরচ কম রেখে, প্রতি-নিয়ম এবং প্রতি-নির্বাচন নীতিগুলি নিয়ন্ত্রণ করে যে কীভাবে স্পার্স মেট্রিক্স জিজ্ঞাসা করা হয় |
+| <strong>বিল্ট-ইন সতর্কতা</strong> | স্টক স্বাস্থ্য সতর্কতা, লোড-ব্যালেন্সার টার্গেট স্বাস্থ্য এবং MSK ক্লাস্টার অবস্থা সহ |
+| <strong>সংগ্রাহক কার্যকলাপ মেট্রিক্স</strong> | সংগ্রাহকের নিজস্ব API ব্যবহার সম্পর্কে প্রোফাইল-সচেতন মেট্রিক্স, যাতে আপনি দেখতে পারেন এটি আপনার কত খরচ করছে |
+| <strong>UI কনফিগারেশন</strong> | ফাইল সম্পাদনা না করে নেটডাটা ডায়নামিক কনফিগারেশন UI এর মাধ্যমে কনফিগার করুন |</p>
+<h4>সমর্থিত পরিষেবা</h4>
+<p>| বিভাগ | প্রোফাইলের মাধ্যমে পরিষেবা |
+|:----------------------------|:---------------------------------------------------------------------------------------------------------
+| <strong>গণনা</strong> | EC2, অটো স্কেলিং, ল্যাম্বডা, স্টেপ ফাংশন |
+| <strong>ধারক</strong> | ECS, EKS (কন্ট্রোল প্লেন সহ) |
+| <strong>ডাটাবেস</strong> | RDS, DocumentDB, DynamoDB (প্রতি-অপারেশন সহ), ElastiCache, Redshift, OpenSearch |
+| <strong>নেটওয়ার্কিং</strong> | ALB (লক্ষ্য এবং লক্ষ্য স্বাস্থ্য সহ), NLB, ELB, NAT গেটওয়ে, সাইট-টু-সাইট VPN, ক্লাউডফ্রন্ট, API গেটওয়ে |
+| <strong>প্রাইভেটলিংক</strong> | এন্ডপয়েন্ট এবং এন্ডপয়েন্ট সাবনেট, প্রতি-AZ, প্রতি-লোড-ব্যালেন্সার এবং প্রতি-ভিপিসি-এন্ডপয়েন্ট ব্রেকডাউন সহ পরিষেবা |
+| <strong>সঞ্চয়স্থান</strong> | S3 (অনুরোধ মেট্রিক্স সহ), EBS (স্টলড I/O সহ), EFS |
+| <strong>মেসেজিং</strong> | SQS, SNS, EventBridge, Kinesis, Firehose, MSK (প্রতি ক্লাস্টার সহ) |
+| <strong>AI এবং ML</strong> | বেডরক |
+| <strong>বিলিং</strong> | মোট, প্রতি-পরিষেবা, প্রতি-লিঙ্কড-অ্যাকাউন্ট এবং প্রতি-লিঙ্কড-অ্যাকাউন্ট-প্রতি-পরিষেবার খরচ মেট্রিক্স |</p>
+<blockquote>
+<p>[!টিপ]
+সেটআপ এবং প্রমাণীকরণ বিকল্পের জন্য, দেখুন
+<a href="https://learn.netdata.cloud/docs/collecting-metrics/collectors/cloud-and-devops/amazon-cloudwatch">ক্লাউডওয়াচ সংগ্রাহক ডকুমেন্টেশন</a>।
+আপনার নিজের প্রোফাইল লিখতে, দেখুন
+<a href="https://learn.netdata.cloud/docs/collecting-metrics/aws-cloudwatch-profile-format">AWS CloudWatch প্রোফাইল ফরম্যাট</a>।</p>
+</blockquote>
+<h3>নতুন সংগ্রাহক &lt;a id=&quot;v2110-highlight-new-collectors&quot;&gt;&lt;/a&gt;</h3>
+<p>| কালেক্টর | মনিটর |
+|:-----------------------------------------------------------------------------------------------------------------------------------------
+| <a href="https://learn.netdata.cloud/docs/network-performance-monitoring/device-metrics/integrations/cato-networks">ক্যাটো নেটওয়ার্ক</a> | Cato SASE সাইট, টানেল এবং ট্রাফিক |
+| <a href="https://learn.netdata.cloud/docs/network-performance-monitoring/device-metrics/integrations/palo-alto-networks-pan-os">Palo Alto PAN-OS</a> | PAN-OS ফায়ারওয়াল স্বাস্থ্য, সেশন এবং থ্রুপুট |
+| লিনাক্স অডিট সাবসিস্টেম | লিনাক্স কার্নেল অডিট সাবসিস্টেম থেকে অডিট ইভেন্ট |
+| সক্রিয় ডিরেক্টরি (windows.plugin) | ডোমেন কন্ট্রোলার স্বাস্থ্য এবং প্রতিলিপি |
+| SMB প্রোটোকল (windows.plugin) | SMB সার্ভার এবং client কার্যকলাপ |
+| ফ্রিবিএসডি সিস্টেম কল | FreeBSD তে সিস্টেম-কল কার্যকলাপ |
+| macOS হার্ডওয়্যার এবং লগ | GPU, SMC এবং IOHID সেন্সর এবং ফ্যান, পাওয়ার সোর্স, থার্মাল প্রেসার, NVMe হেলথ এবং macOS ইউনিফাইড লগস — নীচে <a href="#v2110-%E0%A6%B9%E0%A6%BE%E0%A6%87%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%9F-%E0%A6%8F%E0%A6%A8%E0%A7%8D%E0%A6%A1%E0%A6%AA%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F">এন্ডপয়েন্ট মনিটরিং</a> দেখুন |
+সংগ্রাহক কাঠামোতেও নতুন: <strong>HTTP পরিষেবা আবিষ্কার</strong>, <strong>একক-ইন্সট্যান্স সংগ্রাহক সমর্থন</strong>, হিস্টোগ্রাম বালতি
+<strong>রেঞ্জ হিটম্যাপ</strong>, <strong>চার্ট সিরিজ এগ্রিগেশন</strong>, এবং পরিবর্তনযোগ্য চার্ট লেবেল হিসেবে রেন্ডার করা হয়েছে।</p>
+<h3>এন্ডপয়েন্ট মনিটরিং: macOS, Windows, FreeBSD এবং Linux &lt;a id=&quot;v2110-highlight-endpoints&quot;&gt;&lt;/a&gt;</h3>
+<p>উপরের বেশ কিছু সংগ্রাহক একটি বৃহত্তর পুশের অন্তর্গত যা এই পুরো চক্রের মধ্য দিয়ে চলে: প্রতিটি শেষ বিন্দু নিয়ে আসে
+অপারেটিং সিস্টেমের গভীরতা পর্যন্ত নেটডাটা সবসময় লিনাক্সে থাকে। একই এজেন্ট, একই প্রতি-সেকেন্ড রেজোলিউশন, একই
+শূন্য-কনফিগারেশন আচরণ — এন্ডপয়েন্টটি একটি লিনাক্স সার্ভার, একটি বিল্ড ফার্মে একটি ম্যাক, একটি উইন্ডোজ ডোমেন কিনা
+কন্ট্রোলার বা একটি FreeBSD হোস্ট।
+| প্ল্যাটফর্ম | কি এই চক্রে অবতরণ |
+|:------------|:-----------------------------------------------------------------------------------------------------------------------------------------
+| <strong>macOS</strong> | একটি নেটিভ ওভারহল: ইউনিফাইড লগ, জিপিইউ, সেন্সর এবং ফ্যান, পাওয়ার এবং ব্যাটারি, তাপীয় চাপ, NVMe স্বাস্থ্য এবং প্রতি-অ্যাপ্লিকেশন মেট্রিক্স — নীচে বিস্তারিত |
+| <strong>উইন্ডোজ</strong> | অ্যাক্টিভ ডিরেক্টরি এবং এসএমবি প্রোটোকল মনিটরিং, মিসিং মেমরি মেট্রিক্স এবং পাথ ট্রান্সলেশন সহ একটি নতুন কাজ করা পারফ্লিব লেয়ার এবং নেটওয়ার্ক ভিউয়ারে উইন্ডোজ সংযোগ এবং প্রোটোকল টেবিল |
+| <strong>ফ্রিবিএসডি</strong> | সিস্টেম-কল মনিটরিং, নেটওয়ার্ক ভিউয়ারে সংযোগ-মানচিত্র সমর্থন, এবং বিল্ড এবং পাল্টা-নির্ভুলতা সংশোধন
+| <strong>লিনাক্স</strong> | লিনাক্স অডিট সাবসিস্টেম মনিটরিং, প্রতি-অ্যাপ্লিকেশন <code>nfds</code> (ওপেন ফাইল ডিসক্রিপ্টর) মনিটরিং, এবং একটি নতুন eBPF Go প্লাগইন এর ভিত্তি |</p>
+<h4>macOS: নেটিভ লগ, সেন্সর, GPU এবং হার্ডওয়্যার স্বাস্থ্য</h4>
+<p>macOS হল বৃহত্তম একক অংশ। অ্যাপল সিলিকন ম্যাককে বিল্ড ফার্ম, সিআই ফ্লিট এবং রেন্ডার পাইপলাইনে রাখে, কিন্তু ম্যাকওএস
+নিরীক্ষণ অগভীর ছিল — লগ এবং হার্ডওয়্যার টেলিমেট্রির জন্য আপনি হাত দিয়ে <code>log show</code> এবং <code>powermetrics</code> এ নেমে গেছেন এবং
+নিজেই আউটপুট পড়ুন। Netdata এখন এটি স্থানীয়ভাবে সংগ্রহ করে, একই চার্ট, সতর্কতা এবং সবকিছুর মতো ধরে রাখার সাথে
+অন্য
+| এলাকা | নেটডাটা এখন কি সংগ্রহ করে |
+|:----------------------------|:--------------------------------------------------------------------------------------------------------------------------------------------
+| <strong>ইউনিফাইড লগ</strong> | অ্যাপলের <strong>OSLog ফ্রেমওয়ার্ক</strong> পড়ুন, <code>log show</code> আউটপুট পার্স করে নয়। তীব্রতা হিস্টোগ্রাম, স্তর, প্রক্রিয়া, পিআইডি, প্রেরক, সাবসিস্টেম, বিভাগ, থ্রেড, কার্যকলাপ এবং সাইনপোস্ট ক্ষেত্র, পূর্ণ-পাঠ্য অনুসন্ধান এবং লাইভ টেইল - জার্নাল্ড এবং উইন্ডোজ ইভেন্টগুলির মতো একই <strong>লগস</strong> ট্যাবে।
+| <strong>GPU (অ্যাপল সিলিকন)</strong> | অ্যাক্টিভ-রেসিডেন্সি ইউটিলাইজেশন, টাইম-ওয়েটেড ক্লক ফ্রিকোয়েন্সি, পারফরম্যান্স-স্টেট রেসিডেন্সি, পাওয়ার ড্র এবং ডাই টেম্পারেচার |
+| <strong>সেন্সর এবং ফ্যান</strong> | <strong>SMC</strong> এবং <strong>IOHID</strong> থেকে তাপমাত্রা, ভোল্টেজ, কারেন্ট, পাওয়ার এবং ফ্যানের গতি, ঐচ্ছিক প্রতি সেন্সর বিশদ সহ প্রতি সাবসিস্টেমের সংক্ষিপ্ত বিবরণ |
+| <strong>তাপীয় চাপ</strong> | নামমাত্র, মাঝারি, ভারী, ঘুমন্ত এবং ফাঁদে ফেলার অবস্থা, CPU, GPU এবং I/O এর জন্য প্রতি-সাবসিস্টেম তাপীয় স্তর এবং প্রসেসর-হট দাবি |
+| <strong>পাওয়ার এবং ব্যাটারি</strong> | চার্জ, ভোল্টেজ, কারেন্ট, সাইকেল কাউন্ট এবং ব্যাটারি বা ইউপিএস প্রতি তাপমাত্রা — সাইকেল কাউন্ট দ্বিগুণ হচ্ছে একটি পরিধান সূচক হিসাবে একটি বার্ধক্যজনিত ল্যাপটপ ফ্লিট জুড়ে |
+| <strong>স্টোরেজ স্বাস্থ্য</strong> | NVMe স্বাস্থ্য <strong>IOKit</strong>-এর মাধ্যমে নেটিভভাবে পড়ুন — আনুমানিক সহনশীলতা, উপলব্ধ অতিরিক্ত, যৌগিক তাপমাত্রা, পাওয়ার-অন এবং পাওয়ার-সাইকেল গণনা, অনিরাপদ শাটডাউন, ডেটা পড়া এবং লেখা, এবং মিডিয়া ত্রুটি — প্লাস <code>ndsudo</code> এর মাধ্যমে <code>smartctl</code> |
+| <strong>প্রতি-অ্যাপ্লিকেশন মেট্রিক্স</strong> | সিপিইউ, মেমরি এবং ডিস্ক I/O, ম্যাকওএস নিজেই যেভাবে জিনিসগুলিকে গোষ্ঠীভুক্ত করে: অ্যাপ বান্ডেল, ফ্রেমওয়ার্ক হেল্পার, ডেমন, ড্রাইভার এক্সটেনশন এবং তৃতীয় পক্ষের বাইনারি |
+| <strong>নেটওয়ার্ক</strong> | ডারউইন <code>libproc</code> ব্যাকএন্ডে তাদের মালিকানাধীন প্রক্রিয়া, TCP এবং UDP পরিসংখ্যান এবং প্রক্রিয়া-টু-এন্ডপয়েন্ট টপোলজি ভিউর সাথে লাইভ সংযোগ |
+এছাড়াও এই রিলিজে macOS-এ: <strong>otel-প্লাগইন এখন তৈরি এবং সক্ষম করা হয়েছে</strong>, তাই একটি ম্যাক OpenTelemetry মেট্রিক্স গ্রহণ করতে পারে
+এবং অন্যান্য হোস্টের মত লগ; <code>apps.plugin</code> ভারী মেশিনের জন্য <strong>বাউন্ডেড-কার্ডিনালিটি প্রসেস গ্রুপিং</strong> লাভ করেছে
+প্রক্রিয়া মন্থন; <code>disk.util</code> শতাংশ স্কেলিং সংশোধন করা হয়েছে; এবং একটি <code>nd-run</code> <code>setenv</code> SIGSEGV এবং একটি <code>mach_smi</code> স্ট্যাক বাফার
+ওভারফ্লো উভয় স্থির ছিল.
+যেহেতু এই কাজটি <strong>2.10.4</strong> এ ব্যাকপোর্ট করা হয়েছে, অনেক macOS ব্যবহারকারীর কাছে এটি ইতিমধ্যেই রয়েছে৷</p>
+<blockquote>
+<p>[!টিপ]
+<a href="https://www.netdata.cloud/blog/macos-monitoring/">নেটিভ macOS মনিটরিং: লগ, সেন্সর, GPU এবং হার্ডওয়্যার স্বাস্থ্য</a>
+প্রতিটি মেট্রিকের পিছনে যুক্তি সহ সমগ্র macOS ওভারহল, চার্ট দ্বারা চার্টের মধ্য দিয়ে চলে।</p>
+</blockquote>
+<h4>উইন্ডোজ</h4>
+<ul>
+<li><code>windows.plugin</code> - ডোমেন কন্ট্রোলার স্বাস্থ্য এবং প্রতিলিপিতে <strong>অ্যাকটিভ ডিরেক্টরি পর্যবেক্ষণ</strong>।</li>
+<li><strong>SMB প্রোটোকল পর্যবেক্ষণ</strong> — SMB সার্ভার এবং client কার্যকলাপ।</li>
+<li><strong>Perflib পুনরায় কাজ করেছে</strong>, অনুপস্থিত মেমরি মেট্রিক্স এবং পাথ অনুবাদ যোগ করা হয়েছে।</li>
+<li><strong>Windows-এ নেটওয়ার্ক ভিউয়ার</strong> — নেটওয়ার্ক সংযোগ এবং নেটওয়ার্ক প্রোটোকল টেবিল, পরেরটি SMB ডেটা বহন করে।</li>
+<li>2.10.x প্যাচ লাইন থেকে বহন করা হয়েছে: MSI ইনস্টলার ফিক্স, উইন্ডোজ হার্ডওয়্যার সনাক্তকরণ, এবং উইন্ডোজ ইভেন্ট সারি
+রেন্ডারিং</li>
+</ul>
+<h4>ফ্রিবিএসডি</h4>
+<ul>
+<li><strong>সিস্টেম-কল মনিটরিং</strong>, <a href="https://github.com/DavidMarec">@DavidMarec</a> দ্বারা অবদান।</li>
+<li><strong>নেটওয়ার্ক ভিউয়ার সমর্থন</strong>, তাই ফ্রিবিএসডি হোস্ট তাদের প্রক্রিয়া এবং শেষ পয়েন্ট থেকে একটি সংযোগ মানচিত্র আঁকে, যেমনটি ম্যাকওএস করে।</li>
+<li>FreeBSD-এ এজেন্ট সংকলন স্থির, প্লাস কাউন্টার সাইজের অমিল এবং একটি <code>freebsd_ipfw</code> অফ-বাই-ওয়ান।</li>
+</ul>
+<h4>লিনাক্স</h4>
+<ul>
+<li><strong>লিনাক্স অডিট সাবসিস্টেম মনিটরিং</strong> <code>debugfs.plugin</code> এর মাধ্যমে — কার্নেল অডিট সাবসিস্টেম থেকে অডিট ইভেন্ট।</li>
+<li><code>apps.plugin</code>-এ <strong><code>nfds</code> মনিটরিং</strong>, প্রতি-অ্যাপ্লিকেশন খোলা ফাইল বর্ণনাকারীর জন্য, দ্বারা অবদান
+<a href="https://github.com/arch-yunus">@arch-yunus</a>।</li>
+<li>একটি <strong>নতুন eBPF Go প্লাগইন</strong> (<code>ebpfgo.plugin</code>), এবং cgroups–eBPF পরিবহন শেয়ার করা মেমরি থেকে সরানো হয়েছে
+netipc IPC।</li>
+<li>Go <code>sensors</code> সংগ্রাহক সরানো হয়েছে; লিনাক্স হার্ডওয়্যার সেন্সর সি libsensors মডিউল দ্বারা সংগ্রহ করা হয়েছে
+<code>debugfs.plugin</code> থেকে v2.2.0, তাই ব্যবহারকারীদের জন্য কিছুই পরিবর্তন হয় না।
+প্ল্যাটফর্ম জুড়ে কাটা: একটি ভাগ করা ক্রস-OS <code>sensors</code> ফাংশন এবং একটি সাধারণ তাপমাত্রা-হিস্টোগ্রাম প্রসঙ্গ, তাই হার্ডওয়্যার
+সেন্সর রিডিং যে প্ল্যাটফর্ম তাদের রিপোর্ট করেছে তা নির্বিশেষে একইভাবে দেখায় এবং অনুসন্ধান করে।</li>
+</ul>
+<h3>Prometheus কালেক্টর ওভারহল &lt;a id=&quot;v2110-highlight-prometheus&quot;&gt;&lt;/a&gt;</h3>
+<p>Prometheus সংগ্রাহক V2 সংগ্রাহক কাঠামোতে পুনর্নির্মাণ করা হয়েছিল এবং ব্যবহারকারীরা যে অংশগুলির জন্য জিজ্ঞাসা করে তা অর্জন করেছে:</p>
+<ul>
+<li><strong>রিবেলিং ইঞ্জিন</strong>, কাজের স্তর এবং প্রোফাইল উভয় স্তরেই। পুরানো <code>label_prefix</code> বিকল্পটি এটির পক্ষে বাদ দেওয়া হয়েছে।</li>
+<li><strong>অ্যাপ্লিকেশন প্রোফাইল</strong> (<code>promprofiles</code>) যা রপ্তানিকারককে শনাক্ত করে এবং এর পরিবর্তে তার মেট্রিক্সকে সঠিক চার্ট প্রসঙ্গে দেয়
+চার্টের একটি ভিন্নতাহীন গাদা।</li>
+<li><strong>প্রোফাইল-মালিকানাধীন রিবেলিং এবং ফলব্যাক প্রকার</strong>, তাই একটি প্রোফাইল তার নিজস্ব রিবেলিং নিয়মগুলি বহন করে এবং এটি কীভাবে মেট্রিক্স হবে তা নির্ধারণ করে
+কভার করা হয় না চার্ট করা হয় — একটি কিউরেটেড ফলাফল পেতে কোনো কাজের কনফিগারেশনের প্রয়োজন নেই।</li>
+<li><strong>প্রোফাইল অটোজেন নির্বাচক</strong> একটি প্রোফাইল থেকে চার্ট প্রসঙ্গ তৈরি করার জন্য।</li>
+<li><strong>একক-পাস স্ট্রিম পার্সার</strong>, আগের মাল্টি-পাস স্ক্র্যাপ পার্সিং প্রতিস্থাপন করে।</li>
+</ul>
+<blockquote>
+<p>[!টিপ]
+এর জন্য <a href="https://learn.netdata.cloud/docs/collecting-metrics/prometheus-profile-format">Prometheus প্রোফাইল ফরম্যাট</a> দেখুন
+আপনার নিজের প্রোফাইল লেখা, এবং <a href="https://learn.netdata.cloud/docs/collecting-metrics/prometheus-metric-relabeling">Prometheus মেট্রিক রিলেবেলিং</a>
+রিবেলিং নিয়মের জন্য।</p>
+</blockquote>
+<h3>কোয়েরি ইঞ্জিন এবং API &lt;a id=&quot;v2110-highlight-queries&quot;&gt;&lt;/a&gt;</h3>
+<ul>
+<li><strong><code>limit</code> প্যারামিটার</strong> ডেটা কোয়েরিতে, দক্ষ টপ-এন ডাইমেনশন কোয়েরির জন্য।</li>
+<li><strong>নতুন <code>latest</code> টাইম-গ্রুপিং</strong>, একটি সংগ্রাহক-ক্যাশে দ্রুত পথের সাথে তাই &quot;এখন কী আছে&quot; প্রশ্নগুলি স্পর্শ না করে
+ডাটাবেস ইঞ্জিন।</li>
+<li><strong>ডিটারমিনিস্টিক কার্ডিনালিটি লিমিটিং</strong>: <code>cardinality_limit</code> আর ক্র্যাশ হয় না, ডিফল্টরূপে শুধুমাত্র ফলাফল ডেটাসেটকে সীমাবদ্ধ করে,
+নির্ধারকভাবে বন্ধন ভেঙে দেয় এবং মিশ্র ভাঁজে আংশিক ফলাফল রিপোর্ট করে। ভাঁজ কাটা <code>jsonwrap</code> v2 এ উন্মুক্ত করা হয়েছে।</li>
+<li><strong>গ্রুপ-বাই শুদ্ধতা</strong>: একটি মাত্রা ফিল্টার সহ দ্বিতীয় গ্রুপিং লেভেলে শতাংশ গ্রুপিং সংশোধন করে,
+<code>view.dimensions.sts.avg</code> জুড়ে <code>sum</code>/<code>min</code>/<code>max</code>/<code>extremes</code>/<code>percentage</code> সমষ্টি, এবং একটি সহ প্রতি-সারি অসঙ্গতি হার
+জিরো-ডিনোমিনেটর গার্ড।</li>
+<li><strong>সঠিক আংশিক টীকা</strong>: সম্পূর্ণ ডেটাতে মিথ্যা আংশিক টীকা স্থির করা হয়েছে, কাঁচা আংশিক-ছাঁটা মেটাডেটা
+উন্মুক্ত, এবং প্রাক-উইন্ডো স্টোরেজ পয়েন্টটি টিয়ার প্রশ্নের প্রথম বালতি থেকে বাদ দেওয়া হয়েছে।</li>
+<li>সাব-রেজোলিউশন উইন্ডোর জন্য <strong>সঠিক স্তর নির্বাচন</strong>।</li>
+<li><strong><code>csvjsonarray</code></strong> এখন সবসময় সাংখ্যিক টাইমস্ট্যাম্প নির্গত করে এবং <code>label-quotes</code> পাস হলে বৈধ JSON।</li>
+</ul>
+<h3>নেটডেটা ক্লাউড: AI সমস্যা সমাধান এবং MCP &lt;a id=&quot;v2110-highlight-cloud-ai&quot;&gt;&lt;/a&gt;</h3>
+<blockquote>
+<p>[!দ্রষ্টব্য]
+নেটডাটা ক্লাউড এজেন্টের রিলিজ ক্যাডেন্সের পরিবর্তে ক্রমাগত প্রেরণ করে। নীচের ক্লাউড বিভাগগুলি সবকিছু কভার করে
+যেটি v2.10.0 (8 এপ্রিল 2026) এবং এই রিলিজের মধ্যে পাঠানো হয়েছে। আপনি যদি নেটডেটা ক্লাউড ব্যবহার করেন তবে আপনার কাছে ইতিমধ্যেই এটি সব আছে —
+এখানে কিছুই আপগ্রেড প্রয়োজন. <strong>বিটা</strong> চিহ্নিত আইটেম সকলের জন্য উপলব্ধ; লেবেল প্রতিফলিত করে তারা কতটা নতুন,
+এবং এর অর্থ তাদের ইন্টারফেস এবং সুযোগ পরবর্তী কয়েকটি রিলিজে চলতে থাকবে।
+<strong>MCP client ক্ষমতা — বিটা।</strong> একটি সতর্কতা আপনাকে বলে <em>কি</em> পরিবর্তিত হয়েছে। এটি খুব কমই আপনাকে <em>কেন</em> - এই উত্তরটি সাধারণত বলে
+কয়েক মিনিট আগে পাঠানো পুল অনুরোধে বাস করে, অথবা ঘটনাটি ইতিমধ্যেই PagerDuty-এ খোলা। সঙ্গে
+<a href="https://learn.netdata.cloud/docs/netdata-ai/mcp/mcp-connections">MCP সংযোগ</a>, নেটডেটা ক্লাউড একটি <strong>MCP হিসাবে কাজ করে
+client</strong> এবং এটি তদন্ত করার সময় সরাসরি সেই সিস্টেমগুলিকে পড়ে।
+<img src="https://raw.githubusercontent.com/netdata/docs-images/refs/heads/master/release-notes/v2.11.0/mcp-connections.png" alt="MCP সংযোগ সেটিংস, অফার করে GitHub, PagerDuty, Atlassian Cloud এবং কাস্টম MCP সার্ভার ইন্টিগ্রেশন" />
+মনে রাখবেন যে এটি আপনি ইতিমধ্যে ব্যবহার করতে পারেন এমন একীকরণের বিপরীত। নেটডেটার নিজস্ব MCP-এর সাথে **ক্লাউড বা কার্সার সংযুক্ত করা হচ্ছে
+সার্ভার কিছু সময়ের জন্য সম্ভব হয়েছে; এখানে, <strong>নেটডেটা আপনার সার্ভারে পৌঁছায়</strong>।
+| সামর্থ্য | বিস্তারিত |
+|:--------------------------------------------|:------------------------------------------------------------------------------------------------------------
+| <strong>পূর্বনির্ধারিত ইন্টিগ্রেশন</strong> | GitHub, PagerDuty, এবং Atlassian Cloud for Jira, Confluence এবং Bitbucket — OAuth-এ সংযুক্ত, পেস্ট করার জন্য কোনও টোকেন নেই |
+| <strong>কাস্টম MCP সার্ভার</strong> | এনক্রিপ্ট করা শংসাপত্র, সংযোগ পরীক্ষা, স্বাস্থ্য পরীক্ষা এবং টুল নির্বাচন সহ যেকোনো HTTPS MCP এন্ডপয়েন্টে পয়েন্ট করুন |
+| <strong>শুধু-পঠন, বলবৎ</strong> | Netdata শুধুমাত্র পঠনযোগ্য টুল সক্ষম করে। তৈরি, পরিবর্তন বা মুছে ফেলার সরঞ্জামগুলি আবিষ্কৃত হয়েছে কিন্তু UI থেকে ** সক্ষম করা যাবে না |
+| <strong>রিপোর্ট এবং চ্যাট দ্বারা ব্যবহৃত</strong> | এআই কথোপকথন এবং জেনারেট করা রিপোর্ট উভয় ক্ষেত্রেই সংযুক্ত টুল নেটডাটা এআই-তে উপলব্ধ।
+| <strong>অ্যাডমিন-গেটেড</strong> | <strong>সেটিংস → AI → MCP কানেকশন</strong> এর অধীনে প্রতি স্পেসে কনফিগার করা হয়েছে, শুধুমাত্র অ্যাডমিন-এর অনুমতির পিছনে |
+| <strong>অন-প্রিমিসেস</strong> | AI এবং Insights বৈশিষ্ট্যগুলি এখন কনফিগার করা অন-প্রিম ইনস্টলেশনগুলিতে সক্ষম করা হয়েছে |
+কেন এটি গুরুত্বপূর্ণ: একটি তদন্ত যা <em>&quot;সিপিইউ স্যাচুরেশন 14:02 এ শুরু হয়েছিল&quot;</em> এ থামতো এখন <em>&quot;…এ চলতে পারে
+এই GitHub PR-এ স্থাপনার সাথে মিলে যায় এবং এর জন্য ইতিমধ্যেই একটি PagerDuty ঘটনা খোলা আছে।&quot;</em>
+[!গুরুত্বপূর্ণ]
+MCP সংযোগগুলির জন্য একটি Netdata ক্লাউড <strong>প্রদেয় পরিকল্পনা</strong> এবং <strong>স্পেস অ্যাডমিন</strong> কনফিগার করার অ্যাক্সেস প্রয়োজন।
+MCP-এর পাশাপাশি, <strong>ক্যাপাসিটি ফোরকাস্টিং পুনরায় লেখা হয়েছে</strong> বিভিন্ন পূর্বাভাস অ্যালগরিদম চালানোর জন্য এবং স্বয়ংক্রিয়ভাবে
+সর্বত্র একটি একক মডেল প্রয়োগ করার পরিবর্তে মেট্রিক প্রতি একটি সেরা-সম্পাদনা করা। তদন্তের প্রম্পট 10,000-এ বেড়েছে
+অক্ষর, এবং প্রতিবেদনগুলি উত্সর্গীকৃত পূর্বাভাস টুলিং অর্জন করেছে।</p>
+</blockquote>
+<h3>নেটডেটা ক্লাউড: সতর্কতা এবং বিজ্ঞপ্তি &lt;a id=&quot;v2110-highlight-cloud-alerts&quot;&gt;&lt;/a&gt;</h3>
+<p><strong>নীরব করার নিয়ম</strong> পরিবর্তনের সবচেয়ে বড় একক সেট পেয়েছে:</p>
+<ul>
+<li><strong>টাইমজোন-অ্যাঙ্কর করা সময়সূচী।</strong> একটি নিয়ম এখন একটি টাইমজোনে আবদ্ধ, তাই পুনরাবৃত্ত রক্ষণাবেক্ষণ উইন্ডোগুলি সঠিকভাবে আচরণ করে
+ডিএসটি ট্রানজিশন এবং মাল্টি-ডে উইন্ডোজ জুড়ে আর প্রবাহিত হয় না।</li>
+<li><strong>তীব্রতার পরিবর্তে বিজ্ঞপ্তির বিকল্পগুলি</strong>, একটি নিয়ম যা দমন করে তার উপর সূক্ষ্ম নিয়ন্ত্রণ দেয়।</li>
+<li><strong>মেয়াদ শেষ হলে স্বয়ংক্রিয়ভাবে মুছে ফেলা হয়</strong>, তাই কার্যকলাপে একটি &quot;নিয়ম মেয়াদ শেষ&quot; এন্ট্রি সহ অস্থায়ী নীরবতা জমা হয় না
+খাওয়ানো</li>
+<li><strong>নিয়ম লেখকত্ব রেকর্ড করা হয়েছে</strong> এবং দেখানো হয়েছে, যাতে আপনি বলতে পারেন কে কি চুপ করেছে৷</li>
+<li><strong>রুম অনুসারে নোড নির্বাচন</strong> এবং একাধিক-নির্বাচন, এক সময়ে নোড বাছাইয়ের পরিবর্তে।
+<strong>বিজ্ঞপ্তি</strong> এখন <strong>হোস্ট লেবেল</strong> বহন করে — ইমেল, স্ল্যাক, ম্যাটারমস্ট, রকেট। চ্যাট এবং মোবাইল পুশ জুড়ে (100টি পর্যন্ত
+প্রতি ইমেল লেবেল)। একটি সতর্কতা ইতিমধ্যে পরিবেশ, অঞ্চল, ক্লাস্টার বা দল যে নোডের অন্তর্গত তা বহন করে আসে,
+তাই রাউটিং এবং ট্রাইজে আর লুকআপের প্রয়োজন নেই। স্ল্যাক এবং ম্যাটারমোস্ট পুশ বিজ্ঞপ্তিগুলিও বার্তার পূর্বরূপ রেন্ডার করে।
+<strong>ভুল কনফিগার করা সতর্কতা</strong> আর নীরব নয়। যখন সতর্কতাগুলি ভুল কনফিগার করা হয় তখন মহাকাশ প্রশাসকদের অবহিত করা হয় — এর জন্য৷
+উদাহরণ সতর্কতাগুলি একটি উত্থাপিত অবস্থায় আটকে আছে — একটি ডেডিকেটেড ট্যাবের সাথে সরাসরি লিঙ্কের সাথে তাদের তালিকাভুক্ত করা হয়েছে৷</li>
+</ul>
+&lt;!-- গ্রুপ ইমেল ডক্স 2026-08-11 তারিখে 12:08 এ #23439 হিসাবে মার্জ করা হয়েছে এবং লেখার সময় Learn সেগুলি এখনও গ্রহণ করেনি।
+     একবার লাইভ হলে নিচের নামের সাথে লিঙ্ক করুন:
+     https://learn.netdata.cloud/docs/alerts-&amp;-notifications/notifications/centralized-cloud-notifications/group-email
+     (প্রকাশিত ভাইবোন পৃষ্ঠাগুলির বিরুদ্ধে পাথ প্যাটার্ন নিশ্চিত করা হয়েছে; শুধুমাত্র এই পৃষ্ঠাটি এখনও 404 ছিল)। --&gt;
+<p>একটি নতুন <strong>গ্রুপ ইমেল</strong> নোটিফিকেশন ইন্টিগ্রেশন একটি শেয়ার করা গোষ্ঠী বা মেলিং-লিস্ট ঠিকানায় স্পেস-ওয়াইড সতর্কতা পাঠায়,
+<strong>স্বতন্ত্রভাবে প্রতিটি সদস্যের ব্যক্তিগত ইমেল বিজ্ঞপ্তি সেটিংস</strong> — তাই একটি অন-কল উপনাম বা দল বিতরণ তালিকা
+ছাড়াই সতর্কতা গ্রহণ করে
+প্রত্যেক সদস্যকে তাদের নিজস্ব কনফিগার করতে হবে। <strong>স্পেস সেটিংস → এর অধীনে এটি প্রতি রুম এবং প্রতি বিজ্ঞপ্তির ধরন কনফিগার করুন
+সতর্কতা ও বিজ্ঞপ্তি</strong>। ঠিকানাটি একটি পরীক্ষার ইমেল থেকে একটি টোকেন দিয়ে যাচাই করা হয়েছে, যার মানে আপনার এটিতে অ্যাক্সেস প্রয়োজন৷
+ডাকবাক্স; ইন্টিগ্রেশনের জন্য একটি অর্থপ্রদানের পরিকল্পনা এবং স্পেস অ্যাডমিন অ্যাক্সেস প্রয়োজন।
+<strong>সতর্কতা মূল্যায়ন</strong> — এটি স্থাপন করার আগে ঐতিহাসিক ডেটার বিরুদ্ধে একটি সতর্কতা সংজ্ঞা পরীক্ষা করা, v2.10.0-এ চালু করা হয়েছে —
+এখন <strong>একটি অনুরোধে বেশ কয়েকটি সংজ্ঞা</strong> মূল্যায়ন করে, তাই সম্পর্কিত সতর্কতার একটি সেট টিউন করার অর্থ আর একটি নয়
+রাউন্ড ট্রিপ প্রতিটি. Netdata এর <code>AND</code>/<code>OR</code>/<code>NOT</code> এক্সপ্রেশনগুলি সঠিকভাবে অনুবাদ করা হয়েছে, এবং সময়-পরিসরের ত্রুটিগুলি আরও পরিষ্কার। দ
+অ্যালার্ট ভিউ স্ট্যাটাস ফিল্টার এবং কনফিগারযোগ্য অ্যালার্ট কার্ডও পেয়েছে।
+অবশেষে, <strong>Netdata মোবাইল অ্যাপটি এখন বিনামূল্যের প্ল্যানে সকলের জন্য উপলব্ধ</strong>। এটি আগে অর্থ প্রদানের মধ্যে সীমাবদ্ধ ছিল
+পরিকল্পনা</p>
+<h3>নেটডেটা ক্লাউড: ফ্লিট ম্যানেজমেন্ট এবং স্কেল &lt;a id=&quot;v2110-highlight-cloud-nav&quot;&gt;&lt;/a&gt;</h3>
+<p>ক্লাউডের নোডের দৃশ্যগুলি খুব বড় পরিকাঠামোতে দ্রুত ডান নোডে যাওয়ার চারপাশে পুনর্নির্মাণ করা হয়েছিল।
+<img src="https://raw.githubusercontent.com/netdata/docs-images/refs/heads/master/release-notes/v2.11.0/fleet-management.png" alt="ফ্লিট ম্যানেজমেন্ট ভিউ 23,495 সার্ভারকে স্ট্যাটাস হেক্সাগন হিসাবে দেখাচ্ছে, প্রতি-অবস্থান কার্ড সহ ফ্লিট স্টেট দ্বারা গোষ্ঠীবদ্ধ" /></p>
+<ul>
+<li><strong>নোডস ফ্লিট ম্যানেজমেন্ট ভিউ</strong>, নোডগুলিকে <strong>গ্রুপ হেক্সাগন</strong> হিসাবে রেন্ডার করা হয়েছে যা স্ট্যাটাস প্রতিফলিত করে এবং সরাসরি লিঙ্ক করে
+প্রাসঙ্গিক সতর্কতা বা নোড ট্যাবের মাধ্যমে।</li>
+<li><strong>পুনঃনির্মিত হোম পেজ</strong>, বিতরণ করা ফ্লিটগুলির জন্য একটি ভৌগলিক মানচিত্র কার্ড সহ।</li>
+<li><strong>বিদ্যমান গ্রুপিং ডাইমেনশন ছাড়াও সতর্কতার স্থিতি অনুসারে গ্রুপ নোডগুলি</strong>।</li>
+<li><strong>SNMP ওভারভিউ ট্যাব</strong>, SNMP ডিভাইসগুলি সার্ফেস করা — একটি একক নোডে প্রতি-ইন্টারফেস ব্রেকডাউন সহ।</li>
+<li><strong>এজেন্টের সাথে ধাপে ধাপে মেট্রিক শ্রেণীবিন্যাস রাখা হয়েছে</strong>, তাই এই রিলিজের নতুন সংগ্রাহক প্রথম দিন থেকেই ক্লাউডে ব্রাউজ করা যাবে —
+AWS CloudWatch, MSSQL লেনদেন লগ, এবং vSphere ক্লাস্টার, ডেটাস্টোর এবং রিসোর্স পুল সবকটিতে শ্রেণীবিন্যাস এন্ট্রি রয়েছে।
+স্কেলে: <strong>নোড এবং সতর্কতার দৃশ্যগুলি 50,000 নোডের কক্ষে সাবলীল থাকার জন্য পুনর্নির্মাণ করা হয়েছে</strong>, একটি বড় দ্বারা সমর্থিত
+চার্ট পরিষেবাতে ক্যোয়ারী-পাথ ওভারহল — ব্যাচড পার-নোড এবং প্রতি-প্রসঙ্গ রাউটিং, কভারিং ইনডেক্স, মেমরি-অপ্টিমাইজ করা
+এগ্রিগেশন, এবং টপ-এন পুশডাউন সহ এজেন্ট জুড়ে বিতরণ করা টপ-কে। বড় স্পেসগুলি লক্ষণীয়ভাবে দ্রুত লোড হয় এবং ইন্টারঅ্যাক্ট করে।
+অ্যাডমিনিস্ট্রেশনে: স্পেস সেটিংস একটি ডেডিকেটেড <strong>ব্যবহারকারীর আমন্ত্রণ</strong> ট্যাব পেয়েছে, <strong>SCIM বিধান</strong> সংশোধন করা হয়েছে
+RFC (ফিল্টার এবং সাজানোর জন্য কেস-সংবেদনশীল ম্যাচিং, ফিল্টার করা <code>emails[...].value</code> প্যাচ পাথ এবং নিষ্ক্রিয়
+ব্যবহারকারীর অনুসন্ধানে অন্তর্ভুক্ত অ্যাকাউন্ট) এবং <strong>ডাইনামিক কনফিগারেশন UI এখন পাসওয়ার্ড মাস্ক করে</strong> যখন সংগ্রাহক কনফিগার করা হয়
+মেঘ থেকে</li>
+</ul>
+<h3>নেটডেটা ক্লাউড: ড্যাশবোর্ড এবং চার্ট &lt;a id=&quot;v2110-highlight-cloud-dashboards&quot;&gt;&lt;/a&gt;</h3>
+<p><strong>নতুন ড্যাশবোর্ড — বিটা।</strong> কাস্টম ড্যাশবোর্ডের অভিজ্ঞতা পুনর্নির্মাণ করা হয়েছে: একটি যথেষ্ট বড় কার্ড লাইব্রেরি, তৈরি
+লেআউটগুলি থেকে শুরু করতে হবে, এবং স্কেলে ড্যাশবোর্ডগুলি পরিচালনা করার জন্য সরঞ্জামগুলি৷
+| সংযোজন | এটা কি করে |
+|:-------------------------|:------------------------------------------------------------------------------------------------------
+| <strong>স্টেট টাইমলাইন কার্ড</strong> | যেকোনো একক প্রসঙ্গকে রাষ্ট্রীয় টাইমলাইন হিসাবে রেন্ডার করে — সময়ের সাথে সাথে আপ/ডাউন, স্বাস্থ্য এবং অবস্থার জন্য ভালো |
+| <strong>হিটম্যাপ চার্ট</strong> | ক্যাশিং সহ হিটম্যাপ রেন্ডারিং, এজেন্টের নতুন হিস্টোগ্রাম রেঞ্জ হিটম্যাপের সাথে পেয়ারিং |
+| <strong>সতর্ক গণনা কার্ড</strong> | লাইভ অ্যালার্ট গণনা থেকে প্রাপ্ত একটি স্ট্যাট কার্ড
+| <strong>নোড ব্রেকডাউন এবং ইনভেন্টরি কার্ড</strong> | প্রথম শ্রেণীর ড্যাশবোর্ড উপাদান হিসাবে ফ্লিট রচনা এবং জায় |
+| <strong>ফ্লিট ম্যাপ কার্ড</strong> | ভৌগলিক বন্টন, কনফিগারযোগ্য নিয়ন্ত্রণ এবং স্থায়ী গেজ থ্রেশহোল্ড সহ |
+| <strong>প্লেলিস্ট</strong> | স্বয়ংক্রিয়ভাবে ড্যাশবোর্ডের একটি সেটের মাধ্যমে ঘোরান — প্রাচীর প্রদর্শন এবং NOC পর্দার জন্য |
+| <strong>আমদানি ও রপ্তানি</strong> | স্পেসগুলির মধ্যে ড্যাশবোর্ডগুলি সরান, অথবা সেগুলিকে সংস্করণ নিয়ন্ত্রণে রাখুন |
+| <strong>টেমপ্লেট এবং লেআউট</strong> | একটি রেডিমেড লেআউট থেকে শুরু করুন — পরিকাঠামো, ধারক, নেটওয়ার্ক, অ্যাপ্লিকেশন, অপারেশন বা নোড — খালি ক্যানভাসের পরিবর্তে |
+ক্যোয়ারী সাইডে দুটি নতুন সমষ্টি এসেছে: <strong>শতাংশ-অফ-গ্রুপ অ্যাগ্রিগেশন</strong>, যা প্রতিটি মাত্রাকে তার হিসাবে দেখায়
+একটি পরম মানের পরিবর্তে গোষ্ঠীর ভাগ, এবং <strong><code>latest</code> সময় সমষ্টি</strong>, ক্লাউডের প্রতিরূপ
+এজেন্টের নতুন <code>latest</code> সময়-গোষ্ঠীকরণ। লাইভ-টেইলের নির্ভুলতা ঠিক করা হয়েছে তাই লাইভ চার্টগুলি আর খালি বা আংশিক দেখানোর জন্য ছাঁটাই করা যাবে না
+টেইল উইন্ডো, এবং যে প্রান্তিকে মাত্রাগুলি <code>OTHERS</code>-এ ভেঙে পড়ে তা দশগুণ বৃদ্ধি করা হয়েছিল, তাই উচ্চ-কার্ডিনালিটি চার্ট
+অনেক বেশি সময় ধরে আসল মাত্রার নাম দেখাতে থাকুন।</p>
+<h3>নিরাপত্তা শক্ত করা &lt;a id=&quot;v2110-highlight-security&quot;&gt;&lt;/a&gt;</h3>
+<p>| পরিবর্তন | প্রভাব |
+|:------------------------------------------------------------------------- |:--------------------------------------------------------------------------------------------
+| <strong>বেয়ারার-টোকেন এনফোর্সমেন্ট সহ ডেডিকেটেড MCP ACL</strong> | টোকেন ছাড়া MCP এন্ডপয়েন্ট আর পৌঁছানো যায় না |
+| <strong>বেনামী MCP মেটাডেটা সীমিত</strong> | সাইন-আউট কলাররা একটি মেটাডেটা সারফেস কমে গেছে |
+| <strong>ওয়েবসকেট ডিকম্প্রেশন-বোমা গার্ড (CWE-409)</strong> | একটি দূষিত সংকুচিত ফ্রেম আর মেমরি নিঃশেষ করতে পারে না |
+| <strong><code>ndsudo</code> প্রিভিলেজ-এস্কেলেশন চেক</strong> | <code>ndsudo</code> এর মাধ্যমে বৃদ্ধির প্রচেষ্টা প্রত্যাখ্যাত |
+| <strong><code>NETDATA_HOST_PREFIX</code> বৈধতা</strong> | <code>local_listeners</code>-এ যাচাই করা হয়েছে, এবং printf স্ট্রিংগুলিতে <code>%</code> ইনজেকশন প্রতিরোধ করার জন্য ফর্ম্যাট-চেক করা হয়েছে |
+| <strong><code>/api/v3/settings</code> পিছনে <code>HTTP_ACL_DASHBOARD</code></strong> | সংযোগ অনুমোদিত তালিকা প্রয়োগ করা হয়; বেনামী রাষ্ট্র পরিবর্তনের অনুরোধ অবরুদ্ধ |
+| <strong>gRPC CVE-2026-33186 এর জন্য আপগ্রেড করা হয়েছে</strong> | Go নির্ভরতা গাছ থেকে একটি পরিচিত দুর্বলতা সরিয়ে দেয় |
+| <strong><code>kickstart.sh</code> আর্গুমেন্ট স্যানিটাইজেশন</strong> | ইনস্টলার আর্গুমেন্ট যা একটি বিশেষ সুবিধাপ্রাপ্ত প্রেক্ষাপটে পৌঁছাতে পারে তা যাচাই বা স্যানিটাইজ করা হয়; দাবি করা কনফিগ আর ব্যবহারকারীর ইনপুট থেকে রুট হিসাবে লেখা হয় না এবং একটি নিরাপদ অস্থায়ী ফাইল ব্যবহার করে |
+| <strong>কোডকিউএল নিরাপত্তা-বর্ধিত স্যুট</strong> | CI এ বিস্তৃত স্ট্যাটিক-বিশ্লেষণ কভারেজ |</p>
+<h3>RHEL 7.x, CentOS 7.x, এবং Amazon Linux 2 &lt;a id=&quot;v2110-highlight-rhel7-eol&quot;&gt;&lt;/a&gt; এর জন্য সম্পূর্ণ সমর্থনের সমাপ্তি</h3>
+<p>2.11.x রিলিজ সিরিজটি হবে নেটডাটা এজেন্টের শেষ স্থিতিশীল রিলিজ যা এর জন্য পূর্ব-নির্মিত RPM প্যাকেজ প্রদান করবে
+Red Hat Enterprise Linux 7.x, CentOS 7.x, Amazon Linux 2, এবং অন্যান্য সামঞ্জস্যপূর্ণ প্ল্যাটফর্ম। আনুষ্ঠানিকভাবে, আমাদের স্বাভাবিক প্ল্যাটফর্ম অনুযায়ী
+সমর্থন নীতি, RHEL 7.x এবং CentOS 7.x-এর জন্য আমাদের সমর্থন দুই বছরেরও বেশি আগে শেষ হওয়া উচিত ছিল যখন Red Hat শেষ করেছে
+প্ল্যাটফর্মের জন্য রক্ষণাবেক্ষণ সমর্থন 2 সমর্থন পর্ব। আমরা সেই সময়টিকে আমাদের মতো সীমিত পরিমাণে আমাদের সমর্থন চালিয়ে যেতে বেছে নিয়েছিলাম
+একটি খুব বড় সংখ্যক গ্রাহক এখনও প্ল্যাটফর্ম ব্যবহার করছেন এবং তাদের কাছে অন্য একটিতে স্যুইচ করার জন্য একটি ভাল উপায় ছিল না
+ইনস্টলেশন প্রকার। আজ, যাইহোক, আমাদের কাছে ইনস্টলেশনের ধরন স্যুইচ করার জন্য শালীন সমর্থন রয়েছে, আমাদের অনেক কম শতাংশ রয়েছে
+ব্যবহারকারীরা প্ল্যাটফর্ম ব্যবহার করছেন, এবং আমরা একটি প্ল্যাটফর্মের জন্য অব্যাহত সমর্থনের কারণে প্রযুক্তিগত সমস্যায় পড়তে শুরু করছি যা
+এখন এক দশকেরও বেশি বয়সী। এই কারণগুলি এবং অ্যামাজন লিনাক্স 2-এর জীবনের আপস্ট্রিম সমাপ্তির প্রেক্ষিতে (যা একই রকমের কারণ হচ্ছে
+প্রযুক্তিগত সমস্যা) এই বছরের শুরুতে, আমরা অবশেষে এই প্ল্যাটফর্মগুলির জন্য সম্পূর্ণ সমর্থন শেষ করার সিদ্ধান্ত নিয়েছি।
+এই প্ল্যাটফর্মগুলির জন্য নেটিভ RPM প্যাকেজগুলি Netdata-এর 2.12.0 সংস্করণ থেকে শুরু করে স্থিতিশীল রিলিজের জন্য প্রকাশ করা হবে না
+এজেন্ট, এবং মুক্তির পরের কয়েক সপ্তাহের মধ্যে কোনো এক সময়ে রাত্রিকালীন বিল্ডে প্রকাশিত হওয়া বন্ধ হবে বলে আশা করা হচ্ছে
+সংস্করণ 2.11.0। বিদ্যমান প্যাকেজগুলি অদূর ভবিষ্যতের জন্য উপলব্ধ হতে থাকবে, কিন্তু শেষ পর্যন্ত এই হিসাবে সরানো হবে৷
+ভাল নতুন ইনস্টলগুলি স্বয়ংক্রিয়ভাবে স্ট্যাটিক বিল্ড ব্যবহারে স্যুইচ করবে যখন আমরা নেটিভ RPM প্রকাশ করা বন্ধ করব
+রাত্রিকালীন নির্মাণের জন্য প্যাকেজ। বিদ্যমান ইনস্টল থাকা ব্যবহারকারীদের সেই সিস্টেমগুলিকে স্ট্যাটিক বিল্ডে স্যুইচ করতে উত্সাহিত করা হয়,
+কিভাবে তা করতে নির্দেশাবলী পাওয়া যাবে
+<a href="https://learn.netdata.cloud/docs/netdata-agent/installation/linux/switch-install-types-and-release-channels">এখানে</a>।
+এই প্ল্যাটফর্মগুলির জন্য স্থানীয় বিল্ডগুলি কমপক্ষে 2.12.0 সংস্করণ প্রকাশ না হওয়া পর্যন্ত কাজ চালিয়ে যাওয়া উচিত, তবে সেই বিন্দুর পরে আমরা
+RHEL 7.x, CentOS 7.x, এবং Amazon Linux 2-এ বিল্ডগুলির জন্য প্ল্যাটফর্ম-নির্দিষ্ট সমর্থন কোড সরানো শুরু করবে।
+এটি Red Hat Enterprise Linux, CentOS, Amazon Linux, বা সমতুল্য প্ল্যাটফর্মের নতুন সংস্করণ ব্যবহারকারী ব্যবহারকারীদের প্রভাবিত করে না।
+এই প্ল্যাটফর্মগুলিতে আমাদের স্ট্যাটিক বিল্ড বা Docker ছবিগুলি ব্যবহার করা ব্যবহারকারীদের এটি প্রভাবিত করে না৷ এগুলো কাজ চালিয়ে যাবে
+ব্যবহারকারীর হস্তক্ষেপের প্রয়োজন ছাড়াই, এবং আমাদের স্ট্যাটিক বিল্ডগুলি এইগুলির উপর Netdata ব্যবহার করার জন্য প্রস্তাবিত পদ্ধতি
+প্ল্যাটফর্ম এগিয়ে যাচ্ছে।</p>
+<h2>স্বীকৃতি &lt;a id=&quot;v2110-acknowledgments&quot;&gt;&lt;/a&gt;</h2>
+<p>আমরা আমাদের উত্সর্গীকৃত, প্রতিভাবান অবদানকারীদের ধন্যবাদ জানাতে চাই যারা এই আশ্চর্যজনক সম্প্রদায়টি তৈরি করে। সময় এবং দক্ষতা
+যে আপনি স্বেচ্ছাসেবক আমাদের সাফল্য অপরিহার্য.</p>
+<ul>
+<li><a href="https://github.com/jmestwa-coder">@jmestwa-coder</a> সিআরসি পড়ার আগে v2 জার্নাল হেডার অফসেট বাউন্ড করার জন্য এবং এড়িয়ে যাওয়ার জন্য
+<code>url_percent_escape_decode</code>-এ পড়া সীমার বাইরে।</li>
+<li><a href="https://github.com/DavidMarec">@DavidMarec</a> FreeBSD সিস্টেম-কল মনিটরিং যোগ করার জন্য এবং একটি FreeBSD প্লাগইন কাউন্টার ঠিক করার জন্য
+আকারের অমিল।</li>
+<li><a href="https://github.com/Kelpy2004">@Kelpy2004</a> ক্রমবর্ধমান মাত্রা এবং স্বাস্থ্য <code>sum</code> লুকআপ ঠিক করার জন্য
+<code>/proc/interrupts</code> নাম পার্সিং।</li>
+<li><a href="https://github.com/artem">@artem</a> macOS <code>mach_smi</code> সংগ্রাহকের মধ্যে একটি স্ট্যাক বাফার ওভারফ্লো ঠিক করার জন্য।</li>
+<li><a href="https://github.com/arch-yunus">@arch-yunus</a> <code>nfds</code> মনিটরিং যোগ করার জন্য এবং একটি ফাইল বর্ণনাকারী বাগ ফিক্স করার জন্য
+<code>apps.plugin</code>.</li>
+<li><a href="https://github.com/AJCxZ0">@AJCxZ0</a> <code>netdata-updater.sh</code>-এ <code>curl</code> আউটপুট সাইলেন্স করার জন্য।</li>
+<li><a href="https://github.com/lavr">@lavr</a> PostgreSQL-এ রেপ্লিকেশন স্লট ফাইলের জন্য <code>pg_ls_dir</code> এক্সিকিউট সুবিধার অনুমতি দেওয়ার জন্য
+সংগ্রাহক</li>
+<li><a href="https://github.com/wangtsingx">@wangtsingx</a> <code>x509check</code>-এ PEM ডিকোড ব্যর্থতায় একটি বিভ্রান্তিকর ত্রুটি বার্তা ঠিক করার জন্য।</li>
+<li><a href="https://github.com/Hashim1999164">@Hashim1999164</a> <code>python.d</code> DEB নির্ভরতা টাইপো এবং একটি ডুপ্লিকেট <code>ndsudo</code> ঠিক করার জন্য
+প্রবেশ</li>
+<li>বিল্ডার পর্যায়ে অনুমতি বিট সেট করে Docker ছবির আকার কমানোর জন্য <a href="https://github.com/Func86">@Func86</a>।</li>
+<li><a href="https://github.com/kkzhsh">@kkzhsh</a> একটি <code>NetdataYAML.cmake</code> সংকলন ত্রুটি ঠিক করার জন্য।</li>
+<li><a href="https://github.com/Zhao73">@Zhao73</a> ডকুমেন্টেশন টাইপ করার জন্য।</li>
+<li>CVE-2026-33186 ঠিকানায় gRPC রিপোর্টিং এবং আপগ্রেড করার জন্য OrbisAI নিরাপত্তা।
+&lt;!-- কমিট লেখক লগইন ছিল orbisai0security; সেই অ্যাকাউন্ট এবং PR #22587 উভয়ই GitHub (404) থেকে চলে গেছে, তাই এটি     ক্রেডিট ইচ্ছাকৃতভাবে আনলিঙ্ক করা হয়. --&gt;</li>
+</ul>
+&lt;!-- সম্প্রদায়ের অবদানকারীরা প্রামাণিকভাবে নির্ধারণ করা হয়েছিল, অনুমান করা হয়নি: পরিসরের প্রতিটি মার্জড পিআর এর মাধ্যমে তালিকাভুক্ত করা হয়েছিল
+     GitHub অনুসন্ধান API, এর লেখক লগইন সমাধান হয়েছে, এবং প্রতিটি লগইন `orgs/netdata/members/&lt;login&gt;` এর বিরুদ্ধে পরীক্ষা করা হয়েছে। নেটডাটা
+     org সদস্যদের তাই এই তালিকা থেকে বাদ দেওয়া হয়েছে (stelfrag, ilyam8, ktsaou, thiagoftsm, vkalintiris, Ferroin,
+     Ancairon, shyamvalsan, kanelatechnical, juacker, car12o, netdatabot)। @কপিলট 6টি পিআর লিখেছেন কিন্তু এটি একটি এআই কোডিং
+     এজেন্ট, তাই এটি v2.10.0 কীভাবে পরিচালনা করেছে তার সাথে মিল রেখে শুধুমাত্র অবদানগুলিতে ইনলাইনে জমা দেওয়া হয়। --&gt;
+<h2>অবদান &lt;a id=&quot;v2110-contributions&quot;&gt;&lt;/a&gt;</h2>
+<h3>সংগ্রাহক &lt;a id=&quot;v2110-contributions-collectors&quot;&gt;&lt;/a&gt;</h3>
+<p>&lt;বিস্তারিত খোলা&gt;</p>
+&lt;summary&gt;&lt;b&gt;নতুন কালেক্টর এবং প্লাগইন&lt;/b&gt;&lt;/summary&gt;
+- একটি চার-স্তরের স্থানীয় জার্নাল সহ NetFlow/IPFIX/sFlow ফ্লো-বিশ্লেষণ প্লাগইন যোগ করা হয়েছে, Cisco ASA NSEL অ্যাকাউন্টিং, ক্লাউড-প্রোভাইডার আইপি রেঞ্জ থেকে সমৃদ্ধি এবং BGP/RIPE RIS ডেটা, মুখী অনুসন্ধান এবং অ্যাকাউন্টিং চার্ট (netflow.plugin)। ([#22111](https://github.com/netdata/netdata/pull/22111), [#23201](https://github.com/netdata/netdata/pull/23201), [#22665](https://github.com/netdata/netdata/pull/22665), [#22703](https://github.com/netdata/netdata/pull/22703), [#22719](https://github.com/netdata/netdata/pull/22719), [#ZZPH229], [#23241](https://github.com/netdata/netdata/pull/23241), [#23246](https://github.com/netdata/netdata/pull/23246), [#23313](https://github.com/netdata/netdata/pull/23313), [@ktsaou](https://github.com/ktsaou))
+- 47টি পরিষেবা প্রোফাইল, স্বয়ংক্রিয় সংস্থান আবিষ্কার, মাল্টি-অ্যাকাউন্ট সমর্থন, রিসোর্স ট্যাগ ফিল্টারিং এবং লেবেল, সুস্পষ্ট লক্ষ্য এবং সংগ্রহের নিয়ম, সঠিক মেট্রিক নির্বাচন, প্রতি-নিয়ম এবং প্রতি-নির্বাচন ক্যোয়ারী নীতি, ঘোষণামূলক অপ্ট-ইন মেট্রিক্স, স্টক হেলথ অ্যালার্টস সংগ্রহ করা, স্টক ওয়াচ মেট্রিক্স এবং ক্লোক অ্যাক্টিভিটি। ([#22874](https://github.com/netdata/netdata/pull/22874), [#22944](https://github.com/netdata/netdata/pull/22944), [#22948](https://github.com/netdata/netdata/pull/22948), [#22949](https://github.com/netdata/netdata/pull/22949), [#23004](https://github.com/netdata/netdata/pull/23004), [#ZZPH2301), [#23024](https://github.com/netdata/netdata/pull/23024), [#23028](https://github.com/netdata/netdata/pull/23028), [#23031](https://github.com/netdata/netdata/pull/23031), [#23086](https://github.com/netdata/netdata/pull/23086), [#23090](https://github.com/netdata/netdata/pull/23090), [#https://github.com/netdata/netdata/pull/23090), [#https://github.com/netdata/netdata/pull/23028], [#23094](https://github.com/netdata/netdata/pull/23094), [#23110](https://github.com/netdata/netdata/pull/23110), [#23113](https://github.com/netdata/netdata/pull/23113), [#23119](https://github.com/netdata/netdata/pull/23119), [#23122](https://github.com/netdata/netdata/pull/23122), [#https://github.com/netdata/netdata/pull/23122), [#ZZPH2312], [#23125](https://github.com/netdata/netdata/pull/23125), [#23338](https://github.com/netdata/netdata/pull/23338), [#23340](https://github.com/netdata/netdata/pull/23340), [@ilyam8](https://github.com/ilyam8))
+- SNMP L2/L3 টপোলজি ইঞ্জিন এবং সংগ্রাহক যোগ করা হয়েছে, LLDP/FDB/STP, L3 সাবনেট সেগমেন্ট এবং সংলগ্নতা এবং OSPF এবং BGP সংলগ্ন লিঙ্কগুলি থেকে MAC OUI ভেন্ডর লুকআপ এবং বিপরীত DNS সমৃদ্ধকরণ (go.d/snmp_topology) থেকে লেয়ার 2 সংলগ্নতা আবিষ্কার করা হয়েছে। ([#22109](https://github.com/netdata/netdata/pull/22109), [#22215](https://github.com/netdata/netdata/pull/22215), [#22780](https://github.com/netdata/netdata/pull/22780), [#22783](https://github.com/netdata/netdata/pull/22783), [#22790](https://github.com/netdata/netdata/pull/22790), [#ZZPH282, [#ZZPH228), [#22988](https://github.com/netdata/netdata/pull/22988), [@ktsaou](https://github.com/ktsaou), [@ilyam8](https://github.com/ilyam8))
+- প্রোফাইল-ভিত্তিক ফাঁদ ইনজেশন, 800+ ভেন্ডর ট্র্যাপ প্রোফাইল, সমৃদ্ধকরণ, SIEM ফরওয়ার্ডিং, এবং গতিশীল কনফিগারেশন সমর্থন (go.d/snmp_traps) সহ SNMP ফাঁদ শ্রোতা যোগ করা হয়েছে। ([#22652](https://github.com/netdata/netdata/pull/22652), [#22693](https://github.com/netdata/netdata/pull/22693), [#22702](https://github.com/netdata/netdata/pull/22702), [#22849](https://github.com/netdata/netdata/pull/22849), [@ktsaou](https://github.com/ktsaou))
+- একটি নথিভুক্ত টপোলজি v1 পেলোড চুক্তি, সংযোগ টপোলজিতে কন্টেইনার গ্রুপিং এবং উপস্থাপনা অভিনেতার ধরন (টপোলজি) এর ভূমিকার ক্ষেত্রে নেটওয়ার্ক-দর্শক এবং স্ট্রিমিং টপোলজি ফাংশন যুক্ত করা হয়েছে। ([#22110](https://github.com/netdata/netdata/pull/22110), [#22217](https://github.com/netdata/netdata/pull/22217), [#22496](https://github.com/netdata/netdata/pull/22496), [#22601](https://github.com/netdata/netdata/pull/22601), [@ktsaou](https://github.com/ktsaou))
+- SASE সাইট, টানেল এবং ট্রাফিক মনিটরিং (go.d/cato_networks) এর জন্য Cato নেটওয়ার্ক সংগ্রাহক যোগ করা হয়েছে। ([#22373](https://github.com/netdata/netdata/pull/22373), [@ktsaou](https://github.com/ktsaou))
+- Palo Alto PAN-OS সংগ্রাহক (go.d/panos) যোগ করা হয়েছে। ([#22389](https://github.com/netdata/netdata/pull/22389), [@ktsaou](https://github.com/ktsaou))
+- যোগ করা হয়েছে লিনাক্স অডিট সাবসিস্টেম মনিটরিং (debugfs.plugin)। ([#22077](https://github.com/netdata/netdata/pull/22077), [@ktsaou](https://github.com/ktsaou))
+- উইন্ডোজ প্লাগইন (windows.plugin) এ সক্রিয় ডিরেক্টরি নিরীক্ষণ যোগ করা হয়েছে। ([#22093](https://github.com/netdata/netdata/pull/22093), [@thiagoftsm](https://github.com/thiagoftsm))
+- Windows প্লাগইন (windows.plugin) এ SMB প্রোটোকল মনিটরিং যোগ করা হয়েছে। ([#22236](https://github.com/netdata/netdata/pull/22236), [@thiagoftsm](https://github.com/thiagoftsm))
+- FreeBSD (freebsd.plugin) এ সিস্টেম-কল মনিটরিং যোগ করা হয়েছে। ([#23082](https://github.com/netdata/netdata/pull/23082), [@DavidMarec](https://github.com/DavidMarec))
+- যোগ করা হয়েছে macOS হার্ডওয়্যার সেন্সর এবং লগ সংগ্রাহক: GPU পাওয়ার, ঘড়ি এবং তাপমাত্রা, SMC এবং IOHID সেন্সর এবং ফ্যান, পাওয়ার সোর্স এবং তাপীয় চাপ, NVMe SMART, এবং macOS লগ, `ndsudo` এর মাধ্যমে `powermetrics` ফলব্যাক সহ, একটি ক্রস-OS কনটেক্সট এবং শেয়ার্ড টেম্পারেচার ফাংশন ZZZPH9, এবং উচ্চ প্রক্রিয়া মন্থন (macos.plugin, macos-logs.plugin) সহ হোস্টগুলিতে `apps.plugin`-এর জন্য আবদ্ধ-কার্ডিনালিটি প্রক্রিয়া গ্রুপিং। 2.10.4 এ ব্যাকপোর্ট করা হয়েছে। ([#22475](https://github.com/netdata/netdata/pull/22475), [#23085](https://github.com/netdata/netdata/pull/23085), [@ktsaou](https://github.com/ktsaou))
+- একটি নতুন ইবিপিএফ গো প্লাগইন (ebpfgo.plugin) এর ভিত্তি যোগ করা হয়েছে। ([#22469](https://github.com/netdata/netdata/pull/22469), [@thiagoftsm](https://github.com/thiagoftsm))
+&lt;/বিস্তারিত&gt;
+&lt;বিস্তারিত খোলা&gt;
+&lt;summary&gt;&lt;b&gt;উন্নতি&lt;/b&gt;&lt;/summary&gt;
+- Prometheus সংগ্রাহককে ওভারহল করা হয়েছে: V2 ফ্রেমওয়ার্কে স্থানান্তরিত করা হয়েছে, কাজের-স্তর এবং প্রোফাইল-মালিকানাধীন মেট্রিক রিবেলিং সহ একটি রিবেলিং ইঞ্জিন যোগ করা হয়েছে, একটি প্রমপ্রোফাইল ক্যাটালগ, চার্ট প্রসঙ্গের জন্য প্রোফাইল-চালিত অ্যাপ সনাক্তকরণ, প্রোফাইল-মালিকানাধীন ফলব্যাক প্রকার, একটি প্রোফাইল অটোজেন নির্বাচক, এবং একটি ইউনিফাইড একক-পার্সার স্ট্রিম; এছাড়াও কোয়ান্টাইল ছাড়াই নির্দিষ্ট সারাংশ এবং সংরক্ষিত টাইপ করা কাউন্টার যার নাম `info` (go.d/prometheus) দিয়ে শেষ হয়। ([#22640](https://github.com/netdata/netdata/pull/22640), [#22651](https://github.com/netdata/netdata/pull/22651), [#22660](https://github.com/netdata/netdata/pull/22660), [#22664](https://github.com/netdata/netdata/pull/22664), [#22668](https://github.com/netdata/netdata/pull/22668), [#https://github.com/netdata/netdata/pull/22668), [#ZZPH2268), [#22694](https://github.com/netdata/netdata/pull/22694), [#23016](https://github.com/netdata/netdata/pull/23016), [#23255](https://github.com/netdata/netdata/pull/23255), [#23405](https://github.com/netdata/netdata/pull/23405), [#23410](https://github.com/netdata/netdata/pull/23410), [#https://github.com/netdata/netdata/pull/23410), [#ZZPH2341] [#23441](https://github.com/netdata/netdata/pull/23441), [@ilyam8](https://github.com/ilyam8))
+- Cisco Catalyst, Cisco Nexus, Fortinet FortiGate এবং Check Point, প্লাস BGP সেশন মনিটরিং এবং নেটওয়ার্ক-ডিভাইস লাইসেন্স মনিটরিং (go.d/snmp) এর উন্নতি সহ 229 থেকে 273 প্রোফাইল পর্যন্ত SNMP ডিভাইস কভারেজ প্রসারিত। ([#22122](https://github.com/netdata/netdata/pull/22122), [#22170](https://github.com/netdata/netdata/pull/22170), [#22190](https://github.com/netdata/netdata/pull/22190), [#22191](https://github.com/netdata/netdata/pull/22191), [#22192](https://github.com/netdata/netdata/pull/22192), [#ZZPH339), [#ZZPH339), [@ktsaou](https://github.com/ktsaou))
+- যোগ করা হয়েছে SNMPv3 প্রসঙ্গ নাম সমর্থন, বিটমাস্ক মান ম্যাপিং সহ কাঠামোগত ম্যাপিং কনফিগারেশন, একটি `ping_only` বিকল্প এবং পুনরায় ব্যবহারযোগ্য প্রোফাইল ইঞ্জিন সাহায্যকারী (go.d/snmp)। ([#22175](https://github.com/netdata/netdata/pull/22175), [#22177](https://github.com/netdata/netdata/pull/22177), [#22180](https://github.com/netdata/netdata/pull/22180), [#22181](https://github.com/netdata/netdata/pull/22181), [#22200](https://github.com/netdata/netdata/pull/22200), [@https://github.com/netdata/netdata/pull/22200), [@ZZktsaou]40), [@ilyam8](https://github.com/ilyam8))
+- OpenTelemetry লগ ইনজেশন এবং ক্যোয়ারী সাবসিস্টেম যোগ করা হয়েছে, macOS-এ otel-প্লাগইন সক্ষম করেছে এবং গৃহীত এজেন্ট ইভেন্টগুলির ঐচ্ছিক OTLP লগ এক্সপোর্ট যোগ করেছে (otel.plugin)। ([#22720](https://github.com/netdata/netdata/pull/22720), [#23172](https://github.com/netdata/netdata/pull/23172), [#23184](https://github.com/netdata/netdata/pull/23184), [#23185](https://github.com/netdata/netdata/pull/23185), [#23250](https://github.com/netdata/netdata/pull/23250), [@https://github.com/netdata/netdata/pull/23250), [@ZZPH343)
+- নেটওয়ার্ক ভিউয়ারকে এসএমবি ডেটা এবং ফ্রিবিএসডি-তে উইন্ডোজ সংযোগে প্রসারিত করেছে, স্ব-শ্রোতাদের চারপাশে স্থিতিশীল টপোলজি, এবং নেটওয়ার্ক ভিউয়ার (নেটওয়ার্ক-ভিউয়ার, ebpf.plugin) এর সাথে eBPF প্লাগইনকে একীভূত করেছে। ([#22253](https://github.com/netdata/netdata/pull/22253), [#22470](https://github.com/netdata/netdata/pull/22470), [#22585](https://github.com/netdata/netdata/pull/22585), [#22608](https://github.com/netdata/netdata/pull/22608), [#22632](https://github.com/netdata/netdata/pull/22632), [#ZZPH352, [#ZZ531), [@thiagoftsm](https://github.com/thiagoftsm), [@ktsaou](https://github.com/ktsaou))
+- HTTP, DynCfg এবং সিক্রেটস্টোর কনফিগারেশনের (go.d) জন্য অপারেশনাল পরীক্ষার সাথে HTTP পরিষেবা আবিষ্কার এবং একক-ইন্সট্যান্স কালেক্টর ফ্রেমওয়ার্ক সমর্থন যোগ করা হয়েছে। ([#22256](https://github.com/netdata/netdata/pull/22256), [#22752](https://github.com/netdata/netdata/pull/22752), [#23317](https://github.com/netdata/netdata/pull/23317), [#23324](https://github.com/netdata/netdata/pull/23324), [#23327](https://github.com/netdata/netdata/pull/23327), [#ZZPH333), [#23349](https://github.com/netdata/netdata/pull/23349), [@ilyam8](https://github.com/ilyam8))
+- রেঞ্জ হিটম্যাপ, চার্ট সিরিজ একত্রীকরণ, পরিবর্তনযোগ্য চার্ট লেবেল, ঐচ্ছিক উদাহরণ লেবেল, এবং স্বয়ংক্রিয়ভাবে তৈরি চার্ট প্রসঙ্গের জন্য `context_namespace` সমর্থন হিসাবে চার্ট করা হিস্টোগ্রাম বালতি যুক্ত করা হয়েছে; রানটাইম মেট্রিক ধরনের (go.d/chartengine) থেকে লেবেলবিহীন অবদানকারী ছেদ এবং অ্যালগরিদম রেজোলিউশন ঠিক করা হয়েছে। ([#22642](https://github.com/netdata/netdata/pull/22642), [#23013](https://github.com/netdata/netdata/pull/23013), [#23087](https://github.com/netdata/netdata/pull/23087), [#23341](https://github.com/netdata/netdata/pull/23341), [#23414](https://github.com/netdata/netdata/pull/23414), [#23414](https://github.com/netdata/netdata/pull/23414), [#ZZPH342, [#23425](https://github.com/netdata/netdata/pull/23425), [@ilyam8](https://github.com/ilyam8), [@ktsaou](https://github.com/ktsaou))
+- vSphere সংগ্রাহককে ফ্রেমওয়ার্ক v2-এ স্থানান্তরিত করেছে এবং টপোলজি ওভারলে সাহায্যকারী (go.d/vsphere) সহ এর কভারেজ প্রসারিত করেছে। ([#22458](https://github.com/netdata/netdata/pull/22458), [#22625](https://github.com/netdata/netdata/pull/22625), [@ktsaou](https://github.com/ktsaou), [@ilyam8](https://github.com/ilyam8))
+- MSSQL সংগ্রাহক (go.d/mssql) এ SQL এজেন্ট কাজের এক্সিকিউশন মেট্রিক্স এবং লেনদেন লগ মনিটরিং যোগ করা হয়েছে। ([#22319](https://github.com/netdata/netdata/pull/22319), [#22730](https://github.com/netdata/netdata/pull/22730), [@ilyam8](https://github.com/ilyam8))
+- URI-সংরক্ষিত অক্ষর (go.d) সমন্বিত শংসাপত্রগুলির জন্য শতাংশ-এনকোড গোপন রেফারেন্সে একটি অপ্ট-ইন `urienc` সংশোধক যোগ করা হয়েছে। ([#22750](https://github.com/netdata/netdata/pull/22750), [@ilyam8](https://github.com/ilyam8))
+- Azure মনিটর ওয়ার্কলোডের জন্য vnode-স্কোপযুক্ত মেট্রিক্স যোগ করা হয়েছে (go.d/azure_monitor)। ([#22402](https://github.com/netdata/netdata/pull/22402), [@ilyam8](https://github.com/ilyam8))
+- উইন্ডোজে পুনরায় কাজ করা এবং উন্নত পারফ্লিব, এবং অনুপস্থিত মেমরি মেট্রিক্স এবং পাথ অনুবাদ যোগ করা হয়েছে (windows.plugin)। ([#22164](https://github.com/netdata/netdata/pull/22164), [#22194](https://github.com/netdata/netdata/pull/22194), [#23189](https://github.com/netdata/netdata/pull/23189), [#23205](https://github.com/netdata/netdata/pull/23205), [@thiagoftsm](https://github.com/thiagoftsm)
+- cgroups-eBPF শেয়ার্ড-মেমরি ট্রান্সপোর্টকে netipc IPC দিয়ে প্রতিস্থাপন করা হয়েছে, এবং একটি cgroup-নাম Go হেল্পার (cgroups.plugin, ebpf.plugin) যোগ করা হয়েছে। ([#22221](https://github.com/netdata/netdata/pull/22221), [#22685](https://github.com/netdata/netdata/pull/22685), [@ktsaou](https://github.com/ktsaou))
+- রিস্টার্ট ছাড়াই অপসারণযোগ্য স্টক সতর্কতা ওভাররাইড করা হয়েছে (dyncfg/স্বাস্থ্য)। ([#22511](https://github.com/netdata/netdata/pull/22511), [@stelfrag](https://github.com/stelfrag))
+- plugins.d (plugins.d) এ একটি `FUNCTION_DEL` প্রোটোকল কমান্ড যোগ করা হয়েছে। ([#21685](https://github.com/netdata/netdata/pull/21685), [@ktsaou](https://github.com/ktsaou))
+- NetFlow এবং systemd জার্নাল (netflow.plugin, systemd-journal.plugin) এর জন্য অফলাইন ফাংশন পরীক্ষার মোড যোগ করা হয়েছে। ([#22638](https://github.com/netdata/netdata/pull/22638), [@ktsaou](https://github.com/ktsaou))
+- দৃষ্টান্ত ফাংশন উপলব্ধতা পুনর্মিলন এবং অনুপলব্ধ শেয়ার্ড ফাংশন প্রত্যাহার করে, তাই ড্যাশবোর্ড আর ফাংশন অফার করে না যেগুলি চলতে পারে না (go.d)৷ ([#22870](https://github.com/netdata/netdata/pull/22870), [#22871](https://github.com/netdata/netdata/pull/22871), [#22853](https://github.com/netdata/netdata/pull/22853), [@ilyam8](https://github.com/ilyam8))
+- সংগ্রাহক dyncfg প্রতি-কী লেনগুলিতে একযোগে কমান্ডগুলি চালায় এবং একটি দাবিকৃত নির্বাহকের উপর জবএমজিআর dyncfg ডোমেনগুলি সরানো হয়, কনফিগারেশন লেটেন্সি (go.d) হ্রাস করে৷ ([#22964](https://github.com/netdata/netdata/pull/22964), [#22966](https://github.com/netdata/netdata/pull/22966), [#23299](https://github.com/netdata/netdata/pull/23299), [@ilyam8](https://github.com/ilyam8))
+- সংহতকরণের জন্য একটি সংগ্রাহক শ্রেণীবিন্যাস কাঠামো POC যোগ করা হয়েছে (একীকরণ)। ([#22489](https://github.com/netdata/netdata/pull/22489), [@ilyam8](https://github.com/ilyam8))
+&lt;/বিস্তারিত&gt;
+&lt;বিস্তারিত খোলা&gt;
+&lt;summary&gt;&lt;b&gt;বাগ ফিক্স&lt;/b&gt;&lt;/summary&gt;
+- ফিক্সড এসএনএমপি টপোলজি রিভার্স ডিএনএস ওয়ার্মিং, ইনডেক্স-ডিরিভড এন্ডপয়েন্ট, ডিভাইস লেবেলের একটি স্ন্যাপশট ডেটা রেস, ক্যাপাবিলিটি অ্যাক্টর টাইপ সংরক্ষণ এবং LLDP/FDB/STP (go.d/snmp_topology) এর মাধ্যমে Netgear সুইচ টপোলজি আবিষ্কার। ([#22366](https://github.com/netdata/netdata/pull/22366), [#22371](https://github.com/netdata/netdata/pull/22371), [#22714](https://github.com/netdata/netdata/pull/22714), [#22826](https://github.com/netdata/netdata/pull/22826), [#22839](https://github.com/netdata/netdata/pull/22839), [@https://github.com/netdata/netdata/pull/22839), [@ZZktsaou]31 [@ilyam8](https://github.com/ilyam8))
+- ফিক্সড স্ট্রিমিং টপোলজি গ্রাফ আউটপুট এবং টপোলজি (টপোলজি) এর জন্য নেমস্পেস-রিলেটিভ সিগ্রুপ লুকআপ। ([#22432](https://github.com/netdata/netdata/pull/22432), [#22727](https://github.com/netdata/netdata/pull/22727), [@ktsaou](https://github.com/ktsaou))
+- স্থির jobmgr জীবনচক্র এবং কনফিগারেশন পুনর্মিলন, প্রাক-অ্যাক্টিভেশন অবসরের রেস, এবং স্টপিং-রিজেক্ট ক্লাসিফিকেশন (go.d/jobmgr)। ([#23238](https://github.com/netdata/netdata/pull/23238), [#23279](https://github.com/netdata/netdata/pull/23279), [#23362](https://github.com/netdata/netdata/pull/23362), [@ilyam8](https://github.com/ilyam8))
+- ক্লাউডওয়াচ সংগ্রাহকটি dyncfg UI (go.d/cloudwatch) থেকে কনফিগারযোগ্য না হওয়ায় সংশোধন করা হয়েছে। ([#23314](https://github.com/netdata/netdata/pull/23314), [@ilyam8](https://github.com/ilyam8))
+- `arubaWiredTempSensorTemperature` এর জন্য একটি স্কেল ফ্যাক্টর এবং অবৈধ ঐচ্ছিক টাইপ করা সারি মানগুলির জন্য সহনশীলতা স্থির করা হয়েছে (go.d/snmp)। ([#22846](https://github.com/netdata/netdata/pull/22846), [#23376](https://github.com/netdata/netdata/pull/23376), [@ilyam8](https://github.com/ilyam8))
+- macOS `disk.util` শতাংশ স্কেলিং স্থির করা হয়েছে, এবং macOS জোম্বিগুলির জন্য প্রতি চক্রে একটি ত্রুটি লগ করা বন্ধ করেছে (macos.plugin, apps.plugin)৷ ([#23292](https://github.com/netdata/netdata/pull/23292), [#23297](https://github.com/netdata/netdata/pull/23297), [@ktsaou](https://github.com/ktsaou), [@vkalintiris](https://github.com/vkalintiris))
+- স্থির macOS NVMe SMART সংগ্রহ: IOKit অবজেক্টের লাইফসাইকেল সংশোধন করা হয়েছে যাতে প্রতিটি পথে ইন্টারফেস এবং রেজিস্ট্রি এন্ট্রি প্রকাশ করা হয়, ডিভাইস পড়ার আগে আবদ্ধ আবিষ্কার, ছাঁটাইয়ের পরে প্রতিস্থাপন ডিভাইসগুলি স্বীকার করা, টিয়ারডাউন ত্রুটির আগে সংগ্রহ করা নমুনা রাখা, এবং `IOService:/` ডিভাইসের পাথগুলিকে অনুমতি দেওয়া হয়েছে যেগুলি Z4ZPHZ100 ZPHZ5 এর মাধ্যমে প্রয়োজন। উদ্দেশ্য-নির্মিত যাচাইকারী। `ndsudo` এখন নেটিভ macOS বিল্ডগুলির সাথেও ইনস্টল করা হয়েছে, তাই SMART সংগ্রহ কাজ করে যখন Go এবং স্ক্রিপ্ট প্লাগইনগুলি অক্ষম করা হয় (macos.plugin, ডেমন)৷ ([#23445](https://github.com/netdata/netdata/pull/23445), [#23447](https://github.com/netdata/netdata/pull/23447), [@ktsaou](https://github.com/ktsaou))
+- Cato SDK v0.3.2 স্ন্যাপশট (go.d/cato_networks) সমর্থন করার জন্য Cato সংগ্রাহক স্থির করা হয়েছে। ([#23280](https://github.com/netdata/netdata/pull/23280), [@ilyam8](https://github.com/ilyam8))
+- ফিক্সড ফাংশন টাইমআউট 400 (go.d/functions) ফেরত দেওয়ার পরিবর্তে ক্ল্যাম্প করা হচ্ছে। ([#23258](https://github.com/netdata/netdata/pull/23258), [@ilyam8](https://github.com/ilyam8))
+- সংরক্ষিত dyncfg ফাংশন (plugins.d) ওভাররাইট করা থেকে প্লাগইনগুলিকে আটকানো হয়েছে৷ ([#23224](https://github.com/netdata/netdata/pull/23224), [@stelfrag](https://github.com/stelfrag))
+- ইউনিফাইড হিস্টোগ্রাম বালতি মাত্রার নাম (go.d)। ([#23021](https://github.com/netdata/netdata/pull/23021), [@ilyam8](https://github.com/ilyam8))
+- একটি DBEngine রিটেনশন অ্যাকাউন্টিং আন্ডারফ্লো (netflow.plugin) স্থির করা হয়েছে। ([#22914](https://github.com/netdata/netdata/pull/22914), [@ktsaou](https://github.com/ktsaou))
+- debugfs অডিট ক্ষমতা পরিষেবা সীমা (debugfs.plugin) স্থির করা হয়েছে৷ ([#22831](https://github.com/netdata/netdata/pull/22831), [@ktsaou](https://github.com/ktsaou))
+- স্থায়ী জার্নাল ফেসেট ফিল্টার এবং জার্নাল ফাইল অ্যাক্সেস ত্রুটি হ্যান্ডলিং এবং বৈধতা (systemd-journal.plugin)। ([#22310](https://github.com/netdata/netdata/pull/22310), [#22456](https://github.com/netdata/netdata/pull/22456), [@stelfrag](https://github.com/stelfrag), [@ktsaou](https://github.com/ktsaou))
+- জার্নাল ইনডেক্স থেকে `ND_REMAPPING` বুককিপিং এন্ট্রিগুলি বাদ দেওয়া হয়েছে, otel জার্নালগুলিকে ইন্ডেক্স করার সময় `ValueGuardInUse` এড়ানো হয়েছে, এবং পরম জার্নাল ডিরেক্টরি পাথ (জার্নাল-ইনডেক্স, জার্নাল-লগ-রাইটার) প্রয়োজন। ([#22513](https://github.com/netdata/netdata/pull/22513), [#22621](https://github.com/netdata/netdata/pull/22621), [#22771](https://github.com/netdata/netdata/pull/22771), [@vkalintiris](https://github.com/vkalintiris))
+- স্থির eBPF এবং cgroup শাটডাউন হ্যান্ডলিং, প্রস্থান পথ এবং লগ বার্তা (ebpf.plugin, cgroups.plugin)। ([#22242](https://github.com/netdata/netdata/pull/22242), [#22414](https://github.com/netdata/netdata/pull/22414), [#22574](https://github.com/netdata/netdata/pull/22574), [@stelfrag](https://github.com/stelfrag), [@Copilot](https://github.com/Copilot), [@Zthiagoftsm](https://github.com/Copilot)9
+- একটি cgroup-নাম টাইমআউট এনভায়রনমেন্ট রেস (cgroups.plugin) স্থির করা হয়েছে। ([#23156](https://github.com/netdata/netdata/pull/23156), [@ktsaou](https://github.com/ktsaou))
+- ডিস্কস্পেস প্লাগইনে (diskspace.plugin) স্থির করা ZFS বাগ। ([#22188](https://github.com/netdata/netdata/pull/22188), [@thiagoftsm](https://github.com/thiagoftsm))
+- ফিক্সড নন-হার্ড-ড্রাইভ এন্ট্রিগুলিকে ফিজিক্যাল ডিস্ক (go.d/adaptecraid) হিসাবে পার্স করা হচ্ছে। ([#22355](https://github.com/netdata/netdata/pull/22355), [@ilyam8](https://github.com/ilyam8))
+- হোয়াইটস্পেস (go.d/ap) ধারণকারী SSID-এর স্থির হ্যান্ডলিং। ([#22472](https://github.com/netdata/netdata/pull/22472), [@Copilot](https://github.com/Copilot))
+- স্থির `/proc/interrupts` নাম পার্সিং (proc.plugin)। ([#22556](https://github.com/netdata/netdata/pull/22556), [@Kelpy2004](https://github.com/Kelpy2004))
+- অনুলিপিকরণ স্লট ফাইলের (go.d/postgres) জন্য `pg_ls_dir` এক্সিকিউট বিশেষাধিকার অনুমোদিত। ([#22488](https://github.com/netdata/netdata/pull/22488), [@lavr](https://github.com/lavr))
+- PEM ডিকোড ব্যর্থতায় একটি বিভ্রান্তিকর ত্রুটি বার্তা সংশোধন করা হয়েছে (go.d/x509check)৷ ([#23134](https://github.com/netdata/netdata/pull/23134), [@wangtsingx](https://github.com/wangtsingx))
+- ফ্রিবিএসডিতে স্থায়ী এজেন্ট সংকলন (freebsd.plugin)। ([#23221](https://github.com/netdata/netdata/pull/23221), [@stelfrag](https://github.com/stelfrag))
+- সিস্টেমড জার্নাল প্লাগইন OTEL লগ ডিরেক্টরি আবিষ্কারের স্থির করা হয়েছে, তারপর এটি থেকে OTel জার্নাল আবিষ্কার সম্পূর্ণভাবে সরিয়ে দেওয়া হয়েছে যে এখন otel-plugin সেই পথটির মালিক (systemd-journal.plugin)। ([#22569](https://github.com/netdata/netdata/pull/22569), [#22572](https://github.com/netdata/netdata/pull/22572), [@stelfrag](https://github.com/stelfrag))
+- এছাড়াও 2.10.x প্যাচ লাইনে স্থির করা হয়েছে এবং এখানে অন্তর্ভুক্ত করা হয়েছে: ড্রাইভার 580 XML ভেরিয়েন্ট সহ `nvidia_smi` তাপমাত্রা এবং পাওয়ার সংগ্রহ, macOS `mach_smi` স্ট্যাক বাফার ওভারফ্লো, `apps.plugin` ফাইল-ডেস্ক্রিপ্টর অ্যাকাউন্টিং নতুন `nfds` মনিটরিং সহ, `nfds` ফাইল-ডেস্ক্রিপ্টর অ্যাকাউন্টিং, FreeBSD5/Z55/ZZL/ZZL/580 সাইজ অফ-বাই-ওয়ান, কম আপটাইমে `freeipmi.plugin` ওয়াচডগ আন্ডারফ্লো, প্রশ্নের পরে `systemd-journal.plugin` মেমরি ধারণ, eBPF PID অ্যাকাউন্টিং শেয়ার্ড-মেমরি পুল লিক এবং 100% CPU স্পিন, eBPF FD PID মানচিত্র পুনরাবৃত্তি, প্লাগইনসডি ক্লিনআপ রেস এবং স্লট বক্সপয়েন্ট চেক, স্লট বক্সপয়েন্ট প্রাথমিক `snmpEngineTime` আপটাইম সোর্স এবং `MaxOIDs` ডিফল্ট, dyncfg ক্ষণস্থায়ী 503s এবং হ্যান্ডঅফ আচরণ, `powerstore` `extra_details`, V2 জার্নাল হেডার অফসেট সীমা CRC পড়ার আগে, এবং `fail2ban` সকেট পাথ Z3ZZPH2 এ চলে যায়। ([#22179](https://github.com/netdata/netdata/pull/22179), [#22183](https://github.com/netdata/netdata/pull/22183), [#22201](https://github.com/netdata/netdata/pull/22201), [#22203](https://github.com/netdata/netdata/pull/22203), [#22207](https://github.com/netdata/netdata/pull/22207), [#22207](https://github.com/netdata/netdata/pull/22207), [#22201], [#22232](https://github.com/netdata/netdata/pull/22232), [#22291](https://github.com/netdata/netdata/pull/22291), [#22298](https://github.com/netdata/netdata/pull/22298), [#22436](https://github.com/netdata/netdata/pull/22436), [#22447](https://github.com/netdata/netdata/pull/22447), [#https://github.com/netdata/netdata/pull/22447), [#ZZPH489, [#22553](https://github.com/netdata/netdata/pull/22553), [#22598](https://github.com/netdata/netdata/pull/22598), [#22710](https://github.com/netdata/netdata/pull/22710), [#22666](https://github.com/netdata/netdata/pull/22666), [#22745](https://github.com/netdata/netdata/pull/22745), [#https://github.com/netdata/netdata/pull/22745), [#ZZPH492Z4), [#23047](https://github.com/netdata/netdata/pull/23047), [#23089](https://github.com/netdata/netdata/pull/23089))
+&lt;/বিস্তারিত&gt;
+&lt;বিস্তারিত&gt;
+&lt;summary&gt;&lt;b&gt;অন্যান্য&lt;/b&gt;&lt;/summary&gt;
+- একটি একক-মালিক কমান্ড কার্নেলের চারপাশে go.d জব ম্যানেজারকে পুনর্নির্মাণ করুন, একটি এক্সিকিউটর সিমের মাধ্যমে সময়সূচী এবং কমান্ডগুলিকে রাউটিং করুন, তত্ত্বাবধানে থাকা প্রভাব হিসাবে ব্লকিং সংগ্রাহকের কাজ চালান, প্রভাব লাইফসাইকেল রাউটিংকে একটি ট্রানজিশন কার্নেলে মুভ করুন এবং রানটাইম সীমানায় (go.d/jobmgr) vnode স্ন্যাপশট টানুন৷ ([#22951](https://github.com/netdata/netdata/pull/22951), [#22952](https://github.com/netdata/netdata/pull/22952), [#22979](https://github.com/netdata/netdata/pull/22979), [#22986](https://github.com/netdata/netdata/pull/22986), [#22990](https://github.com/netdata/netdata/pull/22990), [#23230, [@ilyam8](https://github.com/ilyam8))
+- SNMP টপোলজি সংগ্রাহককে পুনর্গঠন করা হয়েছে: গ্রাফ মডেল, আকৃতি প্যাকেজ, v1 রেন্ডারার, সমৃদ্ধকরণ এবং ফাংশন প্যাকেজগুলি, টাইপ করা অভ্যন্তরীণ বিবরণ, এটিকে V2 একক-ইন্সট্যান্সে স্থানান্তরিত করা হয়েছে এবং মৃত কোড পাথগুলি (go.d/snmp_topology) সরানো হয়েছে৷ ([#22611](https://github.com/netdata/netdata/pull/22611), [#22614](https://github.com/netdata/netdata/pull/22614), [#22753](https://github.com/netdata/netdata/pull/22753), [#22762](https://github.com/netdata/netdata/pull/22762), [#22773](https://github.com/netdata/netdata/pull/22773), [#ZZ147), [#22775](https://github.com/netdata/netdata/pull/22775), [#22776](https://github.com/netdata/netdata/pull/22776), [#22791](https://github.com/netdata/netdata/pull/22791), [#22792](https://github.com/netdata/netdata/pull/22792), [#22795](https://github.com/netdata/netdata/pull/22795), [#https://github.com/netdata/netdata/pull/22795), [#22795] [#22797](https://github.com/netdata/netdata/pull/22797), [#22798](https://github.com/netdata/netdata/pull/22798), [#22801](https://github.com/netdata/netdata/pull/22801), [#22802](https://github.com/netdata/netdata/pull/22802), [#22803](https://github.com/netdata/netdata/pull/22803), [#ZZZ(22804), [#22806](https://github.com/netdata/netdata/pull/22806), [#22807](https://github.com/netdata/netdata/pull/22807), [#22827](https://github.com/netdata/netdata/pull/22827), [#22829](https://github.com/netdata/netdata/pull/22829), [#22832](https://github.com/netdata/netdata/pull/22832), [#ZZZ(22833), [#22834](https://github.com/netdata/netdata/pull/22834), [@ilyam8](https://github.com/ilyam8))
+- মালিকানার সীমানা স্থাপনের জন্য SNMP ট্র্যাপ সংগ্রাহকের পুনর্গঠন: রিসিভার, প্রোফাইল ক্যাটালগ, প্রোফাইল মেট্রিক রানটাইম এবং আউটপুট ব্যাকএন্ড অভ্যন্তরীণ করা, কাজের রানটাইম এবং ফাঁদ ডিডআপ/টেলিমেট্রিকে বিচ্ছিন্ন করা এবং প্রোফাইল পৃষ্ঠকে হ্রাস করা হয়েছে (go.d/snmp_traps)। ([#23358](https://github.com/netdata/netdata/pull/23358), [#23359](https://github.com/netdata/netdata/pull/23359), [#23360](https://github.com/netdata/netdata/pull/23360), [#23361](https://github.com/netdata/netdata/pull/23361), [#23363](https://github.com/netdata/netdata/pull/23363), [#ZZPH533, [#ZZPH533, [#23377](https://github.com/netdata/netdata/pull/23377), [#23387](https://github.com/netdata/netdata/pull/23387), [#23389](https://github.com/netdata/netdata/pull/23389), [@ilyam8](https://github.com/ilyam8))
+- একটি লেনদেন, আবদ্ধ বর্ণনাকারী লাইফসাইকেল, মালিকানা দ্বারা বিভক্ত উত্স বিন্যাস, এবং বারবার মাল্টিস্কোপ সমতলকরণ এবং কাঠামোগত সমতল বরাদ্দ (go.d/metrix) বাদ দিয়ে মেট্রিক্স মেট্রিক স্তরটিকে পুনরায় কাজ করা হয়েছে। ([#23053](https://github.com/netdata/netdata/pull/23053), [#23075](https://github.com/netdata/netdata/pull/23075), [#23242](https://github.com/netdata/netdata/pull/23242), [#23278](https://github.com/netdata/netdata/pull/23278), [@ilyam8](https://github.com/ilyam8), [@https://github.com/ilyam8), [@https://github.com/ilyam8)7]
+- পুনরায় কাজ করা go.d ফাংশন ঘোষণা এবং প্রকাশনা: ঘোষণাকে API বিভক্ত করুন, `AgentWide` কে `MethodScope` দিয়ে প্রতিস্থাপিত করুন, জব ম্যানেজারের মাধ্যমে ফানেল পুনর্মিলন করুন এবং রানটাইম কাজের (go.d) সাথে একক-ইন্সট্যান্স ফাংশন আবদ্ধ করুন। ([#22767](https://github.com/netdata/netdata/pull/22767), [#22856](https://github.com/netdata/netdata/pull/22856), [#22857](https://github.com/netdata/netdata/pull/22857), [#22868](https://github.com/netdata/netdata/pull/22868), [#22869](https://github.com/netdata/netdata/pull/22869), [@https://github.com/netdata/netdata/pull/22869), [@ZZPH(3)5]
+- SNMP সংগ্রাহক জুড়ে শেয়ার করা বিপরীত DNS এবং SNMP অবস্থা, এবং পিং এবং snmp সংগ্রহকারীদের মধ্যে ভাগ করা পিং প্রোবিং (go.d/snmp)। ([#22189](https://github.com/netdata/netdata/pull/22189), [#22770](https://github.com/netdata/netdata/pull/22770), [#23385](https://github.com/netdata/netdata/pull/23385), [@ilyam8](https://github.com/ilyam8))
+- চার্ট ইঞ্জিনে (go.d/chartenngine) অক্ষম লাইফসাইকেল ক্যাপ কাজ এড়িয়ে গেছে। ([#23282](https://github.com/netdata/netdata/pull/23282), [@ktsaou](https://github.com/ktsaou))
+- MongoDB Go ড্রাইভারকে v2 এ স্থানান্তরিত করা হয়েছে এবং Docker API ব্যবহার Moby মডিউলে (go.d/mongodb, go.d)। ([#22738](https://github.com/netdata/netdata/pull/22738), [#22742](https://github.com/netdata/netdata/pull/22742), [@ilyam8](https://github.com/ilyam8))
+- 0.7.8 এবং বিক্রেতা NetIPC লাইব্রেরির (netflow.plugin, libnetdata) মাধ্যমে বিক্রেতা সিস্টেমড জার্নাল SDK আপডেট করা হয়েছে। ([#22649](https://github.com/netdata/netdata/pull/22649), [#22680](https://github.com/netdata/netdata/pull/22680), [#22713](https://github.com/netdata/netdata/pull/22713), [#22729](https://github.com/netdata/netdata/pull/22729), [#22731](https://github.com/netdata/netdata/pull/22731), [#https://github.com/netdata/netdata/pull/22731), [#ZZPH588), [#22859](https://github.com/netdata/netdata/pull/22859), [#22936](https://github.com/netdata/netdata/pull/22936), [#22993](https://github.com/netdata/netdata/pull/22993), [#23033](https://github.com/netdata/netdata/pull/23033), [#23093](https://github.com/netdata/netdata/pull/23093), [@https://github.com/netdata/netdata/pull/23093), [@https://github.com/netdata/netdata/pull/23093](4)
+- জব ম্যানেজার, dyncfg, SNMP টপোলজি পরিস্থিতি, Prometheus V1 সামঞ্জস্যতা প্রকাশ, Azure মনিটর স্কিমা আচরণ এবং চার্ট সিরিজ (go.d) এর জন্য পরীক্ষার কভারেজ যোগ করা হয়েছে। ([#22641](https://github.com/netdata/netdata/pull/22641), [#22794](https://github.com/netdata/netdata/pull/22794), [#22843](https://github.com/netdata/netdata/pull/22843), [#22851](https://github.com/netdata/netdata/pull/22851), [#22950](https://github.com/netdata/netdata/pull/22950), [#https://github.com/netdata/netdata/pull/22950), [#ZZPH579, [#23316](https://github.com/netdata/netdata/pull/23316), [#23319](https://github.com/netdata/netdata/pull/23319), [#23320](https://github.com/netdata/netdata/pull/23320), [#23328](https://github.com/netdata/netdata/pull/23328), [#23346](https://github.com/netdata/netdata/pull/23346), [@https://github.com/netdata/netdata/pull/23346), [@ZZPH585]8]
+- Go `sensors` সংগ্রাহক সরানো হয়েছে, `debugfs.plugin` (go.d/sensors) এ C libsensors মডিউল দ্বারা v2.2.0 থেকে বাদ দেওয়া হয়েছে৷ ([#23237](https://github.com/netdata/netdata/pull/23237), [@ilyam8](https://github.com/ilyam8))
+- একটি ফাঁক হিসাবে অ-সসীম সারাংশ কোয়ান্টাইল মান রেন্ডার করা হয়েছে, এবং টেমপ্লেট মাত্রাগুলি সিরিজ মেট্রিক মেটা (go.d/framework) থেকে ভাসতে দেয়। ([#22643](https://github.com/netdata/netdata/pull/22643), [#22681](https://github.com/netdata/netdata/pull/22681), [@ilyam8](https://github.com/ilyam8))
+- সামঞ্জস্য করা vnodes dyncfg প্রাপ্যতা এবং বিভক্ত dyncfg কাজের-নাম বৈধতা প্রতি ডোমেন (go.d)। ([#22247](https://github.com/netdata/netdata/pull/22247), [#22415](https://github.com/netdata/netdata/pull/22415), [@ilyam8](https://github.com/ilyam8), [@stelfrag](https://github.com/stelfrag))
+- পরিষেবা আবিষ্কারে উন্নত পরিষেবা নিয়ম বর্ণনা অবস্থান (go.d/sd)। ([#22413](https://github.com/netdata/netdata/pull/22413), [@ilyam8](https://github.com/ilyam8))
+- `charttpl` `Group.Clone()` এবং `Spec.MarshalTemplate()` (go.d) যোগ করা হয়েছে। ([#22882](https://github.com/netdata/netdata/pull/22882), [@ilyam8](https://github.com/ilyam8))
+- DBENGINE (dbengine) এ উন্নত জার্নাল ফাইল হ্যান্ডলিং এবং লগিং। ([#22152](https://github.com/netdata/netdata/pull/22152), [@stelfrag](https://github.com/stelfrag))
+- ভার্চুয়াল লগ ফাংশনের জন্য ভিত্তি প্রস্তুত করা হয়েছে (systemd-journal.plugin)। ([#22584](https://github.com/netdata/netdata/pull/22584), [@ktsaou](https://github.com/ktsaou))
+&lt;/বিস্তারিত&gt;
+### প্যাকেজিং/ইনস্টলেশন &lt;a id=&quot;v2110-contributions-packaging&quot;&gt;&lt;/a&gt;
+&lt;বিস্তারিত খোলা&gt;
+&lt;summary&gt;&lt;b&gt;সমস্ত পরিবর্তন&lt;/b&gt;&lt;/summary&gt;
+- মাইগ্রেটেড RPM প্যাকেজ `netdata.spec.in` থেকে CPack-তে তৈরি করে এবং CI (প্যাকেজিং) তে CPack-এর মাধ্যমে RPM প্যাকেজ তৈরি করে। ([#23194](https://github.com/netdata/netdata/pull/23194), [#23290](https://github.com/netdata/netdata/pull/23290), [@vkalintiris](https://github.com/vkalintiris))
+- স্ট্যাটিক এবং Docker বিল্ড (বিল্ড) এ নেটফ্লো প্লাগইন এবং scripts.d প্লাগইন সক্রিয় করা হয়েছে। ([#22852](https://github.com/netdata/netdata/pull/22852), [#22892](https://github.com/netdata/netdata/pull/22892), [@ilyam8](https://github.com/ilyam8))
+- বিল্ড-টাইম জেনারেশনের সাথে বিক্রেতা SQLite সংমিশ্রণ প্রতিস্থাপন করা হয়েছে, এবং SQLite-কে 3.53.3 (বিল্ড) তে বাম্প করা হয়েছে। ([#21779](https://github.com/netdata/netdata/pull/21779), [#23218](https://github.com/netdata/netdata/pull/23218), [@vkalintiris](https://github.com/vkalintiris), [@stelfrag](https://github.com/stelfrag))
+- ন্যূনতম Go সংস্করণকে 1.26.2-এ উন্নীত করা হয়েছে এবং Go টুলচেন (বিল্ড) আপডেট করা হয়েছে। ([#23204](https://github.com/netdata/netdata/pull/23204), [#23210](https://github.com/netdata/netdata/pull/23210), [#23215](https://github.com/netdata/netdata/pull/23215), [@ilyam8](https://github.com/ilyam8), [@thiagoftsm](https://github.com/thiagoftsm))
+- MSRV 1.91, কেন্দ্রীভূত ওয়ার্কস্পেস নির্ভরতা, এবং সম্পূর্ণ ডিবাগিনফো (বিল্ড) এর পরিবর্তে লাইন টেবিলগুলি রেখে Rust ওয়ার্কস্পেসকে সংস্করণ 2024-এ সরানো হয়েছে। ([#22907](https://github.com/netdata/netdata/pull/22907), [#23148](https://github.com/netdata/netdata/pull/23148), [@ilyam8](https://github.com/ilyam8), [@vkalintiris](https://github.com/vkalintiris))
+- go.d.plugin (বিল্ড) থেকে স্বাধীনভাবে nd-mcp তৈরি করতে একটি `ENABLE_ND_MCP` cmake পতাকা যোগ করা হয়েছে। ([#22313](https://github.com/netdata/netdata/pull/22313), [@Copilot](https://github.com/Copilot))
+- স্ট্যাটিক প্যাকেজ শিপিং বিল্ডার রানটাইম অবস্থা, মেরামত ওটেল ডিরেক্টরি মালিকানা, এবং স্ট্যাটিক আপগ্রেড (প্যাকেজিং) এ অপ্রচলিত otel-সিগন্যাল-ভিউয়ার আর্টিফ্যাক্টগুলিকে সরিয়ে দেওয়া হয়েছে। ([#23251](https://github.com/netdata/netdata/pull/23251), [#23440](https://github.com/netdata/netdata/pull/23440), [@vkalintiris](https://github.com/vkalintiris))
+- CI এবং প্যাকেজ বিল্ড থেকে Fedora 42 এবং openSUSE Leap 15.6 সরানো হয়েছে, এবং CI কে আনুষ্ঠানিকভাবে সমর্থিত আলপাইন সংস্করণ (CI) এর সাথে সিঙ্ক করা হয়েছে। ([#22211](https://github.com/netdata/netdata/pull/22211), [#22239](https://github.com/netdata/netdata/pull/22239), [#22240](https://github.com/netdata/netdata/pull/22240), [@Ferroin](https://github.com/Ferroin))
+- RHEL 7-এ EPEL সঠিকভাবে পরিচালনা করা হয়েছে এবং `kickstart.sh` (প্যাকেজিং) এ অস্থায়ী ডিরেক্টরি সেট করা হয়েছে তা নিশ্চিত করার সময় `PWD` সংরক্ষণ করা হয়েছে। ([#23222](https://github.com/netdata/netdata/pull/23222), [#23235](https://github.com/netdata/netdata/pull/23235), [@Ferroin](https://github.com/Ferroin))
+- প্রয়োজনের সময় RPM প্যাকেজ থেকে স্পষ্টভাবে `systemctl daemon-reload` ট্রিগার করা হয়েছে, যেহেতু কিছু RPM-ভিত্তিক সিস্টেমে এটিকে (প্যাকেজিং) সারিবদ্ধ করার জন্য কোনও ফাইল প্রহরী নেই। ([#23300](https://github.com/netdata/netdata/pull/23300), [@Ferroin](https://github.com/Ferroin))
+- শক্ত করা `kickstart.sh`: যে আর্গুমেন্টগুলি একটি বিশেষ সুবিধাপ্রাপ্ত প্রসঙ্গে মূল্যায়ন করা যেতে পারে সেগুলি এখন যেখানে সম্ভব কঠোরভাবে যাচাই করা হয় এবং অন্যথায় স্যানিটাইজ করা হয়, অন্যথায়, রুট হিসাবে চলাকালীন ব্যবহারকারীর ইনপুট থেকে দাবি করা কনফিগারেশন আর লেখা হয় না এবং এটি একটি সুরক্ষিত অস্থায়ী ফাইলের (প্যাকেজিং) মাধ্যমে লেখা হয়। ([#23223](https://github.com/netdata/netdata/pull/23223), [@Ferroin](https://github.com/Ferroin))
+- ফাইল আনার সময় kickstart স্ক্রিপ্টে উন্নত ত্রুটি হ্যান্ডলিং, এবং এটি (প্যাকেজিং) ব্যবহার করা রিপোজিটরি কনফিগার প্যাকেজ সংস্করণটি বাম্প করে। ([#22420](https://github.com/netdata/netdata/pull/22420), [#22424](https://github.com/netdata/netdata/pull/22424), [@Ferroin](https://github.com/Ferroin))
+- ইনস্টলেশনের (প্যাকেজিং) সময় সতর্কতা এবং মারাত্মক ত্রুটিগুলি আরও দৃশ্যমান হয়েছে। ([#23252](https://github.com/netdata/netdata/pull/23252), [@Ferroin](https://github.com/Ferroin))
+- উইন্ডোজ প্যাকেজ EULA (প্যাকেজিং) এর একটি মার্কডাউন কপি যোগ করা হয়েছে। ([#22421](https://github.com/netdata/netdata/pull/22421), [@Ferroin](https://github.com/Ferroin))
+- 8.20.0 (বিল্ড) এ বান্ডিল স্ট্যাটিক কার্ল আপডেট করা হয়েছে। ([#22473](https://github.com/netdata/netdata/pull/22473), [@Copilot](https://github.com/Copilot))
+- libnetdata স্বতন্ত্র-লিঙ্কযোগ্য (libnetdata) তৈরি করা হয়েছে। ([#22528](https://github.com/netdata/netdata/pull/22528), [@vkalintiris](https://github.com/vkalintiris))
+- IBM MQ FetchContent চেক ব্রেকিং ক্রমবর্ধমান পুনঃনির্মাণ, এবং IBM MQ লাইব্রেরি হ্যান্ডলিং (বিল্ড, CI) এর জন্য বিভিন্ন CI ফিক্স সংশোধন করা হয়েছে। ([#22223](https://github.com/netdata/netdata/pull/22223), [#22491](https://github.com/netdata/netdata/pull/22491), [@ktsaou](https://github.com/ktsaou), [@Ferroin](https://github.com/Ferroin))
+- `python.d` DEB নির্ভরতা টাইপো এবং একটি ডুপ্লিকেট `ndsudo` এন্ট্রি (প্যাকেজিং) সংশোধন করা হয়েছে। ([#23289](https://github.com/netdata/netdata/pull/23289), [@Hashim1999164](https://github.com/Hashim1999164))
+- একটি `NetdataYAML.cmake` সংকলন ত্রুটি (বিল্ড) সংশোধন করা হয়েছে। ([#21295](https://github.com/netdata/netdata/pull/21295), [@kkzhsh](https://github.com/kkzhsh))
+- নির্মাতা পর্যায়ে (প্যাকেজিং) অনুমতি বিট সেট করে Docker ছবির আকার কমানো হয়েছে। ([#21902](https://github.com/netdata/netdata/pull/21902), [@Func86](https://github.com/Func86))
+- `_have_rust` গেটে (প্যাকেজিং) Rust ম্যাক্রো নামটি সংশোধন করা হয়েছে। ([#22515](https://github.com/netdata/netdata/pull/22515), [@vkalintiris](https://github.com/vkalintiris))
+- প্যাকেজিং ওয়ার্কফ্লো থেকে `go.mod` এবং `go.sum` বাদ দেওয়া হয়েছে, ইতিমধ্যে-সংকুচিত ফাইলগুলির GHA আর্টিফ্যাক্ট আপলোডের জন্য অক্ষম কম্প্রেশন, আপডেটারকে প্রকৃতপক্ষে CI চেকগুলিতে আপডেট করতে বাধ্য করেছে, এবং একটি `go fix` চেক যোগ করেছে এবং একটি পুনরায় কাজ করা SNMP ফিক্সচার ওয়ার্কফ্লো এবং ইঞ্জিন কভারিং টপসিআই এবং টেস্টফিক্সিং ইঞ্জিন আপডেট করেছে। ([#22172](https://github.com/netdata/netdata/pull/22172), [#22426](https://github.com/netdata/netdata/pull/22426), [#22427](https://github.com/netdata/netdata/pull/22427), [#22441](https://github.com/netdata/netdata/pull/22441), [#22661](https://github.com/netdata/netdata/pull/22661), [#ZZPH666, [#ZZPH661), [#23272](https://github.com/netdata/netdata/pull/23272), [#23422](https://github.com/netdata/netdata/pull/23422), [@ilyam8](https://github.com/ilyam8), [@Ferroin](https://github.com/Ferroin), [@stelfrag](https://github.com/stelfrag))
+- CodeQL নিরাপত্তা-বর্ধিত স্যুট সক্ষম করেছে, এর উপেক্ষার পথগুলি সারিবদ্ধ করেছে, এবং CodeQL বিশ্লেষণ (CI) থেকে বিল্ড ফলাফলগুলি ফিল্টার করেছে৷ ([#22245](https://github.com/netdata/netdata/pull/22245), [#23336](https://github.com/netdata/netdata/pull/23336), [@ktsaou](https://github.com/ktsaou), [@stelfrag](https://github.com/stelfrag))
+- বিবরণ এবং স্টার্টআপ লগ বার্তা (ডেমন) তৈরি করতে SQLite সংস্করণ যোগ করা হয়েছে। ([#22208](https://github.com/netdata/netdata/pull/22208), [@stelfrag](https://github.com/stelfrag))
+- এছাড়াও 2.10.x প্যাচ লাইনে স্থির করা হয়েছে এবং এখানে অন্তর্ভুক্ত করা হয়েছে: Windows MSI ইনস্টলার সমস্যা, টোকেন এবং রুম উভয়ই প্রদান করা হলেই দাবি করা, একাধিক সংস্করণে ভিজ্যুয়াল স্টুডিও টুলিংয়ের জন্য অনুসন্ধান, `netdata-updater` ত্রুটি হ্যান্ডলিং এবং নীরব `curl` আউটপুট। ([#22422](https://github.com/netdata/netdata/pull/22422), [#22639](https://github.com/netdata/netdata/pull/22639), [#22723](https://github.com/netdata/netdata/pull/22723), [#22751](https://github.com/netdata/netdata/pull/22751), [#22754](https://github.com/netdata/netdata/pull/22754)
+&lt;/বিস্তারিত&gt;
+### ডকুমেন্টেশন &lt;a id=&quot;v2110-contributions-documentation&quot;&gt;&lt;/a&gt;
+&lt;বিস্তারিত খোলা&gt;
+&lt;summary&gt;&lt;b&gt;সমস্ত পরিবর্তন&lt;/b&gt;&lt;/summary&gt;
+- একটি SNMP ইন্টিগ্রেশন ক্যাটালগ, ক্ষমতা ওভারভিউ, একটি ইন্টিগ্রেশন সাবমেনু, স্ক্রিনশট এবং সংশোধন করা ক্যাটালগ ব্র্যান্ড আইকন এবং SNMP-ট্র্যাপ টাইলস (ডক্স/এনপিএম) সহ একটি নেটওয়ার্ক পারফরম্যান্স মনিটরিং ডকুমেন্টেশন বিভাগ যোগ করা হয়েছে। ([#22840](https://github.com/netdata/netdata/pull/22840), [#22854](https://github.com/netdata/netdata/pull/22854), [#22860](https://github.com/netdata/netdata/pull/22860), [#22863](https://github.com/netdata/netdata/pull/22863), [@ktsaou](https://github.com/ktsaou), [@https://github.com/ktsaou), [@https://github.com/ktsaou), [@ZPHZ6)8]9
+- ইন্টিগ্রেশন, বেঞ্চমার্ক এবং বিষয়বস্তু বিভাগগুলির সাথে নেটওয়ার্ক ফ্লো ডকুমেন্টেশন পুনরায় লিখুন, MDX স্থাপন পূর্বরূপ স্থির করুন, এবং স্বতন্ত্র এজেন্ট, Docker ইনস্টলেশন, এবং প্যাকেজ-না পাওয়া সমস্যা সমাধানের জন্য ক্লাউড-প্রমাণকরণ গেট নথিভুক্ত করুন৷ ([#22439](https://github.com/netdata/netdata/pull/22439), [#22445](https://github.com/netdata/netdata/pull/22445), [#22449](https://github.com/netdata/netdata/pull/22449), [#22454](https://github.com/netdata/netdata/pull/22454), [#22925](https://github.com/netdata/netdata/pull/22925), [#https://github.com/netdata/netdata/pull/22925), [#ZZPH696), [#22982](https://github.com/netdata/netdata/pull/22982), [#23208](https://github.com/netdata/netdata/pull/23208), [@ktsaou](https://github.com/ktsaou), [@nedi-app](https://github.com/apps/nedi-app))
+- কনফিগারেশন, ইনস্টলেশন, ফিল্ড রেফারেন্স, সমৃদ্ধকরণ, এসআইইএম ফরওয়ার্ডিং, বৈধতা এবং ডেটা গুণমান, এবং একটি বিকাশকারী আর্কিটেকচার গাইড কভার করে SNMP ফাঁদ ডকুমেন্টেশন যুক্ত করা হয়েছে। ([#22702](https://github.com/netdata/netdata/pull/22702), [#23391](https://github.com/netdata/netdata/pull/23391), [@ktsaou](https://github.com/ktsaou), [@ilyam8](https://github.com/ilyam8))
+- নথিভুক্ত MCP সংযোগ, MCP client হিসাবে Netdata ক্লাউড, অ্যাকাউন্ট URL ক্ষেত্র, এবং একটি ক্লাউড কোড ওয়ান-লাইনার সেটআপ। ([#22220](https://github.com/netdata/netdata/pull/22220), [#23049](https://github.com/netdata/netdata/pull/23049), [#23393](https://github.com/netdata/netdata/pull/23393), [@shyamvalsan](https://github.com/shyamvalsan), [@juacker](https://github.com/juacker))
+- CloudWatch ইন্টিগ্রেশন পৃষ্ঠা এবং প্রোফাইল বিন্যাস, এবং Prometheus প্রোফাইল বিন্যাস নথিভুক্ত করা হয়েছে। ([#23126](https://github.com/netdata/netdata/pull/23126), [#23248](https://github.com/netdata/netdata/pull/23248), [@ilyam8](https://github.com/ilyam8))
+- নথিভুক্ত OTel লগ ধারণ এবং স্টোরেজ কনফিগারেশন ডিফল্ট, এবং একটি নতুন OpenTelemetry ডকুমেন্টেশন সেট যোগ করেছে যাতে OTLP ইনজেশন, মেট্রিক্স সংগ্রহ, লগ সংগ্রহ, লগ-টু-মেট্রিক রূপান্তর এবং পাইপলাইন রূপান্তর, এবং একটি otel-প্লাগইন রেফারেন্স কভার করে। ([#23165](https://github.com/netdata/netdata/pull/23165), [#23321](https://github.com/netdata/netdata/pull/23321), [@vkalintiris](https://github.com/vkalintiris), [@nedi-app](https://github.com/apps/nedi-app))
+- `cgroup.name` ওভাররাইড সহ নির্ভুলতার জন্য `cgroups.plugin` README-কে ওভারহল করেছে এবং শিখতে প্রকাশ করেছে৷ ([@nedi-app](https://github.com/apps/nedi-app))
+- এআই-সহকারী দক্ষতা এবং কীভাবে-করতে যোগ করা হয়েছে: `query-netdata`, `integrations`, `learn`, `agent-events` এবং `mirror`, প্লাস কভারিটি/সোনারকিউব/গ্রাফকিউল অডিট দক্ষতা, একটি স্ট্যাটিক-বাইনারী বিল্ড দক্ষতা, একটি সংগ্রাহক-সংগ্রাহক দক্ষতা এবং পাঁচটি নতুন দক্ষতা। ([#22296](https://github.com/netdata/netdata/pull/22296), [#22386](https://github.com/netdata/netdata/pull/22386), [#22423](https://github.com/netdata/netdata/pull/22423), [#22880](https://github.com/netdata/netdata/pull/22880), [#23245](https://github.com/netdata/netdata/pull/23245), [@https://github.com/netdata/netdata/pull/23245), [@ZZktsaou)2]2
+- একটি go.d V1-to-V2 প্যারিটি-মেনিফেস্ট রেসিপি এবং V2-সংগ্রাহক প্যাটার্ন যোগ করা হয়েছে, পরিষেবা আবিষ্কারের জন্য একটি মেটাডেটা-চালিত ডক্স পাইপলাইন, এবং 120টি কলামে হাতে লেখা go.d ডক্স যুক্ত করা হয়েছে৷ ([#22345](https://github.com/netdata/netdata/pull/22345), [#22600](https://github.com/netdata/netdata/pull/22600), [#22656](https://github.com/netdata/netdata/pull/22656), [#23249](https://github.com/netdata/netdata/pull/23249), [@ilyam8](https://github.com/ilyam8))
+- একটি নেটডেটা এবং সাইবার-নিরাপত্তা নথি যোগ করা হয়েছে এবং উইন্ডোজ ইনস্টলার এবং প্লাগইন ডকুমেন্টেশন আপডেট করা হয়েছে। ([#22210](https://github.com/netdata/netdata/pull/22210), [@thiagoftsm](https://github.com/thiagoftsm))
+- ফিক্সড মেটাডেটা লিঙ্ক শিখুন, ভাঙা লিঙ্ক, সার্ভিস ডিসকভারি জানুন রাউটিং এবং একটি ডুপ্লিকেট লার্ন রুট, এবং একটি ইন্টিগ্রেশন নামের সংঘর্ষ। ([#22455](https://github.com/netdata/netdata/pull/22455), [#22889](https://github.com/netdata/netdata/pull/22889), [#22895](https://github.com/netdata/netdata/pull/22895), [#22898](https://github.com/netdata/netdata/pull/22898), [#23243](https://github.com/netdata/netdata/pull/23243), [@https://github.com/netdata/netdata/pull/23243), [@ZZPH734), [@ZZPH738] [@Ancairon](https://github.com/Ancairon))
+- স্থায়ী ডকুমেন্টেশন টাইপ. ([#22599](https://github.com/netdata/netdata/pull/22599), [@Zhao73](https://github.com/Zhao73))
+- নেটডেটা ক্লাউড (ভুমিকা, স্পেস এবং রুম, বিলিং, প্রমাণীকরণ এবং MFA), স্বাস্থ্য এবং সতর্কতা (নোটিফিকেশন ফিল্ড রেফারেন্স, অসঙ্গতি-বিট সতর্কতা, ক্লিয়ার নোটিফিকেশন, স্টক অ্যালার্ট সমস্যা সমাধান), স্ট্রিমিং এবং কেন্দ্রীয়করণ (ZZZPH106 ইনস্টলেশন এবং ইনস্টলেশন ডিজেডজেডপিএইচ 106 আপডেট সহ) জুড়ে মোটামুটি আরও 170টি লক্ষ্যযুক্ত ডকুমেন্টেশন উন্নতি। (macOS Homebrew সহ), StatsD, রপ্তানিকারক, চার্ট এবং গোষ্ঠী অনুসারে আচরণ, ডাটাবেস ধরে রাখা এবং সাইজিং এবং সিস্টেমের প্রয়োজনীয়তা। ([@nedi-app](https://github.com/apps/nedi-app), এবং অন্যান্য)
+&lt;/বিস্তারিত&gt;
+### অন্যান্য উল্লেখযোগ্য পরিবর্তন &lt;a id=&quot;v2110-contributions-other&quot;&gt;&lt;/a&gt;
+&lt;বিস্তারিত খোলা&gt;
+&lt;summary&gt;&lt;b&gt;উন্নতি&lt;/b&gt;&lt;/summary&gt;
+- টপ-এন মাত্রার জন্য ডেটা ক্যোয়ারীতে একটি `limit` প্যারামিটার যোগ করা হয়েছে, এবং একটি নতুন `latest` কালেক্টর-ক্যাশে ফাস্ট পাথ (api) সহ টাইম গ্রুপিং। ([#23128](https://github.com/netdata/netdata/pull/23128), [#23257](https://github.com/netdata/netdata/pull/23257), [@ktsaou](https://github.com/ktsaou))
+- একটি ডেডিকেটেড MCP ACL যোগ করা হয়েছে এবং MCP এন্ডপয়েন্টে বাহক টোকেন সুরক্ষা প্রয়োগ করা হয়েছে, বেনামী কলারদের কাছে সীমিত মেটাডেটা উন্মুক্ত করা হয়েছে এবং ফাংশন অ্যাক্সেস ভেরিফিকেশন (MCP) এর জন্য রিগ্রেশন টেস্ট যোগ করা হয়েছে। ([#21880](https://github.com/netdata/netdata/pull/21880), [#22891](https://github.com/netdata/netdata/pull/22891), [#23225](https://github.com/netdata/netdata/pull/23225), [@ktsaou](https://github.com/ktsaou), [@stelfrag](https://github.com/stelfrag))
+- WebSocket বার্তা হ্যান্ডলিং (CWE-409) (ওয়েব) এ একটি ডিকম্প্রেশন-বোমা গার্ড যোগ করা হয়েছে। ([#22828](https://github.com/netdata/netdata/pull/22828), [@stelfrag](https://github.com/stelfrag))
+- `ndsudo`-এ একটি বিশেষাধিকার বৃদ্ধি চেক এবং `proto_2_json`-এ একটি JSON রূপান্তর স্থিতি চেক, এবং `local_listeners`-এ `NETDATA_HOST_PREFIX` এবং প্রিন্টফ স্ট্রিংগুলিতে (ডেমন) `%` প্রতিরোধ করার জন্য এর বিন্যাস যাচাই করা হয়েছে৷ ([#22667](https://github.com/netdata/netdata/pull/22667), [#22923](https://github.com/netdata/netdata/pull/22923), [#23342](https://github.com/netdata/netdata/pull/23342), [@stelfrag](https://github.com/stelfrag))
+- `netdata-support-bundle` যোগ করা হয়েছে, একটি স্যানিটাইজড সাপোর্ট বান্ডিল (টুলিং) তৈরি করার এক-কমান্ড উপায়। ([#23157](https://github.com/netdata/netdata/pull/23157), [@shyamvalsan](https://github.com/shyamvalsan))
+- এজেন্ট স্টার্টআপের সময় অপ্টিমাইজ করা হোস্ট কনটেক্সট লোডিং এবং উন্নত হোস্ট লোড, স্টার্টআপের সময় কাটছে (ডিবেঞ্জিন, ডেমন)। ([#22446](https://github.com/netdata/netdata/pull/22446), [#23116](https://github.com/netdata/netdata/pull/23116), [@stelfrag](https://github.com/stelfrag))
+- অপ্টিমাইজড হেলথ ডিবি লুকআপ (স্বাস্থ্য)। ([#22246](https://github.com/netdata/netdata/pull/22246), [@stelfrag](https://github.com/stelfrag))
+- ML সনাক্তকরণ লুপে (ML) হোস্ট জুড়ে onewayalloc এরিনা পুনরায় ব্যবহার করা হয়েছে। ([#22250](https://github.com/netdata/netdata/pull/22250), [@stelfrag](https://github.com/stelfrag))
+- পিতা-মাতা এবং লক-মুক্ত হোস্ট স্ট্যাটাসে প্রতি-শিশু স্ট্রিমিং চার্ট যোগ করা হয়েছে, এবং প্রতি-শিশু জয়েন কী (পালস, স্ট্রিমিং) সহ রিসিভার ডিসকানেক্ট ডায়াগনস্টিকস। ([#22769](https://github.com/netdata/netdata/pull/22769), [#22784](https://github.com/netdata/netdata/pull/22784), [@ktsaou](https://github.com/ktsaou))
+- ইন-ফ্লাইট ACLK বার্তাগুলি নিরীক্ষণ করার জন্য একটি চার্ট যুক্ত করা হয়েছে, চাহিদা অনুযায়ী অন্তর্মুখী MQTT বাফার বৃদ্ধি করেছে এবং ক্লাউড অনুরোধগুলি (ACLK) প্রক্রিয়া করার সময় মেমরি কপিগুলি হ্রাস করেছে৷ ([#22493](https://github.com/netdata/netdata/pull/22493), [#22757](https://github.com/netdata/netdata/pull/22757), [#22878](https://github.com/netdata/netdata/pull/22878), [@stelfrag](https://github.com/stelfrag), [@ktsaou](https://github.com/ktsaou))
+- ACLK নোড ম্যানিফেস্ট হ্যান্ডলিং, এবং উন্নত নোড ম্যানিফেস্ট ডেলিভারি নির্ভরযোগ্যতা এবং পেসিং সহ ফাংশন ম্যানিফেস্ট জেনারেশন যোগ করা হয়েছে, তাই Netdata ক্লাউড শিখেছে কোন নোড বারবার প্রোবিং ছাড়াই এক্সপোজ করে (ডেমন, ACLK)। ([#23303](https://github.com/netdata/netdata/pull/23303), [#23438](https://github.com/netdata/netdata/pull/23438), [@stelfrag](https://github.com/stelfrag))
+- নেটডাটা ক্লাউড (ডেমন) এ ক্ষণস্থায়ী নোড চিহ্নিতকরণ প্রচারিত। ([#23259](https://github.com/netdata/netdata/pull/23259), [@ktsaou](https://github.com/ktsaou))
+- উন্নত শিশু থেকে পিতামাতার ML প্রশিক্ষিত ডেটা, ML হোস্ট এবং চার্ট অ্যাক্সেস এবং ML মডেল মুছে ফেলার প্রশ্ন (ML)৷ ([#22156](https://github.com/netdata/netdata/pull/22156), [#22530](https://github.com/netdata/netdata/pull/22530), [#22559](https://github.com/netdata/netdata/pull/22559), [#22763](https://github.com/netdata/netdata/pull/22763), [@stelfrag](https://github.com/stelfrag))
+- হোস্ট বা চার্ট লেবেল পরিবর্তিত হলে সতর্কতার প্রোটোটাইপ পুনরায় প্রয়োগ করা হয় এবং হোস্ট লেবেল পুনরায় লোড করার পরে (স্বাস্থ্য) বাসি লেবেলগুলি সরিয়ে দেওয়া হয়। ([#22570](https://github.com/netdata/netdata/pull/22570), [#22571](https://github.com/netdata/netdata/pull/22571), [@stelfrag](https://github.com/stelfrag))
+- `UUIDMAP_PARTITIONS` বেড়ে 32 (libnetdata)। ([#22675](https://github.com/netdata/netdata/pull/22675), [@stelfrag](https://github.com/stelfrag))
+- গ্রেসফুল শাটডাউনে (ডেমন) মুলতুবি থাকা হোস্ট মেটাডেটা ফ্লাশ করা হয়েছে। ([#23120](https://github.com/netdata/netdata/pull/23120), [@ktsaou](https://github.com/ktsaou))
+- রেকর্ড করা মেট্রিক ধারণ শুরু হয় যখন এটির প্রথম পৃষ্ঠা ডেটা পায় (dbengine)। ([#23096](https://github.com/netdata/netdata/pull/23096), [@ktsaou](https://github.com/ktsaou))
+- উন্নত উইন্ডোজ সামঞ্জস্য (windows.plugin)। ([#21972](https://github.com/netdata/netdata/pull/21972), [@thiagoftsm](https://github.com/thiagoftsm))
+- ACLK সংযোগে (ACLK) প্রয়োজনীয় প্রসঙ্গ স্ন্যাপশট উন্নত করা হয়েছে। ([#21904](https://github.com/netdata/netdata/pull/21904), [@stelfrag](https://github.com/stelfrag))
+&lt;/বিস্তারিত&gt;
+&lt;বিস্তারিত খোলা&gt;
+&lt;summary&gt;&lt;b&gt;বাগ ফিক্স&lt;/b&gt;&lt;/summary&gt;
+- ফিক্সড কার্ডিনালিটি লিমিটিং: ক্র্যাশ, ডিফল্টরূপে শুধুমাত্র ফলাফল ডেটাসেট সীমিত করা, ডিটারমিনিস্টিক টাই-ব্রেকিং, মিশ্র ভাঁজগুলিতে আংশিক রিপোর্টিং, এবং `jsonwrap` v2 (api) এ ফোল্ড কাট প্রকাশ করা। ([#23108](https://github.com/netdata/netdata/pull/23108), [#23129](https://github.com/netdata/netdata/pull/23129), [#23131](https://github.com/netdata/netdata/pull/23131), [@ktsaou](https://github.com/ktsaou))
+- স্থির গোষ্ঠীর দ্বারা একত্রিতকরণের সঠিকতা: একটি মাত্রা ফিল্টার সহ দ্বিতীয় গ্রুপিং স্তরে শতাংশ, `sum`/`min`/`max`/`extremes` এবং শতাংশ, এবং একটি শূন্য-ডিনোগার্ড (পিএইচজেডজেড 7 পিএইচজেডমিন) সহ প্রতি-সারি অসঙ্গতি হার। ([#23035](https://github.com/netdata/netdata/pull/23035), [#23037](https://github.com/netdata/netdata/pull/23037), [#23097](https://github.com/netdata/netdata/pull/23097), [#23104](https://github.com/netdata/netdata/pull/23104), [@ktsaou](https://github.com/ktsaou))
+- সম্পূর্ণ ডেটাতে মিথ্যা আংশিক টীকা স্থির করা হয়েছে, কাঁচা আংশিক ট্রিমিং মেটাডেটা উন্মুক্ত করা হয়েছে এবং টিয়ার কোয়েরির প্রথম বালতি (api) থেকে প্রাক-উইন্ডো স্টোরেজ পয়েন্ট বাদ দেওয়া হয়েছে। ([#22953](https://github.com/netdata/netdata/pull/22953), [#23114](https://github.com/netdata/netdata/pull/23114), [#23127](https://github.com/netdata/netdata/pull/23127), [@ktsaou](https://github.com/ktsaou))
+- সাব-রেজোলিউশন উইন্ডোজ (dbengine) এর জন্য স্থির ক্যোয়ারী স্তর নির্বাচন। ([#22495](https://github.com/netdata/netdata/pull/22495), [@ktsaou](https://github.com/ktsaou))
+- `csvjsonarray` টাইমস্ট্যাম্পগুলি সর্বদা সাংখ্যিক, এবং v1 JSON ফর্ম্যাটারগুলিতে (api) মাত্রার নামগুলি তৈরি করে৷ ([#23117](https://github.com/netdata/netdata/pull/23117), [#23216](https://github.com/netdata/netdata/pull/23216), [@ktsaou](https://github.com/ktsaou))
+- স্থির `method=anomaly-rate` প্রতিটি পথের (ওজন) উপর অসঙ্গতি-বিট বিকল্প বোঝাতে। ([#23212](https://github.com/netdata/netdata/pull/23212), [@ktsaou](https://github.com/ktsaou))
+- স্ট্রিমিং সাবসিস্টেমে `%ld` এর সাথে স্থির `time_t` মানগুলি লগ করা হচ্ছে, যা 32-বিট প্ল্যাটফর্মগুলিতে লগগুলিতে ভুল টাইমস্ট্যাম্প এবং সময়কাল তৈরি করেছে যেখানে `time_t` `long` এর চেয়ে প্রশস্ত; তারা এখন স্পষ্ট `int64_t` কাস্ট (স্ট্রিমিং) সহ `PRId64` ব্যবহার করে। ([#23397](https://github.com/netdata/netdata/pull/23397), [@stelfrag](https://github.com/stelfrag))
+- স্ট্রিমিংয়ের সময় স্থানীয় ভনোডের একচেটিয়া মালিকানা নিশ্চিত করা হয়েছে (vnode)। ([#23388](https://github.com/netdata/netdata/pull/23388), [@stelfrag](https://github.com/stelfrag))
+- লিসেন ব্যাকলগ ঠিক করা হয়েছে এবং স্পন সার্ভারের (ডেমন) জন্য একটি ব্যাকলগ লিসেনার টেস্ট যোগ করা হয়েছে। ([#23380](https://github.com/netdata/netdata/pull/23380), [@stelfrag](https://github.com/stelfrag))
+- `nd-run` এর নিজস্ব পরিবেশ পরিষ্কার করা বন্ধ করে, `setenv` (ডেমন) এ একটি macOS SIGSEGV ঠিক করা। ([#23423](https://github.com/netdata/netdata/pull/23423), [@stelfrag](https://github.com/stelfrag))
+- RAM মোড এবং সমস্ত ইঞ্জিনে চার্ট/ডাইমেনশন মন্থনে দুটি মেমরি লিক এবং RAM মোডে মেটাডেটা ক্লিনআপ (ডিবেঞ্জিন) সংশোধন করা হয়েছে। ([#23254](https://github.com/netdata/netdata/pull/23254), [#23256](https://github.com/netdata/netdata/pull/23256), [@stelfrag](https://github.com/stelfrag))
+- রিসিভার বিস্ফোরণে (স্ট্রিমিং) `_is_parent` লেবেল আপডেট স্থির করা হয়েছে। ([#22902](https://github.com/netdata/netdata/pull/22902), [@ktsaou](https://github.com/ktsaou))
+- উইন্ডোজে পাইপ পোল পাথ থেকে সকেটগুলি বাদ দিয়ে স্থির করা হয়েছে যাতে স্ট্রিমিং কাজগুলি গ্রহণ করে (স্ট্রিমিং)৷ ([#22789](https://github.com/netdata/netdata/pull/22789), [@stelfrag](https://github.com/stelfrag))
+- যখন `inet_diag` হ্যান্ডলার অনুপস্থিত (নেটওয়ার্ক-ভিউয়ার) তখন UDP সকেট ফলব্যাক স্থির করা হয়েছে। ([#23091](https://github.com/netdata/netdata/pull/23091), [@ktsaou](https://github.com/ktsaou))
+- `url_percent_escape_decode` (libnetdata) এ পড়া একটি সীমার বাইরে স্থির করা হয়েছে। ([#22965](https://github.com/netdata/netdata/pull/22965), [@jmestwa-coder](https://github.com/jmestwa-coder))
+- ক্রমবর্ধমান মাত্রাগুলিতে স্বাস্থ্য `sum` লুকআপ এবং সংরক্ষণাগারভুক্ত মাত্রাগুলির (স্বাস্থ্য) জন্য ক্রমবর্ধমান মাত্রাগুলিতে `sum` স্থির করা হয়েছে৷ ([#22554](https://github.com/netdata/netdata/pull/22554), [#22580](https://github.com/netdata/netdata/pull/22580), [@Kelpy2004](https://github.com/Kelpy2004), [@stelfrag](https://github.com/stelfrag))
+- কী-মান পরিবর্তন এবং ডুপ্লিকেট অপসারণ (dbengine) পরিচালনা করতে স্থির লেবেল মাইগ্রেশন লজিক। ([#22586](https://github.com/netdata/netdata/pull/22586), [@stelfrag](https://github.com/stelfrag))
+- `aclk_host_config` প্রকাশের জন্য স্থির মেমরি অর্ডারিং (ACLK)। ([#22429](https://github.com/netdata/netdata/pull/22429), [@stelfrag](https://github.com/stelfrag))
+- অপ্রচলিত চার্ট ক্লিনআপের সময় হোস্ট স্ট্যাটাস স্টলগুলি প্রতিরোধ করা হয়েছে এবং এটি থেকে একটি অপ্রয়োজনীয় প্রতি-হোস্ট প্রতিলিপি গেট সরিয়ে দেওয়া হয়েছে (dbengine)। ([#22467](https://github.com/netdata/netdata/pull/22467), [#22539](https://github.com/netdata/netdata/pull/22539), [@stelfrag](https://github.com/stelfrag))
+- একটি স্ট্রিমিং সংযোগ (স্ট্রিমিং) গ্রহণ করার সময় একটি অনুপস্থিত প্রোগ্রাম নামের জন্য পরীক্ষা করা হয়েছে৷ ([#22520](https://github.com/netdata/netdata/pull/22520), [@stelfrag](https://github.com/stelfrag))
+- MCP শাটডাউন সিকোয়েন্স সামঞ্জস্য করা হয়েছে, এবং শুধুমাত্র MCP স্ট্রিমেবল HTTP পোস্ট-এর জন্য কোনো বডি ছাড়াই 202 রিটার্ন করেছে, যার হেডার CORS প্রিফ্লাইটে (MCP) মঞ্জুরি দিয়েছে। ([#22258](https://github.com/netdata/netdata/pull/22258), [#22452](https://github.com/netdata/netdata/pull/22452), [#22597](https://github.com/netdata/netdata/pull/22597), [@stelfrag](https://github.com/stelfrag), [@ktsaou](https://github.com/ktsaou), [@Copilot](Z150ZZ)
+- মেটাসিঙ্ক কর্মীরা শেষ করার পরে ML ডাটাবেস বন্ধ করে (ML)। ([#22562](https://github.com/netdata/netdata/pull/22562), [@stelfrag](https://github.com/stelfrag))
+- স্থির সোনারক্লাউড নিরাপত্তা হটস্পট এবং cgroup-নেটওয়ার্ক নেমস্পেস হ্যান্ডলিং (ডেমন)। ([#22460](https://github.com/netdata/netdata/pull/22460), [@ktsaou](https://github.com/ktsaou))
+- CVE-2026-33186 (বিল্ড) এর জন্য `google.golang.org/grpc` 1.79.3-এ আপগ্রেড করা হয়েছে। ([d6fb820b](https://github.com/netdata/netdata/commit/d6fb820b52bb91790ef6c234baf1aea382a1ef86), OrbisAI নিরাপত্তা)
+- চ্যাপ্টা করার সময় দ্বিগুণ করার জন্য জোর করেনি, এবং একটি প্রতিক্রিয়া সহায়তা বার্তা (otel.plugin) ঠিক করেছে। ([#22418](https://github.com/netdata/netdata/pull/22418), [#22820](https://github.com/netdata/netdata/pull/22820), [@vkalintiris](https://github.com/vkalintiris))
+- এছাড়াও 2.10.x প্যাচ লাইনে স্থির করা হয়েছে এবং এখানে অন্তর্ভুক্ত করা হয়েছে: ACLK SIGABRT এবং সীমাহীন CPU স্পিন, প্রকাশের ব্যর্থতার উপর অবিকৃত `packet_id`, DBENGINE PGC রেস এবং দূষিত-ফাইল হার্ডনিং, SQLite ডেটা যাচাইকরণ, ডাইমেনশন-ক্রিয়েশন ডেলিভারিং ক্রিয়েশন ডেলিভারি, ক্রিয়েশন ডেলিভারি ক্রিয়েশন ডেলিভারি। ডেটা, বড় আকারের ZSTD ফ্রেম, রেপ্লিকেশন কাউন্টার লিক, সতর্কতা বিজ্ঞপ্তি অপেক্ষা বাউন্ড, ML ডাটাবেস দুর্নীতি সুরক্ষা, `/api/v3/settings` ACL, `csvjsonarray` অবৈধ JSON, ARAL এবং অভিধান রেস, মারাত্মক-হ্যান্ডলার মাস্কিং ফিক্স, উইন্ডোজ ইভেন্ট, জেডজেডপিএইচ 18, উইন্ডোজ, ইভেন্ট রিপ্লিকেশন হার্ডওয়্যার সনাক্তকরণ, SQLite UUID হ্যান্ডলিং এবং ত্রুটি রিপোর্টিং, এবং অপুনরুদ্ধারযোগ্য লেখার ত্রুটিগুলিতে ডেটাফাইল ঘূর্ণন। ([#22108](https://github.com/netdata/netdata/pull/22108), [#22212](https://github.com/netdata/netdata/pull/22212), [#22233](https://github.com/netdata/netdata/pull/22233), [#22294](https://github.com/netdata/netdata/pull/22294), [#22309](https://github.com/netdata/netdata/pull/22309), [#22233](ZZPH823), [#22326](https://github.com/netdata/netdata/pull/22326), [#22367](https://github.com/netdata/netdata/pull/22367), [#22400](https://github.com/netdata/netdata/pull/22400), [#22417](https://github.com/netdata/netdata/pull/22417), [#22419](https://github.com/netdata/netdata/pull/22419), [#ZZZ1824, [#22438](https://github.com/netdata/netdata/pull/22438), [#22448](https://github.com/netdata/netdata/pull/22448), [#22466](https://github.com/netdata/netdata/pull/22466), [#22478](https://github.com/netdata/netdata/pull/22478), [#22492](https://github.com/netdata/netdata/pull/22492), [#ZZZ7504), [#22509](https://github.com/netdata/netdata/pull/22509), [#22514](https://github.com/netdata/netdata/pull/22514), [#22626](https://github.com/netdata/netdata/pull/22626), [#22671](https://github.com/netdata/netdata/pull/22671), [#22679](https://github.com/netdata/netdata/pull/22679), [#ZZPH888), [#ZZPH888] [#22725](https://github.com/netdata/netdata/pull/22725), [#22756](https://github.com/netdata/netdata/pull/22756), [#22830](https://github.com/netdata/netdata/pull/22830), [#22835](https://github.com/netdata/netdata/pull/22835), [#22872](https://github.com/netdata/netdata/pull/22872), [#ZZZPH889), [#ZZPH889], [#22896](https://github.com/netdata/netdata/pull/22896), [#22942](https://github.com/netdata/netdata/pull/22942), [#23048](https://github.com/netdata/netdata/pull/23048), [#23056](https://github.com/netdata/netdata/pull/23056), [#23074](https://github.com/netdata/netdata/pull/23074), [#https://github.com/netdata/netdata/pull/23074), [#https://github.com/netdata/netdata/pull/22942), [#2315] [#23118](https://github.com/netdata/netdata/pull/23118))
+&lt;/বিস্তারিত&gt;
+&lt;বিস্তারিত&gt;
+&lt;summary&gt;&lt;b&gt;অন্যান্য&lt;/b&gt;&lt;/summary&gt;
+- ডাটাবেস ইঞ্জিন, স্ট্রিমিং, ACLK, স্বাস্থ্য, ML এবং libnetdata জুড়ে একটি বৃহৎ চলমান স্থিতিশীলতা এবং মেমরি-নিরাপত্তা প্রচেষ্টা প্রদান করেছে, 87টি ক্রমবর্ধমান অংশে বিস্তৃত। ([#22900](https://github.com/netdata/netdata/pull/22900)-[#23226](https://github.com/netdata/netdata/pull/23226), [@stelfrag](https://github.com/stelfrag))
+- 20টি অংশ জুড়ে কভারিটি এবং সোনার অডিট, এছাড়াও অতিরিক্ত কভারিটি এবং সোনার ক্লিনআপগুলির দ্বারা স্থির মেমরি-নিরাপত্তা এবং সঠিকতা বাগগুলি প্রকাশিত হয়েছে৷ ([#22266](https://github.com/netdata/netdata/pull/22266), [#22267](https://github.com/netdata/netdata/pull/22267), [#22268](https://github.com/netdata/netdata/pull/22268), [#22270](https://github.com/netdata/netdata/pull/22270), [#22279](https://github.com/netdata/netdata/pull/22279), [#22228](https://github.com/netdata/netdata/pull/22279), [#22228] [#22281](https://github.com/netdata/netdata/pull/22281), [#22293](https://github.com/netdata/netdata/pull/22293), [#22329](https://github.com/netdata/netdata/pull/22329)–[#22340](https://github.com/netdata/netdata/pull/22340), [#22760](https://github.com/netdata/netdata/pull/22760), [#Z1283), [#2283] [@stelfrag](https://github.com/stelfrag), [@ktsaou](https://github.com/ktsaou))
+- C11+ সামঞ্জস্যের (বিল্ড) জন্য দাবি, ডেমন, ডিবেঞ্জিন, স্বাস্থ্য, লিবনেটডেটা, স্ট্রিমিং এবং ওয়েব জুড়ে পরিবর্তনশীল-দৈর্ঘ্যের অ্যারেগুলি সরানো হয়েছে। ([#22114](https://github.com/netdata/netdata/pull/22114), [#22209](https://github.com/netdata/netdata/pull/22209), [#22218](https://github.com/netdata/netdata/pull/22218), [#22276](https://github.com/netdata/netdata/pull/22276), [@thiagoftsm](https://github.com/thiagoftsm)
+- অ্যাকুয়ার-সাইট ফাংশনের নাম ইনলাইনে সংরক্ষণ করতে রিফ্যাক্টর করা `SPINLOCK_TRACKED`, এবং rw-spinlock API (libnetdata) এর জন্য নির্ধারক ইউনিট পরীক্ষা যোগ করা হয়েছে। ([#22659](https://github.com/netdata/netdata/pull/22659), [#22890](https://github.com/netdata/netdata/pull/22890), [@stelfrag](https://github.com/stelfrag))
+- অপ্রচলিত `bzero` এবং `usleep` পোর্টেবল র‌্যাপার (libnetdata) দিয়ে প্রতিস্থাপন করা হয়েছে। ([#22566](https://github.com/netdata/netdata/pull/22566), [@stelfrag](https://github.com/stelfrag))
+- ক্যোয়ারী ইঞ্জিনকে ছোট ফাইলে বিভক্ত করুন (api)। ([#22187](https://github.com/netdata/netdata/pull/22187), [@ktsaou](https://github.com/ktsaou))
+- রিফ্যাক্টর করা চার্ট/ডাইমেনশন/লেবেল ক্লিনআপ ফাংশন, এবং `NETDATA_ARAL_INTERNAL_CHECKS` সক্ষম হলে ARAL কোড পরিষ্কার করা হয় (dbengine, libnetdata)। ([#22431](https://github.com/netdata/netdata/pull/22431), [#22435](https://github.com/netdata/netdata/pull/22435), [#22581](https://github.com/netdata/netdata/pull/22581), [@stelfrag](https://github.com/stelfrag))
+- alk-স্কিমগুলিকে বাম্প করা হয়েছে এবং Buf v2 প্রোটো লেআউটে (ACLK) অভিযোজিত হয়েছে৷ ([#22662](https://github.com/netdata/netdata/pull/22662), [@stelfrag](https://github.com/stelfrag))
+- ACLK সংযোগ অবস্থার জন্য একটি অপ্রয়োজনীয় স্থিতি বার্তা সরানো হয়েছে, এবং সক্রিয় প্রসঙ্গ চেকপয়েন্ট লগগুলি `NOTICE` থেকে `DEBUG` (ACLK, dbengine) এ স্যুইচ করেছে৷ ([#22758](https://github.com/netdata/netdata/pull/22758), [#23247](https://github.com/netdata/netdata/pull/23247), [@stelfrag](https://github.com/stelfrag))
+- গাছ থেকে `mcp-web-client` এবং `mcp-test-client` সরানো হয়েছে (MCP)। ([#22257](https://github.com/netdata/netdata/pull/22257), [@ktsaou](https://github.com/ktsaou))
+- অবদানকারীদের জন্য একটি স্টেটমেন্ট অফ ওয়ার্ক (SOW) সিস্টেম যুক্ত করা হয়েছে, SOWs এবং স্পেক্স শুধুমাত্র স্থানীয়-প্রতি-ওয়ার্কট্রি অরিজিন লিঙ্কিং দিয়ে তৈরি করা হয়েছে, ক্রস-টুল AI এজেন্ট সামঞ্জস্যের জন্য সংগ্রহস্থলকে বুটস্ট্র্যাপ করা হয়েছে এবং একটি ইঞ্জিনিয়ারিং টাস্ক ইস্যু টেমপ্লেট যোগ করা হয়েছে। ([#22295](https://github.com/netdata/netdata/pull/22295), [#22363](https://github.com/netdata/netdata/pull/22363), [#22388](https://github.com/netdata/netdata/pull/22388), [#22606](https://github.com/netdata/netdata/pull/22606), [#22615](https://github.com/netdata/netdata/pull/22615), [#https://github.com/netdata/netdata/pull/22615), [#Z4Z2263] [#22873](https://github.com/netdata/netdata/pull/22873), [#22899](https://github.com/netdata/netdata/pull/22899), [@ktsaou](https://github.com/ktsaou), [@ilyam8](https://github.com/ilyam8))
+- রানটাইম মেট্রিক্স শাটডাউন পরীক্ষাকে স্থিতিশীল করে এবং ডায়নামিক কনফিগারেশন ইউনিট টেস্ট (পরীক্ষা) ঠিক করে। ([#22169](https://github.com/netdata/netdata/pull/22169), [#22506](https://github.com/netdata/netdata/pull/22506), [@ktsaou](https://github.com/ktsaou), [@stelfrag](https://github.com/stelfrag))
+&lt;/বিস্তারিত&gt;
+## অবচয় বিজ্ঞপ্তি &lt;a id=&quot;v2110-deprecation-notice&quot;&gt;&lt;/a&gt;
+### এই রিলিজে পরিবর্তন করা হয়েছে
+- Prometheus সংগ্রাহকের `label_prefix` বিকল্পটি সরানো হয়েছে। নতুন ব্যবহার করুন
+  [রিবেলিং ইঞ্জিন](https://learn.netdata.cloud/docs/collecting-metrics/prometheus-metric-relabeling)
+  পরিবর্তে ([#22668](https://github.com/netdata/netdata/pull/22668))
+- Go `sensors` সংগ্রাহক সরানো হয়েছে। লিনাক্স হার্ডওয়্যার সেন্সর সি libsensors মডিউল দ্বারা সংগ্রহ করা হয়েছে
+  `debugfs.plugin` থেকে v2.2.0, তাই কোনো পদক্ষেপের প্রয়োজন নেই। ([#23237](https://github.com/netdata/netdata/pull/23237))
+- Fedora 42 এবং openSUSE Leap 15.6 আর নির্মিত বা পরীক্ষিত নয়, আপস্ট্রিম-অফ-লাইফ অনুসরণ করে।
+  ([#22239](https://github.com/netdata/netdata/pull/22239), [#22240](https://github.com/netdata/netdata/pull/22240))
+- `systemd-journal.plugin` আর OpenTelemetry জার্নাল আবিষ্কার করে না; `otel-plugin` এখন সেই পথের মালিক। OTel লগ
+  আগের মতই সংগ্রহ করা এবং জিজ্ঞাসা করা চালিয়ে যেতে হবে, তাই কোন পদক্ষেপের প্রয়োজন নেই।
+  ([#22572](https://github.com/netdata/netdata/pull/22572))
+- এই রিলিজ দিয়ে শুরু করে, Netdata RPM প্যাকেজ তৈরির জন্য CPack ব্যবহার করে আমাদের RPM নিয়ে এসেছে
+  আমরা যেভাবে কিছুক্ষণ ধরে ডিইবি প্যাকেজগুলি পরিচালনা করছি তার সাথে সঙ্গতিপূর্ণ প্যাকেজ তৈরি। এই শুধুমাত্র প্রাসঙ্গিক হতে হবে
+  যারা আমাদের বিদ্যমান RPM প্যাকেজিং কোড ব্যবহার করে Netdata-এর নিজস্ব RPM প্যাকেজ তৈরি করছেন তাদের জন্য। পুরানো RPM
+  এই রিলিজের জন্য প্যাকেজিং কোড রাখা হচ্ছে, কিন্তু আমাদের o এর জন্য অব্যবহৃত
+---
+&gt; **উৎস** [নেটডেটা/নেটডেটা](https://github.com/netdata/netdata) · `v2.11.0` · 2026-08-12 · [আপস্ট্রিম রিলিজ](https://github.com/netdata/netdata/releases/tag/v2.11.0)
+*সূচীকরণের জন্য মিরর করা শব্দগুচ্ছ। সমস্ত অধিকার আপস্ট্রিম প্রকল্পের অন্তর্গত।*</section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release notes আপস্ট্রিম প্রকল্প থেকে আসে এবং নীচে সম্পূর্ণ রাখা হয়। এই পৃষ্ঠায় আপগ্রেডের রায়, চিত্র এবং বিশ্লেষণগুলি STAGS দ্বারা লেখা হয়েছে৷ কপিরাইট আপস্ট্রিম লেখকদের সাথে থাকে। </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/netdata/2.11.1"> <span class="k">← পরবর্তী</span> <span class="t">v2.11.1</span> </a> <a href="/releases/netdata/2.10.4"> <span class="k">আগের →</span> <span class="t">v2.10.4</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/netdata/netdata/releases/tag/v2.11.0" target="_blank" rel="noopener"> <span>GitHub-এ আসল</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/netdata/netdata" target="_blank" rel="noopener"> <span>netdata/netdata</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">এই পৃষ্ঠায়</summary> <nav> <a href="#" class>হাইলাইট</a><a href="#" class>সূচিপত্র</a><a href="#" class>প্রকাশের সারাংশ &lt;a id=&quot;v2110-release-summary&quot;&gt;&lt;/a&gt;</a><a href="#" class>রিলিজ হাইলাইট &lt;a id=&quot;v2110-release-highlights&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">নেটওয়ার্ক মনিটর ড্যাশবোর্ড — প্রযুক্তিগত পূর্বরূপ &lt;a id=&quot;v2110-highlight-network-monitor&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">নেটওয়ার্ক প্রবাহ: NetFlow, IPFIX এবং sFlow — প্রযুক্তিগত পূর্বরূপ &lt;a id=&quot;v2110-highlight-network-flows&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">নেটওয়ার্ক টপোলজি এবং অ্যাপ্লিকেশন নির্ভরতা — প্রযুক্তিগত পূর্বরূপ &lt;a id=&quot;v2110-highlight-topology&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">SNMP ট্র্যাপ লিসেনার &lt;a id=&quot;v2110-highlight-snmp-traps&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">প্রসারিত SNMP ডিভাইস কভারেজ &lt;a id=&quot;v2110-highlight-snmp-coverage&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">লগস: OpenTelemetry ইনজেশন এবং একটি ইউনিফাইড লগ ইঞ্জিন &lt;a id=&quot;v2110-highlight-otel-logs&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">AWS ক্লাউডওয়াচ কালেক্টর &lt;a id=&quot;v2110-highlight-cloudwatch&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">নতুন সংগ্রাহক &lt;a id=&quot;v2110-highlight-new-collectors&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">এন্ডপয়েন্ট মনিটরিং: macOS, Windows, FreeBSD এবং Linux &lt;a id=&quot;v2110-highlight-endpoints&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">Prometheus কালেক্টর ওভারহল &lt;a id=&quot;v2110-highlight-prometheus&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">কোয়েরি ইঞ্জিন এবং API &lt;a id=&quot;v2110-highlight-queries&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">নেটডেটা ক্লাউড: AI সমস্যা সমাধান এবং MCP &lt;a id=&quot;v2110-highlight-cloud-ai&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">নেটডেটা ক্লাউড: সতর্কতা এবং বিজ্ঞপ্তি &lt;a id=&quot;v2110-highlight-cloud-alerts&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">নেটডেটা ক্লাউড: ফ্লিট ম্যানেজমেন্ট এবং স্কেল &lt;a id=&quot;v2110-highlight-cloud-nav&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">নেটডেটা ক্লাউড: ড্যাশবোর্ড এবং চার্ট &lt;a id=&quot;v2110-highlight-cloud-dashboards&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">নিরাপত্তা শক্ত করা &lt;a id=&quot;v2110-highlight-security&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">RHEL 7.x, CentOS 7.x, এবং Amazon Linux 2 &lt;a id=&quot;v2110-highlight-rhel7-eol&quot;&gt;&lt;/a&gt; এর জন্য সম্পূর্ণ সমর্থনের সমাপ্তি</a><a href="#" class>স্বীকৃতি &lt;a id=&quot;v2110-acknowledgments&quot;&gt;&lt;/a&gt;</a><a href="#" class>অবদান &lt;a id=&quot;v2110-contributions&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">সংগ্রাহক &lt;a id=&quot;v2110-contributions-collectors&quot;&gt;&lt;/a&gt;</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">সংস্করণ ইতিহাস</summary> <ul class="rail-list"> <li> <a href="/releases/netdata/2.12.3"> <span class="v">v2.12.3</span> <span class="d">26-11-04</span> </a> </li><li> <a href="/releases/netdata/2.12.2"> <span class="v">v2.12.2</span> <span class="d">26-10-23</span> </a> </li><li> <a href="/releases/netdata/2.12.1"> <span class="v">v2.12.1</span> <span class="d">26-10-08</span> </a> </li><li> <a href="/releases/netdata/2.12.0"> <span class="v">v2.12.0</span> <span class="d">26-09-30</span> </a> </li><li> <a href="/releases/netdata/2.11.1"> <span class="v">v2.11.1</span> <span class="d">26-09-16</span> </a> </li><li> <a href="/releases/netdata/2.11.0" aria-current="true"> <span class="v">v2.11.0</span> <span class="d">26-08-12</span> </a> </li><li> <a href="/releases/netdata/2.10.4"> <span class="v">v2.10.4</span> <span class="d">26-07-15</span> </a> </li><li> <a href="/releases/netdata/2.10.3"> <span class="v">v2.10.3</span> <span class="d">26-04-27</span> </a> </li> </ul> <a href="/bn/releases/netdata" class="mono rail-all"> সমস্ত 23 দেখুন →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/bn/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>ওপেন সোর্স রিলিজ ইন্টেলিজেন্স, প্রতিদিন প্রকাশিত।</p> </div> <div class="footer-col"> <h3>ট্র্যাক</h3> <ul> <li><a href="/bn/releases">মুক্তি দেয়</a></li> <li><a href="/bn/projects">প্রকল্প</a></li> <li><a href="/bn/releases.xml">আরএসএস ফিড</a></li> </ul> </div> <div class="footer-col"> <h3>সংরক্ষণাগার</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">চীনা সংরক্ষণাগার</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">প্রযুক্তিগত নোট</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>মেটা</h3> <ul> <li><a href="/privacy">গোপনীয়তা নীতি</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note তাদের আপস্ট্রিম প্রকল্পের অন্তর্গত।</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="অনুসন্ধান রিলিজ"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="রিলিজ, প্রকল্প, সংস্করণ অনুসন্ধান করুন..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

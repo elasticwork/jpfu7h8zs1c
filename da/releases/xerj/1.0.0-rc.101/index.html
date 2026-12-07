@@ -1,0 +1,741 @@
+<!DOCTYPE html><html lang="da" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>xerj v1.0.0-rc.101 — STAGS NextStack</title><meta name="description" content="rc.101: XERJ-Query — the engine answers facts and counting questions from a model that runs on CPU, off by default. This release ships XERJ-Query compiled into the binary and serves it over /facts on a node started with…"><meta name="keywords" content="open source release notes, release tracker, changelog aggregator, breaking change, deprecation tracker, Kafka releases, Spring Boot releases, Kubernetes releases"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/da/releases/xerj/1.0.0-rc.101/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/da/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="xerj v1.0.0-rc.101 — STAGS NextStack"><meta property="og:description" content="rc.101: XERJ-Query — the engine answers facts and counting questions from a model that runs on CPU, off by default. This release ships XERJ-Query compiled into the binary and serves it over /facts on a node started with…"><meta property="og:url" content="https://www.stags.cn/da/releases/xerj/1.0.0-rc.101/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="da"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"da","description":"STAGS indekserer release note'er fra infrastruktur- og kunstig intelligens-projekter – brud på ændringer, udfasninger og migreringer – i ét engelsk-første feed.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/da/releases/xerj/1.0.0-rc.101/#article","headline":"xerj v1.0.0-rc.101 release notes","datePublished":"2026-11-05","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/xerj-org/xerj"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Gå til indhold</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/da/" class="brand" aria-label="STAGS NextStack — Open source-udgivelsesintelligens"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/da/releases">Udgivelser</a><a href="/da/projects">Projekter</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/da/releases" class="navmenu-item">Udgivelser</a><a href="/da/projects" class="navmenu-item">Projekter</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Søg udgivelser"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Søge</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Sprog"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">DA</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Sprog"> <p class="langmenu-head">Sprog</p> <a class="langmenu-item" href="/releases/xerj/1.0.0-rc.101/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/xerj/xerj_1.0.0-rc.101" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/xerj/1.0.0-rc.101/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/xerj/1.0.0-rc.101/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/xerj/1.0.0-rc.101/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/xerj/1.0.0-rc.101/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/xerj/1.0.0-rc.101/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/xerj/1.0.0-rc.101/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/xerj/1.0.0-rc.101/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/xerj/1.0.0-rc.101/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/xerj/1.0.0-rc.101/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/xerj/1.0.0-rc.101/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/xerj/1.0.0-rc.101/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/xerj/1.0.0-rc.101/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/xerj/1.0.0-rc.101/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/xerj/1.0.0-rc.101/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/xerj/1.0.0-rc.101/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/xerj/1.0.0-rc.101/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/xerj/1.0.0-rc.101/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/xerj/1.0.0-rc.101/" hreflang="da" lang="da" aria-current="true" data-on="true"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/xerj/1.0.0-rc.101/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/xerj/1.0.0-rc.101/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/xerj/1.0.0-rc.101/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/xerj/1.0.0-rc.101/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/xerj/1.0.0-rc.101/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/xerj/1.0.0-rc.101/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/xerj/1.0.0-rc.101/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/xerj/1.0.0-rc.101/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/xerj/1.0.0-rc.101/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/xerj/1.0.0-rc.101/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/xerj/1.0.0-rc.101/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/xerj/1.0.0-rc.101/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/xerj/1.0.0-rc.101/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/xerj/1.0.0-rc.101/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/xerj/1.0.0-rc.101/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/da/">Hjem</a> <span class="sep">/</span> <a href="/da/releases">Udgivelser</a> <span class="sep">/</span> <a href="/da/releases/xerj">xerj</a> </nav> <h1 class="detail-title"> <span class="p">xerj</span> v1.0.0-rc.101 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Redaktionel</span>  <span class="sep" aria-hidden="true"></span> <span>7845 oe · 36 min læst</span>  <span class="by-mode mode-mirror">Ordret spejl</span> </div> <div class="detail-meta"> <span class="chip chip--pre">pre-release</span> <span><span class="k">Udgivet</span>Nov 5, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/xerj-org/xerj" target="_blank" rel="noopener"> <span class="k">Kilde</span>xerj-org/xerj </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/xerj/1.0.0-rc.101/"> Engelsk original </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/da/releases/xerj/1.0.0-rc.101/">Kopiér link</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Denne side er maskinoversat. Den engelske originaltekst er referencen.</p>      <section data-strength="weak" class="prose analysis-body"><h1>xerj v1.0.0-rc.101</h1>
+<h2>[1.0.0-rc.101] - 2026-11-05</h2>
+<p><strong>rc.101: XERJ-Query — motoren besvarer fakta og tæller spørgsmål fra en
+model, der kører på CPU, slået fra som standard.</strong> Denne udgivelse leveres XERJ-Query kompileret
+ind i det binære og serverer det over <code>/_facts</code> på en node startet med
+<code>--facts-model-dir &lt;DIR&gt;</code>: skriv fakta til et navneområde, spørg et naturligt sprog
+spørgsmål, og læs et <em>verificeret</em> svar med dets citerede beviser og det nøjagtige
+program, der producerede det. Tællespørgsmål (&quot;hvor mange ... over ...?&quot;) besvares
+af en eksakt eksekutør, kun serveret når to uafhængigt seedede modeller er enige om
+programmet. Modellen sendes som et separat frigivelsesaktiv, som kan byttes
+<code>xerj-model-bundle-v1</code> bibliotek (FP16-vægte, serveret på CPU med en int8-guard
+kodning af de samme vægte — ingen GPU, intet forlader maskinen). På det ærlige
+XERJ Score v2 (kredit målt mod Opus 5.5 = 100 på fakta + tæller
+evaluering) den afsendte pakke, <code>candidate_a_s47</code>, scorer <strong>90.29</strong> på
+standard eval — ikke det friske/forseglede sæt; robusthed over for nye formuleringer og
+Fresh-set optælling måles ikke særskilt for dette bundt. Motoren tjener
+det evaluerede bundt nøjagtigt: en byte-for-byte-gengivelse af dens svar på tværs
+alle 2.387 evalueringspunkter. Uden flaget er en node noden rc.100 var: nej
+<code>/_facts</code>-rute, ingen modelbelastning, samme MCP-værktøjsliste.</p>
+<h3>Opgraderingsnoter — læs før du starter rc.101 på en eksisterende datamappe</h3>
+<ul>
+<li><strong>ENVÆGS OPGRADERING AF DATA-DIRECTORY.</strong> rc.101 skriver nye segmenter som ZPS4-opslag
+og gemmer tekstkolonner som rækkeordbogsblokke <strong>som standard</strong>. Den første
+flush flytter databiblioteket til on-disk format <strong>4</strong>; rc.100 og hver
+tidligere build skrivebeskyttet format 3 og afvis en sådan mappe ved åben (&quot;skrevet
+af en nyere xerj&quot;). En datamappe, som rc.101 har skrevet til <strong>kan ikke være det
+åbnet af rc.100 igen</strong> — tag en sikkerhedskopi eller et snapshot før første start hvis
+du skal muligvis rulle tilbage. For at fortsætte med at skrive format 3 opslag, indstil
+<code>XERJ_FTS_POST_CODEC=packed</code> før den første rc.101-start (og
+<code>XERJ_STORED_ROW_BLOCKS=0</code> for at beholde det gamle layout med lagret tekst); tilvalget
+positions-off tekstfelter (<code>index_options: docs|freqs</code>) flytter biblioteket til
+format 5. Disse standardindstillinger vil være på public <code>main</code> før rc.102, så en senere
+offentlig udgivelse åbner rc.101-mapper.</li>
+<li><strong>Herkomst.</strong> rc.101 binære filer er bygget fra et privat træ: offentligt
+<code>main</code> ved <code>3f6aefa8</code> plus XERJ-Query-motorbanerne (opbevaring, indtagelse, fakta
+ledninger) plus modelkasserne <code>xerj-infer</code>, <code>xerj-serve</code> og <code>xerj-exec</code>,
+som er licenseret <strong>Ejendomsbeskyttet</strong> og sendes kun som binært + modelbundt.
+Disse tre kasser er ikke Apache-2.0 og er ikke i det offentlige depot; den
+Apache-2.0 LICENS dækker motorkilden på <code>main</code>. Motorbanerne
+(ikke-proprietær) jord på offentlig <code>main</code> ved pull-anmodning før rc.102.</li>
+<li><strong>XERJ-forespørgsel er opt-in.</strong> Intet ændres for en node, der er startet som før. Den
+flag er <code>--facts-model-dir &lt;DIR&gt;</code>; se den første post under Tilføjet.</li>
+</ul>
+<h3>Tilføjet</h3>
+<ul>
+<li>XERJ-Query er opt-in. Det sendes kompileret og forbliver slukket indtil serveren
+er startet med <code>--facts-model-dir &lt;DIR&gt;</code> (eller <code>XERJ_FACTS_MODEL_DIR</code>; den
+flag vinder). Fra, en node opfører sig som rc.100 gjorde: hver <code>/_facts</code>-sti svarer
+404 <code>xerj_query_not_enabled</code> navngiver flaget, ingen modelbelastninger og ingen fakta
+tråden starter, har MCP-værktøjslisten ingen <code>xerj_facts_ask</code> (den offentliggjorte
+skema er den standardliste), og hukommelsesnavne og hjerner, der ender på
+<code>-facts</code> er igen almindelige navne. På gælder alt nedenfor; <code>xerj mcp</code>
+viser <code>xerj_facts_ask</code>, når den node, den proxyer, svarer <code>GET /_facts</code>
+(<code>XERJ_MCP_FACTS=on|off</code> bestemmer i stedet).</li>
+<li>Fakta i standard build: <code>/_facts</code>, <code>xerj_facts_ask</code> MCP-værktøjet og
+<code>_ask</code> med <code>decline_v2</code> som standardreglen (<code>verify: served</code> forbliver).
+Læs <code>final_status</code> og <code>final_answer</code>: under <code>decline_v2</code> den almindelige <code>status</code>
+og <code>answer</code> er de umarkerede programmer. Hvert <code>_ask</code>-svar har nu en
+<code>path</code> felt, <code>facts</code> eller <code>counting</code>, og et tællesvar rapporterer dets
+<code>program_sha256</code> og om partnermodellen var enig. <code>/_facts</code>-status
+bærer ikke længere et <code>&quot;spike&quot;: true</code>-flag og rapporterer nodens optælling
+stat. Uden en model er mappen XERJ-Query slukket (se indgangen ovenfor).</li>
+<li>Præcise tælle svar i standard build. Når noden startes med en
+modelbundt, der har en tællerolle (se &quot;Modelbundter&quot; nedenfor), a
+tællespørgsmål besvares af en nøjagtig udfører - RC4-tællestien
+(stack v6) i <code>xerj-infer</code> og <code>xerj_serve::counting</code> — og serveres kun når
+spørgsmålet dirigeret til optælling, dets hårde kontroller bestået, og en partnermodel
+produceret det samme program; ellers svarer faktastien under <code>decline_v2</code>.
+<code>xerj ask</code> CLI opnår den matchende tælleoperation. <code>COUNTING_OFF</code> nu
+gælder kun, når bundtet ikke har nogen tællerolle, eller dets tællemodel er det
+fraværende eller mislykkes dets belastningskontrol; i så fald bliver fakta ved med at tjene og kun
+tæller spørgsmål decline.
+<strong>Kendte begrænsninger ved at regne med rc.101 (målt på brugerskrevne fakta):</strong>
+tæller kun når hver kendsgerning af de talte emner bærer en
+stabil <code>subject_id</code> (én pr. emne, på hver kendsgerning om det); uden det
+antal er <code>INCOMPLETE</code> og svaret er <code>UNKNOWN</code> med <code>path: &quot;facts&quot;</code>. Den
+op-set er sæt tæller (&quot;hvor mange X har Y&quot;, eventuelt &quot;distinkt &lt;felt&gt;&quot;);
+summer, totaler og numeriske tærskler decline. Et serveret antal stemmer overens med
+medlemmer af det matchede sæt og kontrollerer ikke substantivet i spørgsmålet:
+&quot;Hvor mange enheder har Berlin-kontorerne i alt?&quot; over <code>office = Berlin</code>
+fakta uden <code>devices</code>-relation tjener som en verificeret optælling af personer
+(<code>path: &quot;counting&quot;</code>, <code>partner_agreement: true</code>, den samme <code>program_sha256</code> som
+&quot;hvor mange mennesker har kontor Berlin&quot;). Optælling af svar har ingen bevis-id
+ved design, og svaret navngiver kun programmet af <code>program_sha256</code>. Spørg
+for den medlemstype du mener og læs en optælling som et medlemstal.</li>
+<li>Modelbundter. <code>--facts-model-dir</code> (eller <code>XERJ_FACTS_MODEL_DIR</code>) kan pege på en bundt-mappe
+(<code>bundle.json</code>, skema <code>xerj-model-bundle-v1</code>), der har en <code>facts</code>-rolle og
+valgfri <code>counting/served</code> og <code>counting/partner</code> roller, hver en mappe
+med sin egen <code>manifest.json</code> og vægte. En mappe uden <code>bundle.json</code>
+forbliver en almindelig faktaeksport, som før. At erstatte en enkelt rolle er en mappe
+omdøb, mens noden er stoppet, uden ændring til <code>bundle.json</code> eller kode;
+load checks afviser en rolle, hvis vægt eller tokenizer-hash ikke matcher dens
+manifest, et serveret/partnerpar, der er uenige, eller et ukendt regelnavn.
+Serveringspræcision er pr. rolle i <code>bundle.json</code> (stadig <code>XERJ_FACTS_PRECISION</code>
+tilsidesætter fakta); vægte kan opbevares F32 eller F16 og begge udvides til f32 ved
+belastning, så ingen serveringsvej afhænger af, hvordan en model blev trænet. Se
+<a href="docs/MODEL_BUNDLE.md"><code>docs/MODEL_BUNDLE.md</code></a>.</li>
+<li><code>xerj-pagedir</code>, side-pointer-mapper med selvkontrollerende læsninger. Med
+<code>XERJ_AUTOINDEX_SOURCE_REF=1</code> og <code>XERJ_SOURCE_REF_DIR</code> sæt på client og
+server, lange JSONL-felter forbliver i den originale fil; en redigeret fil giver en
+fejl, aldrig forkert tekst. Fra som standard.</li>
+<li>Opt-in hub svar beviskvitteringer (Refs #1789, #1786): Rust opkald kan
+bind nøjagtige UTF-8-uddrag til fastgjorte kildebytes og eksporter SHA-256/JCS
+sporrapporter. MCP ask/def accepterer sporingsidentiteter gennem <code>evidence</code>;
+utilgængelige kildebytes eller kalibrering afholder sig eksplicit og eskalerer.
+Standard svar og hit wire felter er uændrede.</li>
+<li>En ren Rust cyber scope vagt (Refs #2767, #2769) med nøjagtigt værtsnavn/IP
+tilladelseslister, normaliserede CIDR'er, inklusive autorisationsvinduer, eksplicit
+repository-tekstpletter afvisning og ekko af omfang. Dette er en fælles planlægning
+primitiv, ikke en netværksscanner eller en kablet cyberopskrift.</li>
+<li>Opt-in-rådgivende Claude Code-søgningstip med <code>xerj init --hooks</code> på macOS/Linux
+(Refs #2642): Grep/Glob og gentagen læsning kan foreslå en citeret søgning, der omfatter
+den indekserede mappe og den konfigurerede loopback-knude, med en per-session-kvote.
+<code>--hooks --remove</code> bevarer andre hooks og sessionshukommelse.</li>
+<li>De samme rådgivende søgetips for Gemini CLI med <code>xerj init --hooks --host gemini</code> on macOS/Linux (Refs #2642). It writes an <code>AfterTool</code> gruppe til
+<code>.gemini/settings.json</code>, fordi <code>BeforeTool</code> ikke har noget felt, der når
+model, og et millisekund <code>timeout</code> som den vært forventer. Matchede værktøjer er
+<code>grep_search</code>, <code>search_file_content</code>, <code>glob</code> og <code>read_file</code>, forankret så MCP
+værktøjsnavne fanges ikke. Opsætning afvises, når værten har deaktiveret kroge.
+Kvoter, tællere og sikkerhedskopier er pr. vært, og begge værter kan konfigureres
+eller fjernet uden at røre den anden.</li>
+<li>Opt-in Claude Code session overdragelse med <code>xerj init --memory</code> på macOS/Linux
+(Ref. #2645). SessionEnd sætter en baggrundsredigering af import og leksikal i kø
+autoindeks; SessionStart returnerer begrænset, citerede historiske uddrag fra en
+projekthukommelsesnavneområde med en offline cache. <code>--memory --remove</code> fjerner
+kun de ejede kroger og beholder data. Almindelig init og manuel session
+import er uændret; Codex livscykluskroge er ikke inkluderet i denne første version.
+Hver levering i kø er isoleret: Afvisninger af terminalindgange bibeholdes i en
+privat afvist kø med gendannelsesårsager, mens forbigående fejl forsøger igen.
+Hukommelsesuddrag og viste trusser filtrerer Unicode-kontroller og formatmærker.</li>
+<li>Et andet Claude-plugin på xerj-markedet, <code>xerj-knowledge</code>, til
+dokumentsøgning frem for kode: en færdighed og <code>/xerj-knowledge:index</code> og
+<code>/xerj-knowledge:find</code>-kommandoer, der søger i lokale mapper, noter, PDF-filer,
+Office-filer og mail eksporterer og citer filen og siden. Samme <code>xerj mcp</code>
+server; det eksisterende <code>xerj</code> plugin er uændret. Utestet i Claude Cowork
+indtil videre. (#2646)</li>
+<li>En Nix flake: <code>nix run github:xerj-org/xerj</code> bygger og kører <code>xerj</code> fra
+kilde, <code>nix build</code> producerer det, og <code>nix develop</code> åbner en shell med
+Rust værktøjskæde. Pakken bygger motoren og integrerer konsolaktiverne
+uden netværksadgang under opbygningen. (#2479)</li>
+<li><code>xerj autoindex map --html &lt;FILE&gt;</code> og <code>--md &lt;FILE&gt;</code> eksporterer en offline
+rapport med datasæt, formattællinger, topsymboler, graffilhubs,
+katalogekskluderinger og foreslåede søgninger. <code>--redact-paths</code> skjuler fil
+stier og spring over årsager. Eksisterende filer overskrives aldrig; almindelige
+map og JSON output bevarer deres adfærd (#2643).</li>
+<li><code>xerj autoindex --exclude &lt;glob&gt;</code> udelader matchende stier fra indekset
+uden at redigere en ignoreringsfil eller slette noget. Gentagelig, samme glob
+syntaks som <code>--stub</code> — et mønster uden <code>/</code> matcher et filnavn i enhver dybde,
+en med <code>/</code> er forankret ved roden. Kørslen rapporterer, hvor mange stier den forlod
+ud (#2483).</li>
+<li>Offline <code>xerj sessions import --format claude-mem</code> eksporterer et claude-mem
+butikkens prompter, observationer og sessionsresuméer gennem det eksisterende
+tekstredaktor (#2874). Den læser <code>claude-mem.db</code> skrivebeskyttet i ét snapshot,
+inklusive rækker, der stadig er i en kørende arbejders WAL, forbinder hver række med sin Claude
+Kodesession UUID, og markerer de modelskrevne observationer og resuméer
+<code>is_summary: true</code>.</li>
+<li>Offline <code>xerj sessions import --format mempalace</code> eksporterer et MemPalace
+paladsets skuffer ordret, med deres fløj, værelse og hall, gennem
+eksisterende tekstredaktor (#2874). Den læser <code>sqlite_exact</code>-backend
+skrivebeskyttet i ét snapshot uden at oprette sidefiler i en ren butik,
+springer registrerings- og vagtrækker og skabe over, afkoder MemPalace's undslupne
+tekst og afviser et palads på Chroma-standardbackend.</li>
+<li>Offline <code>xerj sessions import --format codex</code> eksporterer et dokumenteret undersæt
+af én arkiveret Codex-udrulning gennem den eksisterende tekstredaktor. Det springer over
+værktøjer og ræsonnement, bevarer fysiske kildeplaceringer og arkivbegivenhed
+identiteter og nægter ikke-understøttede formater uden at udgive output.</li>
+<li>Corpus Hub manifest <code>paths</code> poster kan navngive almindelige filer såvel som
+mapper (#2486). Et filvalg tjekker den fil ud uden dens
+søskende; symbollinks og undermoduler afvises.</li>
+<li>MCP <code>xerj_status</code> rapporterer node tilgængelighed, klyngesundhed og synlig
+indekser før en søgning. Det adskiller et manglende autoindex-katalog fra
+andre indekserede data og bevarer mislykkede eller misdannede prober som fejl
+i stedet for at rapportere en vellykket tom node (#2515).</li>
+<li>Tomme autoindekskort forklarer nu, at managed corpus slugs og autoindex
+datasæt/indeksnavne tilhører separate opdagelsesoverflader. CLI diagnostik,
+Tomme MCP-svar og <code>xerj_map</code>-beskrivelsen peger på corpus-opdagelse
+uden at hævde, at der eksisterer et korpus. Manglende kataloger forbliver fejl; auth
+afslag og vellykkede datasætkort bevarer deres adfærd (#2412).</li>
+<li>Public Agent Skills Discovery v0.2.0-indeks og en dokumentations-routing-færdighed
+på <code>/.well-known/agent-skills/</code>. Indekset er genereret ud fra det offentliggjorte
+skill's metadata og nøjagtig-byte SHA-256, med et CI-driftstjek.</li>
+<li><code>xerj autoindex</code> læser en agentfærdigheds <code>SKILL.md</code>-frontsag: hver
+passage af filen har titlen med færdighedens <code>name</code> og bærer dens
+<code>description</code> som et eget felt, uanset om filen læses som prosa eller
+som linjevinduer. Før blev en prosa <code>SKILL.md</code> titlen af den første linje
+efter sin frontmatter og et line-vindue havde man slet ingen titel. Kun filer navngivet nøjagtigt
+<code>SKILL.md</code> ændring; brødteksten, registrerings-id'er og hvert andet Markdown-filindeks
+som før. En frontmatter blok streng YAML nægter, såsom en med en
+<code>argument-hint: [path] [--dry-run]</code> linje, giver stadig sin en-linje <code>name</code>
+og <code>description</code>. Uændrede filer udpakkes ikke igen, så en
+eksisterende indeks vinder felterne efterhånden som hver færdighed ændres, eller alle på én gang med
+<code>xerj autoindex --fresh</code>. En del af #2644.</li>
+<li><code>xerj init</code> lærer agenter at finde en installeret færdighed efter opgave: indekser
+færdighedsmappe én gang med <code>xerj autoindex &lt;skills folder&gt; --prefix skills</code>, så
+køre <code>xerj search --prefix skills &quot;&lt;what you want to do&gt;&quot;</code>. Den genererede
+<code>SKILL.md</code> og <code>AGENTS.md</code> sektionen den skriver både siger det, og siger
+match er på ord, ikke mening. Init-filversionen flyttes til 7, så en
+genkør opgraderinger af en <code>SKILL.md</code> (og <code>.cursor/rules/xerj.mdc</code>), som en tidligere
+init stemplet og ingen redigerede. En eksisterende <code>AGENTS.md</code>, der allerede nævner
+<code>xerj search</code> eller <code>xerj def</code>, som inkluderer alle en tidligere init skrev,
+beholdes som den er, så kun en <code>AGENTS.md</code> uden XERJ-tekst får den nye
+linjer. En ny opskrift, <code>docs/recipes/find-a-skill.md</code>, går i løkken med
+målt output.
+En del af #2644.</li>
+<li><code>xerj autoindex --skills</code> finder mapperne, agenter holder installerede færdigheder
+i (<code>.claude/skills</code>, <code>.codex/skills</code> og <code>.agents/skills</code> i hjemmet
+mappe, og <code>.claude/skills</code> i den aktuelle mappe), springer dem over, der
+eksisterer ikke, og indekserer hver under sit præfiks under en stamme
+(<code>skills-claude</code>, <code>skills-codex</code>, <code>skills-agents</code>, <code>skills-project</code>; vælg
+stammen med <code>--prefix</code>). <code>xerj search --prefix skills &quot;&lt;hvad du vil do&gt;&quot;</code> søger i dem alle, og når hits kommer fra flere mapper hver
+udskriver sin fulde vej. <code>--watch</code> holder øje med hver mappe. Et præfiks ejer stadig
+én mappe. <code>xerj init</code> skriver undervisningsfiler version 8, hvilket navn
+<code>--skills</code>, og opskriften <code>docs/recipes/find-a-skill.md</code> bruger den. En del af
+#2644.</li>
+<li><code>bash scripts/bench/skills-intent.sh</code> er den eval #2644 beder om: den installeres
+388 færdigheder fra et fastgjort MIT-bibliotek til et engangshjem, løber
+<code>xerj autoindex --skills</code>, og rangerer den rigtige færdighed til 26 mærkede opgaver
+forespørgsler skrevet blindt. Den 2026-10-31 var den rigtige færdighed først for 13 og ind
+top 3 for 22; hver rang, inklusiv misser, er med
+<code>benchmarks/skills-intent/results/</code>. En del af #2644.</li>
+</ul>
+<h3>Ændret</h3>
+<ul>
+<li>Lagrede tekstkolonner er 64 KiB rækkeblokke med en per-kolonne trænet 112 KiB
+zstd ordbog (codec 8), niveau 3 ved flush, 9 ved fletning, 19 på <code>_forcemerge</code>,
+og en side med resultater læser kun dens rækker. Ældre bygninger afviser sådanne segmenter.
+Fravælg: <code>XERJ_STORED_ROW_BLOCKS=0</code>, <code>XERJ_STORED_BLOCK_DICT=0</code>,
+<code>XERJ_STORED_ROW_SELECT=0</code>.</li>
+<li>Nye segmenter skriver opslag som ZPS4, uden tæller pr. opslag. Den
+data-mappeformatet går til 4 ved den første sådan flush og ældre builds
+afvis mappen ved åben. Fravælg: <code>XERJ_FTS_POST_CODEC=packed</code>.</li>
+<li>Tekstfelter kan kortlægges <code>index_options: docs</code> eller <code>freqs</code> til at gemme nr.
+stillinger. Sætning, sætningspræfiks, interval, span og <code>multi_match</code> sætning
+forespørgsler på et sådant felt afvises med HTTP 400 (&quot;indekseret uden position
+data&quot;); terminsfrekvenser gemmes stadig, så BM25-score ændres ikke. På en
+benchmark-korpus på en million passager på disken for et sådant felt
+var omkring 53 % mindre - stillinger er den største udstationeringsklasse - med p95
+forespørgselsforsinkelse inden for omkring 2 % (parret, samme kerner). Dette er opt-in, aldrig en
+standard. Opslagene bruger en ny codec-familie (ZPA); et indeks, der bruger det
+flytter datamappeformatet til 5, og ældre builds nægter sådan en
+mappe ved åben. Se <a href="docs/STORAGE_COMPACTION.md"><code>docs/STORAGE_COMPACTION.md</code></a>.</li>
+<li>BM25 search går block-max træer, deler en levende etage på tværs af segmenter og
+åbner segmenter parallelt som standard; tråde er som standard min(4, kerner/2).
+Hver switch forbliver en opt-out med identiske resultater.</li>
+<li>Autoindex sender flere bulks af én fil på én gang, med et vindue, der starter
+på 2, vokser mens den er ren og ærer <code>Retry-After</code>; fremskridt bevæger sig inde i en
+stor fil.</li>
+</ul>
+<h3>Rettet</h3>
+<ul>
+<li>En nyvalgt klyngeleder begår nu en uforpligtende loghale efterladt af
+den foregående term ved at tilføje en post af sin egen term, så en metadata skrive
+afbrudt af et ledervalg forpligter sig prompte i stedet for at time out efter
+fem sekunder. Dette fjerner en klynge-metadata-replikeringsflake.</li>
+<li>Stort autoindeks bygger fsync én gang for en batch af publikationshensigter og
+gruppe filafslutningsposter i stedet for én fsync pr. fil; filer bliver
+nedbrudssikker, fordi en mistet færdiggørelse genudgives. Skylninger starter tidligere
+og mindre under en lille proceshukommelseshætte, og afslutte-korrelere
+fase- og brede sparse-segment-afkoder er afgrænsede, så et build-nr
+længere rejser hukommelsesvandmærket.</li>
+<li><code>_update</code> og <code>_update_by_query</code> genindlejrede ændrede <code>semantic_text</code>, så en forældet
+vektor forbliver ikke længere lagret.</li>
+<li>Felter scoret efter passage bygger ikke længere en HSW-graf, som ingen kan læse.</li>
+<li>Den semantiske grænse for autoindeks tæller forbi de første 1.024 rækker af en fil, og en
+afsender parkeret på en fuld ledning hænger ikke længere løbeturen.</li>
+<li>En almindelig debug <code>cargo test --workspace</code> afbrydes ikke længere ved et stackoverløb,
+og <code>127.0.0.2</code> loopback-testen navngiver det manglende macOS-alias (#2903). Fem
+test, der kører ES-compat-routeren på flertrådsarbejdere, overfyldte tokio'er
+2 MiB arbejderstak i en debug build, der dræber hele deres testbinære: en i
+<code>xerj-mcp</code>'er <code>local_def</code>, en i <code>xerj-api</code>'er
+<code>autoindex_changed_file_drops_stale_symbols</code>, og tre i <code>hub_api</code>. De nu
+bruge serverens 4 MiB, som de andre routertests i processen gør. På en vært uden <code>127.0.0.2</code>,
+<code>loopback_proxy</code> fejler foran med
+<code>sudo ifconfig lo0 alias 127.0.0.2 up</code> i stedet for en blottet forbindelsesfejl,
+gennem den nye <code>xerj_common::loopback_test::require_loopback_alias</code>.
+BIDRAGENDE dokumenterer begge dele, og at CI kører <code>--profile ci-test</code>.</li>
+<li><code>_bulk</code> afviser en misdannet handlingslinje, som Elasticsearch 8 gør:
+hele anmodningen er en 400 <code>illegal_argument_exception</code>, der navngiver linjen
+(<code>Forkert handling/metadatalinje [3], forventet FIELD_NAME, men fundet [END_OBJECT]</code>, <code>Ahandlings-/metadatalinje [1] indeholder en ukendt parameter [_type]</code>), og intet i brødteksten er skrevet. XERJ svarede 200 med en
+per-item fejl for den linje og skrev hver anden handling. En ukendt
+parameter (<code>_type</code>, <code>_version</code>, <code>_routing</code>, en tastefejl) plejede at blive ignoreret og
+er nu afvist, som i ES 8; en client, der sender 7.x REST-kompatibiliteten
+header (<code>compatible-with=7</code>) kan stadig sende <code>_type</code>, som ES 8 tillader. En streg
+checken kan ikke læses med sikkerhed (JSON ES's egen parser afviser, en
+escaped nøgle, et byte-ordremærke) stopper kontrollen der, og resten af
+krop besvares som før.</li>
+<li>Datastream <code>_rollover</code> hædrer <code>dry_run</code> og dens <code>conditions</code> i stedet for
+ignorerer kroppen: <code>max_docs</code>/<code>max_age</code> er OR-behandlet og rapporteret i
+<code>conditions</code>, og et tørløb eller en uopfyldt tilstand skaber intet støtteindeks.
+Svaret navngiver de rigtige gamle/nye backing-indekser, og den nye backing er
+markeret som skriveindekset, så skriver gennem strømmen fortsætter efter en
+væltning. Størrelsesbaserede forhold og alias-rollover kropsfelter afvises
+snarere end stille ignoreret.</li>
+<li>Et hub-katalog, der allerede er på disken, er verificeret mod dets søskendesignatur
+før den serveres, inklusive en frisk cache og en <code>304 Not Modified</code>
+(#2904). Udskiftning af <code>catalogue.json</code> plejede at være nok: <code>load_catalogue</code>
+parset det uden signaturkontrol, og en fremtidig mtime beholdt den fil
+frisk. En <code>304</code> berørte derefter erstatningen igen. Cachen er droppet og
+genhentes, når søskendesignaturen ikke bekræfter.</li>
+<li><code>xerj mcp</code> besvarer ikke længere en JSON-RPC-meddelelse og kører hver
+<code>tools/call</code> fra stdio læsesløjfe (#2898). En <code>tools/call</code> uden <code>id</code>, eller
+med <code>id: null</code>, plejede at blive afventet på læseløkken, så en gået i stå
+op <code>ping</code> og hver senere anmodning som i #2390; den id-løse var også
+besvaret med <code>id: null</code>. Nu kører begge på deres egen opgave, meddelelsen
+får intet svar, og <code>initialize</code>, <code>ping</code> og <code>tools/list</code> sendt som
+notifikationer får heller ingen.</li>
+<li>Test navngiver årsagen, når loopback-netværk ikke er tilgængelig (#2886). Hver
+test, der binder en flygtig 127.0.0.1-port, i alle kasser, går igennem
+<code>xerj_common::loopback_test::expect_loopback</code>, så en sandkasse, der benægter
+bind mislykkes med &quot;denne test starter en falsk server på 127.0.0.1 og har brug for
+loopback-netværk&quot; i stedet for hundredvis af bare <code>PermissionDenied</code> panik.</li>
+<li><code>/lead</code> afviser ikke-streng e-mail værdier med HTTP 400 før lagring.
+Arrays bliver ikke længere accepterede adresser gennem strengtvang, og
+objekter med en ikke-kaldbar <code>toString</code> forårsager ikke længere HTTP 500.</li>
+<li><code>xerj autoindex</code> optager nu Dart <code>extension</code> og <code>extension type</code>
+erklæringer som <code>class</code> definitioner, så <code>xerj def &lt;ExtensionName&gt;</code> finder
+dem. Metoder inde i en udvidelse var allerede indekseret; udvidelsens egen
+navn var det ikke, fordi Dart-forespørgslen var tilpasset fra tree-sitter-darts
+<code>tags.scm</code> havde droppet begge formularer.</li>
+<li>Feltrapporten HTTP fallback håndhæver nu sin kropsgrænse på 16 KiB på rå
+bytes før afkodning eller lageradgang. Multibyte JSON uden en pålidelig
+<code>Content-Length</code> omgår ikke længere grænsen ved at have færre tegn.</li>
+<li><code>xerj autoindex</code> går ikke længere i stå nær slutningen af et løb ved høj
+<code>--workers</code>. Da alle 8 bulk-pladser var optaget, en arbejder, hvis del krydsede
+skyllestørrelsen parkeret; hvis en anden arbejder derefter sendte den delte buffer,
+den del inkluderede, vågnede den første til en tom buffer og parkerede igen
+hver 30 s for altid, så løbeturen sluttede aldrig. Den vender nu tilbage, når den
+bulk, der bærer sin luns, er landet. Den samme løkke kunne også vende tilbage mens
+den bulk var stadig på ledningen, så en fil kunne journaliseres komplet
+før, eller selv om, en af dens bulks fejlede; det venter nu. På en
+26-filer, 28 MB videnskabelig CSV-mappe, rc.100 gik i stå ved 21 af 26 filer med
+<code>--workers 32</code> og 19 af 26 med <code>--workers 16</code>; begge afslutter nu alle 26
+filer og 179.374 poster (#2841).</li>
+<li><code>weighted_avg</code> udfører nu feltbaserede anmodninger (<code>value</code> / <code>weight</code>, hver
+med en <code>field</code> og valgfri numerisk <code>missing</code>) i stedet for at returnere HTTP 200
+med en <code>unsupported aggregation type</code>-fejl i aggregationskroppen. A
+<code>script</code> på hver side, en misformet side, en manglende <code>field</code> og en
+ikke-numerisk <code>missing</code> returnerer en 400, der navngiver siden. Multi-indeks søgninger
+rekombinere efter vægtet sum, ikke ved at tage et gennemsnit af pr-indeksværdierne. A
+flerværdivægtfelt springes over i stedet for at blive afvist, fordi
+aggregeringsevaluator har ingen fejlkanal; den sag bliver ved
+<code>catch-lenient.txt</code> (#204).</li>
+<li>Genindeksering af de samme doc-id'er vokser ikke længere <code>hnsw/graph.bin</code> uden
+bundet. Hver overskrivning graverede den gamle grafknude og intet nogensinde
+fjernede en, så grafen (på disk og i hukommelsen) holdt hver vektor nogensinde
+skrevet: 87.7 MB til 1.000 levende vektorer. Grafen gem nu komprimerer
+graf, når døde noder når det levende antal (og mindst 1.024): det
+genopbygger fra de levende vektorer off-lock, replays skriver, at lander under
+genopbygningen, og bytter resultatet ind, så grafen forbliver inden for ca
+to gange live-sættet. (#2796)</li>
+<li>Kode-ekstraktionsstørrelsesspring rapporterer nu nøjagtige fil-/grænsebyte-antal og
+forklar, at <code>--max-file-gb</code> / <code>--max-file-mb</code> / <code>--max-file-bytes</code> ikke
+hæv den separate faste 2 MiB AST kildefil-hætte. Årsagen ikke længere
+forudsætter, at en fil i overstørrelse skal genereres. Hjælp og Perl grænse
+regressioner dækker denne diagnostiske opfølgning til #2666 (Refs #2745); hætten
+og udfald af sprunget fil er uændrede.</li>
+<li>Versionskortet tager omkring 23 % mindre hukommelse pr. dokument (#2427). A
+32-tegn små hex id (hvad <code>xerj autoindex</code> skriver) eller et lille bogstav
+UUID er nu pakket ind i 16 bytes inde i sin spand i stedet for at betale en
+separat 48 B heap-allokering, andre id'er op til 24 bytes gemmes inline,
+og gravstensflaget deler versionsordet. På 2.46 M-entry perf-gate
+korpus falder kortet fra omkring 347 MB til 268 MB.</li>
+<li>En <code>_delete_by_query</code>, hvis tændstikker passer på én rulleside, skyller ikke længere ud
+hele memtablen før sletning. <code>autoindex --fresh</code> sender en sådan
+slet-før-erstat pr. fil, og hver enkelt bruges til at klippe et nyt lille segment
+ud af hver anden arbejders ventende bulks (ca. 1.050 segmenter på
+#2640 korpus). Større sletninger bevarer stien til at skylle siden (#2640).</li>
+<li>En søgning hænger ikke længere for evigt, når et koldt segments gemte felter er
+bliver varmet i baggrunden. En søgepool-tråd, der ventede på
+warms afkodning kunne blokere den afkodning, den ventede på, så hver senere søgning
+af det segment timeout ved 30 s efter indtagelse stoppet. Søg-pulje tråde
+vent nu højst 200 ms og afkode segmentet selv (#2427).</li>
+<li>En lille fusionsskrivning, der er indrømmet efter en kørsel af fusionsudbytter, er nu markeret
+mod hukommelsesvandmærket i stedet for procesgrænsen, så det kan nej
+længere tage en node fra under vandmærket ind i det overordnede breaker-bånd og
+forvandle indtag til HTTP 429s. Aflastningen for en søgeknude, der hviler mellem
+Merge-pool loft og vandmærket bevares (#2427).</li>
+<li>HNSW doc-id-kortene deler nu én tildeling pr. grafisk dokument imellem
+frem- og tilbagekortene, i stedet for at gemme hvert id som to <code>String</code>'er,
+og deres bucket-arrays og id-bytes tæller med i <code>vector_graph</code>-indtagelsen
+hukommelseskategori, så breaker-budgettet ser dem. På cap-2048 indtage
+Kør disse kort holdt omkring 110 MB live heap, som ingen kategori rapporterede
+(Ref. #2427).</li>
+<li><code>xerj autoindex</code> går ikke længere i stå i op til 10 minutter pr. stort datasæt
+<code>finalize-count</code>. Datasættets tidsinterval blev læst med <code>min</code>/<code>max</code>
+aggregeringer, som får noden til at kopiere hvert dokument først; på en
+Datasæt på 393 k-record, der koster 768 MB mod 512 MB
+<code>limits.max_query_memory_mb</code> standard, og client bad igen om dens fulde
+600 s tålmodighed. Grænserne kommer nu fra to sorterede størrelse-1 søgninger, og en
+429 fra hukommelsesbeskyttelsen pr. forespørgsel forsøges ikke længere igen, da det samme
+forespørgsel afvises igen (#2427).</li>
+<li><code>xerj-autoindex</code>-korpuslåstestene fejler ikke længere tilfældigt i CI
+(#2520, ref. #2427). En test satte <code>-c core.fsmonitor=false</code> efter git
+underkommando, så git afsluttede 129 på én gang, og testen bestod kun ved at vinde en
+kapløb mod den udgang; og under testen sele en lås endnu en test lige
+frigivet kan blive holdt i 10-30 ms af en søskendetests forked barn indtil den
+execs. Testbuilds venter nu en optaget lås i op til 500 ms; en rigtig
+<code>corpus add</code> nægter stadig med det samme.</li>
+<li>En søgning, der afkoder et segments doc-værdier sidevogn, segmentcachen har
+ingen plads at beholde nu reserverer den afkodede størrelse i det læste forbigående budget
+før afkodning, og holder den, indtil forespørgslen slipper kolonnerne. før,
+sådanne dekoder blev hverken cachelagret eller reserveret, så samtidige søgninger under
+kraftig indtagelse kunne stable afkodede sidevogne (ca. 100 MB sent i
+cap-2048 run), at intet hukommelsesbudget talte (Refs #2427).</li>
+<li><strong>Et hukommelsestryk dræner ikke længere spikes RSS forbi hætten, mens det
+skyller</strong> (#2427). Afbryderafløbet og cache-frigivelsesstien
+tømte hvert indeks med hver ikke-tomme memtable shard bygge sin
+segment på én gang, og det arbejdssæt (parserede dokumenter, kolonner,
+posteringer, lagrede blokke) debiteres ikke hukommelsesbudgettet. På en
+1.536 MB-capped node one drain tog RSS fra 1.460 MB til 2.323 MB i
+cirka et sekund. Hukommelsesfrigivelser bygger nu et skår ad gangen;
+almindelige skylninger kører stadig parallelt.</li>
+<li>Dokumentversionskortet pr. indeks er mindre og nu synligt i
+indtage hukommelsesspor. Dens nøgler er <code>Box&lt;str&gt;</code> i stedet for <code>String</code>, som
+sparer 8 af 64 bytes pr. hash-bøtte og dropper eventuel overskydende kapacitet
+ind fra det indgående id. Kortets estimerede heap (hash-tabeller plus nøgle
+bytes) rapporteres som den nye <code>version_map</code>-kategori. På 1 GB-porten
+søg node kortet holdt ~0.5 GB, som intet budget så. (#2427)</li>
+<li><code>xerj autoindex</code>: Vue (<code>.vue</code>) og Svelte (<code>.svelte</code>) enkeltfilskomponenter indekseres som kode i stedet for at blive junk-arkiveret som forkert udformet XML. Deres <code>&lt;script&gt;</code> blokke er parset med TypeScript eller JavaScript grammatikken (af <code>lang</code>), så deres erklæringer er symboler på komponentens egne linjer, og postens <code>language</code> er <code>vue</code> eller <code>svelte</code>. (#2732)</li>
+<li>Aliaset APIs afviser en opdatering, der ville efterlade mere end én
+<code>is_write_index: true</code> medlem (<code>POST /_aliases</code> og
+<code>PUT /{index}/_alias/{name}</code>), inklusive et jokertegn, der udvides til
+flere indekser. Kontrollen er på den endelige tilstand af en batch, altså en atomart
+switch (tilføj den nye forfatter, ryd den gamle) virker stadig; a afvist
+opdatering ændrer intet i stedet for at efterlade et alias, hvis hver skrivning
+svar 400.</li>
+<li><code>_reindex</code> anvender <code>source._source</code> feltfiltrering på dokumenterne
+kopier, så en udelukket hemmelighed eller stort felt ikke længere når frem til
+destination. <code>_source:false</code> afvises med ES' dom, og en <code>script</code>
+krop afvises før noget arbejde i stedet for lydløst at kopiere
+utransformeret dokument (denne build har ingen reindex scriptkontekst).</li>
+<li>Et dokument skrevet gennem stien pr. dokument (single-doc index og
+<code>_bulk</code> pr. dokumentsti) gemmes nu én gang i hukommelsen indtil næste flush
+i stedet for to gange: lager-memtablen og fuldtekst-memtablen deler én
+parset <code>_source</code> i stedet for hver at beholde sin egen dybe kopi. På en 1 GB
+<code>_bulk</code> indlæst en sen heap-profil havde de to kopier på ~470 MB af ~1.75 GB
+i brug (#2427).</li>
+<li>Udgivelse af et tømt eller flettet segment dekomprimerer ikke længere dets hele
+gemt sektion, når resultatet ikke kan opbevares. Udgivelsestiden er varm nu
+størrelser de lagrede skiver fra sektionen, der rammer først og springer den varme over
+når segmenthydreringscachen ikke har plads til dem, eller når de opbevares
+ville føre noden til hukommelsesvandmærket. Før et sammenlagt segment
+sektionen (hundredvis af MB på 1 GB autoindex-porten) blev afkodet og derefter
+afviste, en forbigående spids, der skubbede indtagsknuder hen over afbryderen.
+Forespørgsler hydrerer et sådant segment efter behov, som før (#2427).</li>
+<li>HNSW-grafen i hukommelsen gemmer ikke længere hver vektor i en sammenhængende
+buffer. Denne buffer fordobledes ved vækst, så nær ~393K 384-dim vektorer a
+enkelt 384 MiB -&gt; 768 MiB realloc holdt begge kopier live (~1.15 GB
+forbigående) uden for enhver hukommelseskonto. Vektorer lever nu i 4 MiB
+bidder (ingen realloc kopi, højst en luns slæk), og grafens
+estimeret heap er rapporteret som den nye <code>vector_graph</code> kategori i
+indtage hukommelsesspor. (#2427)</li>
+<li>En node nær dens hukommelseshætte opvarmer ikke længere skyllede og flettede segmenter ind i
+segment-hydreringscachen. Opvarmning på udgivelsestidspunktet stoppede kun mens
+hukommelsesbryderen var aktiveret. Det stopper nu, når RSS når bryderens
+frigivelsesniveau (85 % af vandmærket som standard), så opvarmningen ikke længere
+bruger den frihøjde, breaker lige har vundet tilbage. På 1 GiB udgivelsen
+gate (cap 3072 MB) indtagelsesknuden modtog kun <code>_bulk</code>, men den holdt
+200-580 MB opvarmede lagrede skiver mellem 40 bryderindgreb. Forespørgsler
+hydrerer stadig et segment ved første læsning. (Ref. nr. 2427)</li>
+<li>En kold fuldtekstforespørgsel starter ikke længere en hel sektion i baggrunden
+gemt afkodning pr. koldt segment på én gang (refs #2427). På 1 GB-porten
+<code>pg-docs</code> (54 kolde segmenter) én 5-hit-forespørgsel førte anon RSS fra ~1.0 til
+~4.7 GB efter at den var vendt tilbage, med de fleste afkoder afvist af hydreringen
+budget ved publicering og smidt ud. En baggrund varm pr. indeks kører nu
+ad gangen og de andre springes over. Forespørgselssvar er uændrede.</li>
+<li><code>simple_query_string</code> med <code>&quot;fields&quot;: [&quot;*&quot;]</code> besvares fra det omvendte
+indeks i stedet for en lagret dokumentscanning af hvert segment (refs #2427). Den
+blottet <code>*</code>-mønster sænket til et bogstaveligt <code>&quot;*&quot;</code>-felt, der ikke har noget indeks
+projektion, så hver forespørgsel analyserede hvert tømte dokument; på 1 GB
+autoindex release gate en 5-hit-forespørgsel gik ~1,2 mio. lagrede dokumenter og løb ind i
+30 s anmodningsfristen (rå-overflade p95 ≈ 30 s). <code>[&quot;*&quot;]</code> sænker nu gerne
+en fraværende <code>fields</code> liste, hvilket er hvad ES mener med det: uciterede termer er
+matchet over hvert kortlagt søgbart tekstfelt. Et boost på det bare
+mønster (<code>&quot;*^2&quot;</code>) slettes, og citerede sætninger er uændrede. På en
+skyllet segment dette gælder også reglen for søgbare felter, så <code>[&quot;*&quot;]</code> no
+længere kampe gennem et <code>index: false</code>-felt. <code>query_string</code> med
+<code>[&quot;*&quot;]</code> er uændret.</li>
+<li>En genstartet node, der ikke modtager nogen skrivninger, kører ikke længere catch-up-fletninger
+når dens indekser åbner. Nedarvet fusionsgæld betales nu først
+segment-sæt ændring (en skylning, opdatering eller sletning) eller på <code>_forcemerge</code>. før,
+en kun søgenode i 1 GB-porten begyndte at fusionere lige efter
+genstart, mens den serverede læser under hukommelsesafbryderen. Dette
+afløser den 120 s åbne stille periode i #2492, som kun forsinkede
+samme fusionerer (Refs #2427).</li>
+<li>Vector ingest kører ikke længere på én kerne pr. indeks: HSW-konstruktionen
+søg (grådig nedstigning, <code>ef_construction</code> stråle og nabovalg) nu
+kører under en delt lås, og kun linket skriver tager grafens skrivning
+lås. En bulk batch planlægger sine indsatser parallelt på indtagelsespuljen, og
+samtidige batches i ét indeks står ikke længere i kø bag hinandens
+indsatser (#2427).</li>
+<li><code>_bulk</code> anmodninger om almindelig tekst og kode afvises ikke længere med en
+429 mens noden har hukommelse til overs. Hver rå bulk reserverede 28 bytes
+pr. inputbyte til analyse, en hastighed, der er dimensioneret til den tætteste tekst, altså en masse
+af prosa reserveret omkring 3x og en masse kode omkring 4x hvad parsing og
+analysere det allokerer. Reservationen følger nu den estimerede token
+antal af hvert dokument, og tæt tekst beholder den gamle sats (Refs #2427).</li>
+<li><code>_bulk</code> indlæggelse tæller ikke længere analysehukommelse to gange. En afholdt analysereservation blev tilføjet oven på live RSS, selv efter dens batch havde allokeret det meste af det, så en node med flere bulks midt i analysen nægtede at skrive til omkring halvdelen af ​​sit vandmærke. Holdte reservationer tælles nu fra den RSS, de blev optaget på (Refs #2427).</li>
+<li>En node, hvis hvilehukommelse sidder mellem flette-poolloftet og
+hukommelsesvandmærke smelter sammen igen. Hver baggrundsfletning's output-skrivning var
+nægtede der, så små partier blev prøvet igen hvert 5. sekund uden nogensinde
+afsluttet, og hvert genforsøg afkodede sine input igen. Efter tre udbytter ind
+en række, hvor intet er slået sammen, kontrollerer en batch på højst 64 MB nu dens skrivning
+mod proceshukommelsesgrænsen i stedet for fusionspuljeloftet.
+(Ref. nr. 2427)</li>
+<li><code>_bulk</code>-gennemløb med eksplicitte <code>_id</code>'er: <code>index</code>-handlinger, der bærer en <code>_id</code>
+(og udarbejdede <code>semantic_text</code> dokumenter) udgives nu som én batch pr
+indeks i stedet for et <code>index_document</code>-kald hver, som tog WAL-låsen,
+kopierede kilden ind i lagermemtablen og åbnede en publikationsparentes
+pr. dokument. Resultater pr. vare er uændrede: <code>created</code>/<code>updated</code>, <code>_version</code>,
+og per-item dato og størrelse fejl, der beholder deres <code>_id</code>. (Ref. nr. 2427)</li>
+<li><code>xerj autoindex --fresh</code> over en allerede indekseret mappe betaler ikke længere en
+edges-index søgning, bulk og refresh pr. erstattet fil (og igen pr
+erstattet anker) for at blødgøre tidligere forholdskanter. Grafen
+fase gør dem nu ugyldige i batchede, termopdelte sweps med én opdatering
+pr. sweep. På et markdown-korpus på 1.050 filer med 14.724 tidligere kanter
+<code>--fresh</code> kørsel gik fra 152.0 s til 26.7 s (kanter opdaterer 1.052 → 3), med
+de samme 14.724 kanter ugyldige (#2640).</li>
+<li>En baggrundsfletning starter ikke længere alene, når dens egen hukommelsesreservation
+ville føre noden forbi fusionspuljeloftet. Den venter (højst 30 s)
+mens de næste partier er planlagt små nok til at passe, så de smelter stadig sammen
+gør fremskridt uden overskridelsen bag 1 GB-portens 3.5 GB-indtag
+peak på en 3.072 MB cap (Refs #2427).</li>
+<li>Søg under et hukommelsesloft: Når segmenthydreringscachen er fuld, reserverer en forespørgsel, der skal bygge et segments lagrede udsnit eller FTS-læser uden for cachen, nu denne hukommelse fra et separat læsebudget (<code>XERJ_READ_TRANSIENT_MB</code>, standard en tiendedel af <code>XERJ_MAX_PROCESS_MEMORY_MB</code>). Den venter op til <code>XERJ_READ_TRANSIENT_WAIT_MS</code> (standard 5 s) for plads i stedet for at stable hele dekomprimerede sektioner oven på hinanden. Baggrundscachen varmer, at den fulde cache ville nægte springes over. Mens hukommelsesafbryderen er aktiveret, skyller og renser dens dræn stadig ved hvert flueben, men frigiver læsecachen højst én gang pr. <code>XERJ_BREAKER_CACHE_RELEASE_SECS</code> (standard 30 s), så forespørgsler rehydrerer ikke længere koldt hvert andet sekund. <code>GET /_nodes/stats</code> rapporterer budgettet under <code>indices.read_transient_budget</code>. (Ref. #2427, #1122)</li>
+<li>Opt-in leksikale <code>judge</code> matcher nu CJK-tegn og tilstødende par indeni
+uafbrudt kinesisk/japansk/koreansk tekst i stedet for at behandle helheden
+køre som ét ord (refs #2580). Beviser på et enkelt tegn bibeholdes, par
+tilføje tilstødende beviser, og ikke-CJK-ordtokenisering forbliver uændret.
+Disse ændringer bedømte CJK-score/tærskeludfald; det ændrer ikke på
+første trins analysator eller gendan kandidater fraværende fra resultatsiden.</li>
+<li><code>xerj corpus --help</code>, <code>xerj autoindex --help</code> (<code>--watch</code>) og XERJ.code README siger nu, at corpora og mapper ikke følger deres git-fjernbetjeninger, og giver opfriskningsopskriften: <code>git pull</code> i hver kasse, kør <code>xerj corpus add</code> igen, så ZZPH311ZPHZ1 optager, derefter ZZPH311ZPHZ1. (#2416)</li>
+<li><code>xerj_batch_search</code> (og <code>xerj batch-search</code>): en batch, hvis kombinerede <code>_msearch</code>-respons passerer 32 MiB-loftet, fejler ikke længere hver vare. Anmodningen prøves igen i halvdele, og kun et element, hvis eget svar er over grænsen, mislykkes med <code>response_too_large</code>. (#2694)</li>
+<li><code>xerj autoindex</code> og <code>xerj autoindex map</code>: når noden ikke er tilgængelig på en <code>localhost</code> URL, foreslår fejlen nu også den samme URL med <code>127.0.0.1</code>, da noden binder IPv4 loopback som standard, og <code>localhost</code> kan løses til <code>::1</code> først (på Windows). (#2688)</li>
+<li>Noden binder sine ES-compat og REST lyttere, før den åbner sin
+indekser, og på almindelige HTTP-porte besvarer enhver anmodning med
+<code>503 node_starting_exception</code> (med <code>Retry-After: 1</code>) indtil motoren er
+op. <code>/health/live</code> besvarer 200 <code>{&quot;status&quot;:&quot;starting&quot;}</code> og <code>/health/ready</code>
+svarer 503, så et sundhedstjek under en lang opstart ser ikke længere
+&quot;forbindelse nægtet&quot; og tager noden for død. TLS-porte binder tidligt og
+køforbindelser, indtil noden er klar (#2575).</li>
+<li>En krop sendt uden en JSON <code>Content-Type</code> (standard <code>curl -d</code>,
+<code>application/x-www-form-urlencoded</code>) er stadig afvist med 415, som
+Elasticsearch 8 gør, men grunden giver nu navn til rettelsen:
+<code>-H 'Content-Type: application/json'</code>. De krølleopskrifter, der forlod
+header ud nu send den (#2575).</li>
+<li><code>xerj autoindex</code> siger nu, hvorfor en kildefil over 2 MiB kodehætten er
+sprunget over (#2483). Sådan en fil (genererede stubs, minificerede bundter) plejede at være
+rapporteret som &quot;ingen poster udtrukket (kodekandidatfamilie, 1 uønskede linjer)&quot;,
+som læser som en parse-fejl. Årsagen nu navngive hætten, filen
+størrelse, og <code>.xerjignore</code> som måden at udelade det fra planen.</li>
+<li><code>_reindex</code> hædrer <code>dest.op_type: create</code>, <code>conflicts</code> og <code>max_docs</code>
+i stedet for lydløst at tabe dem. <code>create</code> overskriver ikke længere en
+eksisterende destinationsdokument: standardafbrydelsen returnerer 409 med ES'er
+version-konfliktfejl, og <code>conflicts: proceed</code> springer over og tæller den.
+<code>max_docs</code> begrænser vellykkede skrivninger (forespørgselsparameterformularen accepteres
+også); ugyldige værdier afvises før nogen kilde eller destination arbejder.</li>
+<li>Boolske tekstforespørgsler med én <code>must</code>-match beholder nu <code>filter</code> og <code>must_not</code>
+klausuler, der ikke scorer før en flush og på blandede hukommelses-/segmentindekser.
+Deres bevarede hits bruger de samme BM25-scores som den blotte kamp (#2403).</li>
+<li>Reindex preflighter hvert kildealiasmedlem, før du opretter eller skriver
+destination. Aliaser kan ikke skjule en kilde/destination overlapning; en savnet
+kilde, ugyldig forespørgsel eller kildeudskylningsfejl efterlader destinationsdata intakte.
+Et alias med <code>is_write_index: false</code> nægter at skrive selv med ét medlem.</li>
+<li>TS/JS fabrikskonstanter eksporteret af en separat lokal eksportklausul eller
+standardidentifikator får nu definitionsposter på deres erklæringslinjer
+(ref. #2579). Inline <code>export const</code> forbliver understøttet; private konstanter,
+funktionslokale bindinger, type-kun eksport og fjern-re-eksport forbliver ude.
+Eksisterende uændrede filer skal genudpakkes for at opnå disse definitioner.</li>
+<li>Corpus-kloning validerer eksisterende kasser og serialiserer forfattere (#2453).
+Nye kasser iscenesættes før offentliggørelse. Tvetydige eksisterende mapper
+bevares til gendannelse i stedet for at blive slettet eller nulstillet automatisk.</li>
+<li>MCP <code>xerj_search</code> annoncerer almindelig tekst i <code>query</code> og strukturerede klausuler
+i <code>query_dsl</code>. Ældre objekt-værdi <code>query</code> og udeladt-forespørgsel browsing
+forblive støttet; modstridende felter mislykkes før HTTP-anmodninger (#2549).</li>
+<li>Søg i nyttelast og batchhentning er som standard 8.000 UAX #29 ord når
+<code>max_tokens</code> er fraværende eller nul (#2491). Dette er ikke en byte eller model-token
+hætte. Eksplicitte større budgetter forbliver tilgængelige; fejl og obligatoriske
+saleness hints forbliver uden for nyttelast-budgettet.</li>
+<li>GitHub-feltrapportindsendelse bruger det understøttede eksplicit-depot
+<code>gh repo fork --clone=false</code> kalder og tilføjer selve gaffelfjernbetjeningen
+(#2596). Rollback-testen verificerer nu, at rapporten blev begået
+før et mislykket skub i stedet for at passere efter et tidligere gaffelfejl.</li>
+<li>Lokal admin-nøgleopdagelse rapporterer kilden til den valgte nøgle og advarer
+når dens mappe er uden for arbejdstræet (#2578). Pakkede installationer
+har deres egen herkomst, og MCP-vejledningsnavnene <code>XERJ_AUTH</code>. Opdagelse
+prioritet og eksplicitte tilsidesættelser af legitimationsoplysninger er uændrede.</li>
+<li><code>xerj autoindex</code> mislykkes en kørsel, når et datasætindeks ikke indeholder dokumenter
+selvom journalen siger optegnelser blev skrevet til det, selv når den anden
+datasæt er live (#2407, defekt 2). Checken summerede levende dokumenter over
+hvert datasæt, så et udfyldt <code>-json</code>-indeks lader en gen-kør print <code>ok: indekseret og søgbare</code> over an empty <code>-docs</code> indeks. Fejlen navngiver hver tom
+indeks og dets bidragende filer; rekordtotaler indberettes kun når
+disse filer er alene målrettet mod det datasæt. Ukendte søskendetal gemmer sig ikke
+uafhængigt bekræftet manglende data.</li>
+<li>SQL-kildeudtrækning opdeler ikke længere sætningshoveder i en UTF-8
+karakter, så ikke-genkendte CJK-udsagn/kommentarhoveder går ikke i panik (#2547).</li>
+<li>Korte Markdown-filer med YAML frontmatter bevarer deres prosa-krop selv
+når punkttegn eller <code>Key: value</code>-linjer også parses som YAML (#2447). Eksisterende
+frontmatter-titeladfærd og struktureret CSV/JSON kropsdetektion forbliver.</li>
+<li>Tomme filer holder separate lageridentiteter i stedet for at blive rapporteret
+som indholdsduplikater af ikke-relaterede stier (#2449). Ikke-tom byte-identisk
+filer deduplikeres stadig.</li>
+<li>En søgning med både <code>query</code> og en <code>knn</code> på topniveau returnerer <code>size</code> hits, ikke
+<code>k</code> (#2561). Siden blev udvidet til <code>k</code>, så <code>size: 5, k: 20</code> vendte tilbage
+20 hits. <code>k</code> angiver stadig, hvor mange nærmeste naboer slutter sig til kandidaten
+sæt, og <code>from</code>/<code>size</code> bladrer gennem foreningen, som i Elasticsearch.</li>
+<li>Indekssletning venter ikke længere på urelaterede indeksstatistikker, mens
+løse sine vælgere. Indekslister og sundhedstjek frigives også
+deres indeks-kort låser før de afventer statistik, så et stoppet skema
+opdatering holder ikke disse låse mod DELETE (del af #2405; udtrukket
+fra #2489). Annullering af flette/skylles og proceshukommelsesdækslet forbliver
+separate opfølgninger.</li>
+<li><code>xerj autoindex</code> komprimerer fase-B-trin pr. fil med zstd niveau 1 og
+bruger midlertidige filer, der ryddes op af operativsystemet, når client
+udgange (#2493, del af #2427). Den afslutter bufferkomprimering før
+sletning af tidligere poster, så en faseafslutningsfejl bevarer den gamle
+optegnelser og et almindeligt CV kan fuldføre udskiftningen. Kompression
+besparelser afhænger af dataene; dette pålægger ikke et disk- eller serverhukommelsesloft.</li>
+<li><code>autoindex</code> bulk modtryk tålmodighed er nu målt siden sidst
+fremskridt, ikke siden første runde. Et vindue serveren dræner et par stykker
+poster ad gangen (pr. vare 429 <code>resource_exhausted</code> på en indlejring
+frist eller afslag på optagelse) bruges til at abortere med <code>bulk backend failed</code>
+når runderne tilsammen passerede 600 s <code>THROTTLE_PATIENCE</code>, selvom
+hver runde slog rekorder. Hver runde, der afgør mindst et punkt nu
+genstarter tålmodighedsuret og backoff; runder, der ikke afgør noget
+tæller stadig, så en server, der svarer 429 for altid, fejler ved de samme grænser
+som før.</li>
+<li><code>xerj autoindex</code> titler en prosafil, der åbner med YAML frontmatter fra
+dens <code>title:</code> nøgle, eller fra den første linje efter den afsluttende <code>---</code>, når der
+er ingen (#2556). Hver sådan fil (Jekyll, Hugo, Obsidian) plejede at hedde
+<code>---</code>, dets åbningshegn. En førende <code>---</code>-blok, der ikke kan parses
+frontmatter (ulukket, ikke en YAML mapping, over 64 KiB) tager den første linje
+det er ikke en blottet <code>---</code>; kroppen, frontmatter teksten i den og
+<code>start_line</code> er uændrede. En uændret fil udpakkes ikke igen, så indekser igen
+med <code>xerj autoindex --fresh</code> for at omdøbe dokumenter, der allerede er i et indeks.</li>
+<li>Et <code>--no-graph</code> re-indeks, hvis muligheder adskiller sig fra den engagerede generation
+(for eksempel <code>--sample</code> eller <code>--follow-symlinks</code>) afvises før noget
+kopieres, og fejlen navngiver indstillingen. Det plejede at kopiere og forberede
+hele mappen, og rapporter derefter &quot;kunne ikke udlede generation N; den holdbare
+generationstilstand er ikke internt konsistent&quot;, selvom staten var det
+intakt, og de originale muligheder opdaterede stadig korpuset (#2577).</li>
+<li><code>xerj autoindex --no-graph --dry-run</code> afviser nu en ændret mulighed på den måde
+den rigtige kørsel gør, navngivning af muligheden, i stedet for at udskrive en plan og afslutte
+0 for et løb, der så ville blive afvist. <code>--max-minutes</code> note om dette
+rute anbefaler <code>--dry-run</code> som måden at tjekke en plan på først (#2684).</li>
+<li><code>xerj search</code> og <code>xerj def</code> uden hits på et præfiks, hvis autoindeks
+indekser findes, men hvis første kørsel ikke er afsluttet nu, sig det: søg igen
+når kørslen er færdig, eller kør den samme kommando igen, hvis den stoppede. Det plejede de
+udskriv nodens andre indekser og &quot;kataloget viser ingen præfikser; --præfiks
+er indeksnavnet før datasætsneglen&quot;, som læser som en forkert <code>--prefix</code>
+(#2670).</li>
+<li><code>xerj autoindex</code> læser et regneark uden overskriftsrække og uden tekst,
+såsom en eksport af alle numre, som en tabel: én post pr. række, kolonner navngivet
+<code>col_A</code>, <code>col_B</code> og så videre, værdier, der beholder deres celletyper. Det
+bruges til at indeksere et sådant ark som ét tekstdokument, som dækker 4.096 sektioner
+afskåret: i #2720-reproduktionen holdt et ark med 200.000 rækker rækker op til
+72.724. Et ark, hvis første 20 rækker indeholder en tekstcelle, ujævne rækker, én kolonne
+eller kun én række er stadig indekseret som et dokument (#2720).</li>
+<li>En <code>--no-graph</code>-gentagelse afbrydes ikke længere, når en fil får en del af den forpligtede
+generation har ikke noget datasæt til for eksempel et nyt eller omdøbt regneark
+ark, eller et ark, der får en overskriftsrække og flyttes fra dokumentet
+læsning til bordet læsning. Filen sættes til side med en genopbygningsmeddelelse
+(afslut 3), og hver anden fil er stadig indekseret. Det plejede at stoppe det hele
+køre med &quot;frossen opgave har 0 matches for gruppe&quot; (#2720).</li>
+<li><code>xerj autoindex</code> indekserer HTML-partialer og skabelonfiler i stedet for
+junk-filing dem som forkert udformet XML. En fil, der åbnes med markup og har
+afsluttende tags blev læst som XML, så en mappe med 16 eller flere sådanne filer blev en
+XML-datasæt og hver fil blev junket ved sin første <code>&lt;%</code>, <code>&amp;&amp;</code> eller ulukket
+tag, med teksten efter det punkt tabt. <code>.html</code> og <code>.htm</code> læses nu som
+HTML og <code>.hbs</code>, <code>.handlebars</code>, <code>.mustache</code>, <code>.ejs</code>, <code>.erb</code>, <code>.jsp</code>,
+<code>.aspx</code>, <code>.cshtml</code>, <code>.razor</code>, <code>.twig</code>, <code>.jinja</code>, <code>.jinja2</code>, <code>.j2</code>, <code>.njk</code>,
+<code>.liquid</code>, <code>.astro</code>, <code>.marko</code> og <code>.riot</code> som tekst, også når de er gzippet. Ægte
+XML, inklusive <code>.xml</code>, <code>.xaml</code> og <code>.svg</code>, er uændret. Et indeks bygget
+før denne rettelse beholder sine uønskede filer, indtil hver enkelt ændres eller mappen
+indekseres igen med <code>--fresh</code> (#2740).</li>
+<li>Når serveren afviser en post eller en grafkant, <code>xerj autoindex</code> nu
+navngiver filen den kom fra og markerer ikke filen som udført. Det plejede
+marker hver fil i samme bulk udført, så genkør afbrydelsesmeddelelsen
+for genoptaget forbi filen, rapporteret succes og har aldrig sendt det afviste
+rekord (#2807).</li>
+<li>En fil, hvis registrering serveren nægter som over sine 8 MiB pr. dokument
+limit er nu sat til side som junk med dets filnavn og serverens årsag,
+og kørslen afsluttes med exit 3. Dens andre poster fjernes, og det er den
+forsøgte igen på næste løb. Det plejede at afbryde hele kørslen, hver genudsendelse, indtil
+<code>--fresh</code>. På et <code>semantic_text</code>-felt tæller de vektorer, som serveren tilføjer
+mod den grænse: en 2 MB genereret <code>.d.ts</code>-fil voksede til 16.6 MB på denne måde.
+<code>--no-semantic</code> kan indeksere en sådan fil (#2807).</li>
+<li><code>xerj corpus index</code> og <code>xerj autoindex --no-graph</code> navngiver nu filen a
+afviste rekord kom fra, og for et størrelsesvægring siger de, hvordan man indekserer
+resten: under en ny <code>--prefix</code> og <code>--state-dir</code>, med filen udeladt
+(<code>--exclude</code>) eller med <code>--no-semantic</code>. Den rute retter sin filliste før
+den sender hvad som helst, så den kan ikke lægge en afvist fil til side. Det plejede at sige
+kun &quot;forberedt bulk indeholdt 1 afvist genstande&quot; (#2807).</li>
+<li><code>xerj corpus index</code> og <code>xerj autoindex --no-graph</code> størrelser nu hver post
+med de vektorer, som serveren tilføjer, før de fikser fillisten, og
+afsætte en rekord, der ikke ville passe som en useriøs rekord. Løbet afsluttes
+med exit 3 indekseres filens andre poster og genkøres også.
+Den 2 MB genererede <code>.d.ts</code>-fil fra #2807 mister kun sin hele filpost;
+dens typeposter er stadig indekseret. Den rute plejede at stoppe på serverens
+afslag, og hver gentagelse stoppede på den samme plade. Et løb der er tidligere
+version, der allerede er stoppet på denne måde, afspiller listen, den har rettet, og stopper igen;
+indekser denne mappe under en ny <code>--prefix</code> og <code>--state-dir</code> (#2807).</li>
+</ul>
+<hr />
+<h3>Aktiver og herkomst</h3>
+<p>Binære filer til 8 mål plus XERJ Query-1-modelpakken:</p>
+<ul>
+<li><code>xerj-1.0.0-rc.101-&lt;target&gt;.tar.gz</code> / <code>.zip</code> (+ <code>.sha256</code>), <code>.deb</code> for de to linux-gnu-mål.</li>
+<li><code>xerj-model-bundle-v1-v1.0.0-rc.101.tar.gz</code> (+ <code>.sha256</code>): XERJ Query-1-pakken (<code>candidate_a_s47</code>, FP16, tjente som int8 på CPU). Aktiver med <code>xerj --facts-model-dir &lt;DIR&gt;</code>; uden flaget er noden rc.100. Installer begge i ét trin: <code>curl -fsSL https://xerj.org/get | sh -s -- --with-model</code>.
+Herkomst: denne udgivelses binære filer blev bygget ud fra et privat træ (offentlig <code>main</code> ved <code>3f6aefa8</code> + XERJ-R-lagrings-/indtagelses-/fakta-banerne + de proprietære modelkasser <code>xerj-infer</code>/<code>xerj-serve</code>/<code>xerj-exec</code>, som kun sendes som bundt og ikke er i dette lager +). De seks x86_64/macOS/Windows-aktiver blev krydsbygget af udgivelsens workflow; de to aarch64 Linux-aktiver blev bygget indbygget på en aarch64-vært fra det samme tag, efter at GitHub's ARM cross-build løbere blev lukket ned midt i jobbet to gange. Hvert aktiv bærer sin SHA-256.
+Kendte begrænsninger (målt): optælling involverer kun fakta, der bærer <code>subject_id</code> og dækker fastsatte tællinger, ikke summer; et antal stemmer overens med det matchede sæt og kontrollerer ikke substantivet for spørgsmålet (et mængdespørgsmål om en relation, butikken mangler, kan serveres som medlemsantal); modellen over-declines (383 af 1.600 standard-eval elementer). Detaljer: <code>docs/FACTS_API.md</code>, <code>docs/XERJ_QUERY_1.md</code>.
+Kendt problem (opt-in-lagringsmulighed): med <code>source_ref</code> aktiveret, kan en søgning, der læser tekst fra en redigeret kildefil, returnere den gamle tekst i stedet for &quot;fil ændret&quot;-fejlen, når redigeringen holder filstørrelsen den samme (intermitterende, 2 af 3 isolerede kørsler). Standardlayoutet gemmer tekst i indekset og påvirkes ikke. Sporet til rc.102.</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Kilde</strong> <a href="https://github.com/xerj-org/xerj">xerj-org/xerj</a> · <code>v1.0.0-rc.101</code> · 2026-11-05 · <a href="https://github.com/xerj-org/xerj/releases/tag/v1.0.0-rc.101">upstream release</a>
+<em>Ordret spejlet til indeksering. Alle rettigheder tilhører upstream-projektet.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note&#39;er kommer fra opstrømsprojektet og opbevares i sin helhed nedenfor. Opgraderingsdommen, diagrammet og analysen på denne side er skrevet af STAGS. Ophavsretten forbliver hos upstream-forfatterne. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/xerj/1.0.0-rc.102"> <span class="k">← Næste</span> <span class="t">v1.0.0-rc.102</span> </a> <span></span> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/xerj-org/xerj/releases/tag/v1.0.0-rc.101" target="_blank" rel="noopener"> <span>Original på GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/xerj-org/xerj" target="_blank" rel="noopener"> <span>xerj-org/xerj</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">På denne side</summary> <nav> <a href="#" class>[1.0.0-rc.101] - 2026-11-05</a><a href="#" class="lv3">Opgraderingsnoter — læs før du starter rc.101 på en eksisterende datamappe</a><a href="#" class="lv3">Tilføjet</a><a href="#" class="lv3">Ændret</a><a href="#" class="lv3">Rettet</a><a href="#" class="lv3">Aktiver og herkomst</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Versionshistorik</summary> <ul class="rail-list"> <li> <a href="/releases/xerj/1.0.0-rc.102"> <span class="v">v1.0.0-rc.102</span> <span class="d">26-11-07</span> </a> </li><li> <a href="/releases/xerj/1.0.0-rc.101" aria-current="true"> <span class="v">v1.0.0-rc.101</span> <span class="d">26-11-05</span> </a> </li> </ul> <a href="/da/releases/xerj" class="mono rail-all"> Se alle 2 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/da/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Open-source release intelligence, udgivet dagligt.</p> </div> <div class="footer-col"> <h3>Se</h3> <ul> <li><a href="/da/releases">Udgivelser</a></li> <li><a href="/da/projects">Projekter</a></li> <li><a href="/da/releases.xml">RSS feed</a></li> </ul> </div> <div class="footer-col"> <h3>Arkiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">kinesisk arkiv</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Tekniske noter</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Privatlivspolitik</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note&#39;er tilhører deres upstream-projekter.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Søg udgivelser"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Søg efter udgivelser, projekter, versioner..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

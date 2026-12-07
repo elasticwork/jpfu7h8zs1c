@@ -1,0 +1,291 @@
+<!DOCTYPE html><html lang="bn" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>trl v1.15.0 — STAGS NextStack</title><meta name="description" content="SFT, DPO, KTO, GRPO, RLOO and Distillation now score tokens with a fused LM head: a Triton kernel projects the hidden states through the LM head in tiles and reduces to per-token log-probs and entropy directly, so the…"><meta name="keywords" content="ওপেন সোর্স release note, রিলিজ ট্র্যাকার, changelog অ্যাগ্রিগেটর, ব্রেকিং চেঞ্জ, অবচয় ট্র্যাকার, কাফকা রিলিজ, Spring Boot রিলিজ, Kubernetes রিলিজ"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/bn/releases/trl/1.15.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/bn/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="trl v1.15.0 — STAGS NextStack"><meta property="og:description" content="SFT, DPO, KTO, GRPO, RLOO and Distillation now score tokens with a fused LM head: a Triton kernel projects the hidden states through the LM head in tiles and reduces to per-token log-probs and entropy directly, so the…"><meta property="og:url" content="https://www.stags.cn/bn/releases/trl/1.15.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="bn"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"bn","description":"STAGS ইনফ্রাস্ট্রাকচার এবং AI প্রকল্পগুলি থেকে release noteগুলিকে সূচী করে — ব্রেকিং পরিবর্তন, অবচয় এবং মাইগ্রেশন — একটি ইংরেজি-প্রথম ফিডে৷","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/bn/releases/trl/1.15.0/#article","headline":"trl v1.15.0 release notes","datePublished":"2026-10-08","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/huggingface/trl"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">বিষয়বস্তু এড়িয়ে যান</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/bn/" class="brand" aria-label="STAGS NextStack — ওপেন সোর্স রিলিজ ইন্টেলিজেন্স"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/bn/releases">মুক্তি দেয়</a><a href="/bn/projects">প্রকল্প</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/bn/releases" class="navmenu-item">মুক্তি দেয়</a><a href="/bn/projects" class="navmenu-item">প্রকল্প</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="অনুসন্ধান রিলিজ"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">অনুসন্ধান করুন</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="ভাষা"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">BN</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="ভাষা"> <p class="langmenu-head">ভাষা</p> <a class="langmenu-item" href="/releases/trl/1.15.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/trl/trl_v1.15.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/trl/1.15.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/trl/1.15.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/trl/1.15.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/trl/1.15.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/trl/1.15.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/trl/1.15.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/trl/1.15.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/trl/1.15.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/trl/1.15.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/trl/1.15.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/trl/1.15.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/trl/1.15.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/trl/1.15.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/trl/1.15.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/trl/1.15.0/" hreflang="bn" lang="bn" aria-current="true" data-on="true"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/trl/1.15.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/trl/1.15.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/trl/1.15.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/trl/1.15.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/trl/1.15.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/trl/1.15.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/trl/1.15.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/trl/1.15.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/trl/1.15.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/trl/1.15.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/trl/1.15.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/trl/1.15.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/trl/1.15.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/trl/1.15.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/trl/1.15.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/trl/1.15.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/trl/1.15.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/trl/1.15.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/bn/">বাড়ি</a> <span class="sep">/</span> <a href="/bn/releases">মুক্তি দেয়</a> <span class="sep">/</span> <a href="/bn/releases/trl">trl</a> </nav> <h1 class="detail-title"> <span class="p">trl</span> v1.15.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">সম্পাদকীয়</span>  <span class="sep" aria-hidden="true"></span> <span>3636 শব্দ · 17 মিনিট পড়া</span>  <span class="by-mode mode-mirror">শব্দগুচ্ছ আয়না</span> </div> <div class="detail-meta"> <span class="chip chip--minor">নাবালক</span> <span><span class="k">প্রকাশিত হয়েছে</span>Oct 8, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/huggingface/trl" target="_blank" rel="noopener"> <span class="k">Source</span>huggingface/trl </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/trl/1.15.0/"> ইংরেজি মূল </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/bn/releases/trl/1.15.0/">লিঙ্ক কপি করুন</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">এই পৃষ্ঠাটি যান্ত্রিকভাবে অনূদিত। ইংরেজি মূল পাঠই নির্ভরযোগ্য।</p>      <section data-strength="weak" class="prose analysis-body"><h1>trl v1.15.0</h1>
+&lt;img width=&quot;1672&quot; height=&quot;941&quot; alt=&quot;নিয়ন-গ্রিপড ইন্ডাস্ট্রিয়াল ভালভ&quot; src=&quot;https://github.com/user-attachments/assets/329793d4-cef1-49ae-9ab6-5b1387d13071&quot; /&gt;
+## বৈশিষ্ট্য
+### ⚡ ফিউজড এলএম হেড: একই জিপিইউতে 6.9× পর্যন্ত লম্বা সিকোয়েন্স
+SFT, DPO, KTO, GRPO, RLOO এবং ডিস্টিলেশন এখন **ফিউজড LM হেড** দিয়ে টোকেন স্কোর করে: একটি ট্রাইটন কার্নেল LM হেডের মাধ্যমে লুকানো অবস্থাগুলিকে টাইলসের মধ্যে প্রজেক্ট করে এবং প্রতি-টোকেন লগ-প্রবস এবং এনট্রপিতে সরাসরি কমিয়ে দেয়, তাই `[batch, seq, vocab]` লজিট টেনসর কখনও তৈরি হয় না। এটি **ডিফল্টরূপে চালু থাকে**, চালু করার কিছু নেই।
+**সর্বোচ্চ প্রশিক্ষণযোগ্য অনুক্রমের দৈর্ঘ্য** (জেমা-৩-১বি, ২৬২ কে শব্দভান্ডার, ৭৯ জিবি জিপিইউ মেমরি, bf16, ব্যাচের আকার 1, গ্রেডিয়েন্ট চেকপয়েন্টিং, sdpa):
+| প্রশিক্ষক | v1.14.2 | v1.15.0 | |
+| --- | --- | --- | --- |
+| ডিপিও | 10,240 | **59,392** | **5.80×** |
+| KTO (ব্যাচ সাইজ 2) | 9,216 | **63,488** | **6.89×** |
+| GRPO (শুধুমাত্র স্কোরিং) | 28,672 | **114,688** | **4.00×** |
+| RLOO (শুধুমাত্র স্কোরিং) | 23,552 | **100,352** | **4.26×** |
+| SFT (`loss_type=&quot;nll&quot;`) | 20,480 | **107,520** | **5.25×** |
+| SFT (ডিফল্ট `chunked_nll`) | 107,520 | 107,520 | 1.00× |
+**8,192 টোকেনে**, পিক মেমরি 52% থেকে 82% কমে যায় এবং ধাপগুলি 2.3% থেকে 10.9% দ্রুত হয়:
+| প্রশিক্ষক | পিক GiB v1.14.2 → v1.15.0 | টোকেন/সে |
+| --- | --- | --- |
+| ডিপিও | 48.97 → **12.00** (-75.5%) | 1.035× |
+| কেটিও | 64.91 → **11.98** (-81.5%) | 1.045× |
+| GRPO | 24.15 → **10.30** (-57.4%) | 1.023× |
+| RLOO | 29.28 → **14.02** (-52.1%) | 1.029× |
+| SFT (`nll`) | 30.33 → **8.87** (-70.7%) | 1.029× |
+বড় শব্দভান্ডার সহ ছোট মডেলের জন্য লাভ সবচেয়ে বেশি। SFT এর পূর্ববর্তী ডিফল্ট (`chunked_nll`) ইতিমধ্যেই সম্পূর্ণ লগিট এড়িয়ে গেছে, তাই এটি অপরিবর্তিত। স্কোর করার জন্য একটি GPU (CUDA, ROCm বা XPU সহ লিনাক্স) তে ট্রাইটন প্রয়োজন।
+**💥 এটি আপনার জন্য কী পরিবর্তন করে।** GRPO, RLOO, DPO এবং KTO থেকে সম্পূর্ণ-লগিট স্কোরিং পাথ, `use_liger_kernel` খণ্ডিত পথ এবং `_forward_redirection` চলে গেছে:
+* একটি PEFT অ্যাডাপ্টার **`lm_head` এ** এখন উঠছে। পরিবর্তে `modules_to_save=[&quot;lm_head&quot;]` ব্যবহার করুন।
+* `use_liger_kernel=True` এই চার প্রশিক্ষকের মধ্যে অবহেলিত হয়েছে এবং v2.0.0-এ সরানো হবে। Liger এর লেয়ার কার্নেল এখনও প্রযোজ্য, কিন্তু `fused_linear_cross_entropy` `False` (এটি ফিউজড হেড প্রতিস্থাপন করবে) করতে বাধ্য হয় এবং এটি স্পষ্টভাবে উত্থাপন করে। `model_init_kwargs={&quot;use_kernels&quot;: True}` ব্যবহার করুন।
+* ডিপিও এবং কেটিওতে, `compute_metrics` এবং `compute_loss(..., return_outputs=True)` এখনও সম্পূর্ণ লগিটগুলি গ্রহণ করে, শুধুমাত্র যখন সেগুলি ব্যবহার করা হয় তখন নেওয়া অতিরিক্ত ফরওয়ার্ড পাস থেকে। উভয়ই সতর্ক করে যে এটি অবহেলিত এবং v2.0.0 এ সরানো হবে।
+প্রশিক্ষকদের লগ করা অন্য কিছুই হারিয়ে যায়নি: কার্নেল `log_sum_sq_probs` (WPO ওয়েটিং), `mean_logits` (`logits/chosen`, `logits/rejected`) এবং `is_top1` (DPO-এর `mean_token_accuracy`) অপ্ট-ইন আউটপুট হিসাবে অর্জন করেছে, প্রতিটি পরীক্ষায় সম্পূর্ণ লগইটের বিপরীতে চেক করা হয়েছে।
+&lt;বিস্তারিত&gt;
+&lt;সারাংশ&gt;বেঞ্চমার্কের বিশদ বিবরণ&lt;/সারাংশ&gt;
+79 GiB (একটি H100 80GB এর ব্যবহারযোগ্য মেমরি প্রায়), `google/gemma-3-1b-pt` র্যান্ডম bf16 ওজন, lr 1e-6, AdamW, সঠিক দৈর্ঘ্যে সিন্থেটিক টোকেন আইডি সহ এটির কনফিগারেশন থেকে তৈরি PyTorch বরাদ্দকারী সহ 1×B300। সর্বোচ্চ দৈর্ঘ্য: প্রতি প্রচেষ্টায় একটি নতুন প্রক্রিয়া, 2টি প্রশিক্ষণের ধাপ, 8k থেকে দ্বিগুণ তারপর 1024 টোকেনে বিভাজন, একই কাজে অস্ত্র ইন্টারলিভড রাউন্ড-রবিন। থ্রুপুট: 12টি ধাপ, প্রথম 2টি বাতিল, 3টি A/B/A/B এর মধ্যমা একই কাজে পুনরাবৃত্তি হয়। নয়েজ ফ্লোর (A বনাম A) হল 0.1% থেকে 0.8%, রিপোর্ট করা প্রতিটি ফাঁকের নীচে। GRPO/RLOO প্রজন্মকে স্থির র্যান্ডম সমাপ্তির সাথে প্রতিস্থাপন করে, তাই শুধুমাত্র স্কোরিং পরিমাপ করা হয়।
+পরিমাপ করা হয়নি: H100 হার্ডওয়্যার নিজেই, ফ্ল্যাশ-মনোযোগ (শুধুমাত্র sdpa), বাস্তব প্রজন্ম, মাল্টি-জিপিইউ।
+&lt;/বিস্তারিত&gt;
+* https://github.com/huggingface/trl/pull/7386-এ @qgallouedec দ্বারা ট্রাইটন কার্নেলের সাহায্যে খণ্ডিত লগ-সম্ভাব্যতা গণনা করুন
+* https://github.com/huggingface/trl/pull/7387-এ @qgallouedec দ্বারা প্যাচ করা ফরওয়ার্ডে একটি অপ্ট-ইন ফিউজড LM হেড যোগ করুন
+* 💥 https://github.com/huggingface/trl/pull/7389 এ @qgallouedec দ্বারা ফিউজড LM হেড সহ GRPO এবং RLOO টোকেন স্কোর করুন
+* 💥 https://github.com/huggingface/trl/pull/7390-এ @qgallouedec দ্বারা ফিউজড LM হেড সহ DPO এবং KTO টোকেন স্কোর করুন
+* https://github.com/huggingface/trl/pull/7466-এ @qgallouedec দ্বারা ফিউজড LM হেড সহ SFT টোকেন স্কোর করুন
+* https://github.com/huggingface/trl/pull/7465-এ @qgallouedec দ্বারা ট্রাইটন কার্নেলের সাহায্যে পাতনের অপসারণ গণনা করুন
+* https://github.com/huggingface/trl/pull/7406 এ @qgallouedec দ্বারা শুধুমাত্র অনুরোধ করা ফিউজড LM হেড আউটপুটগুলি গণনা করুন
+* https://github.com/huggingface/trl/pull/7415-এ @qgallouedec দ্বারা `patch_fused_lm_head` `add_fused_lm_head` এর নাম পরিবর্তন করে
+* https://github.com/huggingface/trl/pull/7439-এ @YaseenBashaT দ্বারা ফিউজড LM হেডে `logits_scaling` এবং `lm_head_multiplier` সম্মান করুন
+* https://github.com/huggingface/trl/pull/7479-এ @albertvillanova দ্বারা ডিভাইস জুড়ে বিভক্ত মডেলগুলির জন্য ফিউজড LM হেড ঠিক করুন
+### SFT-এ নির্বাচনী অ্যাক্টিভেশন চেকপয়েন্টিং
+গ্রেডিয়েন্ট চেকপয়েন্টিং চালু থাকার ফলে, মনোযোগ আউটপুট এখন পিছনের দিকে পুনরায় গণনা করার পরিবর্তে ফরওয়ার্ডের সময় সংরক্ষণ করা হয়, প্রতি স্তরে একটি অতিরিক্ত লুকানো-স্টেট-আকারের টেনসরের জন্য দীর্ঘ প্রেক্ষাপটে বেশিরভাগ চেকপয়েন্টিং স্লোডাউন পুনরুদ্ধার করে। একই আগ্রহী SAC পদ্ধতি টর্চটাইটান FSDP2 এর অধীনে ব্যবহার করে, কোন `torch.compile` প্রয়োজন নেই।
+```python
+SFTConfig(
+    gradient_checkpointing=True,
+    gradient_checkpointing_kwargs={&quot;selective&quot;: True},
+)
+```
+PEFT + DeepSpeed ZeRO-3 প্রত্যাখ্যান করা হয়েছে: সেই সংমিশ্রণটির পুনরায় প্রবেশকারী চেকপয়েন্টিং প্রয়োজন, যা SAC ব্যবহার করতে পারে না।
+https://github.com/huggingface/trl/pull/7194 এ @কাশিফ দ্বারা
+### SFT-এ দৃষ্টি ডেটাসেটে সহকারী-শুধুমাত্র ক্ষতি
+`assistant_only_loss=True` এখন দৃষ্টি ডেটাসেটে কাজ করে। `SFTTrainer` এটি প্রত্যাখ্যান করত কারণ ইমেজ প্লেসহোল্ডারগুলি প্রসারিত হলে প্রসেসরগুলি ব্যবহারযোগ্য সহকারী মাস্ক ফেরত দেয়নি; [ট্রান্সফরমার#48793](https://github.com/huggingface/transformers/pull/48793) এটি ঠিক করেছে, এবং এটি `transformers` 5.18 এ পাঠানো হয়েছে।
+```python
+SFTConfig(assistant_only_loss=True)  # now fine with an image dataset
+```
+ভিশন কোলেটর প্রসেসরের `apply_chat_template` মাধ্যমে কথোপকথনমূলক উদাহরণগুলিকে টোকেনাইজ করে এবং সহকারী মাস্কগুলিকে লেবেলে অ-সহকারী টোকেনগুলি মাস্ক করার জন্য অনুরোধ করে৷ পুরোনো `transformers` এখনও উত্থাপন করে, এখন বার্তায় প্রয়োজনীয় সংস্করণ সহ।
+https://github.com/huggingface/trl/pull/7377-এ @albertvillanova দ্বারা
+### সমাপ্তি সারণীতে কথোপকথন
+প্রম্পট এবং সমাপ্তিগুলি `batch_decode`'d ফ্ল্যাট স্ট্রিংয়ের পরিবর্তে কাঁচা কথোপকথনের তালিকা হিসাবে লগ করা হয়, তাই টেবিলটি পালাক্রমে রেন্ডার হয়। মাল্টি-টার্ন এবং টুল-কলিং সেটআপ এবং VLM-এর জন্য অনেক বেশি পাঠযোগ্য।
+&lt;img width=&quot;1627&quot; alt=&quot;পালাক্রমে সমাপ্তি সারণী রেন্ডার করা হয়েছে&quot; src=&quot;https://github.com/user-attachments/assets/649cf786-d4e5-4955-b486-ff7cd8d7439b&quot; /&gt;
+রেন্ডার করা সিস্টেম প্রম্পট (চ্যাট টেমপ্লেট দ্বারা ইনজেকশন করা টুলের সংজ্ঞা সহ) আর দৃশ্যমান নয়, যেহেতু মূল বার্তাগুলি সম্পূর্ণ-টেমপ্লেট করা স্ট্রিংয়ের পরিবর্তে দেখানো হয়।
+https://github.com/huggingface/trl/pull/5309-এ @qgallouedec দ্বারা
+### AsyncGRPO এবং AsyncDistillation
+* AsyncGRPO: https://github.com/huggingface/trl/pull/6947-এ @adithya-s-k দ্বারা বৈধ টোকেন ক্যাপচার থেকে OpenEnv ব্যবহার করে ট্রেন
+* https://github.com/huggingface/trl/pull/7476-এ @kashif দ্বারা `AsyncDistillationTrainer`-এ PEFT সমর্থন যোগ করুন
+* https://github.com/huggingface/trl/pull/7549-এ @lewtun দ্বারা ডেটা-সমান্তরাল ভিএলএলএম সহ AsyncGRPO গ্রুপে ডুপ্লিকেট সমাপ্তি ঠিক করুন
+### অন্যান্য
+* https://github.com/huggingface/trl/pull/5868-এ @aazizyan দ্বারা জেনারেশন মার্কার সহ SmolVLM আসল এবং প্রশিক্ষণ চ্যাট টেমপ্লেট যোগ করুন
+* https://github.com/huggingface/trl/pull/7508-এ @qgallouedec দ্বারা `loss_is_scaled_for_ga` দিয়ে গ্রেডিয়েন্ট অ্যাকুমুলেশন লস স্কেলিং ঘোষণা করুন
+* https://github.com/huggingface/trl/pull/7570-এ @qgallouedec দ্বারা SFT-এর MoE aux ক্ষতিকে বিশ্বের আকার এবং গ্রেডিয়েন্ট জমা থেকে স্বাধীন রাখুন
+* https://github.com/huggingface/trl/pull/7360-এ @Rome-1 এর উদাহরণ নয়, ক্লাসে পরিবেশের সরঞ্জামগুলি আবিষ্কার করুন
+* https://github.com/huggingface/trl/pull/7462-এ @qgallouedec দ্বারা `VLLMClient`-এ একটি IPv6 `base_url` গ্রহণ করুন
+* https://github.com/huggingface/trl/pull/7547-এ @qgallouedec দ্বারা VLM SFT কোলেটরে `processor_kwargs` এর মাধ্যমে প্রসেসর কোয়ার্গ পাস করুন
+* https://github.com/huggingface/trl/pull/7384-এ @qgallouedec দ্বারা স্ক্রিপ্ট এবং উদাহরণের শেষে `trainer.end()` কল করুন
+* https://github.com/huggingface/trl/pull/7464-এ @qgallouedec দ্বারা TRL Docker চিত্রগুলিতে vLLM ইনস্টল করুন
+* হারবার দিয়ে ট্রেনের জোতা: https://github.com/huggingface/trl/pull/7457-এ @sergiopaniego-এর স্বতন্ত্র ওপেনকোড উদাহরণ বাদ দিন
+* https://github.com/huggingface/trl/pull/7567 এ @qgallouedec দ্বারা vLLM 0.31.0 এর জন্য সমর্থন যোগ করুন
+## ব্রেকিং পরিবর্তন এবং অপসারণ
+https://github.com/huggingface/trl/pull/7497-এ @qgallouedec দ্বারা * **Python 3.10 সমর্থন** ড্রপ করুন
+https://github.com/huggingface/trl/pull/7407-এ @qgallouedec দ্বারা * **`nn.DataParallel`** প্রত্যাখ্যান করুন (এবং মাল্টি-জিপিইউ স্লো টেস্ট কাজ ছেড়ে দিন)
+https://github.com/huggingface/trl/pull/7500-এ @qgallouedec দ্বারা * **পরীক্ষামূলক MiniLLM প্রশিক্ষক** সরান
+* `DPOTrainer`, `KTOTrainer`, `GRPOTrainer` এবং `RLOOTrainer`-এ **`use_liger_kernel` বর্জন করা হয়েছে এবং v2.0.0-এ সরানো হবে। এই প্রশিক্ষকরা এখন ফিউজড এলএম হেড ব্যবহার করে, তাই শুধুমাত্র লাইগারের লেয়ার কার্নেল প্রযোজ্য; পরিবর্তে `model_init_kwargs={&quot;use_kernels&quot;: True}` ব্যবহার করুন। https://github.com/huggingface/trl/pull/7535-এ @qgallouedec দ্বারা ডক্স আপডেট করা হয়েছে
+* https://github.com/huggingface/trl/pull/7435, https://github.com/huggingface/trl/pull/7499 এবং https://github.com/huggingface/trl/pull/7568 এ @qgallouedec দ্বারা vLLM 0.20.0 / 0.20.1 / 0.20.2 সমর্থন ড্রপ করুন
+* https://github.com/huggingface/trl/pull/6946-এ @behroozazarkhalili-এর অযোগ্য `prepare_multimodal_messages_vllm` সরান
+## সংশোধন
+* **চ্যাট টেমপ্লেট ড্রিফ্ট ঠিক করুন**: বর্তমান LFM2 (#7494) এবং LFM2.5 (#7493) চ্যাট টেমপ্লেটগুলি চিনুন, অন্যান্য জেমমা 4 সংশোধনগুলি (#7495), বর্তমান LFM2 টুল কলগুলিকে পার্স করুন (#7522), এবং টেমপ্লেটগুলি পড়ুন তাদের সমস্ত ভেরিয়েন্ট (#7) দ্বারা পাঠানো হয়েছে (#7) নামকরণ করা হয়েছে, @আলবার্টভিলানোভা
+* **https://github.com/huggingface/trl/pull/7446-এ @JoeyTan21 দ্বারা `dataset_text_field` `&quot;text&quot;` না থাকলে `SFTTrainer` EOS যুক্ত না করা ঠিক করুন
+* **জিআরপিও, আরএলওও এবং ডিস্টিলেশনে @অ্যালবার্টভিলানোভা দ্বারা https://github.com/huggingface/trl/pull/7505, এবং https://github.com/huggingface/trl/pull/7506-এ পরীক্ষামূলক প্রশিক্ষকদের দ্বারা মডেলটি ঘোষণা করেছে ** প্রতিটি ইওএস আইডিতে সমাপ্তির সমাপ্তি
+https://github.com/huggingface/trl/pull/7463-এ @qgallouedec দ্বারা * **সম্পূর্ণতা শুরু করুন যেখানে টোকেনাইজড প্রম্পট এবং প্রম্পট+সম্পূর্ণতা ভিন্ন হয়**
+* ** https://github.com/huggingface/trl/pull/7410-এ @albertvillanova দ্বারা vLLM 0.20 থেকে 0.25**-তে প্রথম ওজন সিঙ্কে সার্ভার-মোড ক্র্যাশ ঠিক করুন
+* **https://github.com/huggingface/trl/pull/7418-এ @qgallouedec দ্বারা vLLM সার্ভার মোডে টুল কল করার পরে প্রতি নমুনা একটি সম্পূর্ণতা তৈরি করুন
+* ** https://github.com/huggingface/trl/pull/7507-এ @qgallouedec দ্বারা FSDP-এর অধীনে কোন রেফারেন্স মডেল ছাড়াই `precompute_ref_log_probs` ঠিক করুন
+https://github.com/huggingface/trl/pull/7471-এ @albertvillanova দ্বারা **কোনও প্রশিক্ষণযোগ্য টোকেন ছাড়াই একটি ব্যাচে DFT ক্ষতি সীমাবদ্ধ রাখুন
+* **https://github.com/huggingface/trl/pull/7545,-এ @qgallouedec দ্বারা VLLM client** এবং https://github.com/huggingface/trl/pull/7561-এ @albertvillanova দ্বারা পরীক্ষামূলক অ্যাসিঙ্ক vLLM clients-এ `requests` এবং `urllib3` আমদানিগুলিকে রক্ষা করুন
+* `fix(cpo, orpo)`: https://github.com/huggingface/trl/pull/6588-এ @RohanMali2003-এর দ্বারা খালি সমাপ্তি রোধ করতে স্বাধীনভাবে প্রতিক্রিয়াগুলি ছাঁটাই করুন
+* https://github.com/huggingface/trl/pull/7450-এ @jayzuccarelli দ্বারা মুক্ত শব্দ এমবেডিং সহ মডেলগুলির জন্য FLOPs ওভারকাউন্ট ঠিক করুন
+* `[MFU]` https://github.com/huggingface/trl/pull/7197-এ @dwarez দ্বারা হার্ডকোড করা H100-এর পরিবর্তে ডিভাইস পিক ফ্লপ ব্যবহার করুন
+* https://github.com/huggingface/trl/pull/7455-এ @albertvillanova দ্বারা মডেল আইডি থেকে bf16 চেকপয়েন্ট লোড করার সময় অ্যাপল সিলিকনে সেগফল্ট ঠিক করুন
+* https://github.com/huggingface/trl/pull/7342-এ @qgallouedec দ্বারা QLoRA-এর অধীনে ফ্লোট32-এ DoRA ম্যাগনিচুড ভেক্টর রাখুন
+* https://github.com/huggingface/trl/pull/7467-এ @adithya-s-k-এর অনুপস্থিত OpenReward ফলাফলের পুরস্কারের সমাধান করুন
+* https://github.com/huggingface/trl/pull/7375-এ @albertvillanova-এর Llava-Next Assistant মাস্ক থেকে পরবর্তী পালার প্রথম টোকেনটি রাখুন
+* https://github.com/huggingface/trl/pull/7559-এ @albertvillanova দ্বারা 5.3.0 ট্রান্সফরমারের সাথে রিমোট-কোড মডেল লোড করার পরে ওজন টাই
+* পেফট ছাড়াই SDFT আমদানিযোগ্য করুন এবং https://github.com/huggingface/trl/pull/7562-এ @albertvillanova দ্বারা SSD সারিবদ্ধ করুন
+* https://github.com/huggingface/trl/pull/7394-এ @DaoyuanLi2816 দ্বারা CLI স্ক্রিপ্টগুলিতে স্পষ্ট `model_init_kwargs` সংরক্ষণ করুন
+* https://github.com/huggingface/trl/pull/7391-এ @DaoyuanLi2816 দ্বারা CLI স্ক্রিপ্টে `resume_from_checkpoint` সম্মান করুন
+* মডেল তৈরি করার আগে বীজ করুন যাতে PEFT অ্যাডাপ্টার init https://github.com/huggingface/trl/pull/7385,-এ @qgallouedec দ্বারা এবং https://github.com/huggingface/trl/pull/7401-এ @albertvillanova দ্বারা পরীক্ষামূলক প্রশিক্ষকদের দ্বারা পুনরুত্পাদন করা যায়
+* `trl vllm-serve` থেকে https://github.com/huggingface/trl/pull/7379-এ @albertvillanova দ্বারা অপ্রয়োজনীয় স্পন শুরু করার পদ্ধতিটি বাদ দিন
+* `FIX`: L40-এ `test_offloading_with_peft_models`, https://github.com/huggingface/trl/pull/7380-এ @AmineDiro দ্বারা অ্যাক্টিভেশন অফলোডিং পরীক্ষায় মডেল প্যারাম নিবন্ধন করুন
+* https://github.com/huggingface/trl/pull/6866-এ @behroozazarkhalili-এর দ্বারা Nemotron 3 SFT উদাহরণ থেকে মৃত `gate_proj` LoRA টার্গেট ড্রপ করুন
+* https://github.com/huggingface/trl/pull/6870-এ @behroozazarkhalili দ্বারা Nemotron 3 LoRA উদাহরণে Mamba `in_proj` লক্ষ্য করুন
+* https://github.com/huggingface/trl/pull/7537-এ @kumarrah2002-এর সংস্করণ চেক দিয়ে `sft_qwen3_8b_1m_context.py`-এ আত্মবিশ্লেষণ প্রহরী প্রতিস্থাপন করুন
+## ডকুমেন্টেশন
+* https://github.com/huggingface/trl/pull/7441-এ @davanstrien-এর চাকরির প্রশিক্ষণ নির্দেশিকা প্রসারিত করুন
+* https://github.com/huggingface/trl/pull/5794-এ @akshansh47 দ্বারা মেমরি টিউনিংয়ের জন্য ডকুমেন্ট `expandable_segments` অ্যালোকেটর কনফিগ
+* https://github.com/huggingface/trl/pull/7593-এ @qgallouedec দ্বারা ফিউজড LM হেডের জন্য &quot;নতুন কী&quot; আপডেট করুন
+* প্রতিটি সঞ্চিত চ্যাট টেমপ্লেট নথিভুক্ত করুন এবং https://github.com/huggingface/trl/pull/7502-এ @albertvillanova দ্বারা CI-এ চেক করুন
+* https://github.com/huggingface/trl/pull/7440-এ @অ্যালবার্টভিলানোভা প্যাচ রিলিজে কী যায় তা নথিভুক্ত করুন
+* https://github.com/huggingface/trl/pull/7472-এ @albertvillanova দ্বারা ডকুমেন্ট ইনপুট যাচাইকরণ নির্দেশিকা
+* https://github.com/huggingface/trl/pull/7405-এ @qgallouedec দ্বারা ডক্সে শক্ত-মোড়ানো অনুচ্ছেদগুলি খুলে ফেলুন
+* `SimpleNamespace`, `object.__new__` নিরুৎসাহিত করুন এবং https://github.com/huggingface/trl/pull/7459-এ @qgallouedec দ্বারা এজেন্ট নির্দেশাবলীতে পরীক্ষায় উপহাস করুন
+* https://github.com/huggingface/trl/pull/7313-এ @qgallouedec দ্বারা নির্ধারিত একটি সমস্যা লিঙ্ক করার জন্য প্রথমবারের অবদানকারীদের প্রয়োজন
+* https://github.com/huggingface/trl/pull/7473-এ @albertvillanova দ্বারা সমস্যাগুলির জন্য AI ব্যবহার নীতি প্রসারিত করুন
+* https://github.com/huggingface/trl/pull/7474-এ @albertvillanova কীভাবে সমস্যাটি আঘাত করেছিল তা জানাতে বাগ রিপোর্টের প্রয়োজন
+* https://github.com/huggingface/trl/pull/7475-এ @albertvillanova দ্বারা ডকুমেন্টেশন হিসাবে CONTRIBUTING.md লেবেল পরিবর্তন
+## সিআই
+**চ্যাট টেমপ্লেট কভারেজ**, তাই ড্রিফ্ট পুনরাবৃত্ত হওয়া বন্ধ করে, সবই @albertvillanova দ্বারা: প্রতিটি সঞ্চিত চ্যাট টেমপ্লেট নথিভুক্ত করুন এবং এটি CI (#7502) এ চেক করুন, একটি স্ক্রিপ্ট যোগ করুন যাতে রেফারেন্স হাব রেপো এখনও একটি সঞ্চিত চ্যাট টেমপ্লেট পাঠায় (#7523), এটি সাপ্তাহিক পরীক্ষা করে দেখুন (#7521), এবং পূর্ববর্তী L2F7 পরীক্ষা করুন (#7521)
+**টিনি-মডেল কনফিগারেশন**, সুইপ চালিয়ে যাওয়া, সবই @albertvillanova দ্বারা: DeepSeek-V3 (#7398) এবং V3-0528 (#7399), GPT-OSS (#7424), Qwen2-VL (#7425) এবং Qwen2-VL (#7425) এবং Qwen2.5. Nemotron-3-Nano (#7443), Nemotron-3.5-Lightning (#7444), Nemotron-3-Super (#7447), Nemotron-3-Ultra (#7448), LFM2 (#7400), LFM2.5 (#7532)
+**পরীক্ষার গুণমান**, &quot;বাস্তব বস্তু, উপহাস নয়&quot; নিয়ম অনুসরণ করে, সবই @albertvillanova দ্বারা: GRPO এবং SDFT পরীক্ষায় `object.__new__`-এর পরিবর্তে প্রকৃত প্রশিক্ষক তৈরি করুন (#7531), GOLD এবং GKD পরীক্ষায় `SimpleNamespace`-এর পরিবর্তে বাস্তব কনফিগার তৈরি করুন (#7564), ZPH7Zc-7564-এর মাধ্যমে loopynZc-এর মাধ্যমে তৈরি করুন। (#7555), আসল টোকেনাইজার এবং রেসপন্স পার্সারে async GRPO রোলআউট লুপ পরীক্ষা চালান (#7556), একটি বাস্তব মডেল আউটপুট (#7481) এ DFT ক্ষতি পরীক্ষাগুলি সারিবদ্ধ করুন
+**স্যুট হাইজিন**, সবই @albertvillanova দ্বারা উল্লেখ করা না থাকলে: vLLM প্রশিক্ষণ (#7488), ক্রমাগত ব্যাচিং (#7487) এবং SFT অ্যাক্টিভেশন অফলোডিং (#7477) পরীক্ষাগুলিকে নিয়মিত স্যুটে সরান, vLLM client/সার্ভার পরীক্ষাগুলিকে x9-এ ধীরগতির (#d4 কাজ) হিসাবে চিহ্নিত করুন। (#7489), একটি fp16 পরীক্ষা (#7550) দিয়ে SFT ধীরগতির পরীক্ষাগুলি প্রতিস্থাপন করুন, সর্বদা-এড়িয়ে যাওয়া Gemma 3n পরীক্ষাগুলি (#7485) সরান, নো-অপ স্লো এবং লো_প্রোরিটি মার্কারগুলি বাদ দিন (#7486), ভিএলএলএম টেস্ট সার্ভার আউটপুট (#7414) পাইপ করা বন্ধ করুন, VLM টেস্ট সার্ভারটি চালান (#7414) শেষ অ্যাসিলেটর পরীক্ষা করুন। ডকুমেন্টেড `vllm serve` কমান্ড (#7378) এর বিরুদ্ধে vLLM client, অটো লোডারগুলিতে `MODEL_REVISIONS` ইনজেক্ট করুন (#7528), কলব্যাক পরীক্ষায় মডেল কনফিগারেশনে প্যাড টোকেনটি মিরর করুন (#7383), ডেটা প্যারালাল সংগ্রহ সতর্কতা ফিল্টারটি সরিয়ে দিন (#7378) এবং 5মি-কাস্টিং অটো লোডারগুলি ট্রান্সফরমার 5.6 (#7431) থেকে অপসারণ, রাত্রিকালীন ক্যাশে ক্লিনআপ ওয়ার্কফ্লো (#7395), @hf-নিরাপত্তা-বিশ্লেষণ (#7381) দ্বারা কাজ প্রতি স্কোপ `GITHUB_TOKEN` অনুমতি, @paulinebm দ্বারা ডক-বিল্ডার ওয়ার্কফ্লো পিন বাম্প করুন, @paulinebm (#1dabot4) গ্রুপ (#1dabot4)
+**হটফিক্স**: ডাটাপ্যারালাল (#7422) এর অধীনে GRPO ক্রমাগত ব্যাচিং টেস্টে এক্সফেল করুন, ভাঙা ট্রান্সফরমার ডেভ বিল্ড (#7437) এর বিরুদ্ধে xfail Qwen3.5-MoE VLM পরীক্ষা করুন এবং একবার ফিক্স হয়ে গেলে প্রত্যাবর্তন করুন (#7460)
+## নতুন অবদানকারী
+* @dwarez https://github.com/huggingface/trl/pull/7197-এ তাদের প্রথম অবদান রেখেছে
+* @Rome-1 https://github.com/huggingface/trl/pull/7360-এ তাদের প্রথম অবদান রেখেছে
+* @JoeyTan21 https://github.com/huggingface/trl/pull/7446-এ তাদের প্রথম অবদান রেখেছে
+* @jayzuccarelli https://github.com/huggingface/trl/pull/7450-এ তাদের প্রথম অবদান রেখেছে
+* @RohanMali2003 https://github.com/huggingface/trl/pull/6588-এ তাদের প্রথম অবদান
+* @kumarrah2002 https://github.com/huggingface/trl/pull/7537-এ তাদের প্রথম অবদান
+## কি পরিবর্তন হয়েছে
+* ⬆️ https://github.com/huggingface/trl/pull/7393-এ @albertvillanova দ্বারা বাম্প ডেভ সংস্করণ
+* https://github.com/huggingface/trl/pull/7381-এ @hf-নিরাপত্তা-বিশ্লেষণ[বট] দ্বারা কাজ প্রতি GITHUB_TOKEN অনুমতি
+* https://github.com/huggingface/trl/pull/7383-এ @albertvillanova দ্বারা কলব্যাক পরীক্ষায় প্যাড টোকেনটিকে মডেল কনফিগারে মিরর করুন
+* `trl vllm-serve` থেকে https://github.com/huggingface/trl/pull/7379-এ @albertvillanova দ্বারা অপ্রয়োজনীয় স্পন শুরু করার পদ্ধতিটি বাদ দিন
+* মডেল তৈরি করার আগে বীজ করুন যাতে PEFT অ্যাডাপ্টার init https://github.com/huggingface/trl/pull/7385 এ @qgallouedec দ্বারা পুনরুত্পাদনযোগ্য হয়
+* https://github.com/huggingface/trl/pull/7386-এ @qgallouedec দ্বারা ট্রাইটন কার্নেলের সাহায্যে খণ্ডিত লগ-সম্ভাব্যতা গণনা করুন
+* https://github.com/huggingface/trl/pull/7387-এ @qgallouedec দ্বারা প্যাচ করা ফরোয়ার্ডে একটি অপ্ট-ইন ফিউজড LM হেড যোগ করুন
+* https://github.com/huggingface/trl/pull/7405-এ @qgallouedec দ্বারা ডক্সে শক্ত-মোড়ানো অনুচ্ছেদগুলি খুলে ফেলুন
+* https://github.com/huggingface/trl/pull/7389-এ @qgallouedec দ্বারা ফিউজড LM হেড সহ GRPO এবং RLOO টোকেন স্কোর করুন
+* https://github.com/huggingface/trl/pull/7410-এ @albertvillanova দ্বারা vLLM 0.20 থেকে 0.25-এ প্রথম ওজন সিঙ্কে সার্ভার-মোড ক্র্যাশ ঠিক করুন
+* https://github.com/huggingface/trl/pull/7411-এ @dependabot[bot] দ্বারা একাধিক ইকোসিস্টেম জুড়ে 2টি আপডেট সহ &quot;github-অ্যাকশন-এবং-প্রি-কমিট&quot; গ্রুপে আচমকা
+* https://github.com/huggingface/trl/pull/7401-এ @আলবার্টভিলানোভা দ্বারা পরীক্ষামূলক প্রশিক্ষকদের মডেল তৈরি করার আগে বীজ
+* https://github.com/huggingface/trl/pull/7399-এ @albertvillanova দ্বারা deepseek-ai/DeepSeek-R1-0528 এর সাথে ক্ষুদ্র DeepSeek-V3-0528 কনফিগারেশন সারিবদ্ধ করুন
+* হটফিক্স সিআই: https://github.com/huggingface/trl/pull/7422-এ @albertvillanova দ্বারা DataParallel-এর অধীনে GRPO ক্রমাগত ব্যাচিং পরীক্ষায় এক্সফেল করুন
+* https://github.com/huggingface/trl/pull/7398-এ @albertvillanova দ্বারা deepseek-ai/DeepSeek-R1 এর সাথে ক্ষুদ্র DeepSeek-V3 কনফিগারেশন সারিবদ্ধ করুন
+* https://github.com/huggingface/trl/pull/7395-এ @albertvillanova দ্বারা রাতের ক্যাশে ক্লিনআপ ওয়ার্কফ্লো সরান
+* [ফিক্স] https://github.com/huggingface/trl/pull/7418-এ @qgallouedec দ্বারা vLLM সার্ভার মোডে টুল কল করার পরে প্রতি নমুনা একটি সম্পূর্ণতা তৈরি করুন
+* https://github.com/huggingface/trl/pull/7394-এ @DaoyuanLi2816 দ্বারা CLI স্ক্রিপ্টে স্পষ্ট মডেল_init_kwargs সংরক্ষণ করুন
+* https://github.com/huggingface/trl/pull/7391-এ @DaoyuanLi2816-এর CLI স্ক্রিপ্টে resume_from_checkpoint সম্মান করুন
+* https://github.com/huggingface/trl/pull/7384-এ @qgallouedec দ্বারা স্ক্রিপ্ট এবং উদাহরণের শেষে trainer.end() কে কল করুন
+* https://github.com/huggingface/trl/pull/7415 এ @qgallouedec দ্বারা `patch_fused_lm_head` `add_fused_lm_head` এর নাম পরিবর্তন করে
+* হটফিক্স CI: Xfail Qwen3.5-MoE VLM পরীক্ষা করে https://github.com/huggingface/trl/pull/7437-এ @albertvillanova দ্বারা নির্মিত একটি ভাঙা ট্রান্সফরমার ডেভের বিরুদ্ধে
+* https://github.com/huggingface/trl/pull/7424-এ @albertvillanova দ্বারা openai/gpt-oss-20b এর সাথে ক্ষুদ্র GPT-OSS কনফিগারেশন সারিবদ্ধ করুন
+* https://github.com/huggingface/trl/pull/7425 এ @আলবার্টভিলানোভা দ্বারা Qwen/Qwen2-VL-2B-নির্দেশের সাথে ক্ষুদ্র Qwen2-VL mrope_section সারিবদ্ধ করুন
+* ছোট Qwen2.5-VL mrope_section-এর সাথে Qwen/Qwen2.5-VL-3B- https://github.com/huggingface/trl/pull/7426-এ @আলবার্টভিলানোভা দ্বারা নির্দেশিত সারিবদ্ধ করুন
+* https://github.com/huggingface/trl/pull/7441-এ @davanstrien-এর চাকরির প্রশিক্ষণ নির্দেশিকা প্রসারিত করুন
+* https://github.com/huggingface/trl/pull/7375-এ @albertvillanova দ্বারা Llava-Next সহকারী মাস্ক থেকে পরবর্তী পালার প্রথম টোকেনটি রাখুন
+* https://github.com/huggingface/trl/pull/7431-এ @albertvillanova দ্বারা ট্রান্সফরমার 5.6-এ mamba-ssm অটোকাস্ট সতর্কতা ফিল্টার অপসারণ বেঁধে দিন
+* ভিএলএলএম পরীক্ষা সার্ভারের আউটপুট পাইপ করা বন্ধ করুন যাতে এটি আর ত্রুটি লুকিয়ে না রাখে বা https://github.com/huggingface/trl/pull/7414-এ @albertvillanova দ্বারা সার্ভারকে ব্লক করে না
+* ভিএলএম টেস্ট সার্ভারটি শেষ দৃশ্যমান এক্সিলারেটরে চালান যাতে এটি https://github.com/huggingface/trl/pull/7412-এ @albertvillanova দ্বারা 24 GB GPU-তে শুরু করতে পারে
+* https://github.com/huggingface/trl/pull/7443-এ @albertvillanova দ্বারা nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16-এর সাথে ক্ষুদ্র নিমোট্রন-3-ন্যানো কনফিগ সারিবদ্ধ করুন
+* https://github.com/huggingface/trl/pull/7444-এ @albertvillanova দ্বারা nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16 এর সাথে ক্ষুদ্র Nemotron-3.5-Lightning কনফিগারেশন সারিবদ্ধ করুন
+* https://github.com/huggingface/trl/pull/7447-এ @albertvillanova দ্বারা nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16-এর সাথে ক্ষুদ্র নিমোট্রন-3-সুপার কনফিগ সারিবদ্ধ করুন
+* https://github.com/huggingface/trl/pull/7448-এ @albertvillanova দ্বারা nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16-এর সাথে ক্ষুদ্র নিমোট্রন-3-আল্ট্রা কনফিগ সারিবদ্ধ করুন
+* https://github.com/huggingface/trl/pull/7450-এ @jayzuccarelli দ্বারা মুক্ত শব্দ এমবেডিং সহ মডেলগুলির জন্য FLOPs ওভারকাউন্ট ঠিক করুন
+* https://github.com/huggingface/trl/pull/7194-এ @kashif দ্বারা SFT-তে নির্বাচনী অ্যাক্টিভেশন চেকপয়েন্টিং (SAC) যোগ করুন
+* https://github.com/huggingface/trl/pull/7446-এ @JoeyTan21 দ্বারা `dataset_text_field` `&quot;text&quot;` না হলে SFTTrainer EOS যুক্ত না করা ঠিক করুন
+* https://github.com/huggingface/trl/pull/7313-এ @qgallouedec দ্বারা নির্ধারিত একটি সমস্যা লিঙ্ক করার জন্য প্রথমবারের অবদানকারীদের প্রয়োজন
+* Qwen3.5-MoE VLM পরীক্ষার জন্য xfail প্রত্যাবর্তন করুন যে ট্রান্সফরমারগুলি https://github.com/huggingface/trl/pull/7460-এ @albertvillanova দ্বারা রাউটার_লগিট ঠিক করেছে
+* https://github.com/huggingface/trl/pull/7435 এ @qgallouedec দ্বারা vLLM 0.20.0 সমর্থন ড্রপ করুন
+* [MFU] https://github.com/huggingface/trl/pull/7197-এ @dwarez দ্বারা হার্ডকোড করা H100-এর পরিবর্তে ডিভাইস পিক ফ্লপ ব্যবহার করুন
+* https://github.com/huggingface/trl/pull/7455-এ @albertvillanova দ্বারা মডেল আইডি থেকে bf16 চেকপয়েন্ট লোড করার সময় অ্যাপল সিলিকনে সেগফল্ট ঠিক করুন
+* https://github.com/huggingface/trl/pull/7378-এ @albertvillanova দ্বারা নথিভুক্ত `vllm serve` কমান্ডের বিরুদ্ধে vLLM client পরীক্ষা করুন
+* https://github.com/huggingface/trl/pull/7377-এ @albertvillanova দ্বারা SFT-এ দৃষ্টি ডেটাসেটের জন্য সহায়ক-শুধুমাত্র ক্ষতি সমর্থন করে
+* AsyncGRPO: https://github.com/huggingface/trl/pull/6947-এ @adithya-s-k দ্বারা বৈধ টোকেন ক্যাপচার থেকে OpenEnv ব্যবহার করে ট্রেন
+* https://github.com/huggingface/trl/pull/7459-এ @qgallouedec দ্বারা এজেন্ট নির্দেশাবলীতে সহজ নামস্থান, বস্তু.__নতুন__ এবং উপহাসকে নিরুৎসাহিত করুন
+* https://github.com/huggingface/trl/pull/7462-এ @qgallouedec দ্বারা VLLMClient-এ একটি IPv6 base_url গ্রহণ করুন
+* ফিক্স: L40-এ test_offloading_with_peft_models। https://github.com/huggingface/trl/pull/7380-এ @AmineDiro দ্বারা অ্যাক্টিভেশন অফলোডিং পরীক্ষায় মডেল প্যারাম নিবন্ধন করুন
+* https://github.com/huggingface/trl/pull/6946-এ @behroozazarkhalili-এর দ্বারা পৌঁছানো যায় না এমন প্রস্তুতি_মাল্টিমোডাল_মেসেজ_ভিএলএম সরান
+* ডক্স: https://github.com/huggingface/trl/pull/5794-এ @akshansh47 দ্বারা মেমরি টিউনিংয়ের জন্য ডকুমেন্ট expandable_segments অ্যালোকেটর কনফিগ
+* https://github.com/huggingface/trl/pull/7472-এ @albertvillanova দ্বারা ডকুমেন্ট ইনপুট বৈধতা নির্দেশিকা
+* https://github.com/huggingface/trl/pull/7473-এ @albertvillanova দ্বারা সমস্যাগুলির জন্য AI ব্যবহার নীতি প্রসারিত করুন
+* https://github.com/huggingface/trl/pull/7474-এ @albertvillanova কীভাবে সমস্যাটি আঘাত করেছিল তা জানাতে বাগ রিপোর্টের প্রয়োজন
+* https://github.com/huggingface/trl/pull/7475-এ @albertvillanova দ্বারা ডকুমেন্টেশন হিসাবে CONTRIBUTING.md লেবেল পরিবর্তন
+* https://github.com/huggingface/trl/pull/7471-এ @albertvillanova দ্বারা প্রশিক্ষণযোগ্য টোকেন ছাড়াই একটি ব্যাচে DFT ক্ষতি সীমাবদ্ধ রাখুন
+* https://github.com/huggingface/trl/pull/7477-এ @albertvillanova দ্বারা SFT অ্যাক্টিভেশন অফলোডিং পরীক্ষা নিয়মিত স্যুটে সরান
+* https://github.com/huggingface/trl/pull/7342-এ @qgallouedec দ্বারা QLoRA-এর অধীনে ফ্লোট32-এ DoRA ম্যাগনিচুড ভেক্টর রাখুন
+* https://github.com/huggingface/trl/pull/7440-এ @আলবার্টভিলানোভা দ্বারা প্যাচ রিলিজে কী যায় তা নথিভুক্ত করুন
+* https://github.com/huggingface/trl/pull/7464-এ @qgallouedec দ্বারা TRL Docker চিত্রগুলিতে vLLM ইনস্টল করুন
+* https://github.com/huggingface/trl/pull/6866-এ @behroozazarkhalili-এর দ্বারা Nemotron 3 SFT উদাহরণ থেকে ডেড গেট_প্রোজ LoRA টার্গেট ড্রপ করুন
+* https://github.com/huggingface/trl/pull/6870-এ @behroozazarkhalili দ্বারা Nemotron 3 LoRA উদাহরণে Mamba in_proj কে লক্ষ্য করুন
+* https://github.com/huggingface/trl/pull/5868-এ @aazizyan দ্বারা জেনারেশন মার্কার সহ SmolVLM আসল এবং প্রশিক্ষণ চ্যাট টেমপ্লেট যোগ করুন
+* https://github.com/huggingface/trl/pull/7439-এ @YaseenBashaT দ্বারা ফিউজড LM হেডে logits_scaling এবং lm_head_multiplierকে সম্মান করুন
+* https://github.com/huggingface/trl/pull/7360-এ @Rome-1-এর উদাহরণ নয়, ক্লাসে পরিবেশের টুল আবিষ্কার করুন
+* ফিক্স(cpo, orpo): https://github.com/huggingface/trl/pull/6588-এ @RohanMali2003-এর দ্বারা খালি সমাপ্তি রোধ করতে স্বাধীনভাবে প্রতিক্রিয়াগুলি ছাঁটাই করুন
+* https://github.com/huggingface/trl/pull/7493-এ @albertvillanova দ্বারা বর্তমান LFM2.5 চ্যাট টেমপ্লেট চিনুন
+* https://github.com/huggingface/trl/pull/7495-এ @albertvillanova-এর অন্যান্য Gemma 4 চ্যাট টেমপ্লেট সংশোধনগুলি চিনুন
+* https://github.com/huggingface/trl/pull/7489-এ @albertvillanova দ্বারা একটি একক xdist কর্মীর উপর vLLM সার্ভার পরীক্ষা চালান
+* https://github.com/huggingface/trl/pull/7490-এ @albertvillanova দ্বারা ভিএলএলএম client/সার্ভার পরীক্ষাগুলিকে ধীর হিসাবে চিহ্নিত করুন
+* https://github.com/huggingface/trl/pull/7494-এ @albertvillanova দ্বারা সহকারী-শুধু ক্ষতির জন্য বর্তমান LFM2 চ্যাট টেমপ্লেট চিনুন
+* https://github.com/huggingface/trl/pull/7400-এ @albertvillanova দ্বারা LiquidAI/LFM2-1.2B এর সাথে ক্ষুদ্র LFM2 কনফিগার সারিবদ্ধ করুন
+* https://github.com/huggingface/trl/pull/7485-এ @albertvillanova দ্বারা সর্বদা-এড়িয়ে যাওয়া Gemma 3n পরীক্ষাগুলি সরান
+* https://github.com/huggingface/trl/pull/7486-এ @albertvillanova দ্বারা পরীক্ষামূলক পরীক্ষা থেকে নো-অপ স্লো এবং কম_প্রোরিটি মার্কারগুলি বাদ দিন
+* ভিএলএলএম প্রশিক্ষণ পরীক্ষাকে নিয়মিত স্যুটে নিয়ে যান এবং https://github.com/huggingface/trl/pull/7488-এ @albertvillanova দ্বারা RLOO-তে যোগ করুন
+* https://github.com/huggingface/trl/pull/7497 এ @qgallouedec দ্বারা Python 3.10 সমর্থন বাদ দিন
+* https://github.com/huggingface/trl/pull/7499 এ @qgallouedec দ্বারা vLLM 0.20.1 সমর্থন বাদ দিন
+* হারবার দিয়ে ট্রেনের জোতা: https://github.com/huggingface/trl/pull/7457-এ @sergiopaniego-এর স্বতন্ত্র ওপেনকোড উদাহরণ বাদ দিন
+* https://github.com/huggingface/trl/pull/7507-এ @qgallouedec দ্বারা কোন রেফারেন্স মডেল ছাড়াই FSDP-এর অধীনে `precompute_ref_log_probs` ঠিক করুন
+* https://github.com/huggingface/trl/pull/7467-এ @adithya-s-k-এর অনুপস্থিত OpenReward ফলাফলের পুরস্কারের সমাধান করুন
+* https://github.com/huggingface/trl/pull/7479-এ @albertvillanova দ্বারা ডিভাইস জুড়ে বিভক্ত মডেলগুলির জন্য ফিউজড LM হেড ঠিক করুন
+* https://github.com/huggingface/trl/pull/7528-এ @albertvillanova দ্বারা পরীক্ষায় অটো টোকেনাইজার এবং প্রসেসর লোডারগুলিতে MODEL_REVISIONS ইনজেক্ট করুন
+* https://github.com/huggingface/trl/pull/7532-এ @albertvillanova দ্বারা LiquidAI/LFM2.5-230M এর সাথে ক্ষুদ্র LFM2.5 কনফিগারেশন সারিবদ্ধ করুন
+* https://github.com/huggingface/trl/pull/7523-এ @albertvillanova-এর দ্বারা রেফারেন্স হাব রেপোজ এখনও একটি সঞ্চিত চ্যাট টেমপ্লেট পাঠায় এমন একটি স্ক্রিপ্ট চেক করুন
+* সাপ্তাহিক পরীক্ষা করুন যে রেফারেন্স হাব রেপো এখনও https://github.com/huggingface/trl/pull/7521-এ @albertvillanova দ্বারা একটি সঞ্চিত চ্যাট টেমপ্লেট পাঠায়
+* https://github.com/huggingface/trl/pull/7481-এ @albertvillanova দ্বারা বাস্তব মডেল আউটপুটে DFT ক্ষতির পরীক্ষাগুলি সারিবদ্ধ করুন
+* প্রতিটি সঞ্চিত চ্যাট টেমপ্লেট নথিভুক্ত করুন এবং https://github.com/huggingface/trl/pull/7502-এ @albertvillanova দ্বারা CI-এ চেক করুন
+* https://github.com/huggingface/trl/pull/7542-এ @paulinebm-এর দ্বারা বাম্প ডক-বিল্ডার ওয়ার্কফ্লো পিন
+* https://github.com/huggingface/trl/pull/7500 এ @qgallouedec দ্বারা পরীক্ষামূলক MiniLLM প্রশিক্ষক সরান
+* nn.DataParallel প্রত্যাখ্যান করুন এবং https://github.com/huggingface/trl/pull/7407-এ @qgallouedec দ্বারা মাল্টি-জিপিইউ স্লো টেস্ট কাজটি বাদ দিন
+* https://github.com/huggingface/trl/pull/7537-এ @kumarrah2002-এর সংস্করণ চেক দিয়ে sft_qwen3_8b_1m_context.py-এ আত্মবিশ্লেষণ প্রহরী প্রতিস্থাপন করুন
+* ঠিক করুন: https://github.com/huggingface/trl/pull/7463-এ @qgallouedec-এর দ্বারা টোকেনাইজড প্রম্পট এবং প্রম্পট+সম্পূর্ণতা বিচ্ছিন্ন হলে সম্পূর্ণতা শুরু করুন
+* https://github.com/huggingface/trl/pull/5309-এ @qgallouedec দ্বারা সমাপ্তি টেবিলে ডিকোড করা পাঠ্যের পরিবর্তে কথোপকথনগুলি দেখান
+* https://github.com/huggingface/trl/pull/7505-এ @albertvillanova দ্বারা GRPO, RLOO এবং ডিস্টিলেশনে মডেলটি ঘোষিত প্রতিটি ইওএস আইডিতে সমাপ্তি সমাপ্তি
+* https://github.com/huggingface/trl/pull/7545-এ @qgallouedec দ্বারা vLLM client-এ অনুরোধ এবং urllib3 আমদানি রক্ষা করুন
+* https://github.com/huggingface/trl/pull/7476-এ @kashif দ্বারা AsyncDistillationTrainer-এ PEFT সমর্থন যোগ করুন
+* https://github.com/huggingface/trl/pull/7549-এ @lewtun দ্বারা ডেটা-সমান্তরাল ভিএলএলএম সহ AsyncGRPO গ্রুপে ডুপ্লিকেট সমাপ্তি ঠিক করুন
+* https://github.com/huggingface/trl/pull/7506-এ @albertvillanova দ্বারা পরীক্ষামূলক প্রশিক্ষকদের মধ্যে মডেলটি ঘোষণা করে প্রতিটি ইওএস আইডিতে সমাপ্তি
+* বস্তুর পরিবর্তে প্রকৃত প্রশিক্ষক তৈরি করুন।
+* ক্রমাগত ব্যাচিং পরীক্ষাটিকে নিয়মিত স্যুটে সরান এবং https://github.com/huggingface/trl/pull/7487-এ @albertvillanova দ্বারা RLOO-তে যোগ করুন
+* https://github.com/huggingface/trl/pull/7547-এ @qgallouedec দ্বারা VLM SFT কোলেটরে প্রসেসর_kwargs এর মাধ্যমে প্রসেসর কোয়ার্গ পাস করুন
+* https://github.com/huggingface/trl/pull/7406 এ @qgallouedec দ্বারা শুধুমাত্র অনুরোধ করা ফিউজড LM হেড আউটপুটগুলি গণনা করুন
+* https://github.com/huggingface/trl/pull/7390 এ @qgallouedec দ্বারা ফিউজড LM হেড সহ DPO এবং KTO টোকেন স্কোর করুন
+* https://github.com/huggingface/trl/pull/7567 এ @qgallouedec দ্বারা vLLM 0.31.0 এর জন্য সমর্থন যোগ করুন
+* https://github.com/huggingface/trl/pull/7568 এ @qgallouedec দ্বারা vLLM 0.20.2 সমর্থন বাদ দিন
+* https://github.com/huggingface/trl/pull/7466 এ @qgallouedec দ্বারা ফিউজড LM হেড সহ SFT টোকেন স্কোর করুন
+* https://github.com/huggingface/trl/pull/7522-এ @albertvillanova দ্বারা বর্তমান LFM2 চ্যাট টেমপ্লেটের টুল কলগুলি পার্স করুন
+* https://github.com/huggingface/trl/pull/7527-এ @albertvillanova দ্বারা পরীক্ষার অধীনে আগের LFM2 চ্যাট টেমপ্লেট সংশোধন রাখুন
+* https://github.com/huggingface/trl/pull/7530-এ @albertvillanova দ্বারা তাদের ডিফল্ট ভেরিয়েন্ট অনুসারে নামযুক্ত ভেরিয়েন্ট হিসাবে পাঠানো চ্যাট টেমপ্লেটগুলি পড়ুন
+* https://github.com/huggingface/trl/pull/7550-এ @albertvillanova দ্বারা একটি fp16 পরীক্ষা দিয়ে SFT ধীরগতির পরীক্ষাগুলি প্রতিস্থাপন করুন
+* https://github.com/huggingface/trl/pull/7554-এ @albertvillanova দ্বারা ডেটা প্যারালাল সংগ্রহের সতর্কতা ফিল্টারটি সরান
+* https://github.com/huggingface/trl/pull/7559-এ @albertvillanova দ্বারা 5.3.0 ট্রান্সফরমারের সাথে রিমোট-কোড মডেল লোড করার পরে ওজন টাই
+* https://github.com/huggingface/trl/pull/7561-এ @albertvillanova দ্বারা পরীক্ষামূলক async vLLM clients-এ আমদানির অনুরোধ রক্ষা করুন
+* পেফট ছাড়াই SDFT আমদানিযোগ্য করুন এবং https://github.com/huggingface/trl/pull/7562-এ @albertvillanova দ্বারা SSD সারিবদ্ধ করুন
+* https://github.com/huggingface/trl/pull/7564-এ @albertvillanova দ্বারা GOLD এবং GKD পরীক্ষায় SimpleNamespace-এর পরিবর্তে বাস্তব কনফিগার তৈরি করুন
+* https://github.com/huggingface/trl/pull/7570-এ @qgallouedec দ্বারা SFT-এর MoE aux ক্ষতি বিশ্ব আকার এবং গ্রেডিয়েন্ট সঞ্চয় থেকে স্বাধীন রাখুন
+* https://github.com/huggingface/trl/pull/7555-এ @albertvillanova দ্বারা __init__ এর মাধ্যমে পরীক্ষায় অ্যাসিঙ্ক রোলআউট লুপগুলি তৈরি করুন
+* https://github.com/huggingface/trl/pull/7556-এ @albertvillanova দ্বারা বাস্তব টোকেনাইজার এবং প্রতিক্রিয়া পার্সারে async GRPO রোলআউট লুপ পরীক্ষা চালান
+* https://github.com/huggingface/trl/pull/7465-এ @qgallouedec দ্বারা ট্রাইটন কার্নেলের সাহায্যে পাতনের অপসারণ গণনা করুন
+* https://github.com/huggingface/trl/pull/7535-এ @qgallouedec-এর ডক্স থেকে অপ্রচলিত `use_liger_kernel` বাদ দিন
+* https://github.com/huggingface/trl/pull/7508-এ @qgallouedec দ্বারা `loss_is_scaled_for_ga` দিয়ে গ্রেডিয়েন্ট অ্যাকুমুলেশন লস স্কেলিং ঘোষণা করুন
+* https://github.com/huggingface/trl/pull/7593-এ @qgallouedec দ্বারা ফিউজড LM হেডের জন্য &quot;নতুন কী&quot; আপডেট করুন
+* প্রকাশ: https://github.com/huggingface/trl/pull/7594-এ @qgallouedec দ্বারা v1.15
+**সম্পূর্ণ Changelog**: https://github.com/huggingface/trl/compare/v1.14.0...v1.15.0
+---
+&gt; **উৎস** [huggingface/trl](https://github.com/huggingface/trl) · `v1.15.0` · 2026-10-08 · [আপস্ট্রিম রিলিজ](https://github.com/huggingface/trl/releases/tag/v1.15.0)
+*সূচীকরণের জন্য মিরর করা শব্দগুচ্ছ। সমস্ত অধিকার আপস্ট্রিম প্রকল্পের অন্তর্গত।*</section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release notes আপস্ট্রিম প্রকল্প থেকে আসে এবং নীচে সম্পূর্ণ রাখা হয়। এই পৃষ্ঠায় আপগ্রেডের রায়, চিত্র এবং বিশ্লেষণগুলি STAGS দ্বারা লেখা হয়েছে৷ কপিরাইট আপস্ট্রিম লেখকদের সাথে থাকে। </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/trl/1.16.0"> <span class="k">← পরবর্তী</span> <span class="t">v1.16.0</span> </a> <a href="/releases/trl/1.14.2"> <span class="k">আগের →</span> <span class="t">v1.14.2</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/huggingface/trl/releases/tag/v1.15.0" target="_blank" rel="noopener"> <span>GitHub-এ আসল</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/huggingface/trl" target="_blank" rel="noopener"> <span>huggingface/trl</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">এই পৃষ্ঠায়</summary> <nav> <a href="#" class>বৈশিষ্ট্য</a><a href="#" class="lv3">⚡ ফিউজড এলএম হেড: একই জিপিইউতে 6.9× পর্যন্ত লম্বা সিকোয়েন্স</a><a href="#" class="lv3">SFT-এ নির্বাচনী অ্যাক্টিভেশন চেকপয়েন্টিং</a><a href="#" class="lv3">SFT-এ দৃষ্টি ডেটাসেটে সহকারী-শুধুমাত্র ক্ষতি</a><a href="#" class="lv3">সমাপ্তি সারণীতে কথোপকথন</a><a href="#" class="lv3">AsyncGRPO এবং AsyncDistillation</a><a href="#" class="lv3">অন্যান্য</a><a href="#" class>ব্রেকিং পরিবর্তন এবং অপসারণ</a><a href="#" class>সংশোধন</a><a href="#" class>ডকুমেন্টেশন</a><a href="#" class>সিআই</a><a href="#" class>নতুন অবদানকারী</a><a href="#" class>কি পরিবর্তন হয়েছে</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">সংস্করণ ইতিহাস</summary> <ul class="rail-list"> <li> <a href="/releases/trl/1.18.2"> <span class="v">v1.18.2</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/trl/1.18.1"> <span class="v">v1.18.1</span> <span class="d">26-11-17</span> </a> </li><li> <a href="/releases/trl/1.18.0"> <span class="v">v1.18.0</span> <span class="d">26-11-13</span> </a> </li><li> <a href="/releases/trl/1.17.1"> <span class="v">v1.17.1</span> <span class="d">26-10-30</span> </a> </li><li> <a href="/releases/trl/1.17.0"> <span class="v">v1.17.0</span> <span class="d">26-10-29</span> </a> </li><li> <a href="/releases/trl/1.16.0"> <span class="v">v1.16.0</span> <span class="d">26-10-15</span> </a> </li><li> <a href="/releases/trl/1.15.0" aria-current="true"> <span class="v">v1.15.0</span> <span class="d">26-10-08</span> </a> </li><li> <a href="/releases/trl/1.14.2"> <span class="v">v1.14.2</span> <span class="d">26-10-06</span> </a> </li> </ul> <a href="/bn/releases/trl" class="mono rail-all"> সমস্ত 20 দেখুন →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/bn/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>ওপেন সোর্স রিলিজ ইন্টেলিজেন্স, প্রতিদিন প্রকাশিত।</p> </div> <div class="footer-col"> <h3>ট্র্যাক</h3> <ul> <li><a href="/bn/releases">মুক্তি দেয়</a></li> <li><a href="/bn/projects">প্রকল্প</a></li> <li><a href="/bn/releases.xml">আরএসএস ফিড</a></li> </ul> </div> <div class="footer-col"> <h3>সংরক্ষণাগার</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">চীনা সংরক্ষণাগার</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">প্রযুক্তিগত নোট</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>মেটা</h3> <ul> <li><a href="/privacy">গোপনীয়তা নীতি</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note তাদের আপস্ট্রিম প্রকল্পের অন্তর্গত।</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="অনুসন্ধান রিলিজ"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="রিলিজ, প্রকল্প, সংস্করণ অনুসন্ধান করুন..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

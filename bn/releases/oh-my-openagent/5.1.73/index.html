@@ -1,0 +1,835 @@
+<!DOCTYPE html><html lang="bn" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>oh-my-openagent v5.1.73 — STAGS NextStack</title><meta name="description" content="Remote session views stop receiving each streamed delta twice. open_session for a remote create, open, or fork now goes on the endpoint dialer (a fresh connection per call, closed once it settles), instead of sharing…"><meta name="keywords" content="ওপেন সোর্স release note, রিলিজ ট্র্যাকার, changelog অ্যাগ্রিগেটর, ব্রেকিং চেঞ্জ, অবচয় ট্র্যাকার, কাফকা রিলিজ, Spring Boot রিলিজ, Kubernetes রিলিজ"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/bn/releases/oh-my-openagent/5.1.73/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/bn/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="oh-my-openagent v5.1.73 — STAGS NextStack"><meta property="og:description" content="Remote session views stop receiving each streamed delta twice. open_session for a remote create, open, or fork now goes on the endpoint dialer (a fresh connection per call, closed once it settles), instead of sharing…"><meta property="og:url" content="https://www.stags.cn/bn/releases/oh-my-openagent/5.1.73/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="bn"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"bn","description":"STAGS ইনফ্রাস্ট্রাকচার এবং AI প্রকল্পগুলি থেকে release noteগুলিকে সূচী করে — ব্রেকিং পরিবর্তন, অবচয় এবং মাইগ্রেশন — একটি ইংরেজি-প্রথম ফিডে৷","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/bn/releases/oh-my-openagent/5.1.73/#article","headline":"oh-my-openagent v5.1.73 release notes","datePublished":"2026-11-16","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/code-yeongyu/oh-my-openagent"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">বিষয়বস্তু এড়িয়ে যান</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/bn/" class="brand" aria-label="STAGS NextStack — ওপেন সোর্স রিলিজ ইন্টেলিজেন্স"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/bn/releases">মুক্তি দেয়</a><a href="/bn/projects">প্রকল্প</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/bn/releases" class="navmenu-item">মুক্তি দেয়</a><a href="/bn/projects" class="navmenu-item">প্রকল্প</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="অনুসন্ধান রিলিজ"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">অনুসন্ধান করুন</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="ভাষা"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">BN</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="ভাষা"> <p class="langmenu-head">ভাষা</p> <a class="langmenu-item" href="/releases/oh-my-openagent/5.1.73/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/releases" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/oh-my-openagent/5.1.73/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/oh-my-openagent/5.1.73/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/oh-my-openagent/5.1.73/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/oh-my-openagent/5.1.73/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/oh-my-openagent/5.1.73/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/oh-my-openagent/5.1.73/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/oh-my-openagent/5.1.73/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/oh-my-openagent/5.1.73/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/oh-my-openagent/5.1.73/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/oh-my-openagent/5.1.73/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/oh-my-openagent/5.1.73/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/oh-my-openagent/5.1.73/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/oh-my-openagent/5.1.73/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/oh-my-openagent/5.1.73/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/oh-my-openagent/5.1.73/" hreflang="bn" lang="bn" aria-current="true" data-on="true"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/oh-my-openagent/5.1.73/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/oh-my-openagent/5.1.73/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/oh-my-openagent/5.1.73/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/oh-my-openagent/5.1.73/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/oh-my-openagent/5.1.73/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/oh-my-openagent/5.1.73/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/oh-my-openagent/5.1.73/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/oh-my-openagent/5.1.73/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/oh-my-openagent/5.1.73/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/oh-my-openagent/5.1.73/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/oh-my-openagent/5.1.73/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/oh-my-openagent/5.1.73/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/oh-my-openagent/5.1.73/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/oh-my-openagent/5.1.73/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/oh-my-openagent/5.1.73/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/oh-my-openagent/5.1.73/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/oh-my-openagent/5.1.73/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/oh-my-openagent/5.1.73/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/bn/">বাড়ি</a> <span class="sep">/</span> <a href="/bn/releases">মুক্তি দেয়</a> <span class="sep">/</span> <a href="/bn/releases/oh-my-openagent">oh-my-openagent</a> </nav> <h1 class="detail-title"> <span class="p">oh-my-openagent</span> v5.1.73 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">সম্পাদকীয়</span>  <span class="sep" aria-hidden="true"></span> <span>12183 শব্দ · 56 মিনিট পড়া</span>  <span class="by-mode mode-mirror">শব্দগুচ্ছ আয়না</span> </div> <div class="detail-meta"> <span class="chip chip--patch">প্যাচ</span> <span><span class="k">প্রকাশিত হয়েছে</span>Nov 16, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/code-yeongyu/oh-my-openagent" target="_blank" rel="noopener"> <span class="k">Source</span>code-yeongyu/oh-my-openagent </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/oh-my-openagent/5.1.73/"> ইংরেজি মূল </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/bn/releases/oh-my-openagent/5.1.73/">লিঙ্ক কপি করুন</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">এই পৃষ্ঠাটি যান্ত্রিকভাবে অনূদিত। ইংরেজি মূল পাঠই নির্ভরযোগ্য।</p>      <section data-strength="weak" class="prose analysis-body"><h1>ওহ-মাই-ওপেনাজেন্ট v5.1.73</h1>
+<p>**রিমোট সেশন ভিউ প্রতিটি স্ট্রিম করা ডেল্টা দুবার পাওয়া বন্ধ করে দেয়। ** <code>open_session</code> রিমোট ক্রিয়েট, ওপেন বা ফর্কের জন্য এখন এন্ডপয়েন্ট ডায়ালারে যায় (প্রতি কলে একটি নতুন সংযোগ, এটি ঠিক হয়ে গেলে বন্ধ হয়ে যায়), দীর্ঘস্থায়ী সংযোগ ভাগ করে নেওয়ার পরিবর্তে পরে <code>session.attach</code> রাইড করে; শেয়ার্ড কানেকশনে ওপেনিং হোস্টের ডেলিগেটেড ইঞ্জিন কানেকশনকে সেশনের সাথে সংযুক্ত করেছে, তাই ইঞ্জিন প্রতিটি ডেল্টা দুবার লিখেছে। একজন কলার ধার দেয় এমন একটি সংযোগের নাম এখন ধার করা হয়েছে, তাই CLI-এর একটি শেয়ার করা সংযোগ খোলা অবস্থায় টিকে আছে। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13761">#13761</a>, অবলম্বন করা <a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13075">#13075</a> @surlymochan দ্বারা)
+**একটি নতুন সক্রিয় ডিভাইসে প্রথম সেশনটি এখন মেমরি সিঙ্ক শুরু করে। ** মেমরি রিপোজিটরি বিদ্যমান থাকার আগে শুরু হতে ব্যবহৃত সিঙ্ক, এর স্পেস বাইন্ডিং লিখতে ব্যর্থ, লগ &quot;মেমরি সিঙ্ক শুরু হতে ব্যর্থ হয়েছে&quot; এবং পুনরায় চেষ্টা করবেন না; এটি এখন রিপোজিটরির জন্য অপেক্ষা করে এবং প্রথম মেমরি লিখলে এটি তৈরি হয়ে গেলে নিজেই শুরু হয়। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13493">#13493</a>, সংশোধন #13486) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+<strong>মেমরি সিঙ্ক একটি প্রতিস্থাপিত ডেস্কটপ অ্যাকাউন্টকে পরিষ্কারভাবে ফেলে দেয়।</strong> যখন ডেস্কটপটি অবসর ঘোষণা না করে অন্য অ্যাকাউন্টে চলে যায়, তখন ইঞ্জিনটি নতুন অ্যাকাউন্ট খুলেছিল কিন্তু পুরানোটিকে অর্ধেক জীবিত রেখেছিল: এটি ডেস্কটপ চ্যানেলে শুনতে থাকে এবং এর খোলা সিঙ্ক সেশনগুলি শেষ হয়নি। পুরানো অ্যাকাউন্টটি এখন ইঞ্জিন দেখার সাথে সাথে শেষ হয়ে যায় যে এটি আর বর্তমান নেই, যা এর সেশনগুলিও শেষ করে। একটি সেশন ওয়ার্কারে, ডেস্কটপ অবসর নেওয়ার ঠিক আগে একটি অপারেশন শুরু হয়েছিল তার অ্যাকাউন্টটি আর পুরানো অ্যাকাউন্ট থেকে একটি হ্যান্ডেল ফিরিয়ে দিতে পারে না। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13334">#13334</a>, #13327 এবং #13329 পর্যন্ত ফলো-আপ) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+OmO একটি বিভক্ত সেশনের টুল সাইডে লোড করার জন্য প্রস্তুত: এর প্রথম-পেইন্ট স্টার্টআপ গেটটি এজেন্ট-লুপ সাইডের জন্য ঘোষণা করা হয়েছে, তাই টুল সাইড কখনই সেই হ্যান্ডলারদের নিবন্ধন করে না, এবং টুল সাইডে স্থগিত স্টার্টআপ কাজটি কখনও আসে না এমন একটি পেইন্টের জন্য অপেক্ষা করার পরিবর্তে অবিলম্বে চলে; স্থানীয় অধিবেশন ঠিক আগের মত নিবন্ধন. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12329">#12329</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+একটি বিভক্ত সেশনের টুল সাইডের জন্য কম্পিউটার ব্যবহার প্রস্তুত: ফোরগ্রাউন্ড কন্ট্রোল প্রত্যাহার করা হয়, এবং ইঞ্জিন সেশন শেষ হয়, যখন সেশনটি ধরে রাখা শেষ হয় বা সেই সেশনটি বন্ধ হয়ে যায়, লুপ ইভেন্টের পরিবর্তে সেই সেশনের নিজস্ব জীবনচক্রের মাধ্যমে; স্থানীয় অধিবেশন ঠিক আগের মত আচরণ. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12328">#12328</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+এক্সিকিউটেবল প্রমাণ যোগ করে যে কম্পিউটার ব্যবহার প্রতি টুল কলে একটি স্ক্রিনশট প্রদান করে, আজকের ক্যাপচার ক্যাপস এর অধীনে এবং একটি স্প্লিট সেশনের টুল সাইড জুড়ে অপরিবর্তিত; কোন আচরণ পরিবর্তন না। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12337">#12337</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+একটি বিভক্ত সেশনের টুল সাইডের জন্য কম্পিউটার ব্যবহার প্রস্তুত: সেখানে, ফোরগ্রাউন্ড কন্ট্রোল ডিভাইসের নিজস্ব exec সেটিং অনুসরণ করে (যে ডিভাইসে exec সক্রিয় না হওয়া পর্যন্ত প্রত্যাখ্যান করা হয়, তারপর প্রতি-সেশন নিশ্চিত না করে যেকোন সেশনে মঞ্জুর করা হয়); স্থানীয় অধিবেশন ঠিক আজকের নিশ্চিত রাখা. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12332">#12332</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+কম্পিউটার ব্যবহার একটি বিভক্ত সেশনের টুল সাইডের জন্য প্রস্তুত: একটি ডিভাইস ভাগ করে নেওয়ার সেশনগুলি একে একে তার ফোরগ্রাউন্ড নেয় এবং শুধুমাত্র ধারক এটিকে ছেড়ে দিতে পারে; স্থানীয় অধিবেশন ঠিক আগের মত আচরণ. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12339">#12339</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+একটি বিভক্ত সেশনের টুল সাইডের জন্য কম্পিউটার ব্যবহার প্রস্তুত: একটি অনুপস্থিত OS অনুমতি (স্ক্রিন রেকর্ডিং, অ্যাক্সেসিবিলিটি) সেখানে উত্থাপিত সেশনের কাছে রিপোর্ট করা হয় যেটি কলটির মালিক, একবার অনুমতি অনুযায়ী, সেই পাশে একটি সেশন মার্কার ছাড়াই; স্থানীয় অধিবেশন ঠিক আগের মত আচরণ. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12450">#12450</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+**কম্পিউটার ব্যবহার v3: ফলাফল চুক্তি একটি অযাচাইকৃত ডেলিভারির অধীনে একটি রসিদ প্রত্যাখ্যান করে এবং প্রত্যাখ্যানের কারণগুলি ধরিয়ে দেয়। ** একটি <code>ActionReport</code> যা <code>not_delivered</code>, <code>delivered_unverified</code> বা <code>unknown/unknown</code> (<a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13147">#13147</a> এর অধীনে একটি খরচ রসিদ বহন করে (<a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13147">#13147</a> যখন এটি তৈরি করা হয় তখন এটি এখন থেকে তৈরি করা হয়) তার একটি ব্যাকএন্ড প্রত্যাখ্যানের কারণ হল বন্ধ <code>Reason</code> প্রকার, তাই একটি ভুল টাইপ করা একটি কম্পাইল ত্রুটি। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13137">#13137</a>)</p>
+<ul>
+<li>CI: একটি কম্পিউটার-ব্যবহারের বেঞ্চ রিগ্রেশন কাজ একটি বেসের সাথে ডেস্কটপ বেঞ্চের তুলনা করে এবং 30% এর উপরে p50 রিগ্রেশনে ব্যর্থ হয়; এটি নতুন রিলিজ ট্যাগের বিপরীতে এবং ম্যানুয়াল প্রেরণে রাত্রে চলে, পুল অনুরোধে নয়। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12876">#12876</a>)
+<strong>একটি প্রশ্ন বা অনুমোদন একটি দূরবর্তী অধিবেশন জিজ্ঞাসা করে এখন এটিতে প্রতিটি <code>omo remote attach</code>-এ পৌঁছায়, শুধুমাত্র যেটি প্রম্পট পাঠিয়েছে তা নয়।</strong> টার্মিনাল UI অনুরোধটি দেখায় এবং আপনার উত্তরটি তার অনুরোধ আইডি দ্বারা ফেরত পাঠায়, যেমন এটি ইতিমধ্যেই আপনি নিজে পাঠানো প্রম্পটের জন্য করেছে, এবং অন্য ডিভাইস প্রথমে এটির উত্তর দিলে এটি খারিজ করে দেয়। একটি গোপন ইনপুট বা একটি অনুদান অনুমোদন এখনও শুধুমাত্র টার্মিনালে দেখানো হয় যার প্রম্পট এটি উত্থাপন করেছে। রিলে লিঙ্ক ডাউন থাকাকালীন আপনি কখন সংযুক্ত করার জন্য অপেক্ষা করছেন বা উত্থাপন করার জন্য একটি অনুরোধ ইতিমধ্যেই দেখানো হয়েছে, এবং রিলে গ্যাপ চলাকালীন নিষ্পত্তি করা একটি অনুরোধ পুনরায় সংযোগ করার পরে খারিজ করা হয়েছে (#13474)। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12750">#12750</a>)</li>
+</ul>
+<h3>পরিবর্তন হয়েছে</h3>
+<ul>
+<li>ulw-plan প্ল্যান টেমপ্লেট এবং রেফারেন্স, ulw-execute-এর পচন ধাপ, এবং কোডেক্স সংস্করণের ulw-লুপ রেফারেন্স এবং প্ল্যান এজেন্ট আর বলে না &quot;টার্গেট 5-8 প্রতি তরঙ্গ; 3-এর কম মানে আন্ডার-বিভাজন&quot;। একটি তরঙ্গ একে অপরের থেকে স্বতন্ত্র কাজগুলির আকারের হয়। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13851">#13851</a>)</li>
+<li>mass-ulw দক্ষতার তালিকার বিবরণ এখন বলছে একটি গ্রাফের আকার প্রতি ধাপে এক রানের সাথে অনুরোধের মাপ করা হয়েছে, পুনঃলিখিত দক্ষতার অংশের সাথে মিলে যায়; এটি আর বলে না যে প্রতিটি পর্বের পর্যায়গুলি এক দৌড়ে সামনে সংজ্ঞায়িত করা হয়। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13848">#13848</a>)</li>
+<li>ulw-loop আর ভারী লক্ষ্যগুলিকে প্রতি তরঙ্গে 5-8 টা টার্গেট করতে বলে না বা 3টির কমকে আন্ডার-স্পিলিটিং হিসাবে বিবেচনা করে; একটি তরঙ্গ একে অপরের থেকে স্বতন্ত্র কাজগুলির জন্য আকার দেওয়া হয়। গণ গবেষণা সীসা নোডগুলিকে একই হ্যান্ডঅফ ফাইল এবং উত্স ট্যাগিং দেয় ফসল নোডের মতো, এবং উভয় ulw-গবেষণা সংস্করণই স্লাইস রিডুসারগুলিকে mass-ulw পরিকল্পনার রেফারেন্সের মতো শর্তসাপেক্ষ করে তোলে। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13847">#13847</a>)</li>
+<li>mass-ulw এখন অনুরোধের জন্য ওয়ার্কফ্লো গ্রাফকে আকার দেয়: ডিফল্টভাবে একটি ছোট গ্রাফ, একটি যাচাইকরণ নোড শুধুমাত্র যখন চূড়ান্ত চেকটি ইনলাইনে চালানোর জন্য খুব দীর্ঘ হয়, তরঙ্গের মধ্যে একটি পর্যালোচনা নোডের পরিবর্তে প্রতি-আইটেম চেইন, এবং গণ গবেষণা যা 60-কোণ ফ্লোরের পরিবর্তে বিষয়ের কোণ থেকে শুরু হয়। দক্ষতা এবং এর পরিকল্পনার রেফারেন্স পুনরায় লেখা হয়েছে এবং প্রায় এক চতুর্থাংশ ছোট। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13834">#13834</a>)</li>
+<li>অভ্যন্তরীণ: ডেস্কটপ পরিষেবার নকল ইঞ্জিন এবং পরীক্ষার জোতা এখন <code>senpi-desktop-service</code>-এর <code>./testing</code> প্যাকেজ রপ্তানি, এবং <code>omo-senpi</code> এবং <code>senpi-desktop-tool</code>-এ কম্পিউটার-ব্যবহার পরীক্ষাগুলি এর টেস্ট ট্রিতে একটি আপেক্ষিক পথের পরিবর্তে সেখান থেকে আমদানি করে৷ ব্যবহারকারীদের জন্য কিছুই পরিবর্তন. (সমাধান <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13614">#13614</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13712">#13712</a>)</li>
+<li>মেমরি সিঙ্ক: একটি পরীক্ষা এখন একটি রিমোট হেডকে কভার করে যা একটি সিঙ্ক চক্র চলমান অবস্থায় স্ট্রীমে আসে এবং এটি প্রয়োগ করা হয় না, তাই ইঞ্জিনটিকে অবশ্যই এটি বাছাই করতে আরও একটি চক্র চালাতে হবে; সেখানে একটি হারানো জেগে ওঠা এখন পরীক্ষায় ব্যর্থ হয়। আচরণের কোন পরিবর্তন নেই। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13656">#13656</a>, সংশোধন করা হয়েছে <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/11778">#11778</a>)</li>
+<li>দূরবর্তী সেশনগুলি এখন ডিফল্টরূপে চালু আছে৷ <code>omo login</code> সম্পূর্ণ করার মুহুর্তে এটি এই ডিভাইসের জন্য তাদের সুইচ করে দেয় এবং এক লাইনে বলে (&quot;এই ডিভাইসের জন্য রিমোট চালু আছে: অন্যান্য সাইন-ইন করা ডিভাইসগুলি এটিতে পৌঁছাতে পারে। বন্ধ করুন: omo রিমোট অক্ষম করুন&quot;), এবং প্রতিটি omo স্টার্ট ডিভাইসটিকে সেট আপ করে রাখে। <code>omo remote disable</code> সেগুলিকে বন্ধ করে দেয় এবং মনে রাখে, তাই পরবর্তী <code>omo login</code> বা কোনো ওমো স্টার্ট তাদের আবার চালু করে না; <code>omo remote enable</code> তাদের আবার চালু করে (#13594)। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13602">#13602</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>ডিভাইস-সার্ভিস-কোরের স্থানীয়-API পরীক্ষাগুলি ব্যর্থ হয় যখন ওমো এমন একটি অনুরোধের ধরণ পাঠাতে শুরু করে যার LA21 ডিকোডিং পরীক্ষায় কোনও উত্তর সারি নেই বা কনফরমেন্স পরীক্ষার মালিক এখনও আনসারভড হিসাবে তালিকাভুক্ত (#13491)। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13491">#13491</a>)</li>
+<li><code>omo remote</code>, থ্রেড সরঞ্জাম এবং মেমরি সিঙ্ক ডিভাইস পরিষেবার নিজস্ব স্থানীয়-API client ব্যবহার করে, omo-relay-deemon থেকে বাইটের জন্য বিক্রেতা বাইট (#1115 এর পরে প্রধান, প্লাস omo-relay-deemon-এর রিড-সাইড সহনশীলতা), পরিবর্তে হ্যান্ড-সাইড-এর #13; একটি গার্ড পরীক্ষা সেই client এবং ডিভাইস-পরিষেবা স্তরের পিছনে সংযোগ কারখানাগুলি রাখে (#13475)। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13475">#13475</a>)</li>
+</ul>
+<h3>স্থির</h3>
+<ul>
+<li>একটি ফ্যানআউট যা সামগ্রিকভাবে ব্যর্থ হয় (একটি অজানা বা অস্পষ্ট লক্ষ্য, অবৈধ বিকল্প, <code>dedup: &quot;reject&quot;</code> এর অধীনে একটি সদৃশ লক্ষ্য) এবং একটি লক্ষ্য যা <code>timeoutMs</code> এর আগে চলে সে একই টাইপ করা ত্রুটি পায়, এবং একটি ব্যর্থ <code>resultOf</code> তার op আইডিটিকে একটি ডিভাইস হিসাবে বিবেচনা করার পরিবর্তে অনুরোধটিকে নাম দেয়৷ (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13813">#13813</a>)</li>
+<li>শিপড ডিভাইস অ্যাকাউন্ট, ডিভাইস পরিষেবা, মেমরি সিঙ্ক, ওয়েক, থ্রেড client এবং বুনশিন বান্ডেল, এবং omo-ai লঞ্চারের সাইন-ইন মডিউল (<code>omo login</code> / <code>logout</code> / <code>whoami</code>), তাদের বর্তমান উত্স থেকে পুনর্নির্মাণ করা হয়েছে, তাই লঞ্চের প্লাগইন কোড আর প্রকাশ করা হয়নি। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13810">#13810</a>)</li>
+<li>শিপড থ্রেড client এবং থ্রেড SDK বান্ডেলগুলি এখন #13494 থেকে শুধুমাত্র সেশন মডেলের পরিবর্তন বহন করে, তাই রিমোট সেশনের মডেল পরিবর্তন করা হলে রিলিজ করা বিল্ডে টার্গেট ডিভাইসের ডিফল্ট মডেল আর লেখা হয় না। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13786">#13786</a>)</li>
+<li>মেমরি: একজন প্রতিযোগী একজন মৃত মালিকের কাছ থেকে একটি লক পুনরুদ্ধার করা আর ব্যর্থ হয় না যখন সেই লক ফাইলটি এটি সরিয়ে ফেলার সময় আগেই চলে যায় (উইন্ডোজে দেখা যায়, যেখানে মেমরি প্রতিফলন সুপারভাইজাররা ভর্তিতে ব্যর্থ হয়)। অন্য কোনো অপসারণ ত্রুটি এখনও সারফেস. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13745">#13745</a>, সংশোধন করা হয়েছে <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/11644">#11644</a>)</li>
+<li>ডিভাইসের ক্রিয়াকলাপগুলি বান্ডিল করা ফ্লিট SDK (ইভাল সেলগুলিতে <code>bunshin</code>) এখন একটি অভ্যন্তরীণ পরিবহন বাক্যের পরিবর্তে থ্রেড সরঞ্জামগুলির মতো <code>{ code, message, next_action }</code> টাইপ করা ত্রুটির সাথে ব্যর্থ হয়৷ বার্তাটি অপারেশন এবং ডিভাইসের নাম দেয় এবং কোডটি একটি অফলাইন ডিভাইস (<code>device_offline</code>), একটি নীতি প্রত্যাখ্যান (<code>scope_denied</code>) এবং একটি হারানো সংযোগ (<code>transport_closed</code>) ছাড়াও একটি ভুল যুক্তি (<code>invalid_arguments</code>) বলে। রিলে এর নিজস্ব অপ-ফলাফল কোডগুলি অপরিবর্তিত হয়ে যায় এবং ডিভাইসটি যখন অপটি চালাতে পারে তখন <code>uncertain</code> বহন করে। &quot;নো পরিবহন&quot; ত্রুটি এবং একটি ব্যর্থ সংযোগ এখন বলে যে পরবর্তী কি করতে হবে৷ (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13744">#13744</a>)</li>
+<li>X11-এ কম্পিউটার ব্যবহার আর কোনো ব্যাকগ্রাউন্ডের রিপোর্ট করে না click, স্ক্রোল, টেনে, টাইপিং বা কী কর্ডের হিসাবে ডেলিভারি করা হয় যখন টার্গেট অ্যাপ সিন্থেটিক ইনপুট ড্রপ করে (GTK 3/4, Qt, LibreOffice, Chromium, Electron এবং Firefox অ্যাপস যার উইন্ডো ক্লাসের নাম অন্য কোন টুলকিট, এবং XZPH1 সেটিং কোন অ্যাপ ZZZ3 পড়তে পারে না)। ব্যাকগ্রাউন্ড ইনপুট এখন শুধুমাত্র সেই অ্যাপগুলিতে যায় যাদের টুলকিট এটি গ্রহণ করতে পরিচিত (xterm, Tk ব্যতীত Xt এবং Motif অ্যাপগুলি); পরবর্তী পদক্ষেপ হিসাবে উপাদান অ্যাকশন এবং ফোরগ্রাউন্ড ডেলিভারি সহ কোনও কিছু পাঠানোর আগে অন্য কোনও অ্যাপ প্রত্যাখ্যান করা হয়। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13736">#13736</a>, ঠিকানা <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/9109">#9109</a>)</li>
+<li>উইন্ডোজে, ব্যাকগ্রাউন্ড কীবোর্ড ইনপুট যা Ctrl, Alt, Shift বা Win ধারণ করে যখন অন্য কী নিচে চলে যায় এখন <code>BackgroundUnavailable</code> দিয়ে প্রত্যাখ্যান করা হয়েছে এবং অ্যাপ্লিকেশনটি শুধুমাত্র বেয়ার কী পাওয়ার সময় ডেলিভারির রিপোর্ট করার পরিবর্তে কিছুই পাঠানো হয়েছে। এটি <code>ctrl+k</code> এর মতো কী কর্ডগুলিকে কভার করে, এই ধরনের কীগুলির সাথে আবদ্ধ কী এবং মাউস ধারণ করে, এবং একটি একক অক্ষর যা Shift বা AltGr সহ কীবোর্ড লেআউট প্রকার (উদাহরণস্বরূপ <code>K</code>, বা একটি জার্মান লেআউটে <code>@</code>)। এটি <code>delivery: &quot;foreground&quot;</code> দিয়ে পাঠান বা অ্যাক্সেসিবিলিটি অ্যাকশন ব্যবহার করুন। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13734">#13734</a>, সংশোধন করা হয়েছে <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13297">#13297</a>)</li>
+<li>লিনাক্সে, কম্পিউটার টুলের <code>desktop.elementAt(x, y)</code> এখন পয়েন্টের নিচে উপাদানটি প্রদান করে, যেমন একটি GTK উইন্ডোর প্রেস বোতাম, প্রতিটি পয়েন্টে উইন্ডোর শিরোনামহীন রুট <code>filler</code> এর পরিবর্তে। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13732">#13732</a>, সংশোধন করা হয়েছে <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13296">#13296</a>)</li>
+<li>সত্যিকারের হিট-টেস্ট উত্তরগুলির সাথে, অ্যাক্সেসিবিলিটি অ্যাকশনের আগে একটি উপাদান কভার করা হয়নি তা পরীক্ষা করা এখন লিনাক্সেও কাজ করে: টার্গেটের কেন্দ্র জুড়ে একই উইন্ডোর আরেকটি উপাদান ম্যাকওএসের মতো <code>occluded</code>-এর সাথে অ্যাকশন প্রত্যাখ্যান করে। টার্গেটের নিজস্ব বংশধর, যেমন তালিকার ভিউপোর্টের চেয়ে চওড়া একটি তালিকা সারি, এটিকে কখনই আচ্ছাদন হিসাবে গণনা করা হয় না, যে কোনও প্ল্যাটফর্মে যেখানে ব্যাকএন্ড উপাদানগুলির তুলনা করতে পারে। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13732">#13732</a>)</li>
+<li>মেমরি যে দুটি ডিভাইস ইতিমধ্যে একই পাঠ্য হিসাবে ধারণ করে, যেমন ডিফল্ট ফাইল প্রতিটি মেমরি দিয়ে শুরু হয়, ডিভাইসগুলি একটি স্পেস সিঙ্ক করা শুরু করার পরে আর দুবার প্রদর্শিত হয় না। একটি স্পেসে যোগদানকারী একটি ডিভাইস এখন একটি ফাইলের নিজস্ব অনুলিপি শেয়ার করা একটি লাইনে এক লাইনে মার্জ করে, উভয়ের প্রতিটি লাইন এবং তারা যে লাইনগুলি একবার ভাগ করে তা রেখে। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13730">#13730</a>, সংশোধন করা হয়েছে <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13725">#13725</a>)</li>
+<li>একটি লঞ্চ স্পেক যা কোনো এক্সটেনশন তালিকাভুক্ত করে না এখন তার হোস্টকে একই রানটাইম বিল্ড আইডি দেয় যেমন <code>omo host ensure</code> ভবিষ্যদ্বাণী করে। সংকলিত বাইনারি এখনও সেই হোস্টের কমান্ড লাইনে তার নিজস্ব প্লাগইন ফোল্ডার যুক্ত করেছে, তাই দুটি আইডি এই ধরনের একটি বিশেষত্বের জন্য একমত নয়। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13729">#13729</a>)</li>
+<li>কোনো গিট রিমোট ছাড়াই ফোল্ডারে থাকা মেমরি, এবং কোনো প্রোজেক্টের বাইরের সেশন থেকে মেমরি, এখন এটি লেখা ডিভাইসে থাকার পরিবর্তে একটি অ্যাকাউন্ট ডিফল্ট স্পেসের মাধ্যমে আপনার সাইন-ইন করা ডিভাইসের মধ্যে সিঙ্ক হয়। একটি রিপোজিটরি যার নিজস্ব প্রতি-ডিভাইস স্পেস ছিল একবার অ্যাকাউন্ট স্পেসে চলে যায় এবং সেখানে তার মেমরি পাঠায়। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13726">#13726</a>, সংশোধন করা হয়েছে <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13720">#13720</a>)</li>
+<li>সংকলিত <code>omo</code> বাইনারি শুরু হওয়া একটি হোস্ট এখন <code>omo host ensure</code> যেটি শুরু করেছিল সেই একই রানটাইম বিল্ড আইডি রিপোর্ট করে। বাইনারি লঞ্চ স্পেকের উপরে হোস্টের কমান্ড লাইনে তার নিজস্ব প্লাগইন ফোল্ডার যোগ করেছে, তাই কোনো স্পেস ছাড়াই বা স্পেকের একটি অনুলিপি সহ, হোস্ট এবং CLI দ্বিমত: ডেস্কটপ অ্যাপ তার নিজস্ব ইঞ্জিনকে একটি বিল্ড অমিল বিচার করেছে এবং প্রতিটি হ্যান্ডওভারের প্রতিস্থাপন হোস্ট প্রস্থান করেছে। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13700">#13700</a>)</li>
+<li>ওমো-নেটিভ trust টেস্ট স্যুট আর ব্যর্থ হয় না যখন টেস্ট রানারের <code>TMPDIR</code> গ্রুপ-লিখনযোগ্য হয়: প্রতিটি স্যুট এখন একটি ব্যক্তিগত অস্থায়ী ডিরেক্টরির সাথে চলে যা trust স্টেজ গ্রহণ করে (#13697)। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13698">#13698</a>)</li>
+<li><code>omo remote open --model</code> এখন এটি তৈরি করা সেশনে মডেল সেট করে এমনকি যখন এর টেকসই আইডি এটির রিলে তালিকা কী থেকে আলাদা হয়। <code>open --json</code> এবং <code>&lt;device&gt;/&lt;session&gt;</code> দ্বারা প্রত্যাবর্তিত টেকসই আইডি উভয়ই প্রেরণ, মডেল, বাধা, বন্ধ এবং সংযুক্ত করুন; টেকসই আইডি হল নথিভুক্ত ক্যানোনিকাল পরিচয়। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13666">#13666</a>)</li>
+<li><code>omo remote</code> এখন শংসাপত্রের দোকানের নিজস্ব বার্তাটি মুদ্রণ করে যখন এটি আপনার সাইন-ইন পড়তে পারে না, যেমন <code>omo account forget</code> একটি অবৈধ সঞ্চিত সাইন-ইন করার জন্য ইঙ্গিত বা নোট যে OS শংসাপত্র স্টোরটি লক করা আছে বা পৌঁছানো যায় না, শুধুমাত্র জেনেরিক নোটিশের পরিবর্তে৷ (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13644">#13644</a>, সংশোধন করা হয়েছে <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13638">#13638</a>)</li>
+<li><code>omo remote wake --help</code> এখন সুইচের আসল ডিফল্ট দেয়: আপনি এটি বন্ধ না করলে জাগানো চালু থাকে। এটি &quot;চালু না হলে বন্ধ&quot; বলেছে, যা ডিভাইস পরিষেবার সাথে মেলেনি। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13637">#13637</a>)</li>
+<li>একটি সেশন হোস্ট আরম্ভ হয় না যখন তার তত্ত্বাবধায়ক বা হোস্ট শিশুকে ইঞ্জিনটি পুনরায় চালাতে হয় trust ধাপ: পুনরায় চালানো স্টার্টআপ পাইপটিকে রাখে, এটি হারানোর পরিবর্তে এবং একটি সুস্থ হোস্টের জন্য <code>supervisor_bootstrap</code> / <code>host_bootstrap</code> টাইমআউট রিপোর্ট করার পরিবর্তে (#13622)। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13632">#13632</a>)</li>
+<li>থ্রেড গেটওয়ে: ওমো ডেমন স্টার্ট-আপে এই ডিভাইসের এজেন্ট ডিরকে নিবন্ধন করে এমনকি যখন সেনপি তার এন্ডপয়েন্ট রেজিস্ট্রিটিকে আপেক্ষিক বা অস্বাভাবিক পথ হিসাবে রিপোর্ট করে। এটি লঞ্চারের এজেন্ট ডির-এর কাছে ফিরে আসে যা কিছুই নিবন্ধন না করে একটি সতর্কবার্তা সহ (#13604)। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13609">#13609</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>মেমরি একটি এক্সটেনশন হট রিলোড করার পরে কাজ করতে থাকে, উদাহরণস্বরূপ যখন একটি দেখা <code>SKILL.md</code> পরিবর্তন হয় (#13098)৷ পুনরায় লোড করা এক্সটেনশন <code>session worker data &quot;omo.memory-sync.v1&quot; is already provided</code> এর সাথে মেমরি নিবন্ধন করতে আর ব্যর্থ হয় না। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13101">#13101</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>omob dev আবার বান্ডিল ওয়ান সেনপি ইঞ্জিন তৈরি করে: বিল্ডটি উৎস-নির্মিত ইঞ্জিনকে শুধুমাত্র রুটে সংযুক্ত করে যখন omo-native, omo-senpi, senpi-task এবং omo-opencode রেজিস্ট্রি কপি রেখেছিল, তাই trust হ্যান্ড-অফ হারিয়ে গিয়েছিল এবং প্রতিটি সমন্বিত সেশনের হোস্ট ZPH1620 ZPH560-এ শুরু হয়েছিল। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13621">#13621</a>)</li>
+<li><code>thread_set_model</code>, <code>omo remote model</code> এবং <code>omo remote open --model</code> সেশনের সাথে লক্ষ্য ডিভাইসের ডিফল্ট মডেল পরিবর্তন করেছে। ইঞ্জিনের রেকর্ড এখন <code>scope: &quot;session&quot;</code> বহন করে, তাই শুধুমাত্র সম্বোধন করা সেশন মডেলগুলিকে পরিবর্তন করে। <code>thread_set_reasoning</code> একইভাবে মডেলটির জন্য ডিভাইসটি মনে রাখার স্তরটি আর নতুন করে লিখবে না; এটি শুধুমাত্র সেই সেশনের স্তর পরিবর্তন করে। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13494">#13494</a>)</li>
+<li>একটি অপেক্ষমাণ <code>omo remote send</code> আর তার পালাকে বিঘ্নিত বলে রিপোর্ট করে না কারণ একই সেশনে আগের রান বাধাগ্রস্ত হয়েছিল৷ (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13481">#13481</a>)</li>
+<li>একটি অপেক্ষমাণ <code>omo remote send</code> আর পালা উত্তরটি দুবার মুদ্রণ করে না যখন উত্তরটি স্ট্রীম করা হয় এবং ইতিমধ্যেই ট্রান্সক্রিপ্টে সংরক্ষিত থাকে: স্ট্রীমটি এই পালাটির পাঠ্যটি মুদ্রিত করার পরে ট্রান্সক্রিপ্টটি পঠিত হয় না৷ (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13481">#13481</a>)</li>
+<li>একটি অপেক্ষমাণ <code>omo remote send</code> আর একটি আগের অভিন্ন বার্তার উত্তরকে নিজের হিসাবে প্রিন্ট করে না যখন সেন্ডের উত্তর দেওয়ার ঠিক আগে সেই আগের রানটি শেষ হয়ে যায়: শুধুমাত্র একটি ফিনিস যা এই সেন্ডের নিজস্ব প্রম্পট অনুসরণ করে তার অপেক্ষা শেষ করে। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13481">#13481</a>)</li>
+<li>একটি অপেক্ষমাণ <code>omo remote send</code> আর আগের অভিন্ন বার্তার উত্তর প্রিন্ট করে না যখন সেই আগের বার্তাটিতে client মেসেজ আইডি থাকে না (<code>--wait</code> ছাড়া একটি পাঠান, TUI-তে টাইপ করা টেক্সট), এবং একটি সেন্ড যার বিঘ্নিত পালা পরবর্তী বার্তা দ্বারা অনুসরণ করা হয়েছিল, তারপরও তার আংশিক উত্তরটি পরবর্তী পালার পাঠ্যের পরেও প্রিন্ট করে। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13481">#13481</a>)</li>
+<li>client মেসেজ আইডি সঞ্চয় করে না এমন একটি ইঞ্জিনের জন্য একটি অপেক্ষমাণ <code>omo remote send</code> একটি টার্ন প্রিন্ট করে যা পাঠানোর উত্তর দেওয়ার আগে শেষ হয়ে যায় এবং সেশন বন্ধ না হওয়া পর্যন্ত অপেক্ষা না করে প্রস্থান করে; একটি বিঘ্নিত পালা যার আংশিক উত্তর শুধুমাত্র আংশিকভাবে স্ট্রিম করা বাকিটি প্রিন্ট করে। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13481">#13481</a>)</li>
+<li>একটি সেশনে প্রথম অপেক্ষা করা <code>omo remote send</code> যার আগের অভিন্ন বার্তাটি TUI-তে টাইপ করা হয়েছিল বা <code>--wait</code> ছাড়াই পাঠানো হয়েছিল যখন ইঞ্জিনে client মেসেজ আইডি সঞ্চয় করে না তখন সেই আগের বার্তার উত্তরটি আর প্রিন্ট করে না: সেন্ডের আগে সেশনে থাকা একটি বার্তা কখনই সেন্ডের নিজস্ব হিসাবে নেওয়া হয় না (একটি অভিন্ন বার্তা পাঠাতে শুরু করার এবং ল্যান্ডিং এর মধ্যে সংরক্ষণ করা হয় ওহ-মাই-ওপেনাজেন্ট#13580)। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13481">#13481</a>)</li>
+<li>OmO অ্যাকাউন্ট বন্ধ থাকাকালীন, <code>omo logout --help</code> এবং <code>omo whoami --help</code> তাদের নিজস্ব সহায়তা প্রিন্ট করে এবং 0 থেকে প্রস্থান করে, যেমন <code>omo login --help</code> করে, লগইন প্রত্যাখ্যানের পরিবর্তে; অন্য কোন যুক্তি এখনও প্রত্যাখ্যান করা হয়. (#13466, সংশোধন #13461) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13466">#13466</a>)</li>
+<li>স্বতন্ত্র ওমো বাইনারিতে, কিল গার্ডের চেক (<code>omo __kill-guard check ...</code>, একটি <code>kill</code>, <code>pkill</code> বা <code>killall</code> আগে গার্ড দ্বারা চালিত) এখন চ্যাট প্রম্পট হিসাবে পড়ার পরিবর্তে ইঞ্জিনের বিচারকের কাছে পৌঁছায়, তাই গার্ড ইন্সটলপিএম-এর মতো সিগন্যালকে অনুমতি দেয় বা প্রত্যাখ্যান করে। (#13460, সংশোধন #13449) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13460">#13460</a>)</li>
+<li><code>thread_list</code> এবং <code>omo thread list</code> এখন প্রতিটি কলে অ্যাকাউন্টের সমস্ত ডিভাইসে থ্রেড তালিকাভুক্ত করে, শুধুমাত্র <code>all_scope</code> এর সাথে নয়। অন্য ডিভাইসে একটি শেষ থ্রেড লাইভের পরিবর্তে পুনঃসূচনাযোগ্য হিসাবে দেখায়। ফলাফলে অ্যাকাউন্টের ডিভাইসগুলি অন্তর্ভুক্ত রয়েছে: নাম, প্ল্যাটফর্ম, প্রকার, অনলাইন অবস্থা, সর্বশেষ দেখা, থ্রেড গণনা এবং এই তালিকাটি তাদের কাছে পৌঁছেছে কিনা, তাই একটি ডিভাইস যা উত্তর দেয়নি তা নিঃশব্দে হারিয়ে যাওয়ার পরিবর্তে নাম দেওয়া হয়েছে। <code>omo thread list --json</code> এখন থ্রেডের বেয়ার অ্যারের পরিবর্তে সেই পুরো ফলাফলটিকে একটি বস্তু হিসাবে (<code>threads</code>, <code>devices</code>, <code>remote_unavailable</code>) প্রিন্ট করে এবং প্লেইন লিস্টিং একে অপরের ডিভাইসের থ্রেডের ডিভাইসের নাম দেয় এবং প্রতি ডিভাইসে একটি লাইন প্রিন্ট করে। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13394">#13394</a>, সংশোধন করা হয়েছে <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13392">#13392</a>)</li>
+<li>কম্পিউটার ব্যবহার v3 (জাল ব্যাকএন্ড): <code>inject()</code> এখন একটি স্ক্রিপ্টেড ব্যর্থতা প্রত্যাখ্যান করে যার কোড এবং কারণের ত্রুটি টেবিলে কোনও সারি নেই, একইভাবে পরে ব্যর্থ হওয়ার পরিবর্তে, দৃশ্যকল্প লোডার প্রযোজ্য হয়। একটি ক্যাপচার যার ব্যাপ্তি এক পুরো পিক্সেলের নিচে (একটি খালি আকার বা অঞ্চল, বা দৈর্ঘ্য যা 1 পিক্সেলের কম স্কেল), বা যার স্কেল শূন্য বা ঋণাত্মক, বা যার আকার বা অঞ্চল ঋণাত্মক, এখন 0x0 ফ্রেম ফেরত দেওয়ার পরিবর্তে বরাদ্দ করার আগে <code>CaptureFailed</code> প্রত্যাখ্যান করে বা, একটি নেতিবাচক আকারের জন্য একটি নেতিবাচক স্কেল বার, একটি ইতিবাচক একটি। জাল এর সোর্স গার্ড এখন এনভায়রনমেন্ট রিডকেও নিষিদ্ধ করে, যার মধ্যে রয়েছে মডিউলের একটি গোষ্ঠীবদ্ধ <code>use std::{...}</code> আমদানি (এক লাইনে বা লাইন জুড়ে বিভক্ত) এবং এতে যেকোন পথ। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13133">#13133</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13120">#13120</a>)</li>
+<li>কিউ-ইভাল লাইভ রান এখন প্রতিটি প্রস্থান পথের প্রতিটি কাজ পুনরুদ্ধার এবং বিচ্ছিন্ন করে, তাদের স্ক্র্যাচ ফাইলগুলি মুছে ফেলার আগে অ্যাপগুলি বন্ধ করে, এবং সারির <code>restoreErrors</code>-এ ব্যর্থ হওয়া কোনও পুনরুদ্ধার পদক্ষেপ তালিকাভুক্ত করুন৷ (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12849">#12849</a>)</li>
+</ul>
+<h3>যোগ করা হয়েছে</h3>
+<ul>
+<li>রিলে পরিবহন #13744-এ পুনঃবিক্রয় করা নতুন পাবলিক সারফেসেও আনা হয়েছে: <code>createRelayTransport</code> <code>retryUnreachableMs</code> (কতক্ষণের জন্য একটি ডিভাইস যার বর্ণনা ব্যর্থ হয়েছে তা আবার জিজ্ঞাসা করার আগে অসমর্থিত তালিকাভুক্ত করা হয়েছে, ডিফল্ট 30 s), এবং এটি যে পরিবহনটি ফেরত দেয় তাতে <code>uploadArtifact(bytes)</code> এবং <code>fetchArtifact</code> আছে, যা ZZPHZ9 / ZZPHZ9 এর বেশি বহন করে। রিলে (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13813">#13813</a>)</li>
+<li>একটি নতুন থ্রেড এর মডেল, চিন্তার স্তর, অনুমোদনের মোড এবং এক ধাপে প্রথম বার্তা দিয়ে, এই ডিভাইসে বা আপনার অন্য ডিভাইসে শুরু করা যেতে পারে: <code>thread_create</code> <code>model</code>, <code>reasoning</code>, <code>permission_preset</code>, <code>prompt</code> এবং <code>delivery</code>, এবং <code>omo remote open</code>Z9, <code>omo remote open</code>9, ZZPHZ90, <code>--worktree</code> (<code>--branch</code> এবং <code>--base</code> সহ) এবং <code>--prompt</code>। যে মডেলটি ডিভাইসটি চালাতে পারে না সেটি তৈরি করতে অস্বীকার করে এবং ডিফল্ট মডেলে একটি খোলার পরিবর্তে কোন সেশন পিছনে রাখে না; একজন এজেন্ট তার তৈরি থ্রেডের জন্য নিজস্ব অনুমোদনের মোড রাখতে বা সংকীর্ণ করতে পারে, এটিকে কখনই প্রশস্ত করতে পারে না। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13748">#13748</a>)</li>
+<li>সেশন আইডি <code>omo remote open</code> প্রিন্ট এখন অন্য <code>omo remote</code> ক্রিয়ার সাথে কাজ করে। <code>send</code>, <code>model</code>, <code>interrupt</code>, <code>close</code> এবং <code>attach</code> টেকসই <code>thread_id</code> নিজে থেকে গ্রহণ করে (এর ডিভাইসটি অ্যাকাউন্ট তালিকায় পাওয়া যায়) বা <code>&lt;device&gt;/&lt;session&gt;</code> হিসাবে, এবং কিছুক্ষণ আগে খোলা একটি সেশন আর &quot;কোন সেশন&quot; এর উত্তর দেওয়া হয় না। একটি প্রথম বার্তা দিয়ে তৈরি একটি থ্রেড তার ডিভাইসটি নতুন সেশন তালিকাভুক্ত করার আগেই সেই বার্তাটি পায়। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13748">#13748</a>)</li>
+<li>আপনার অ্যাকাউন্টের অন্য ডিভাইসে একটি সেশনের মাধ্যমে একজন এজেন্টকে জাগ্রত করা যেতে পারে: <code>monitor({ type: &quot;rpc&quot;, target: &quot;&lt;device&gt;/&lt;session&gt;&quot; })</code> তার স্থিতির পরিবর্তনের রিপোর্ট করে এবং সেগুলি ঘটলেই শেষ হয়ে যায় এবং রিলে ড্রপ হওয়ার পরে, একটি ডিভাইস-পরিষেবা রিস্টার্ট বা একটি ইঞ্জিন রিস্টার্ট এটি রিপোর্ট করে যে ইতিমধ্যে কী পরিবর্তন হয়েছে, একবার। <code>&lt;session&gt;</code> থ্রেড আইডি <code>thread_list</code> শো, একটি উপনাম, বা সেশনের কী হতে পারে; <code>&lt;device&gt;/*</code> সেই ডিভাইসে প্রতিটি সেশন অনুসরণ করে। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13743">#13743</a>, <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/12719">#12719</a>)</li>
+<li><code>thread_read</code> <code>wait_ms</code> নেয়: অন্য ডিভাইসে একটি থ্রেডের জন্য এটি প্রথমে অপেক্ষা করে, সেই সীমা পর্যন্ত, যতক্ষণ না এটি থ্রেডের টার্ন শেষ দেখতে পায় (একটি ক্ষণিক নিষ্ক্রিয় নয়), তারপরে কীভাবে অপেক্ষা শেষ হয়েছিল তার সাথে ট্রান্সক্রিপ্টটি ফেরত দেয় (<code>settled</code> <code>turn_id</code> এর সাথে ZZPHZ1, ZZPHZ21 বা ZZPHZ221 <code>ended</code>)। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13743">#13743</a>, <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13417">#13417</a>)</li>
+<li>TUI-এর ভিতরে <code>/remote</code>: এই অ্যাকাউন্টের ডিভাইস এবং সেশনগুলি তালিকাভুক্ত করুন, অন্য ডিভাইসে একটি সেশন খুলুন, এটিকে একটি বার্তা পাঠান এবং উত্তর দেখুন, এটিকে বাধা দিন বা বন্ধ করুন, এর মডেল পরিবর্তন করুন এবং OmO না রেখে রিমোট চালু বা বন্ধ করুন৷ একটি বেয়ার <code>/remote</code> আপনাকে একটি ডিভাইস থেকে একটি সেশনে নিয়ে যায় এবং এটির সাথে কী করতে হবে। <code>/remote attach</code> একটি নতুন টার্মিনালে চালানোর জন্য কমান্ডের নাম দেয়। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13741">#13741</a>)</li>
+<li>মেমরি সিঙ্ক এখন রিকভারি-ফ্রেজ কী পার্স, ডিরাইভ এবং রিডাক্ট করতে পারে: 32 র্যান্ডম বাইটের একটি 24-শব্দের BIP39 ইংরেজি এনকোডিং, অ্যাকাউন্টের সাথে আবদ্ধ HKDF-SHA-256 দিয়ে প্রাপ্ত কী এবং ফিক্সড টেস্ট ভেক্টর। কিছুই এখনও একটি শব্দগুচ্ছ কী তৈরি করে না; একটি পুনরুদ্ধার বাক্যাংশের সাথে সিঙ্ক চালু করা পরবর্তী পরিবর্তনে আসে। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13330">#13330</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>মেমরি সিঙ্ক একটি পুনরুদ্ধার-বাক্যাংশ প্রথম ডিভাইস তৈরি করতে পারে: সিঙ্ক চালু করার জন্য একটি পদ্ধতি লাগে (পাসকি বা পুনরুদ্ধার বাক্যাংশ), একটি অকার্যকর বিজ্ঞপ্তি দেখায় যা দেখানো বাক্যাংশ সংরক্ষিত না হলে ক্র্যাশ থেকে বেঁচে যায়, এবং একটি সিঙ্ক ক্ষমতা শিরোনাম পাঠায়। একটি বাক্যাংশ তৈরি করা একটি client পতাকা এবং একটি পরিষেবা ফ্লোর চেকের পিছনে থাকে যতক্ষণ না পরিষেবার দিক প্রস্তুত হয়৷ (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13335">#13335</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>মেমরি সিঙ্ক একটি পুনরুদ্ধার বাক্যাংশের সাথে পুনরুদ্ধার করতে পারে এবং সদস্য ডিভাইস থেকে শব্দগুচ্ছ কী তালিকাভুক্ত, ঘোরাতে বা সরাতে পারে; একটি বাক্যাংশ তৈরি করা client পতাকা এবং পরিষেবা ফ্লোর চেকের পিছনে থাকে। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13336">#13336</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>macOS লাইভ QA: একটি Chrome দুই-উইন্ডো টাইপিং দৃশ্যকল্প পরীক্ষা করে যে ব্যাকগ্রাউন্ড টাইপিং দ্বিতীয় উইন্ডোতে ল্যান্ড করে এবং প্রথমটিকে স্পর্শ না করে এবং কী রেখে যায়। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12823">#12823</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>macOS লাইভ QA: একটি ঘন-উইন্ডো পর্যবেক্ষণ করে দৃশ্যপট পরীক্ষা করে যে 5,000+ অ্যাক্সেসিবিলিটি নোড সহ একটি পৃষ্ঠা সময়সীমার মধ্যে একটি আংশিক স্ন্যাপশট ফেরত দেয়, একটি কাটে ড্রিল করে এবং ডিফল্ট কঙ্কালটিকে তার টোকেন বাজেটের মধ্যে রাখে। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12823">#12823</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>লাইভ macOS QA ড্রাইভারের <code>--list</code> পতাকা যেকোনো হোস্টে প্রতিটি দৃশ্যের নাম প্রিন্ট করে। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12823">#12823</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>লাইভ macOS QA ড্রাইভারের <code>--dense-rows &lt;n&gt;</code> পতাকা সেট করে যে ঘন-উইন্ডো পৃষ্ঠাটি কত সারি রেন্ডার করে (ডিফল্ট 2,000)। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12823">#12823</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>ডেস্কটপ ইঞ্জিন: একটি অনুরোধের আকারের ক্যাপ, একটি ফ্রেম ক্যাপ এবং একটি নিষ্ক্রিয় ফ্লাশ দীর্ঘ সেশনগুলিকে আবদ্ধ রাখে (P12b)। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12807">#12807</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>কম্পিউটার ব্যবহার v3: স্পাইক SP-B একটি প্রোব লেজার পাঠায় যা দশটি বুনশিন হোস্টিং ফাঁককে বদ্ধ হিসাবে শ্রেণীবদ্ধ করে, একটি প্ল্যান সারি দিয়ে খোলা, বা একটি ইনস্টলার পরিবর্তনের প্রয়োজন, এবং রেকর্ড করে যে হোস্টের প্রতিটি শর্ত এটি পরিমাপ করতে পারে না। কোন ইঞ্জিন কোড পরিবর্তন হয় না এবং ব্যবহারকারীর দৃশ্যমান কোন পরিবর্তন হয় না। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13156">#13156</a>)</li>
+<li>কম্পিউটার ব্যবহার v3: <code>crates/omo-computer-backend-macos/probes/</code> এর অধীনে macOS জমির জন্য SP-T স্পাইক প্রোব। এটি শেল হেল্পার এবং একটি লেজার সহ একটি বান প্রোব, এবং এটি কম্পিউটার-ব্যবহার লঞ্চারের জন্য কোন প্রক্রিয়াটি TCC চার্জ করে, কোন <code>client_type</code> অনুদান রেকর্ড করে, একটি অনুদান প্রজন্মের অদলবদল এবং পুনর্নির্মাণে টিকে আছে কিনা এবং লঞ্চারটি কোন লঞ্চের সেশনে আসে কিনা তা জিজ্ঞাসা করে। প্রতিটি লেজার সারি এখনও একটি অপ্রমাণিত এবং একটি অ্যাকাউন্টের জন্য একটি অ্যাকাউন্টের জন্য অপেক্ষা করছে এবং একটি কিউএ 2-এ একটি মেজরডের জন্য অপেক্ষা করছে। অধিবেশন কোন ইঞ্জিন কোড এবং ব্যবহারকারীর দৃশ্যমান পরিবর্তন কিছুই নেই। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13143">#13143</a>)</li>
+<li>কম্পিউটার ব্যবহার v3: স্ক্রিপ্টযোগ্য জাল ব্যাকএন্ড <code>omo-computer-backend-fake</code>-এ ল্যান্ড করে। এটি টাইপ করা একটি দৃশ্যের বিন্যাস প্রদান করে, JSON-পয়েন্টার অজানা কী, একটি নন-অবজেক্ট রুট, একটি ঝুলন্ত উইন্ডো এবং একটি ত্রুটি-কোড জোড়া টেবিলে নেই; একটি রেকর্ডিং সিঙ্ক যা প্রতিটি OS-স্তরের পার্শ্ব প্রতিক্রিয়াকে একটি লাইন হিসাবে লেখে; শুধুমাত্র <code>OMO_COMPUTER_FAKE_CLOCK</code> দ্বারা চালিত একটি জাল ঘড়ি; সূচক, পর্যবেক্ষক ইভেন্ট এবং ব্যবহারকারীর ইনপুট লোড করার সময়সীমা; একটি ত্রুটি FIFO যার প্রত্যাখ্যান <code>COMPUTER_*</code> টেবিলের মাধ্যমে সমাধান করে; এবং <code>macos</code>, <code>x11</code>, <code>wayland</code> এবং <code>win32</code> ব্যক্তিত্ব। প্রতিটি দৃশ্যকল্প ক্ষেত্রের একটি ফিক্সচার এবং একটি শূন্য নিয়ন্ত্রণ আছে। ব্যবহারকারীর দৃশ্যমান কিছুই এখনও পরিবর্তন; বিদ্যমান ডেস্কটপ ইঞ্জিনটি স্পর্শহীন। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13120">#13120</a>)</li>
+<li>কম্পিউটার ব্যবহারের জন্য একটি লেটেন্সি বেঞ্চ এবং 7-টাস্ক কিউ-ইভাল v2 (P13b)। (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12849">#12849</a>)</li>
+<li>7fcf9db82c ci(প্রকাশ): গেট-পুনঃব্যবহার প্রস্তুত রিলিজ হেডের জন্য একটি রক্ষণাবেক্ষণকারী CI-বেসিস রসিদ গ্রহণ করে (#13886)</li>
+<li>402ffaa31 কোড-ইয়ংইউ/ফিক্স/12643-সিক্রেট-সার্ভিস-কোনও-বাস থেকে মার্জ পুল অনুরোধ #13800</li>
+<li>aca6ed8280 কোড-yeongyu/docs/13842-mass-ulw-listing-description থেকে একত্রিত করার অনুরোধ #13848</li>
+<li>code-yeongyu/rt-u4/s3-on-dev থেকে 10a7e3692e মার্জ পুল অনুরোধ #13832</li>
+<li>code-yeongyu/fix/13406-review-lows থেকে 8b7fc88cd8 মার্জ পুল অনুরোধ #13813</li>
+<li>7b81414589 কোড-yeongyu/fix/13484-parity-pair-test-code-only থেকে পুল অনুরোধ #13826 মার্জ করুন</li>
+<li>7bc6f43333 কোড-yeongyu/fix/memory-sync-adopt-history-less-13725 থেকে মার্জ পুল অনুরোধ #13730</li>
+<li>code-yeongyu/rt-u4/13771-lows থেকে 96ecdd62ae মার্জ পুল অনুরোধ #13791</li>
+<li>9ed7fbc7a8 পরীক্ষা(রিমোট): S3 U5-এর জন্য dev-এর দুটি নতুন থ্রেড সারফেস (attach-pool.ts, remote-watch.ts) তালিকাভুক্ত করে</li>
+<li>ab6d027725 রিমোট-ট্র্যাকিং শাখা 'origin/dev' rt-u4/s3-on-dev-এ মার্জ করুন</li>
+<li>7e0c6da7a0 কোড-yeongyu/feat/remote-session-wait থেকে একত্রিত পুল অনুরোধ #13743</li>
+<li>b24d16770b পরীক্ষা(রিমোট): S3 টিইউআই এর /রিমোট (কম্পোনেন্টস/রিমোট/টুআই) একটি পৃষ্ঠ হিসাবে ধরে রাখে; পৃষ্ঠ ফাইলের মধ্যে আমদানি স্তর নয়; নিয়মটি তার সুযোগ বলে দেয় (#13832 পর্যালোচনা M1, L1, L2)</li>
+<li>7e14985d44 fix/13484-parity-pair-test-code-only-এ শাখা 'dev' মার্জ করুন</li>
+<li>085b855736 কোড-yeongyu/ci/pr-bots-review-lows থেকে মার্জ পুল অনুরোধ #13852</li>
+<li>db18c69ac3 কোড-yeongyu/fix/13801-review-lows থেকে পুল অনুরোধ #13843 মার্জ করুন</li>
+<li>b0825e9929 পরীক্ষা(eq): darwin-arm64 EQ.omo গোল্ডেনসে mass-ulw তালিকাভুক্তি বাক্যটি বহন করুন</li>
+<li>fa6c467e67 পরীক্ষা(eq): darwin-arm64 EQ.omo গোল্ডেন dev 9af8d30ba8-এ ফিজিক্যাল টেম্প ডাইর দিয়ে পুনরায় রেকর্ড করুন</li>
+<li>871a80863d কোড-yeongyu/feat/cu-v3-row14-fake-backend থেকে মার্জ পুল অনুরোধ #13120</li>
+<li>5a7c887ab3 কোড-yeongyu/ci/platform-red-writer-no-drop থেকে মার্জ পুল অনুরোধ #13833</li>
+<li>97c5194a96 পরীক্ষা(eq): মার্জ করা কম্পিউটারে ডারউইন-আর্ম64 EQ.omo গোল্ডেন নিয়ে যান।md দক্ষতা ডাইজেস্ট</li>
+<li>d6a7e0deb7 পরীক্ষা(eq): mass-ulw তালিকার বিবরণের জন্য linux-x64 EQ.omo গোল্ডেন রেকর্ড করুন</li>
+<li>b69f5a2bd3 রিমোট-ট্র্যাকিং শাখা 'অরিজিন/দেব' ডক্স/13842-mas-ulw-listing-description-এ মার্জ করুন</li>
+<li>18e650b3f8 রিমোট-ট্র্যাকিং শাখা 'অরিজিন/দেব'কে ci/platform-red-writer-no-drop-এ মার্জ করুন</li>
+<li>90a79b7694 chore(fmt): বান fmt থেকে চারটি generate-assets.ts আউটপুট রাখুন (fmt: dev b9be6e581e-এ লাল চেক করুন)</li>
+<li>9af8d30ba8 কোড-yeongyu/docs/13846-wave-size-floors থেকে পুল অনুরোধ #13851 মার্জ করুন</li>
+<li>d1f028ea87 ci(pr-bots): #13841 এবং #13845 (#13840) থেকে রিভিউতে কম ভাঁজ করুন</li>
+<li>1cf026a09a পরীক্ষা(ডিভাইস-সার্ভিস-কোর): dev মার্জের মাধ্যমে এই PR-এর পাঠানোর ধরণগুলি রাখুন (একত্রীকরণটি dev-এর পুরানো পাঠানো-request-types.ts কে নিয়েছে)</li>
+<li>0160ca651a পরীক্ষা(eq): mass-ulw তালিকার বিবরণের জন্য darwin-arm64 EQ.omo গোল্ডেন রেকর্ড করুন</li>
+<li>b747ebbc32 দূরবর্তী-ট্র্যাকিং শাখা 'অরিজিন/দেব' স্থানীয়/13791-দেব-এ মার্জ করুন</li>
+<li>e96f0c2465 কোড-yeongyu/ci/fold-pr-bots থেকে পুল অনুরোধ #13845 মার্জ করুন</li>
+<li>577f3a478c কোড-yeongyu/ci/bot-runs-per-pr-concurrency থেকে মার্জ পুল অনুরোধ #13841</li>
+<li>0533b3786a কোড-yeongyu/rt-u4/13491-lows থেকে পুল অনুরোধ #13771 মার্জ করুন</li>
+<li>b775c1e985 পরীক্ষা(eq): dev 0543add10f এ darwin-arm64 EQ.omo গোল্ডেন পুনরায় রেকর্ড করুন</li>
+<li>8b7d29c926 ডক্স(mass-ulw): রানে নোডের সূচী দ্বারা নম্বর সংগ্রহ করা ফাইল</li>
+<li>214e0d3764 রিমোট-ট্র্যাকিং শাখা 'origin/dev'কে ডক্স/13846-wave-size-floors-এ মার্জ করুন</li>
+<li>code-yeongyu/docs/13834-review-lows থেকে 5622d72c30 মার্জ পুল অনুরোধ #13847</li>
+<li>46bcd4eeba ডক্স(পরিবর্তন): #13851 এর পরে changelog খণ্ডটির নাম দিন</li>
+<li>b8208c1e26 ডক্স(পরিবর্তন): #13850 এর জন্য changelog খণ্ড যোগ করুন</li>
+<li>5901f88a71 fix/13801-review-lows-এ origin/dev মার্জ করুন</li>
+<li>88f0eac9f0 অরিজিন/ডেভ (b9be6e581e, 5.1.73 #13627) ফিট/রিমোট-সেশন-ওয়েট-এ মার্জ করুন</li>
+<li>b82f67d480 ডক্স(দক্ষতা): সাইজ প্ল্যান উলডব্লিউ-প্ল্যান, উলডব্লিউ-এক্সিকিউট এবং কোডেক্স উলডলুপ-এর কাজের জন্য তরঙ্গ</li>
+<li>a9b332f3ba chore(memory-sync): এই PR-এর নিজস্ব ডেল্টার জন্য omo-memory-sync বান্ডেল পুনরায় তৈরি করুন</li>
+<li>6430114195 পরীক্ষা(ডিভাইস-সার্ভিস-কোর): প্রেরিত-অনুরোধ স্ক্যানটি তার স্ক্যান করা তালিকাকে সাজায়, তাই ফলাফলটি readdir অর্ডারের উপর নির্ভর করে না</li>
+<li>22fa153e18 fix/memory-sync-adopt-history-less-13725-এ origin/dev মার্জ করুন</li>
+<li>885c2769a2 রিমোট-ট্র্যাকিং শাখা 'অরিজিন/দেভ'কে ফিক্স/13406-রিভিউ-লোতে মার্জ করুন</li>
+<li>b9be6e581e কোড-yeongyu/chore/omo-5173-ট্রেন থেকে পুল অনুরোধ #13627 মার্জ করুন</li>
+<li>24cb52cd2d ডক্স(পরিবর্তন): #13848-এর জন্য changelog টুকরা যোগ করুন</li>
+<li>9decf4ffaa ডক্স(mas-ulw): দক্ষতার তালিকার বিবরণ মেলে অনুরোধ-আকারের গ্রাফ তৈরি করুন</li>
+<li>30283b84ec ডক্স(পরিবর্তন): #13847-এর জন্য changelog টুকরা যোগ করুন</li>
+<li>160f150826 ডক্স(দক্ষতা): #13834 পর্যালোচনা ফলাফলগুলিকে mass-ulw, ulw-loop, ulw-গবেষণা এবং ফ্রন্টএন্ডে ভাঁজ করুন</li>
+<li>bf84999324 dev 0543add10f (5775869b93 সহ, #13801 G1 রিমোট-ইম্পোর্ট-গার্ড ফিক্স) 14 সারিতে মার্জ করুন (শুধুমাত্র মার্জ করুন)</li>
+<li>0543add10f কোড-yeongyu/docs/mass-ulw-request-sized-graphs থেকে মার্জ পুল অনুরোধ #13834</li>
+<li>afb4c34121 রিভার্ট(রিমোট): এই ফলো-আপ থেকে remote-session-verbs.ts মন্তব্য সম্পাদনা বাদ দিন (#13843 পর্যালোচনা M1)</li>
+<li>ea718d2acc রানটাইম-নির্ভরতা-resolution.test.ts ফরম্যাট ফিক্স প্রত্যাবর্তন করুন; #13843 এর মালিক</li>
+<li>def196b1ed chore(মেমরি-সিঙ্ক): 7b073ca6-এ LOWs পর্যালোচনা করুন</li>
+<li>23b700c65f রিমোট-ট্র্যাকিং শাখা 'অরিজিন/দেব'কে w135/omo-5173-ট্রেনে মার্জ করুন</li>
+<li>d579ab1835 chore(রিলিজ): 5.1.73-এর জন্য dev d9ccd6420d-এ বান্ডিলগুলি পুনরুদ্ধার করুন</li>
+<li>bddac67a2f দূরবর্তী-ট্র্যাকিং শাখা 'origin/dev'-কে স্থানীয়/13771-dev-এ মার্জ করুন</li>
+<li>fd4b11be6a dev d9ccd6420d মার্জ করুন (ওয়েভ 2: #13810 ডেভ জেনারেটেড-ক্লিন করে) 14 সারিতে (শুধুমাত্র মার্জ করুন)</li>
+<li>e6249a4990 fix/13484-parity-pair-test-code-only-এ শাখা 'dev' মার্জ করুন</li>
+<li>ad6d439ef7 দূরবর্তী-ট্র্যাকিং শাখা 'origin/dev'-কে স্থানীয়/13832-dev-এ মার্জ করুন</li>
+<li>8d31716821 রিমোট-ট্র্যাকিং শাখা 'অরিজিন/দেব' ফিট/রিমোট-সেশন-ওয়েট-এ মার্জ করুন</li>
+<li>b321aa9e5c origin/dev (d9ccd6420d, তরঙ্গ 2 #13810) feat/remote-session-wait এ মার্জ করুন</li>
+<li>2bd6f4bddc chore(remote): #13801 এবং #13761 এর LOWs পর্যালোচনা করুন (ডুপ্লিকেট অ্যাটাচ টেস্ট, কমেন্ট, ডেড কনস্ট)</li>
+<li>b8a3e630b3 কোড-yeongyu/fix/13761-remote-cli-ডায়াল থেকে পুল অনুরোধ #13801 মার্জ করুন</li>
+<li>63c6babbf8 রিমোট-ট্র্যাকিং শাখা 'origin/dev'কে fix/13406-review-lows-এ মার্জ করুন</li>
+<li>1a7c81ecaf মূল/দেবকে chore/omo-5173-ট্রেনে একত্রিত করুন</li>
+<li>code-yeongyu/chore/regen-bundles-wave2 থেকে d9ccd6420d মার্জ পুল অনুরোধ #13810</li>
+<li>2ecce78060 দস্তাবেজ(mass-ulw): কোনটি বিদ্যমান তা নাম না জানিয়ে শুরু সতর্কতা বর্ণনা করুন</li>
+<li>cf0deedbf1 ডক্স(পরিবর্তন): #13834 খণ্ডটি তার নিজস্ব টানার অনুরোধে নির্দেশ করে</li>
+<li>92d48de825 রিমোট-ট্র্যাকিং শাখা 'origin/dev'কে ডক্স/mass-ulw-request-sized-graphs-এ মার্জ করুন</li>
+<li>e0fe89ec61 ডক্স(পরিবর্তন): #13834 এর পরে changelog খণ্ডটির নাম দিন</li>
+<li>7d4d078c43 chore(বান্ডেল): remerged ট্রেন-টপ রেজেন থেকে omo.js বাজেট সেট করুন (1,497,747 B + 4 KiB)</li>
+<li>ea791d561f ci(প্ল্যাটফর্ম-রেড-ট্র্যাকার): কোন কনকারেন্সি গ্রুপ রেড রানের বিশদ বিবরণ দিতে পারে না (#13802)</li>
+<li>70bb6cbbe4 chore(রিলিজ): 5.1.73 এর জন্য dev 050c1879cb-এ বান্ডেলগুলি পুনরায় তৈরি করুন</li>
+<li>d84da7a654 ডক্স(পরিবর্তন): #13833-এর জন্য changelog টুকরা যোগ করুন</li>
+<li>7b073ca6ce ফিক্স(মেমরি-সিঙ্ক): যখন এটির কী যোগ হবে তখন কখনও পাঠানো হয়নি এমন একটি প্রথম ব্যাচ ফেলে দিন</li>
+<li>2a3b6ca797 ডক্স(দক্ষতা): অনুরোধ-আকারের ভর-ulw গ্রাফ সহ ulw-execute, ulw-loop এবং ulw-গবেষণা সারিবদ্ধ করুন</li>
+<li>6cbf0c6066 ডক্স(mass-ulw): অনুরোধের জন্য ওয়ার্কফ্লো গ্রাফের আকার দিন এবং যাচাইকরণকে একটি চেক করুন, একটি নোড নয়</li>
+<li>d5cb453479 কোড-yeongyu/ci/pr-linux-only-13802 থেকে পুল অনুরোধ #13811 মার্জ করুন</li>
+<li>038c469558 chore/omo-5173-ট্রেনে মূল/দেব মার্জ করুন</li>
+<li>c731edd619 পরীক্ষা(রিমোট): S3 সারি এবং S2 dev হিসাবে: থ্রেড লেআউট এখনও সরানো হয়নি, তাই S2 তার সারি রাখে এবং S3 dev এর 15টি পৃষ্ঠের তালিকা করে (U5/U6 তাদের সরিয়ে দেয়)</li>
+<li>7862411a3a কোড-ইয়ংইউ/ফিক্স/লোকালপাথ-টেস্ট-আইসোলেশন থেকে মার্জ পুল অনুরোধ #13809</li>
+<li>89df41d1bf ফিক্স(rpc): পার্স করা TypeScript AST-তে সমতা জোড়ার পরীক্ষাগুলি, স্ক্যান করা পাঠ্যে নয় (#13826 পর্যালোচনা L1-L3)</li>
+<li>36667ee2d3 পরীক্ষা(রিমোট): G1 নিয়ম S3, #13414 এর আমদানি সীমানা: পৃষ্ঠগুলি শুধুমাত্র উপাদান/remote/index.ts এর মাধ্যমে দূরবর্তী স্তরে পৌঁছায়</li>
+<li>f8a6b6cef8 '4ebb1a250a44dd3a5b05617ea7f7d3d3177f3447^2' rt-u4/13771-রিওয়ার্ডেড-এ মার্জ করুন</li>
+<li>050c1879cb কোড-yeongyu/test/device-service-core-13475-lows থেকে মার্জ পুল অনুরোধ #13491</li>
+<li>5775869b93 পরীক্ষা(রিমোট): অ্যাটাচ পিন টেস্টটি তার এন্ডপয়েন্ট অপসারণের জন্য অপেক্ষা করে এবং এটি কী প্রমাণ করে তার নাম দেয় (#13801 পর্যালোচনা M1, L1)</li>
+<li>c747b846e2 কোড-yeongyu/cu-v2/task-38-on-e থেকে পুল অনুরোধ #12876 মার্জ করুন</li>
+<li>e202a3fcd5 কোড-yeongyu/fix/is6-x11-hit-test থেকে পুল অনুরোধ #13732 মার্জ করুন</li>
+<li>c208512c15 ফিক্স(রিলিজ): ডেড রাইজার-অনলি স্টেট ফিল্টার ড্রপ করুন এবং ডুপ্লিকেট #13482 release notes (পর্যালোচনা L1, L2)</li>
+<li>e47b5d59c2 origin/dev (2bc17a2830) ফিট/রিমোট-সেশন-ওয়েট-এ মার্জ করুন</li>
+<li>0978963546 রিমোট-ট্র্যাকিং শাখা 'অরিজিন/দেব'কে chore/regen-bundles-wave2-এ মার্জ করুন</li>
+<li>94f3dcf04e fix(rpc): একটি জোড়া পরীক্ষা শুধুমাত্র সেখানে গণনা করা হয় যেখানে রেকর্ডের ধরন কোডে প্রদর্শিত হয়, কখনই কোনো মন্তব্য, একটি স্ট্রিং বা $টাইপের মধ্যে (#13484 পর্যালোচনা L1)</li>
+<li>216a9bf331 পরীক্ষা(রিমোট-ইম্পোর্ট-গার্ড): হ্যান্ড-ব্রাউজার-প্লেসমেন্ট ফিক্সচারের ইম্পোর্ট() ভাইবোন ফিক্সচারের মতো হিমায়িত করুন</li>
+<li>e60b3a798d পরীক্ষা(ডিভাইস-সার্ভিস-কোর): নিপ এক্সপোর্ট-চেক send-request-types.ts কে টিক চিহ্ন ছাড়া তালিকাভুক্ত করার পরিবর্তে একটি স্পষ্ট এন্ট্রি হিসাবে (#13491 পর্যালোচনা M1)</li>
+<li>2a028f70e8 fix/13761-remote-cli-ডায়ালে origin/dev মার্জ করুন</li>
+<li>6e1a29f13a রিমোট-ট্র্যাকিং শাখা 'অরিজিন/দেব'কে fix/13406-review-lows-এ মার্জ করুন</li>
+<li>70e4e490c1 কোড-yeongyu/docs/13478-rpc-relay-parity থেকে পুল অনুরোধ #13484 মার্জ করুন</li>
+<li>1c122fcf99 কোড-yeongyu/fix/is6-win-bg-chord-truth থেকে পুল অনুরোধ #13734 মার্জ করুন</li>
+<li>2bc17a2830 কোড-yeongyu/fix/omob-provision-race থেকে মার্জ পুল অনুরোধ #13807</li>
+<li>c3b41dff60 কোড-yeongyu/rt/create-options-model-prompt থেকে মার্জ পুল অনুরোধ #13748</li>
+<li>ec3f9beec8 ডক্স(পরিবর্তন): #13810-এর খণ্ডে লঞ্চার সাইন-ইন মডিউল এবং বুনশিন বান্ডিলের নাম দিন (নিম্ন পর্যালোচনা করুন)</li>
+<li>6577e6e84b কোড-yeongyu/fix/11644-stale-owner-enoent থেকে পুল অনুরোধ #13745 মার্জ করুন</li>
+<li>b1a9f01449 chore(বান্ডেল): dev 17c48ba996 একত্রিত করার পরে বুনশিন-ts sdk পুনরুত্থিত করুন</li>
+<li>8d4fba2892 রিমোট-ট্র্যাকিং শাখা 'অরিজিন/দেব'কে chore/regen-bundles-wave2 এ মার্জ করুন</li>
+<li>code-yeongyu/fix/is6-x11-bg-input-truth থেকে 17c48ba996 মার্জ পুল অনুরোধ #13736</li>
+<li>bbbc6edb9c কোড-yeongyu/fix/thread-list-qa-message-on-dev থেকে পুল অনুরোধ #13806 মার্জ করুন</li>
+<li>7972966fed ফিক্স(মেমরি-সিঙ্ক): একটি জয়েনিং ফাইলের গ্রহণ একই চক্রে চলে যায়</li>
+<li>7c87052797 কাজ(রিলিজ): 5.1.73-এর জন্য dev e478744796-এ বান্ডিলগুলি পুনরুদ্ধার করুন</li>
+<li>535173a7ae রিমোট-ট্র্যাকিং শাখা 'অরিজিন/দেব'কে ফিক্স/13406-রিভিউ-লোতে মার্জ করুন</li>
+<li>08419497ee ফিক্স(গার্ড): G1 রিমোট-cli.ts-এর CreateDeviceServiceSessions তালিকা করে; cu-eval একটি আক্ষরিক পথ দ্বারা ডেস্কটপ SDK আমদানি করে</li>
+<li>46706254d7 কোড-yeongyu/fix/13406-typed-device-errors থেকে একত্রিত করা পুল অনুরোধ #13744</li>
+<li>c4d13054bf পরীক্ষা(ডিভাইস-সার্ভিস-কোর): এন্ট্রি-এক্সপোর্ট চেক একটি অ-আক্ষরিক পথের মাধ্যমে আমদানি করে, তাই নিপ প্যাকেজ এন্ট্রি রপ্তানি-চেক করে রাখে</li>
+<li>6f6e94f847 chore(knip): REMOTE_COMMAND_USAGE হল ফাইল-স্থানীয় (dev #13412 এটি রপ্তানি করা এবং অব্যবহৃত রেখে গেছে; knip:dev 2e5a0215 এও লাল চেক করুন)</li>
+<li>11d84d87d5 ডক্স(পরিবর্তন): dev regen wave 2 (#13810) এর জন্য খণ্ড</li>
+<li>8888fcf3c6 chore(বান্ডেল): dev 2e5a0215a7 (রিজেন ওয়েভ 2) তে প্রতিটি জেনারেট করা ফাইল পুনরায় তৈরি করুন</li>
+<li>9a637cba7f rt/create-options-model-prompt-এ অরিজিন/dev মার্জ করুন (দ্বিতীয়)</li>
+<li>1b7b429c0f chore(রিলিজ): 5.1.73 ট্রেনে ডেভের changelog টুকরা রাখুন</li>
+<li>2e02d2c4dc মূল/দেব (e478744796) chore/omo-5173-ট্রেনে একত্রিত করুন</li>
+<li>291e0c3e26 উত্স/দেবকে ফিট/রিমোট-সেশন-ওয়েট-এ মার্জ করুন</li>
+<li>2e5a0215a7 কোড-yeongyu/feat/13412-remote-tui থেকে একত্রিত করার অনুরোধ #13741</li>
+<li>bd2f7250bb শাখা 'dev'কে ডক্স/13478-rpc-relay-parity-এ মার্জ করুন</li>
+<li>ea7631e0ce পরীক্ষা(ডিভাইস-সার্ভিস-কোর): স্পেক-প্রোটো এক্সপোর্ট পিনও একটি রফতানির পরে একটি রপ্তানি পড়ে; একই লাইনে</li>
+<li>504d4fbb9c পরীক্ষা(ডিভাইস-সার্ভিস-কোর): সেন্ড স্ক্যান প্রতিটি অ-আক্ষরিক প্রথম আর্গুমেন্ট (M1) এবং নেস্টেড টাইপ আর্গুমেন্ট (L2) রিপোর্ট করে; স্পেক-প্রোটো পিন ঘোষণা এবং রপ্তানি-তালিকা ফর্ম (L1) দেখে</li>
+<li>f9b1a7f324 fix(qa): অনুষ্ঠিত-পরে-প্রস্থানের ব্যর্থতা বার্তা তালিকার থ্রেড গণনা করে (#13789 / #13394 পর্যালোচনা কম)</li>
+<li>e478744796 কোড-yeongyu/chore/regen-bundles-after-13494 থেকে একত্রিত পুল অনুরোধ #13786</li>
+<li>75f073a162 কোড-yeongyu/fix/thread-list-merged-devices-on-dev থেকে মার্জ পুল অনুরোধ #13789</li>
+<li>b8739edd73 কোড-yeongyu/spike/cu-v3-row9-tcc থেকে পুল অনুরোধ #13143 মার্জ করুন</li>
+<li>150cf33979 fix(omo-native): বিচ্ছিন্ন সমসাময়িক এক্সিকিউটেবল প্রভিশনিং (#13795)</li>
+<li>কোড-ইয়ংইউ/ফিট/রিমোট-অনুমোদন থেকে 193837882e মার্জ পুল অনুরোধ #12750</li>
+<li>c09a616319 ঠিক করুন: dev-এর প্রোব-টেস্ট রেকর্ড রাখুন এবং dev একত্রিত হওয়ার পরে চিন্তার স্তরটিকে এর আক্ষরিক হিসাবে টাইপ করুন</li>
+<li>a2f2868890 ফিক্স(omo-নেটিভ): রিমোট CLI সংযুক্তি নতুন DeviceServiceDial আকৃতি ব্যবহার করে (#13761 এর পরে ডেভ টাইপচেক লাল)</li>
+<li>0bf8752ef8 পরীক্ষা(রিমোট): টেকসই আইডি দ্বারা সংযুক্ত করুন CLI এর সংযোগ ধার করে এবং এটিকে খোলা রেখে দেয় (#13761)</li>
+<li>4cb21d9036 ফিক্স(কম্পিউটার): xtermকে এর /proc exe লিঙ্কের মাধ্যমেও চিনুন, তাই পটভূমিতে একটি নতুন নামকরণ করা xterm প্রত্যাখ্যান করা হয়েছে (c57bfd61a4 এ LOW পর্যালোচনা করুন)</li>
+<li>16b6d03d6b পরীক্ষা(কম্পিউটার): শুধুমাত্র তার exe লিঙ্ক দ্বারা পরিচিত একটি xterm ব্যাকগ্রাউন্ডে প্রত্যাখ্যান করতে হবে (c57bfd61a4 এ LOW পর্যালোচনা করুন)</li>
+<li>138d77a76b কোড-yeongyu/feat/device-service-core-vendor-local-api থেকে মার্জ পুল অনুরোধ #13475</li>
+<li>034c5890be '43233d01a3d22ff92f83c3f66f98026a5ffaa8e6' rt-u4/13491-এ একত্রিত করুন</li>
+<li>9e7b4e15ab কোড-yeongyu/fix/memory-sync-account-default-space-13720 থেকে পুল অনুরোধ #13726 মার্জ করুন</li>
+<li>80d5decdba পরীক্ষা (ডিভাইস-সার্ভিস-কোর): স্পেক-প্রোটো এক্সপোর্ট পিন প্রতিটি এক্সপোর্ট ফর্ম কভার করে; পাঠান স্ক্যান টাইপ করা অনুরোধ পড়ে&lt;...&gt;() কল (#13771 LOWs)</li>
+<li>8505581a17 রিমোট-ট্র্যাকিং শাখা 'অরিজিন/দেব'কে chore/regen-bundles-after-13494-এ মার্জ করুন</li>
+<li>5b1e88fed8 fix/thread-list-merged-devices-এ origin/dev মার্জ করুন</li>
+<li>e58ce21728 কোড-yeongyu/adopt/12777-remote-view-double-delta থেকে পুল অনুরোধ #13761 মার্জ করুন</li>
+<li>0b1843ad3b rt/create-options-model-prompt-এ origin/dev মার্জ করুন</li>
+<li>c799c37b0f রিমোট-ট্র্যাকিং শাখা 'অরিজিন/দেব'কে chore/regen-bundles-after-13494-এ মার্জ করুন</li>
+<li>43233d01a3 chore(ডিভাইস-সার্ভিস-কোর): বিক্রেতা স্থানীয়-API client-কে ওমো-রিলে-ডেমন মেইন edd2ee49-এ পুনরায় পিন করুন (রিলে-ডেমন#1354 স্কোয়াশ হিসাবে মার্জ করা হয়েছে; বাইট 48 এর 058 অনুরূপ)</li>
+<li>a7de4fcc8e কোড-yeongyu/fix/13099-guards-lstat-parent থেকে পুল অনুরোধ #13135 মার্জ করুন</li>
+<li>7471c3da76 পুনরায় আবেদন করুন &quot;chore(bundles): এখানে service-auth.generated.js বহন করুন (#13766 এর সাথে নিষ্পত্তি করা হয়েছে)&quot;</li>
+<li>90a9f781a3 কোড-yeongyu/spike/cu-v3-row11-bunshin থেকে পুল অনুরোধ #13156 মার্জ করুন</li>
+<li>c8b075451f প্রত্যাবর্তন &quot;chore(bundles): service-auth.generated.js এখানে বহন করুন (#13766 এর সাথে নিষ্পত্তি করা হয়েছে)&quot;</li>
+<li>2c9de05152 কাজ(বান্ডেল): এখানে service-auth.generated.js বহন করুন (#13766 এর সাথে নিষ্পত্তি করা হয়েছে)</li>
+<li>3cc0c3a9eb ফিক্স(মেমরি-সিঙ্ক): শুধুমাত্র একটি সত্যিকারের প্রথম ক্যাপচার রিওয়াইন্ড করুন এবং ক্র্যাশ হওয়া রিওয়াইন্ড পুনরুদ্ধার করুন</li>
+<li>996064c945 কাজ(বান্ডেল): service-auth.generated.js ছেড়ে #13766 এ</li>
+<li>c50ceb268a ডক্স(পরিবর্তন): পোস্ট-#13494 বান্ডেল রিজেনের জন্য খণ্ড (#13786)</li>
+<li>41cdefb5d3 '8327954099b6c4969f5afe2b4420eeb8cfd342d8'কে rt-u4/13491-lows-এ মার্জ করুন</li>
+<li>43f443be65 '8327954099b6c4969f5afe2b4420eeb8cfd342d8'কে rt-u4/13491-lows-এ মার্জ করুন</li>
+<li>6bf353f78b রিমোট-ট্র্যাকিং শাখা 'origin/fix/13406-typed-device-errors' fix/13406-review-lows-এ মার্জ করুন</li>
+<li>8327954099 ফিক্স(ডিভাইস-সার্ভিস-কোর): ওমো-রিলে-ডেমন 04288f85 (রিলে-ডেমন#1354) এ রি-ভেন্ডার স্থানীয়-api: কোন বান গ্লোবাল নেই, তাই client নোডের অধীনে চলে</li>
+<li>be1ef0beb8 কোড-yeongyu/fix/thread-set-model-session-scope থেকে পুল অনুরোধ #13494 মার্জ করুন</li>
+<li>f261b92c2d কোড-yeongyu/fix/13700-lows থেকে একত্রিত করার অনুরোধ #13729</li>
+<li>code-yeongyu/t1x/test-audit-omo-2 থেকে 67c3f2ee1c মার্জ পুল অনুরোধ #13385</li>
+<li>c57bfd61a4 পরীক্ষা(কম্পিউটার): xterm ক্যাপচার-click দৃশ্যকল্প clicks অগ্রভাগে (ব্যাকগ্রাউন্ড xterm-এর জন্য প্রত্যাখ্যান করা হয়েছে)</li>
+<li>c6de204c6e ফিক্স(রিমোট): শুধুমাত্র রান-কন্টেন্ট রেকর্ড একটি রান দেখায়; উভয় পথে ঘড়ি প্রত্যাখ্যান পরিচালনা করুন (#13743 পর্যালোচনা M1, L1)</li>
+<li>945ec25fd4 পরীক্ষা(রিমোট): RED - নিষ্ক্রিয়-সেশন রেকর্ড একটি রান নয়; একটি দেরী ঘড়ি প্রত্যাখ্যান পরিচালনা করা হয় (89c5463 এ #13743 পর্যালোচনা)</li>
+<li>0602e9ce93 রিমোট-ট্র্যাকিং শাখা 'অরিজিন/দেব'কে cf-13135 এ মার্জ করুন</li>
+<li>a32254ef2b কাজ(বান্ডেল): মার্জ-ফলাফল পরিমাপ থেকে omo.js বাজেট সেট করুন (/remote-এর জন্য +7,946 B)</li>
+<li>3dc66046e7 কোড-yeongyu/fix/closed-auth-logout-whoami-help থেকে পুল অনুরোধ #13466 মার্জ করুন</li>
+<li>cbe1afb5c9 কোড-yeongyu/fix/13449-compiled-kill-guard-dispatch থেকে পুল অনুরোধ #13460 মার্জ করুন</li>
+<li>4c03fcc568 কোড-yeongyu/fix/remote-wake-default-wording থেকে পুল অনুরোধ #13637 মার্জ করুন</li>
+<li>3af4577c78 কোড-yeongyu/fix/trust-exec-keeps-startup-pipe থেকে পুল অনুরোধ #13632 মার্জ করুন</li>
+<li>8d6a1ac2b0 কোড-yeongyu/fix/remote-open-model-session-id থেকে পুল অনুরোধ #13666 মার্জ করুন</li>
+<li>2c4c023090 ফিক্স(কম্পিউটার): নকল ব্যাকএন্ড তার প্রত্যাখ্যানগুলি টাইপ করা কারণ থেকে তৈরি করে যা dev #13137 চালু করেছে (অস্বীকার::নতুন একটি কারণ নেয়; কল সাইটে কোন .wire() নেই; কিছু (কারণ:...) এর সাথে পরীক্ষাগুলি তুলনা করে; কোন আচরণ পরিবর্তন না</li>
+<li>code-yeongyu/test/11778-mid-cycle-rerun থেকে 568ef3cc5e মার্জ পুল অনুরোধ #13656</li>
+<li>b8c0ad6eb0 কোড-yeongyu/fix/trust-tests-private-tmpdir থেকে পুল অনুরোধ #13698 মার্জ করুন</li>
+<li>ce7e624ee7 কোড-yeongyu/fix/13272-stale-stop-reason থেকে পুল অনুরোধ #13481 মার্জ করুন</li>
+<li>code-yeongyu/fix/13614-desktop-service-testing-export থেকে c1a446a9ba মার্জ পুল অনুরোধ #13712</li>
+<li>ef9ec6cdb7 ফিক্স(কম্পিউটার): xterm-এ X11 ব্যাকগ্রাউন্ড ইনপুট প্রত্যাখ্যান করুন, যার অনুমতি SendEvents কোন client পড়তে পারে না (1878d94bbd এ LOW পর্যালোচনা করুন)</li>
+<li>df093732d8 dev (a6901c2ebc, #13137 টাইপ করা কারণ এবং #13259) 14 সারিতে মার্জ করুন (W2 D1: 14 সারিতে dev-এর আরও একটি গ্রহণ, শুধুমাত্র মার্জ করুন)</li>
+<li>fc17de8cc4 পরীক্ষা(কম্পিউটার): xterm ব্যাকগ্রাউন্ড ইনপুট এর দৃশ্যমান সংস্থান যাই বলুক না কেন তা প্রত্যাখ্যান করা হয়েছে (LOW, 1878d94bbd পর্যালোচনা করুন)</li>
+<li>4a226a80f1 ফিক্স(ডিভাইস-সার্ভিস-কোর): বিক্রেতা স্থানীয়-API client কে রিলে ডেমন মেইন 42078b7c-এ পুনরায় পিন করুন; পিন spec-proto.ts এর রপ্তানি (#13475 কম)</li>
+<li>228cb11305 ফিক্স(ডিভাইস-সার্ভিস-কোর): বিক্রেতা স্থানীয়-API client-কে ওমো-রিলে-ডেমন মেইন 42078b7c-তে পুনরায় পিন করুন; পিন spec-proto.ts এর রপ্তানি (#13475 কম)</li>
+<li>a6901c2ebc কোড-yeongyu/ci/computer-live-macos-tier থেকে পুল অনুরোধ #13259 মার্জ করুন</li>
+<li>f1a6ccc888 ফিক্স(ডেস্কটপ): একজন অপঠনযোগ্য অভিভাবক কখনই কভারিং হিসাবে বংশধর হিট গণনা করেন না (#13296)</li>
+<li>6446bbe8ee ফিক্স(রিমোট): একটি টেকসই আইডি দ্বারা সম্বোধন করা একটি রেকর্ডে এর সেশন সংযুক্ত করা আছে</li>
+<li>62235fe033 পরীক্ষা(ডিভাইস-সার্ভিস-কোর): পাঠানো-রিকোয়েস্ট স্ক্যান রিপোর্ট বেয়ার রিকোয়েস্ট() কলও করে; এন্ট্রি চেক বলে যে এটি কি পরীক্ষা করে (#13491 LOWs)</li>
+<li>3a91f3cbef ফিক্স(রিমোট): যে কোনো মিড-রানের রেকর্ড একটি রান দেখায়; শুধুমাত্র স্থিতি ইভেন্টগুলি বেসলাইনকে ওভাররাইড করে (#13743 পর্যালোচনা M1, L1)</li>
+<li>24403f4933 পরীক্ষা(রিমোট): RED - একটি রান যা সংযোজিত অপেক্ষার আগে শুরু হয়েছিল শান্ত উইন্ডো দ্বারা নিষ্পত্তি হয় না (#13743 পর্যালোচনা M1)</li>
+<li>55d1b6eda0 ডক্স(পরিবর্তন): #13734 খণ্ডে নাম ধারণ এবং লেআউট-বদল করা অক্ষর</li>
+<li>b4398314b0 ফিক্স(কম্পিউটার): একটি ব্যাকগ্রাউন্ড মাউস হোল্ডের মডিফায়ার কর্ডের পয়েন্ট ম্যাপ করার আগে প্রত্যাখ্যান করুন</li>
+<li>7ec816b4d3 পরীক্ষা(কম্পিউটার): ctrl+k সহ একটি ব্যাকগ্রাউন্ড মাউস হোল্ড একটি মডিফায়ার কর্ড হিসাবে প্রত্যাখ্যান করা হয় এবং শুধুমাত্র সংশোধক-কর্ডগুলি পাস করে</li>
+<li>e7457dde98 fix(remote): একটি টেকসই আইডি যার অবস্থান ব্যর্থ হয় সেই ব্যর্থতাকে ধরে রাখে, কখনোই অজানা_সেশন (6ce7397-এর M1/L1 পর্যালোচনা)</li>
+<li>3b8aa0497c ফিক্স(রিমোট): অপেক্ষার সময়সীমা শুরু করুন এবং সংযুক্তির আগে বাতিল করুন; দেরিতে খোলা ঘড়ি বন্ধ করুন (#13743 পর্যালোচনা M1, L1)</li>
+<li>71fe91a37b পরীক্ষা(রিমোট): RED - একটি অপেক্ষার সময়সীমা এবং ঘড়ির সংযুক্তি কভার বাতিল করুন (#13743 পর্যালোচনা M1, L1)</li>
+<li>3fbbc17e1a কোড-yeongyu/fix/cu-v3-13118-contract-hardening থেকে পুল অনুরোধ #13137 মার্জ করুন</li>
+<li>b9ecc90511 fix(service-auth): প্রাইভেট-বাস প্রোব পরীক্ষাগুলি এমন একটি বাস ব্যবহার করে যা পরিষেবাগুলি সক্রিয় করতে পারে না (#12643)</li>
+<li>6e56cb78ad পরীক্ষা(পরিষেবা-প্রমাণ): একটি সক্রিয় সিক্রেট সার্ভিসের পাশে প্রাইভেট-বাস প্রোবগুলি চালান যা কখনই উত্তর দেয় না (#12643)</li>
+<li>ff68e56aea chore(বান্ডেল): TUI (+6.8 KB, #13412) তে /রিমোটের জন্য omo.js বাজেট বাড়ান</li>
+<li>11ba0c9519 ফিক্স(রিমোট): wait_ms স্ট্রিংগুলি ট্রিম করুন যাতে omo.js এর বাইট বাজেটের মধ্যে থাকে (#13743)</li>
+<li>6ce7397be3 chore(বান্ডেল): thread_create এর লঞ্চ অপশনের জন্য omo.js বাজেট বাড়ান (+4.0 KB)</li>
+<li>b383ba6f11 ফিক্স(রিমোট): সেশন এ্যাটাচ এ টেকসই আইডি পাঠাবেন না; প্রথমে এটি সনাক্ত করুন (রিলে-ডেমন#1350)</li>
+<li>25e22cb6e3 ডক্স(changelog): #12777 খণ্ডের নাম #13761, যা #13075 গ্রহণ করে</li>
+<li>920c16f177 chore(omo-native): অপেক্ষার সমাধানের জন্য পরিষেবা প্রমাণীকরণ বান্ডিলটি পুনরায় তৈরি করুন (#13743)</li>
+<li>0b14d45bb7 '83d42fed42d148abc46550ce8ed71c547860fffa' rt-u4/13491-এ মার্জ করুন</li>
+<li>83d42fed42 পরীক্ষা(স্ক্রিপ্ট): নিপ কভারেজ মেঝে বিক্রেতা স্থানীয়-API client গণনা বন্ধ করে দেয় (নিম্ন করা পর্যালোচনা করা হয়েছে)</li>
+<li>786bbd9f1b বিল্ড(রিমোট): ধার করা CLI সংযোগ এবং open_session ডায়ালার (#12777) এর জন্য service-auth.generated.js পুনরায় জেনারেট করুন</li>
+<li>d4fae1b810 শৈলী(থ্রেড): মার্জড লুকআপ-উত্তর পরীক্ষার নকল ফর্ম্যাট করুন</li>
+<li>ddd7614f6a ফিক্স(থ্রেড): শুধুমাত্র open_session তার নিজস্ব স্বল্পস্থায়ী সংযোগ চালায়; প্রতিটি অন্য এন্ডপয়েন্ট রেকর্ড শেয়ার করা একটি পুনরায় ব্যবহার করে (#12777)</li>
+<li>6bd4dc05ac পরীক্ষা(স্ক্রিপ্ট): শেয়ার্ড-কোর গার্ড ওমোর সরানো উইন্ডোজ এক্সাক্ট-ডিএসিএল লেখককে সঠিক পথ দিয়ে অনুমতি দেয়</li>
+<li>8ed7ba3306 service-auth.generated.js regen প্রত্যাবর্তন করুন; বেস ফিক্স ল্যান্ড তার নিজস্ব ডেভ পিআরে (#13484)</li>
+<li>1a7cb5a7e7 fix(remote): thread_read wait_ms একটি পর্যবেক্ষিত টার্ন এন্ডে স্থির হয়; একটি স্ন্যাপশট নিষ্ক্রিয় একটি নয় (#13417)</li>
+<li>69cd9c77b3 পরীক্ষা (রিমোট): লাল - একটি অপেক্ষা একটি পর্যবেক্ষিত মোড়ের শেষে স্থির হয়, স্ন্যাপশটের নিষ্ক্রিয় (#13417)</li>
+<li>dbc45b415e chore(service-auth): regenerate service-auth.generated.js; dev 3975913beb স্ক্রিপ্ট/build-service-auth.ts এর বিরুদ্ধে এটিকে বাসি করেছে</li>
+<li>80a5e9b888 cu-v2/task-38-on-e-এ dev মার্জ করুন</li>
+<li>587f207165 কোড-yeongyu/cu-v2/task-35-p13b-latency-bench-and-cu-eval-7-tasks-3 থেকে পুল অনুরোধ #12849 মার্জ করুন</li>
+<li>0571de8b25 ফিক্স(রিমোট): প্রতিটি রিমোট ক্রিয়া সেশন আইডি খোলা মুদ্রিত (টেকসই বা তালিকাভুক্ত, বেয়ার বা ডিভাইস-যোগ্য) গ্রহণ করে</li>
+<li>f4c3a5313f ফিক্স(রিমোট): মনিটর টার্গেট লেবেল সহ স্ট্যাম্প ফরওয়ার্ড করা রেকর্ড (#13743 লাইভ প্রুফ)</li>
+<li>73336b4587 পরীক্ষা(রিমোট): RED - একটি মনিটর করা রিমোট রেকর্ড টার্গেট লেবেল বহন করে, ইঞ্জিনের রাউটিং আইডি নয় (#13743 লাইভ প্রুফ)</li>
+<li>ec675da6ed ফিক্স(থ্রেড): একটি তৈরির প্রথম প্রম্পট রিলে কী দ্বারা নতুন রিমোট সেশনকে সম্বোধন করে যার নাম খোলা হয়</li>
+<li>aa9d674a40 #13475 head 3c38fd70 (relay-deemon eda08c78 এ dev + re-vendor) #13491 এ মার্জ করুন</li>
+<li>3c38fd709c অরিজিন/ডেভকে feat/device-service-core-vendor-local-api-এ মার্জ করুন: omo-relay-deemon eda08c78 (রিলে-ডেমন#1345) এ পুনরায় বিক্রেতা স্থানীয়-api</li>
+<li>68d6294781 chore(পরিবর্তন): পিআর দ্বারা খণ্ডটির নাম দিন (#13748)</li>
+<li>a6da1d8079 ফিক্স(omo-নেটিভ): omo থ্রেড তালিকা --json থ্রেড, ডিভাইস এবং রিমোট_অনুপলব্ধ প্রিন্ট করে; প্লেইন তালিকা প্রতিটি ডিভাইসের নাম (#13392)</li>
+<li>8ab4ed76c8 পরীক্ষা(omo-নেটিভ): omo থ্রেড তালিকা অ্যাকাউন্টের ডিভাইসগুলির সাথে পুরো তালিকা প্রিন্ট করে (#13392; RED)</li>
+<li>30ff3e818e chore(omo-native): পরিষেবা প্রমাণীকরণ বান্ডিলটি পুনরায় তৈরি করুন (#13743)</li>
+<li>b152d6e2df ফিক্স(কম্পিউটার): ব্যাকগ্রাউন্ড কী হোল্ড কর্ডের মতো একই মডিফায়ার প্রত্যাখ্যান করে</li>
+<li>36b2e4d880 পরীক্ষা (দূরবর্তী): খোলা -- মডেল মালিকের পরীক্ষা এক-ওপেন চুক্তি অনুসরণ করে (#13409)</li>
+<li>e9c9d28735 ডক্স(পরিবর্তন): পিআর এর আসল সংখ্যার পরে খণ্ডটির নাম দিন (#13745)</li>
+<li>926b4eecc0 ডক্স(পরিবর্তন): #13744 এর জন্য খণ্ড</li>
+<li>7c52f52267 ফিট(থ্রেড): এর মডেল, যুক্তি, অনুমোদন মোড, ওয়ার্কট্রি এবং একটি কলে প্রথম প্রম্পট সহ একটি থ্রেড তৈরি করুন</li>
+<li>57cc5c8ad1 দস্তাবেজ(পরিবর্তন): দূরবর্তী ওয়েক এবং অপেক্ষা করুন (#13743)</li>
+<li>d168af91cd পরীক্ষা(থ্রেড): একটি নন-ওপেন এন্ডপয়েন্ট কমান্ড শেয়ার্ড কানেকশন চালায়; শুধুমাত্র open_session তার নিজস্ব ডায়াল করে (#12777)</li>
+<li>3659b4eee4 fix/12777-remote-view-double-delta-তে origin/dev মার্জ করুন</li>
+<li>4dca6c02e9 ডক্স(পরিবর্তন): /TUI-তে রিমোট (#13741)</li>
+<li>1878d94bbd ফিক্স(কম্পিউটার): trust একটি X-রিসোর্স পিড শুধুমাত্র তখনই যখন সার্ভার এই ইঞ্জিনটিকে তার নিজস্ব পিডের অধীনে দেখে (L2 পর্যালোচনা করুন)</li>
+<li>16429edf7e ফিট(রিমোট): জেগে উঠুন এবং অন্য ডিভাইসে একটি সেশনের জন্য অপেক্ষা করুন - দেখুন v2, মনিটর rpc &lt;device&gt;/&lt;session&gt;, thread_read wait_ms (#12719, #13417)</li>
+<li>34985e9931 পরীক্ষা(রিমোট): RED - ঘড়ি v2, মনিটর rpc রিমোট লক্ষ্য, থ্রেড_রিড অপেক্ষা_ms (#12719, #13417)</li>
+<li>e317d298ba পরীক্ষা(কম্পিউটার): অন্য পিড নেমস্পেস থেকে একটি X-রিসোর্স পিড অবশ্যই trusted হবে না (L2 পর্যালোচনা করুন)</li>
+<li>7e1ed14e3c ফিক্স(কম্পিউটার): উইন্ডোর client চেক করুন যেটিতে একটি ব্যাকগ্রাউন্ড পয়েন্টার ইভেন্ট অবতরণ করে, শুধুমাত্র টপ-লেভেল নয় (L3 পর্যালোচনা করুন)</li>
+<li>678d313e10 ফিক্স(রিমোট): সংযুক্তির আগে বা রিলে গ্যাপ জুড়ে একটি ডায়ালগ মুলতুবি আছে যা সংযুক্তির কাছ থেকে উত্তরযোগ্য (ফিক্স #13474)</li>
+<li>8700cf0892 ফিক্স (রিমোট): অলস পৃষ্ঠটি সেশন ডিভাইস ফিল্টারটি পাস করে</li>
+<li>0de89fdddb পরীক্ষা (রিমোট): অলস পৃষ্ঠের মাধ্যমে একটি এক-ডিভাইস তালিকা এক-ডিভাইস থাকে (RED)</li>
+<li>8754256eeb ফিক্স(থ্রেড): এই ডিভাইসের নিজস্ব আইডি রিড ব্যর্থ হলে বা খালি থাকলে থ্রেড_লিস্ট স্থানীয় থ্রেডগুলিতে হ্রাস পায় (#13610)</li>
+<li>d4b7e785de ফিক্স (মেমরি-সিঙ্ক): একটি অপ্রেরিত প্রথম ক্যাপচার রিওয়াইন্ড করুন যা স্থানের অনুলিপি পূরণ করে</li>
+<li>61ef113018 ফিক্স(কম্পিউটার): টার্গেট client-এর জন্য xterm allowSendEvents প্রতি Xrm-এর সমাধান করুন, শুধুমাত্র যখন প্রতিটি ম্যাচিং এন্ট্রি সত্য হয় তখনই গ্রহণ করা হবে (L1 পর্যালোচনা করুন)</li>
+<li>f571da390c দস্তাবেজ(rpc): -- একটি ভাঙা জোড়া-পরীক্ষা সারিতে ব্যর্থ চেক করুন; একটি জোড়া পরীক্ষা অবশ্যই রেকর্ড টাইপ হিসাবে তার পদ্ধতি ব্যবহার করতে হবে (#13484 পর্যালোচনা L1, L2)</li>
+<li>1c9fa67c72 রিমোট-ট্র্যাকিং শাখা 'অরিজিন/দেব' ফিট/রিমোট-অনুমোদনগুলিতে মার্জ করুন</li>
+<li>32ef1612ea পরীক্ষা(থ্রেড): থ্রেড_লিস্ট যখন এই ডিভাইসের নিজস্ব আইডি পড়া ব্যর্থ হয় বা খালি থাকে (#13394 পর্যালোচনা L1, L2; RED)</li>
+<li>b572386986 fix/thread-list-merged-devices-এ origin/dev মার্জ করুন</li>
+<li>cd8c1caef4 পরীক্ষা(কম্পিউটার): xterm allowSendEvents অবশ্যই টার্গেট client এর জন্য Xrm অনুসরণ করবে (L1 পর্যালোচনা)</li>
+<li>2ea5aa7e6f ফিক্স(ডেস্কটপ): একটি টার্গেটের নিজের বংশধর কখনই এটিকে অক্লুশন চেকের মধ্যে কভার করে না (#13296)</li>
+<li>cd01ad202b শাখা 'dev'কে ডক্স/13478-rpc-relay-parity-এ মার্জ করুন</li>
+<li>69361aa445 রিমোট-ট্র্যাকিং শাখা 'অরিজিন/দেব'কে ফিক্স/থ্রেড-সেট-মডেল-সেশন-স্কোপে মার্জ করুন</li>
+<li>307bafaa0a পরীক্ষা(পরিষেবা-প্রমাণ): মঞ্জুর করা ক্লোজড-ডিভাইস লগইন পোস্ট-লগইন রিমোট সেটআপ এড়িয়ে যায় (একটি আসল ডিভাইস পরিষেবা পরীক্ষা হোমে ইনস্টল করা হয়েছিল এবং ম্যাকোস CI-তে অপসারণের পরে এটি পুনরায় তৈরি করা হয়েছিল)</li>
+<li>fc47a5f681 পরীক্ষা(ডেস্কটপ): লক্ষ্যের নিজস্ব রিপোর্ট করা ভূমিকার সাথে লাইভ হিটের তুলনা করুন</li>
+<li>edbc6406f5 ফিক্স(মেমরি-কোর): মৃত মালিকের লকের বেষ্টিত আনলিঙ্কে ENOENT-কে পুনরুদ্ধার করা হিসাবে ব্যবহার করুন (#11644)</li>
+<li>448a66cbeb পরীক্ষা (মেমরি-কোর): একটি মৃত মালিকের তালা যা বেড় করা লিঙ্কমুক্ত হওয়ার আগেই অদৃশ্য হয়ে যায় (#11644)</li>
+<li>32fe58b8c1 dev 3975913beb কে feat/cu-v3-row14-fake-backend এ মার্জ করুন (একবার dev নিন)</li>
+<li>18d623db45 পরীক্ষা(কম্পিউটার): প্রতিটি টুলকিট পরিবারকে তার লাইব্রেরি অনুসারে নাম দিন; #13736 এর জন্য changelog খণ্ড</li>
+<li>83acd27aec ফিক্স(কম্পিউটার): পেছন থেকে শেষ allowSendEvents সেটিং পড়ুন (clippy)</li>
+<li>c2aa14a7bd ডক্স(পরিবর্তন): #13734 এর জন্য খণ্ড</li>
+<li>e4d6fbf046 ফিক্স(কম্পিউটার): X11 ব্যাকগ্রাউন্ড ইনপুট শুধুমাত্র clients-এ পাঠানো হয় যা সিন্থেটিক ইভেন্টগুলি গ্রহণ করতে পরিচিত (#9109)</li>
+<li>cf6b72e455 রিফ্যাক্টর(কম্পিউটার): ফোকাস উইন্ডোটি সমাধান করার আগে মডিফায়ার-কর্ড প্রত্যাখ্যান করুন</li>
+<li>5c7ec7b830 ডক্স(পরিবর্তন): #13732 এর জন্য খণ্ড</li>
+<li>ca7df9c9b3 ফিক্স(কম্পিউটার): একটি উইন্ডোজ ব্যাকগ্রাউন্ড কর্ড প্রত্যাখ্যান করুন যা একটি সংশোধক ধারণ করে</li>
+<li>fe9f1f982a ফিক্স(ডেস্কটপ): X11 elementAt বিন্দুর নীচে গভীরতম উপাদানে নেমে আসে (#13296)</li>
+<li>2d2871c553 পরীক্ষা(ডেস্কটপ): X11 elementAt অবশ্যই বিন্দুর নীচে গভীরতম উপাদানটির নাম দিতে হবে (#13296)</li>
+<li>d7d15c1aed পরীক্ষা(কম্পিউটার): কিছু পোস্ট করার আগে উইন্ডোজে একটি ব্যাকগ্রাউন্ড মডিফায়ার কর্ড প্রত্যাখ্যান করতে হবে</li>
+<li>8f709e2cd0 পরীক্ষা(কম্পিউটার): একটি অজানা রসিদ সহ X11 ব্যাকগ্রাউন্ড ইনপুট ডেলিভারির রিপোর্ট করা উচিত নয় (#9109)</li>
+<li>ae9a9a7e8b dev 3975913beb ci/computer-live-macos-tier-এ মার্জ করুন</li>
+<li>c047f62138 রিমোট-ট্র্যাকিং শাখা 'অরিজিন/দেব'কে cf-13137 এ মার্জ করুন</li>
+<li>46bda809d6 রিমোট-ট্র্যাকিং শাখা 'অরিজিন/দেব'কে cf-13135 এ মার্জ করুন</li>
+<li>0846fd8bbd ডক্স(পরিবর্তন): #13730 এর জন্য খণ্ড</li>
+<li>a7472f496c ফিক্স(মেমরি-সিঙ্ক): একটি স্পেসে যোগদানকারী একটি ডিভাইস তার ইতিহাস-হীন ফাইলগুলিকে শুধুমাত্র সন্নিবেশ করার জন্য গ্রহণ করে</li>
+<li>31d47d5650 কাজ(পরিবর্তন): পিআর #13729-এর জন্য নামকরণ করা টুকরো</li>
+<li>421b8f440e শৈলী(omo-নেটিভ): নতুন হোস্ট রানটাইম আইডি পরীক্ষা ফর্ম্যাট করুন</li>
+<li>5336d94402 কাজ(পরিবর্তন): #13728 এর জন্য খণ্ড</li>
+<li>08fdc0f56e রিমোট-ট্র্যাকিং শাখা 'অরিজিন/দেব'কে ফিক্স/13700-নিম্ন-এ মার্জ করুন</li>
+<li>3975913beb কোড-yeongyu/fix/7604-compiled-host-launch-profile থেকে মার্জ পুল অনুরোধ #13700</li>
+<li>13bd127575 fix(omo-native): একটি স্পেক যা কোনো এক্সটেনশন তালিকাভুক্ত করে না তার হোস্টের আইডি রাখে; প্রতিটি হোস্ট কমান্ড কভার করে যা র‍্যাপার একটি বিশেষ উল্লেখ করে (#13700 পর্যালোচনা LOWs)</li>
+<li>ccb92f9b4e ডক্স(পরিবর্তন): #13726 এর জন্য খণ্ড</li>
+<li>6f909940f2 ফিক্স(মেমরি-সিঙ্ক): প্রতিটি নামহীন রিমোট-লেস মেমরি একটি অ্যাকাউন্ট ডিফল্ট স্পেসের মাধ্যমে সিঙ্ক হয়</li>
+<li>07cca166cc ফিক্স(পরিষেবা-প্রমাণ): একটি পরীক্ষা ওমো লগইন কখনই স্যুটের হোস্টে কোনও ডিভাইস পরিষেবা ইনস্টল বা লিঙ্ক করে না (cli-রাউন্ডট্রিপ ম্যাকোস সিআই-তে একটি আসল চালু করা পরিষেবা ফাঁস করেছে); regenerate service-auth.generated.js</li>
+<li>52fdce2a9e ডেভকে cu-v2/task-35-p13b-latency-bench-and-cu-eval-7-tasks-3-এ মার্জ করুন</li>
+<li>6047c76d36 ফিক্স(রিমোট): 5.1.73 এর জন্য উইন্ডোজে পোস্ট-লগইন ডিভাইস সেটআপটি এড়িয়ে যান</li>
+<li>5a921fed57 chore(knip): trust স্যুটের প্রাইভেট-টিএমপিডিআইআর হেল্পার (#13698 CI) এক্সপোর্ট-চেক করুন</li>
+<li>bf2c5c0e57 কাজ(পরিবর্তন): PR #13712 এর পরে খণ্ডটির নাম দিন</li>
+<li>5ce3752b91 পরীক্ষা(ডেস্কটপ-সার্ভিস): ./টেস্টিং এক্সপোর্টের মাধ্যমে নকল ইঞ্জিন এবং জোতা প্রকাশ করুন (ফিক্সেস #13614)</li>
+<li>818f408d55 পরীক্ষা(omo-নেটিভ): লঞ্চ-স্পেক আর্গুমেন্টকে জাহির করার পরিবর্তে রক্ষা করুন</li>
+<li>5359da06c8 পরীক্ষা(omo-নেটিভ): প্রাইভেট-টিএমপিডিআইআর সাহায্যকারী পণ্যের নামস্থান ভিউ দিয়ে পূর্বপুরুষদের বিচার করে (#13698 পর্যালোচনা L1)</li>
+<li>095bf459e3 পরীক্ষা(রিমোট): অপ্ট-আউট রেকর্ডের 0600 মোড চেক শুধুমাত্র POSIX-এ প্রযোজ্য (উইন্ডোজের কোন মোড বিট নেই; উইন্ডোজে #13602)</li>
+<li>951c683622 chore(পরিবর্তন): খণ্ডটির নাম দিন তার টান অনুরোধের পরে (#13700)</li>
+<li>f2cde592c1 ফিক্স(omo-নেটিভ): একটি হোস্ট কম্পাইল করা বাইনারি শুরু করে CLI এর রানটাইম আইডি রিপোর্ট করে</li>
+<li>a44c5bd506 ডক্স(পরিবর্তন): trust স্যুটগুলি একটি ব্যক্তিগত TMPDIR (#13698) এর সাথে চালিত হয়</li>
+<li>6eb4bfadb1 পরীক্ষা (ওমো-নেটিভ): trust স্যুটগুলি একটি ব্যক্তিগত TMPDIR (#13697) দিয়ে চালিত হয়</li>
+<li>e61752b04e কোড-yeongyu/fix/13638-remote-account-error-lines থেকে পুল অনুরোধ #13644 মার্জ করুন</li>
+<li>22a629e45d কাজ (রিলিজ): omo-5173 ট্রেনের শীর্ষে বান্ডিলগুলি পুনরায় তৈরি করুন (dev d84b9c2411 + বাজেট + শান্ত চাপা ইনস্টল)</li>
+<li>9d2a7c8043 ফিক্স(রিমোট): একটি চাপা ডিভাইস-পরিষেবা ইনস্টল ওমো লগইন শান্ত রাখে (#13602 ফলো-আপ)</li>
+<li>f79a7c382b রিমোট-ট্র্যাকিং শাখা 'অরিজিন/দেব'কে chore/omo-5173-ট্রেনে একত্রিত করুন</li>
+<li>0af4ef3c9c পরীক্ষা(মেমরি-সিঙ্ক): #11778 কেসে অন্য কোনো অপেক্ষা করার আগে পুনরায় রান নিন (নিম্ন পর্যালোচনা করুন)</li>
+<li>d84b9c2411 কোড-yeongyu/release/v5.1.72-source-state থেকে পুল অনুরোধ #13630 মার্জ করুন</li>
+<li>c342c71842 ট্রেন(omo-5173): omo.js বাজেট -&gt; 1,489,433 (ট্রেন-টপ রেজেন পরিমাপ 1,485,337 B; পরিমাপ + 4 KiB, সীসা নিয়ম)</li>
+<li>9a492adb77 ডক্স(changelog): রেকর্ড রিমোট সেশন আইডি চুক্তি ফিক্স (#13666)</li>
+<li>33783d3fab ফিক্স(রিমোট): CLI ক্রিয়াপদ জুড়ে টেকসই সেশন আইডি গ্রহণ করুন (#13010)</li>
+<li>45a05f5dff ট্রেন(omo-5173): A3 নিপ সারিগুলি সাজান, এখন-ব্যবহৃত ফিক্সচার সারি বাদ দিন, বাসি উপেক্ষা ফাইল এন্ট্রি এবং সারি মন্তব্যগুলি ঠিক করুন (L1-L3 পর্যালোচনা করুন), t3fn থেকে</li>
+<li>574112135b ডক্স(পরিবর্তন): #13656 এর জন্য খণ্ড</li>
+<li>d898650308 ট্রেন(omo-5173): T3fn থেকে (#13336 মালিক) A3 ফ্রেজ স্ট্যাকের জন্য নিপ সারি (এন্ট্রি হিসাবে ফিক্সচার; নতুন ব্যারেল/রপ্তানি তালিকাভুক্ত),</li>
+<li>c9798e9495 ডক্স(পরিবর্তন): #13644 এর জন্য খণ্ড</li>
+<li>5e77f8c81b কাজ (রিলিজ): omo-5173 ট্রেনের শীর্ষে বান্ডিলগুলি পুনরায় তৈরি করুন (22 সদস্য)</li>
+<li>c65eb8ea85 পরীক্ষা(মেমরি-সিঙ্ক): একটি সাইকেল চলাকালীন বিজ্ঞাপিত হেডের জন্য রিরান পিন করুন (#11778)</li>
+<li>3b81111f60 ফিক্স(omo-নেটিভ): omo রিমোট stderr-এ অ্যাকাউন্ট স্টোরের ত্রুটির লাইন রিপোর্ট করে (#13638)</li>
+<li>a630ef21c4 পরীক্ষা(omo-নেটিভ): রিমোট অ্যাকাউন্ট রিড স্টোরের ত্রুটির লাইনের রিপোর্ট করে (#13638)</li>
+<li>e6c13ffddd ফিক্স(omo-নেটিভ): অপেক্ষমাণ লঞ্চার রিলে SIGUSR1; স্টার্টআপ পাইপ দিয়ে ব্যক্তিগত এফডিএস পরীক্ষা করুন (#13632 পর্যালোচনা L1, L2)</li>
+<li>8e29220e4a ডক্স(পরিবর্তন): #13637 এর জন্য খণ্ড</li>
+<li>849e2fdd0d ফিক্স (omo-নেটিভ): omo রিমোট ওয়েকের ব্যবহার ডিভাইস পরিষেবার আসল ডিফল্ট দেয় (চালু)</li>
+<li>d722ec2f33 ci(ডেস্কটপ): কোনো রিলিজ ট্যাগ সমাধান না হলে অনুপস্থিত-বেস ত্রুটি মুদ্রণ করুন</li>
+<li>8a7f8027be ট্রেন(omo-5173): CHANGELOG পাঠ্যের পরে #13334-এর চেঞ্জ-লগ ব্লক সরান এবং এর বাসি পুনর্জন্ম বাক্য বাদ দিন (H1, L1 পর্যালোচনা)</li>
+<li>a1e1fda54f ট্রেন (omo-5173): ভাঁজ থেকে #12779 এর লাইনগুলি ড্রপ করুন (প্রতি Q প্রত্যাহার, কোন QuickJS কম্পিউটার-চালিত নয়)</li>
+<li>5b3d2898e9 ডক্স(পরিবর্তনগুলি): trust রি-এক্সেক স্টার্টআপ পাইপ রাখে (#13632)</li>
+<li>d5da11a25c ফিক্স (ওমো-নেটিভ): একটি সমন্বিত ইঞ্জিন স্টার্টের একটি trust রি-এক্সেক এর স্টার্টআপ পাইপ (#13622) রাখে</li>
+<li>def19acebb প্রত্যাবর্তন &quot;রিমোট-ট্র্যাকিং শাখা 'origin/m-12779' কে chore/omo-5173-ট্রেনে একত্রিত করুন&quot;</li>
+<li>edfb0851ba ci(ডেস্কটপ): বেঞ্চটি রাত্রিকালীন এবং প্রেরণের সময় চালান, প্রতি টান অনুরোধে নয়</li>
+<li>9b4c309100 ট্রেন(omo-5173): সদস্যের টুকরোগুলোকে 13627.md এ ভাঁজ করুন; #13609 এর লাইন থেকে বাসি পুনর্জন্ম বাক্যটি বাদ দিন (রিভিউ L2, #13618)</li>
+<li>b2cc84d1a2 রিমোট-ট্র্যাকিং শাখা 'অরিজিন/দেব'কে chore/omo-5173-ট্রেনে একত্রিত করুন</li>
+<li>84464fc8c4 রিমোট-ট্র্যাকিং শাখা 'origin/m-12807' chore/omo-5173-ট্রেনে একত্রিত করুন</li>
+<li>6abb0835b1 রিমোট-ট্র্যাকিং শাখা 'origin/m-12823' কে chore/omo-5173-ট্রেনে একত্রিত করুন</li>
+<li>4cbe4fe63b রিমোট-ট্র্যাকিং শাখা 'origin/m-12849' chore/omo-5173-ট্রেনে একত্রিত করুন</li>
+<li>8490d35c0f রিমোট-ট্র্যাকিং শাখা 'origin/m-12779' কে chore/omo-5173-ট্রেনে একত্রিত করুন</li>
+<li>42022b1664 রিমোট-ট্র্যাকিং শাখা 'origin/m-10519' কে chore/omo-5173-ট্রেনে একত্রিত করুন</li>
+<li>ad1f2816b6 রিমোট-ট্র্যাকিং শাখা 'origin/m-12450' chore/omo-5173-ট্রেনে একত্রিত করুন</li>
+<li>5a07569fbd রিমোট-ট্র্যাকিং শাখা 'origin/m-12339' কে chore/omo-5173-ট্রেনে একত্রিত করুন</li>
+<li>90e3194a66 রিমোট-ট্র্যাকিং শাখা 'origin/m-12332' কে chore/omo-5173-ট্রেনে একত্রিত করুন</li>
+<li>60a6fc3e2e রিমোট-ট্র্যাকিং শাখা 'origin/m-12337' chore/omo-5173-ট্রেনে একত্রিত করুন</li>
+<li>641a1dbcf3 রিমোট-ট্র্যাকিং শাখা 'origin/m-12328' chore/omo-5173-ট্রেনে একত্রিত করুন</li>
+<li>e10e54fbb2 রিমোট-ট্র্যাকিং শাখা 'origin/m-12329' chore/omo-5173-ট্রেনে একত্রিত করুন</li>
+<li>e336118404 রিমোট-ট্র্যাকিং শাখা 'origin/m-13101' কে chore/omo-5173-ট্রেনে একত্রিত করুন</li>
+<li>8e2ab5f7f9 রিমোট-ট্র্যাকিং শাখা 'origin/m-13334' chore/omo-5173-ট্রেনে একত্রিত করুন</li>
+<li>3e987f4ac7 রিমোট-ট্র্যাকিং শাখা 'origin/m-13493' chore/omo-5173-ট্রেনে একত্রিত করুন</li>
+<li>e23d79e696 রিমোট-ট্র্যাকিং শাখা 'origin/m-13336' chore/omo-5173-ট্রেনে একত্রিত করুন</li>
+<li>3e49d16bcb রিমোট-ট্র্যাকিং শাখা 'origin/m-13335' কে chore/omo-5173-ট্রেনে একত্রিত করুন</li>
+<li>a517f21b04 রিমোট-ট্র্যাকিং শাখা 'origin/m-13330' chore/omo-5173-ট্রেনে একত্রিত করুন</li>
+<li>ea9647659e রিমোট-ট্র্যাকিং শাখা 'origin/m-13481' কে chore/omo-5173-ট্রেনে একত্রিত করুন</li>
+<li>3be8e7d1cc রিমোট-ট্র্যাকিং শাখা 'origin/m-13482' কে chore/omo-5173-ট্রেনে একত্রিত করুন</li>
+<li>3382e5a226 রিমোট-ট্র্যাকিং শাখা 'origin/m-12750' কে chore/omo-5173-ট্রেনে একত্রিত করুন</li>
+<li>945abeac4e রিমোট-ট্র্যাকিং শাখা 'origin/m-13609' chore/omo-5173-ট্রেনে একত্রিত করুন</li>
+<li>38f318cf6f রিমোট-ট্র্যাকিং শাখা 'origin/m-13602' chore/omo-5173-ট্রেনে একত্রিত করুন</li>
+<li>1ecf6125f3 রিমোট-ট্র্যাকিং শাখা 'origin/m-13621' কে chore/omo-5173-ট্রেনে একত্রিত করুন</li>
+<li>c52e5ee3ec ফিক্স(মেমরি-সিঙ্ক): মেমরি রেপোর প্রথম কমিটের জন্য অপেক্ষা করুন এবং অপেক্ষা করার সময় অ্যাকাউন্টটি পুনরায় পড়া বন্ধ করুন (#13486)</li>
+<li>cac5ce192b dev facd9fa7ea cu-v2/task-33-p12b-resource-caps-and-idle-flush-এ মার্জ করুন</li>
+<li>c57d2495a0 cu-v2/task-34-macos-live-qa-scenarios-chrome-two-windo-এ dev facd9fa7ea মার্জ করুন</li>
+<li>468351fc71 dev facd9fa7ea fix/docs-chromium-background-input-এ মার্জ করুন</li>
+<li>e1c1a29b31 dev facd9fa7ea cu-v2/task-32-p5b-ii-computer-assert-host-bridge-insid-এ মার্জ করুন</li>
+<li>12989c371f dev facd9fa7ea cu-v2/task-35-p13b-latency-bench-and-cu-eval-7-টাস্ক-3-এ মার্জ করুন</li>
+<li>d41e5bc054 শৈলী: O14 ফাইলগুলিকে বানান৷</li>
+<li>c7b9685f5d dev facd9fa7ea feat/o1d-computer-use-per-call-screenshot-এ মার্জ করুন</li>
+<li>169919eaa2 ফিক্স(ডিভাইস-পরিষেবা): #13609 পর্যালোচনা কম</li>
+<li>3fb668f0c8 রিমোট-ট্র্যাকিং শাখা 'অরিজিন/দেভ'কে ফিক্স/13098-মেমরি-সিঙ্ক-প্রোভাইডার-রিলোডে মার্জ করুন</li>
+<li>4cf8cbafa3 পরীক্ষা(মেমরি): একটি টাইপ করা সাহায্যকারীর মাধ্যমে অ্যাকাউন্ট-রানটাইম-লোডার প্রজন্ম লোড করুন</li>
+<li>f19272fdef dev facd9fa7ea feat/o14-loopless-composition-এ মার্জ করুন</li>
+<li>742ee97e03 feat/a3-phrase-enable (dev facd9fa7ea-এ পুনঃস্থাপিত) feat/a3-phrase-recovery-এ মার্জ করুন</li>
+<li>28d748fc0c feat/a3-phrase-parse-derive (7e801b9de0, dev facd9fa7ea) feat/a3-phrase-enable এ মার্জ করুন</li>
+<li>eb79fd0b8a শৈলী: dev মার্জ করার পরে O1a ফাইলগুলিকে বান করুন</li>
+<li>3560a10202 feat/o1a-computer-use-scope-revoke-এ dev facd9fa7ea মার্জ করুন</li>
+<li>d921f312d7 শৈলী: dev মার্জ করার পরে O12 ফাইলগুলিকে বান করুন</li>
+<li>a53fae5519 শৈলী: dev মার্জ করার পরে O1c ফাইলগুলিকে বানান</li>
+<li>7af60652c9 শৈলী: dev মার্জ করার পরে O1b ফাইলগুলিকে বানান</li>
+<li>033e19eb60 রিমোট-ট্র্যাকিং শাখা 'অরিজিন/দেব'কে fix/13325-rollover-lows-এ মার্জ করুন</li>
+<li>ed7c5a624c শৈলী(মেমরি-সিঙ্ক): ডিভাইস-সেশন সমাধানকারী ফর্ম্যাট করুন (#13486)</li>
+<li>7e801b9de0 উত্স/দেব (facd9fa7ea) feat/a3-phrase-parse-derive-এ মার্জ করুন</li>
+<li>1ab85efcff fix/memory-sync-first-session-repo-তে origin/dev মার্জ করুন</li>
+<li>7f36912aa4 feat/o12-computer-use-hand-permission-report-এ dev facd9fa7ea মার্জ করুন</li>
+<li>8802e8dc65 dev facd9fa7eaকে feat/o1c-computer-use-foreground-lease এ মার্জ করুন</li>
+<li>a3705528fe feat/o1b-computer-use-device-exec-নীতিতে dev facd9fa7ea মার্জ করুন</li>
+<li>e1751c30df রিমোট-ট্র্যাকিং শাখা 'অরিজিন/দেব' ফিট/রিমোট-অনুমোদনগুলিতে মার্জ করুন</li>
+<li>2fa57f61b8 ডক্স(পরিবর্তন): #13609 এর জন্য খণ্ড</li>
+<li>2509616fbd রিমোট-ট্র্যাকিং শাখা 'অরিজিন/দেব'কে ফিক্স/13604-রিভিউ-লোতে মার্জ করুন</li>
+<li>6d337d46a2 ফিক্স(রিমোট): নিষ্ক্রিয়-এর অসংরক্ষিত-পছন্দের বিজ্ঞপ্তিতে বলা হয়েছে যে রিমোট শুধুমাত্র তখনই বন্ধ থাকে যখন এটি থাকে (#13594)</li>
+<li>ea342c7ad6 ফিক্স (রিমোট): নিষ্ক্রিয় করে বেঁচে থাকা একটি অপ্ট-আউট এটি সংরক্ষণ করতে পারে না; একটি ব্যবহারকারী-লিঙ্কড ~/.omo সম্মানিত (#13594)</li>
+<li>8cefe72f32 ফিক্স(রিমোট): সিমলিংক অনুসরণ না করে অপ্ট-আউট রেকর্ড লিখুন (#13594)</li>
+<li>9698c0cf02 ফিক্স(রিমোট): ওমো লগইন শুধুমাত্র এটি প্রিন্ট করার পরিবর্তে একটি রেকর্ড করা অপ্ট-আউট প্রয়োগ করে (#13594)</li>
+<li>7fb3e20637 ফিক্স(রিমোট): ডিভাইস পরিষেবাতে পৌঁছানো না গেলেও অপ্ট-আউট রেকর্ড অক্ষম করে (#13594)</li>
+<li>005949332a ফিট(রিমোট): ডিফল্টরূপে রিমোট সেশন চালু; omo লগইন তাদের সুইচ করে এবং তাই বলে (#13594)</li>
+<li>c1eb98c3d4 ফিক্স (ডিভাইস-পরিষেবা, পরিবর্তনগুলি): #13599 পর্যালোচনা LOWs (#13604)</li>
+<li>336d2ba60c দস্তাবেজ(রিমোট): নো-আইডি গ্যারান্টির সত্যিকারের সুযোগ বলুন (#13481 পর্যালোচনা কম)</li>
+<li>9ce5c6100a ফিক্স (রিমোট): একটি অপেক্ষমাণ পাঠানো তার নিজস্ব (#13481 ডেল্টা) হিসাবে পাঠানোর আগে সংরক্ষিত একটি প্রম্পট নেয় না</li>
+<li>81e33dc9ad ফিক্স(রিমোট): একটি আইডি-বহনকারী প্রেরণ এখনও লক্ষ্যের আগে আইডি শেষ না করে একটি ইঞ্জিন মুদ্রণ করে (#13481 পর্যালোচনা)</li>
+<li>b0b9a912e2 ফিক্স (রিমোট): একটি আইডি সহ একটি পাঠাতে শুধুমাত্র তার নিজস্ব প্রম্পটের মালিকানা থাকে এবং একটি বিঘ্নিত বাদ দেওয়া পাঠানো তার উত্তর রাখে (#13481 পর্যালোচনা)</li>
+<li>26bf15f94e dev-কে feat/remote-approvals-এ মার্জ করুন এবং ডায়ালগ নোটটি আসলে কী করে তা বলুন</li>
+<li>3105102079 পরীক্ষা(সংযুক্ত): get_state এর মাধ্যমে অনুদান নির্বাচন এবং মুলতুবি প্রশ্নগুলি কভার করুন (#13482 পর্যালোচনা কম)</li>
+<li>93ac3e6832 ফিক্স (সংযুক্ত করুন): টিউআই যে রাজ্যটি পড়ে তার বাইরে শুধুমাত্র রেজার ফ্রেমগুলি রাখুন (#13482 পর্যালোচনা)</li>
+<li>e948afe2bf ফিক্স(রিমোট): আগের রানের সেটেল কখনই এই পাঠানোর অপেক্ষা শেষ করে না (#13481 পর্যালোচনা)</li>
+<li>eb3ae5a9ae ফিক্স (সংযুক্ত করুন): স্ন্যাপশটের পেন্ডিং ডায়ালগ এবং প্রশ্নগুলি মিরর রেকর্ড হিসাবে উপস্থাপন করুন (#13482 পর্যালোচনা)</li>
+<li>98cfbc9f58 ফিক্স (সংযুক্ত করুন): একটি সংযুক্তি শুরু হলে ইতিমধ্যে মুলতুবি থাকা একটি ডায়ালগ দেখান (#13482)</li>
+<li>af079a7413 ফিক্স(রিমোট): একটি অপেক্ষার প্রেরন আর পালার উত্তর দুবার প্রিন্ট করে না (#13481)</li>
+<li>ec841f3f4b ডক্স(পরিবর্তন): ডিভাইস-সার্ভিস-কোর পাঠানো-রিকোয়েস্ট-টাইপ চেকের জন্য খণ্ড (#13491)</li>
+<li>01bbe97ee4 পরীক্ষা (ওমো-নেটিভ): প্রমাণ করুন যে এজেন্ট এখনও জীবিত; এই রুটে প্রেরণ মন্তব্যের সুযোগ দিন (#13449)</li>
+<li>3cdfb839df ডক্স(পরিবর্তন): PR #13494 এর পরে খণ্ডটির নাম দিন</li>
+<li>dad35e24fe পরীক্ষা(ডিভাইস-সার্ভিস-কোর): তালিকার সাথে প্রেরিত-টাইপ স্ক্যানের তুলনা করুন প্রাপ্ত বৃহত্তর প্রকারের সাথে (#13487)</li>
+<li>b52aaca9e2 ফিক্স(মেমরি-সিঙ্ক): মেমরি রিপোজিটরি বিদ্যমান না হওয়া পর্যন্ত প্রথম সেশনের সিঙ্ক স্থগিত করুন (#13486)</li>
+<li>709748e6d4 ডক্স (পরিবর্তন): স্কোপড থ্রেড সেট_মডেলের জন্য খণ্ড (#9999999)</li>
+<li>c86ee46963 ফিক্স(থ্রেড): সেশনের জন্য স্কোপ সেট_মডেল এবং শুধুমাত্র সেশনের জন্য যুক্তি</li>
+<li>ce1c21848a পরীক্ষা(ডিভাইস-সার্ভিস-কোর): LA21 রিপ্লাই ম্যাপ ওমো পাঠানো অনুরোধের ধরনগুলির উপর সম্পূর্ণ; unserved তালিকা ড্রপ আউট চেক</li>
+<li>76671b24ac ডক্স(rpc): কিউরেটেড পেয়ার টেস্ট এবং সারি ফাইলের আকার চেক করুন; স্থানীয় চিহ্নিত করুন মাপা নয় (#13484 পর্যালোচনা)</li>
+<li>2fd3986fc5 ফিক্স(থ্রেড): প্রতি থ্রেড_লিস্টে একটি ডিভাইস.ইনফো রিড; পরীক্ষার শিরোনাম একটি অনুপস্থিত ক্ষেত্রের নাম দেয় (#13394 পর্যালোচনা LOWs)</li>
+<li>6c9bb0fe14 ডক্স(rpc): ইঞ্জিন মেথড টেবিল (#13478) থেকে একটি স্থানীয়-বনাম-রিলে প্যারিটি টেবিল তৈরি করুন</li>
+<li>142bee6dd9 পরীক্ষা (রিমোট): সংযুক্ত করার আগে বা রিলে ফাঁকের সময় উত্থাপিত একটি ডায়ালগ দেখানো হয় (RED, #13474)</li>
+<li>d8f211d8da ফিক্স(রিমোট): আগের রানের স্টপ কারণ এই সেন্ডের রানকে চিহ্নিত করে না (#13272 পর্যালোচনা)</li>
+<li>8f9a36241a ডিভাইস-সার্ভিস-কোর: স্থানীয়-api ওমো-রিলে-ডেমন মেইন 4ed58920-এ পুনরায় পিন করুন</li>
+<li>7d3686adce ফিক্স(পরিষেবা-প্রমাণ): একটি বন্ধ-সহায়তা মানচিত্র; ব্যবহারকারী-মুখী খণ্ড শব্দ (#13466)</li>
+<li>952e4b66b1 উত্স/দেবকে feat/a3-phrase-parse-derive-এ মার্জ করুন</li>
+<li>234b584dfe পরীক্ষা (ডিভাইস-সার্ভিস-কোর): LA21 বিক্রেতা client-এর সংজ্ঞায়িত উত্তর ক্ষেত্রগুলির সাথে মেলে</li>
+<li>52e5525ce4 ডক্স(পরিবর্তন): বিক্রেতা স্থানীয়-api client এবং গার্ড G1 (#13475) এর জন্য খণ্ড</li>
+<li>0e9c09f476 ডিভাইস-সার্ভিস-কোর: রিলে-ডেমন প্রধান + #1130-তে স্থানীয়-api পুনরায় পিন করুন; রিমোট ইম্পোর্ট গার্ড G1 যোগ করুন</li>
+<li>0d065ee012 পরীক্ষা (omo-নেটিভ): Linux এবং macOS (#13449) এ রিফিউজ কেস চালান</li>
+<li>c67256c82f দস্তাবেজ(পরিবর্তন): বন্ধ লগআউট/whoami-এর জন্য ফ্র্যাগমেন্ট -- হেল্প ফিক্স (#13466)</li>
+<li>aeca522926 ফিক্স(পরিষেবা-প্রমাণ): লগআউট এবং whoami উত্তর -- অ্যাকাউন্ট বন্ধ থাকাকালীন সাহায্য করুন (#13461)</li>
+<li>2ffe162d93 dev 83373dcbb5 কে feat/cu-v3-row14-fake-backend-এ মার্জ করুন</li>
+<li>58d2f5c2f0 ডক্স (পরিবর্তন): সংকলিত কিল-গার্ড ডিসপ্যাচ ফিক্সের জন্য খণ্ড (#13460)</li>
+<li>3179eaba3c ফিক্স (ওমো-নেটিভ): কম্পাইল করা বুটের আগে কিল গার্ডের __কিল-গার্ড চেকের উত্তর দিন (#13449)</li>
+<li>3ba81e706b রিফ্যাক্টর(ডিভাইস-সার্ভিস-কোর): বাইটের জন্য রিলে-ডেমন লোকাল-api client বাইট বিক্রেতা</li>
+<li>e38406bbe6 ফিক্স(থ্রেড): ভাঁজ #13394 পর্যালোচনা LOWs; এই ডিভাইসটিকে ডিভাইসে তালিকাভুক্ত করুন[]</li>
+<li>f60e254acc পরিবর্তন: #13394 এর জন্য খণ্ড</li>
+<li>0cabdf12ab ফিক্স(থ্রেড): প্রতিটি থ্রেড_লিস্টে অন্যান্য ডিভাইসগুলিকে মার্জ করুন, রিপোর্ট করা শেষ সারিগুলি পুনরায় শুরু করা যাবে, নাম ডিভাইসগুলি এবং উত্তর দেওয়া হয়নি</li>
+<li>726cab58d1 chore(knip): derive.ts#x25519PublicKey-এর জন্য বাসি পূর্ব-বিদ্যমান-অব্যবহৃত সারিটি ফেলে দিন</li>
+<li>901fc947d1 ফিক্স(স্ক্রিপ্ট): --অবশিষ্ট প্রতিটি অপসারণের পথের নাম দেয় যা এটি পরীক্ষা করতে পারে না, তার অন্যান্য ফলাফলের পাশে, এবং বন্ধ হয়ে যায় (#13135 এর L1 পর্যালোচনা)</li>
+<li>453941aa2a পরীক্ষা(স্ক্রিপ্ট): RED - --residue প্রতিটি অপঠনযোগ্য অপসারণ পাথের অন্যান্য ফলাফলের পাশে রিপোর্ট করে, নিজস্ব শ্রেণীবিভাগ দ্বারা (#13135 এর L1 এবং L2 পর্যালোচনা)</li>
+<li>5691c83b24 পরীক্ষা (ওমো-ওপেনকোড): ইউটিলস পরীক্ষার ড্রপ হুক/শেয়ারড প্রম্পট-অ্যাসিঙ্ক-গেট রিপ্লে</li>
+<li>711960b17c অঙ্গীকার '83373dcbb545ae2336e58abb46af028e9ad29a9e' ফিট/রিমোট-অনুমোদনগুলিতে মার্জ করুন</li>
+<li>13b1bd01ad শাখা 'a3-pr2a' কে a3-pr2b-এ মার্জ করুন</li>
+<li>638868aeba ফিক্স(মেমরি-কোর): #13330 চেকার ভাঁজ করুন (ফরম্যাট সল্ট-ইনপুট, অ্যাসিঙ্ক ননস রিফাসাল, ব্যর্থ ডেরাইভে জিরো কী)</li>
+<li>eef7bbde28 শাখা 'a3-pr2a' কে a3-pr2b-এ একত্রিত করুন</li>
+<li>30a426adb7 শাখা 'a3-pr1'কে a3-pr2a তে মার্জ করুন</li>
+<li>7f3471cd7f শাখা 'a3-pr2a' কে a3-pr2b-এ একত্রিত করুন</li>
+<li>a0a21f1dd6 chore(মেমরি-কোর): #1068 একত্রিত হওয়ার পরে বিক্রেতা বাক্যাংশ ভেক্টরকে ওমো-সার্ভিস মেইন-এ পুনরায় পিন করুন</li>
+<li>a3cb9cda78 শাখা 'a3-pr2a' কে a3-pr2b এ একত্রিত করুন</li>
+<li>e52d8e7a96 পরীক্ষা(মেমরি-কোর): একটি পিন যা একটি অবিলম্বিত অকার্যকর নোটিশ client পতাকা পড়ার আগে তালিকাভুক্তি বন্ধ করে দেয়</li>
+<li>a5e0abab0f ফিক্স (মেমরি-কোর): #13336 এ ফোল্ড চেকার ফাইন্ডিং (যাচাই করা যায় না, এফএমটি, লিন্ট)</li>
+<li>96d8660c4a শৈলী(স্ক্রিপ্ট): bun fmt কম্পিউটার-v3 গার্ড পরীক্ষা (fmt:#13135 এ চেক করুন)</li>
+<li>080df28a6d fix/cu-v3-13118-কন্ট্রাক্ট-হার্ডনিং-এ dev মার্জ করুন (দেব নিন, শুধুমাত্র মার্জ করুন)</li>
+<li>8ed322ccfd fix/13099-guards-lstat-parent-এ dev মার্জ করুন (দেব নিন, শুধুমাত্র মার্জ করুন)</li>
+<li>4fccde4fdd dev 4a26ea1181কে ci/computer-live-macos-tier-এ মার্জ করুন</li>
+<li>dbf96deb44 ফিক্স(কম্পিউটার): জাল এর সোর্স গার্ড লাইন জুড়ে গ্রুপ করা std আমদানি পড়ে; ক্যাপচার মন্তব্য নাম যা প্রত্যাখ্যান অর্ধেক লোড-ভারবহন হয়</li>
+<li>856b7329aa পরীক্ষা(কম্পিউটার): জাল এর সোর্স গার্ডকে অবশ্যই লাইন জুড়ে একটি গ্রুপ করা env আমদানি বিভক্ত ধরতে হবে</li>
+<li>781dd7df0a রিমোট-ট্র্যাকিং শাখা 'অরিজিন/দেব'কে omo-13120-take-dev-এ মার্জ করুন</li>
+<li>4b4b6eb4a7 ফিক্স (মেমরি-কোর): পরিষেবা-অস্বীকৃতির সুইচ পাথে LOW ভাঁজ করুন (#13335 @ 9b1f3c9f, #13337 @ 6e726034)</li>
+<li>cb93057a80 শাখা 'a3-pr2a' কে a3-pr2b তে মার্জ করুন</li>
+<li>b9c13ac2d7 শাখা 'a3-pr2a' কে a3-pr2b এ একত্রিত করুন</li>
+<li>9b1f3c9fba পরীক্ষা(মেমরি-কোর): ফ্রেস ব্রিজ দিয়ে ভর্তি-অস্বীকৃতি সারি চালান</li>
+<li>4c886355f0 ফিক্স(মেমরি-কোর): ভাঁজ #13335 পর্যালোচনা LOWs (শুধুমাত্র একটি খালি চেইনে অ্যাকাউন্ট সুইচ, ভর্তি প্রত্যাখ্যান, পরীক্ষার অপেক্ষা)</li>
+<li>91cabffeff শাখা 'a3-pr2a' কে a3-pr2b তে মার্জ করুন</li>
+<li>9f9734a872 ফিক্স (মেমরি-কোর): ভাঁজ #13336 পর্যালোচনা (স্বীকৃত নথিভুক্ত/রোটেট ভয়েড, রোটেশন আইডি চেক, বাতিলযোগ্য সেতু)</li>
+<li>0125449afd শাখা 'a3-pr2a' কে a3-pr2b তে মার্জ করুন</li>
+<li>75f47e1145 কমিট 'b4f98dadf7863e6ac62cbff028c7365ec3845baa' কে a3-13336 এ মার্জ করুন</li>
+<li>b4f98dadf7 fix(memory-core): accepts_phrase_keys থেকে সার্ভিস ফ্লোর পড়ুন (omo-service #1070 rename)</li>
+<li>7aff56268e '364bbf7cced5d1b6494647b138158acf761a7a9d'কে a3-pr2a-এ মার্জ করুন</li>
+<li>364bbf7cce রিফ্যাক্টর(মেমরি-কোর): ভাঁজ #13330 পর্যালোচনা LOWs (একক rp_id, শেয়ার করা সংরক্ষিত উপসর্গ)</li>
+<li>9950492e93 ডক্স(পরিবর্তন): #13336 এর জন্য খণ্ড</li>
+<li>8027ad8f3b রিমোট-ট্র্যাকিং শাখা 'origin/fix/13325-refusal-reads-signed-out' fix/13325-rollover-lows-এ মার্জ করুন</li>
+<li>663531d97f রিমোট-ট্র্যাকিং শাখা 'origin/fix/13325-account-rollover-live-channel' fix/13325-rollover-lows-এ মার্জ করুন</li>
+<li>9e9325b2b9 কৃতিত্ব (মেমরি-কোর): বাক্যাংশ পুনরুদ্ধার, তালিকাভুক্তি, ঘূর্ণন এবং অপসারণ (A3 অংশ 2b)</li>
+<li>3441e5de99 দস্তাবেজ(পরিবর্তন): #13334 প্যাকেজ-লগ এন্ট্রিটিকে তার খণ্ডের পরিবর্তন-লগ ব্লকে সরান</li>
+<li>c4f043e42c ডক্স(পরিবর্তন): #13335 এর জন্য খণ্ড</li>
+<li>e76fee4e13 ডক্স(পরিবর্তন): #13334 এর জন্য খণ্ড</li>
+<li>1ae227f121 শৈলী(মেমরি-সিঙ্ক): বান fmt রোলওভার পরীক্ষা (#13327 পর্যালোচনা LOWs)</li>
+<li>71c0338cb5 রিমোট-ট্র্যাকিং শাখা 'origin/feat/a3-phrase-parse-derive'কে feat/memsync-phrase-genesis-core-এ মার্জ করুন</li>
+<li>6702c4c673 পরীক্ষা(মেমরি-কোর): লিক ক্যানারি পুরো শব্দের সাথে মেলে; সিঙ্ক চেইনে পুরানো-সদস্যের প্রত্যাখ্যান (A3 অংশ 2a)</li>
+<li>b3b06aac5c ফিক্স(মেমরি-সিঙ্ক): একটি প্রতিস্থাপিত ডেস্কটপ অ্যাকাউন্ট শেষ হয়; একজন কর্মী শুরু করেন যে অবসর গ্রহণ করে তার কিছুই নেই (#13327 পর্যালোচনা LOWs)</li>
+<li>75fa8dc994 পরীক্ষা(মেমরি-সিঙ্ক): RED - অস্বীকার করা বর্ণনা উভয় থ্রেডে শূন্য, একটি প্রতিস্থাপিত অ্যাকাউন্ট শেষ হয়, অবসর গ্রহণের শুরুতে কিছু নেই (#13327 পর্যালোচনা LOWs)</li>
+<li>ad2ee67d08 রিমোট-ট্র্যাকিং শাখা 'origin/fix/13325-refusal-reads-signed-out' fix/13325-rollover-lows-এ মার্জ করুন</li>
+<li>08ec33aa91 পরীক্ষা(মেমরি-কোর): বাক্যাংশ পরীক্ষা সমর্থনে ক্যানোনিকাল PHRASE_RECOVERY_RP_ID ব্যবহার করুন (নিপ)</li>
+<li>e4149fca23 কৃতিত্ব (মেমরি-কোর): একটি টেকসই অকার্যকর মার্কার সহ (A3 অংশ 2a) সক্রিয় করা হয়।</li>
+<li>2cd0221b9f ডক্স(পরিবর্তন): #13330 এর জন্য খণ্ড</li>
+<li>5e648627d2 ফিট(মেমরি-কোর): পার্স, ডিরাইভ এবং রিডাক্ট রিকভারি-ফ্রেজ কী (A3 অংশ 1)</li>
+<li>2cf7e2d465 পরীক্ষা(রিমোট): কখনও দেখানো বা নিষ্পত্তি না হওয়া ডায়ালগের উত্তরে কোনো uiRequestId নেই (#12750 এর নিরাপত্তা পর্যালোচনা)</li>
+<li>bbafd8274e দূরবর্তী-ট্র্যাকিং শাখা 'অরিজিন/দেব'কে t5-13101-এ মার্জ করুন</li>
+<li>51a4e1b268 রিমোট-ট্র্যাকিং শাখা 'অরিজিন/দেব' ফিট/রিমোট-অনুমোদনগুলিতে মার্জ করুন</li>
+<li>7edae09f57 ci/computer-live-macos-tier-এ dev মার্জ করুন (টেক-dev, 97 পিছনে; knip.jsonc উভয় ভাইবোন এন্ট্রি লাইন রাখে)</li>
+<li>20c8781945 ডক্স(কম্পিউটার): আপাতত একটি ড্রপ হিসাবে macOS লাইভ স্তরের গেস্ট-লেবেল কাজগুলি রেকর্ড করুন</li>
+<li>88db1cbdb3 ci(কম্পিউটার): লাইভ স্তরের জন্য মালিকানাধীন macOS গেস্ট পুল (পার্ট 1)</li>
+<li>58a7df355c রিমোট-ট্র্যাকিং শাখা 'অরিজিন/দেব' ফিট/রিমোট-অনুমোদনগুলিতে মার্জ করুন</li>
+<li>4f85a441e3 পরীক্ষা(eq): dev 8b2916e152 মার্জ করার পরে linux-x64 E21-E24 বেসলাইন পুনরায় রেকর্ড করুন (সারি 33, #12807)</li>
+<li>ad767f4485 প্রত্যাবর্তন করুন &quot;পরীক্ষা(eq): dev 8b2916e152 (স্কিল ডাইজেস্ট) একত্রিত করার পরে linux-x64 E21-E24 পুনরায় রেকর্ড করুন&quot;</li>
+<li>de4952a356 শৈলী: ফাইলগুলিতে বান এফএমটি প্রয়োগ করুন যা ডেভ মার্জ ফর্ম্যাট না করে রেখে যায়</li>
+<li>71590d02e2 শৈলী: ফাইলগুলিতে বান fmt প্রয়োগ করুন যা ডেভ মার্জ ফর্ম্যাট না করে রেখে যায়</li>
+<li>3f88fc35f5 সারি 38: মার্জ বেস #12849 (fmt ভাঁজ) যাতে স্ট্যাক তার মাথা বহন করে</li>
+<li>31eb4a8607 শৈলী: ফাইলগুলিতে বান এফএমটি প্রয়োগ করুন যা ডেভ মার্জ ফর্ম্যাট ছাড়া বাকি আছে</li>
+<li>99fd1963c2 শৈলী: ফাইলগুলিতে বান এফএমটি প্রয়োগ করুন যা ডেভ মার্জ ফর্ম্যাট না করে রেখে যায়</li>
+<li>6843059b5b ফিক্স(কম্পিউটার): SP-T প্রতিটি প্রস্থান মান EXIT থেকে আসে, কাঠামোগতভাবে চেক করা হয়; README নথি --measure/--সারি প্রস্থান কোড</li>
+<li>8c790ee0f3 পরীক্ষা(কম্পিউটার): প্রতিটি ফর্মের জন্য SP-T প্রস্থান-কোড মিউট্যান্ট এবং README --measure/--সারি প্রস্থান কোড (RED)</li>
+<li>e44cf6dd44 ফিক্স(কম্পিউটার): SP-T ট্যাপ লাইন অবশ্যই JSON অবজেক্ট হতে হবে; README নথিভুক্ত করে --ক্লিনআপ এক্সিট কোড, কোডের বিপরীতে চেক করা হয়েছে</li>
+<li>4378bf09b5 পরীক্ষা (কম্পিউটার): নন-অবজেক্ট ট্যাপ লাইন এবং README প্রস্থান কোড (RED) এর জন্য SP-T ক্লাস-লেভেল স্ব-পরীক্ষা</li>
+<li>a3647cf375 পরীক্ষা(কম্পিউটার): SP-B full --write regenerates; bunshinSrc এবং হেল্পার টাইমআউট শক্ত হয়েছে</li>
+<li>bdb3103cab ফিক্স(কম্পিউটার): SP-T সম্পূর্ণ হলেই একটি ট্যাপ ফাইল পড়ে, এবং --ক্লিনআপ ব্যর্থ রসিদে 1 থেকে প্রস্থান করে</li>
+<li>1759ea2ae8 পরীক্ষা (কম্পিউটার): অসম্পূর্ণ ট্যাপ ফাইলের জন্য SP-T ক্লাস-লেভেল স্ব-পরীক্ষা এবং --ক্লিনআপ এক্সিট কোড (RED)</li>
+<li>b19c743af0 পরীক্ষা(কম্পিউটার): SP-B প্রোব শুধুমাত্র প্রত্যাবর্তিত মান থেকে ফলাফল প্রমাণ করে</li>
+<li>6cc55f9eba ফিক্স(কম্পিউটার): SP-T অপঠিত ট্যাপ ফাইল, রিপোর্টলেস অনুদান চেক এবং ব্যর্থ ক্লিনআপ রিড কখনই নেতিবাচক নয়</li>
+<li>b5735ecd9a পরীক্ষা(কম্পিউটার): অপঠিত ট্যাপ ফাইলের জন্য SP-T স্ব-পরীক্ষার কেস, রিপোর্টলেস অনুদান চেক এবং ক্লিনআপ যা তাড়াতাড়ি বন্ধ হয়ে যায় (RED)</li>
+<li>bee80230f9 ফিক্স(কম্পিউটার): SP-T পাঠকরা কখনই ব্যর্থ কমান্ডকে নেতিবাচক (tccLog, tccDb, pgrep, সাহায্যকারী) তে পরিণত করে না</li>
+<li>f9152d792e পরীক্ষা (কম্পিউটার): গিলে ফেলা tccLog, tccDb এবং pgrep ত্রুটিগুলির জন্য SP-T স্ব-পরীক্ষার ক্ষেত্রে (RED)</li>
+<li>c7ef5296da পরীক্ষা(কম্পিউটার): SP-B প্রোব কখনই কোনো ত্রুটিকে রায়ে পরিণত করে না</li>
+<li>4b38bd5d52 ফিক্স(কম্পিউটার): SP-T ডেল্টা-রিভিউ ফিক্স - প্রম্পট-প্রোবের শর্ত, পৃথক যাচাই প্রমাণ, চেক করা tccutil রিসেট, ব্যক্তির আগে রুট, QA-মালিকানাধীন ফলাফল ডির, GUI লেগ এ কোন ইভাল নেই, বাউন্ডেড প্রম্পট পোল এবং --সেল্ফ-টেস্ট</li>
+<li>340ce84b8a পরীক্ষা(কম্পিউটার): SP-B প্রোব প্রতিটি হোস্ট-ডেথ ওয়াচকে একা পরিমাপ করে এবং রেপোতে রায় রাখে</li>
+<li>a7cbf72c3d পরীক্ষা (কম্পিউটার): অজানা/অজানা রসিদগুলি ঝাড়ুন; খণ্ডটি সম্পূর্ণ নিয়ম উল্লেখ করে (#13147)</li>
+<li>dbef14e26e ডক্স(পরিবর্তন): #13156 এর জন্য খণ্ড</li>
+<li>a16f1f8982 সারি 38: মার্জ বেস #12849 (কার 35) - এটির পুনরুদ্ধার/টিয়ারডাউন ফিক্স রাখুন এবং রান 38 এর সংযোজনগুলির সাথে mjs বিভক্ত করুন</li>
+<li>18fdac8295 chore(changelog): #12849 খণ্ডটিকে এর বেস শাখার সাথে সারিবদ্ধ করুন (স্ট্যাক গেট)</li>
+<li>4b6ddb98b0 সারি 33: dev cabdb895e6 মার্জ করুন</li>
+<li>0a22fbd539 সারি 32: dev cabdb895e6 মার্জ করুন</li>
+<li>9a3c81a54f সারি 38: dev cabdb895e6 মার্জ করুন</li>
+<li>be5ade71cf পরীক্ষা (কম্পিউটার): একটি নিপ এন্ট্রি হিসাবে SP-B প্রোব চালান</li>
+<li>7726943a00 সারি 35: dev cabdb895e6 মার্জ করুন</li>
+<li>2d1295a494 ফিক্স(কম্পিউটার): অজানা/অজানা অধীনে একটি রসিদ প্রত্যাখ্যান করুন (LEAD রুলিং R13, #13147)</li>
+<li>6187dd9d7b পরীক্ষা (কম্পিউটার): অজানা/অজানা অধীনে একটি রসিদ প্রত্যাখ্যান করা হয়েছে (RED, LEAD রুলিং R13, #13147)</li>
+<li>93d305a6f9 পরীক্ষা(কম্পিউটার): #13137 ডেল্টা-রিভিউ নিট ভাঁজ করুন; #13147 মুলতুবি থাকা অজানা/অজানা রসিদগুলি পিন করুন</li>
+<li>ff923f8205 ফিক্স(কম্পিউটার): SP-T রিভিউ ফিক্স - ব্যক্তি-গেট এবং ট্যাপের বাই-পাথ লঞ্চ, T3 কীচেন সার্চ লিস্টের বাইরে রাখুন, শেষ পর্যন্ত প্রম্পট সারি রিসেট করুন</li>
+<li>7ddad082f8 ডক্স (হুমকি-মডেল): কর্মী-ক্র্যাশ চালানোর ত্রুটির কারণটি ক্র্যাশ হয়েছে, কোডের সাথে মিলে যাচ্ছে (প্রি-ফ্লাইট CI ফাইন্ডিং)</li>
+<li>2fb19d192e ফিক্স(কম্পিউটার): গুণ করার আগে ক্যাপচার একটি অ-পজিটিভ স্কেল বা নেতিবাচক আকার প্রত্যাখ্যান করে; সোর্স গার্ড দলবদ্ধ এনভি আমদানি ক্যাচ করে</li>
+<li>21ab5ba9f1 পরীক্ষা(কম্পিউটার): RED - সাব-পিক্সেল এবং নেগেটিভ-স্কেল ক্যাপচার এক্সটেন্ট, সোর্স গার্ডে গোষ্ঠীভুক্ত env আমদানি</li>
+<li>78398b67fc ডক্স(পরিবর্তন): #13133 ভাঁজ করুন #13120 খণ্ডে</li>
+<li>a049b460ee কাজ(পরিবর্তন): #13143 এর জন্য খণ্ড</li>
+<li>cc95f96eeb পরীক্ষা(কম্পিউটার): SP-T লেজার সারি একটি QA অ্যাকাউন্ট সহ একটি macOS 26 হোস্টের জন্য অপেক্ষা করছে</li>
+<li>a3df36a9e0 কোড-yeongyu/fix/cu-v3-13121-fake-followups থেকে একত্রিত করা পুল অনুরোধ #13133</li>
+<li>ce12ee0026 ফিক্স(মেমরি): ইন-প্লেস আপডেটের নাম দিন এবং একটি পুরানো ওমো বিল্ড প্রদানকারীকে ধরে রাখলে প্রতিকার পুনরায় চালু করুন (#13101 পর্যালোচনা কম)</li>
+<li>301b33f503 সারি 34: মার্জ ডেভ 29847d45c6</li>
+<li>bf434f1435 fix/12777-remote-view-double-delta-তে origin/dev মার্জ করুন</li>
+<li>a48ab6873d পরীক্ষা(কম্পিউটার): SP-T সারি যার জন্য একজন ব্যক্তিকে ওয়েটিং-পারসন পড়তে হবে</li>
+<li>bb846f3550 পরীক্ষা(কম্পিউটার): SP-T-এর জন্য প্রোব লেজার</li>
+<li>474a2feb00 পরীক্ষা(স্ক্রিপ্ট): একটি অপঠনযোগ্য অপসারণ পথ (ইএলওওপি) এর নামকরণের অনুসন্ধান হিসাবে রিপোর্ট করা হয়েছে (#13135 পর্যালোচনা LOW)</li>
+<li>07fe926e4d রিমোট-ট্র্যাকিং শাখা 'অরিজিন/দেব'কে feat/cu-v3-row14-fake-backend-এ মার্জ করুন</li>
+<li>c2b8990e8f পরীক্ষা(কম্পিউটার): SP-B এর জন্য প্রোব লেজার</li>
+<li>4d99fae9dc সারি 33: মার্জ ডেভ 29847d45c6</li>
+<li>9ff759e398 পরীক্ষা(কম্পিউটার): ল্যান্ডড-ইউনিট রসিদগুলি একটি অনিশ্চিত আংশিক রিপোর্টের অধীনে থাকে (LEAD রুলিং 2026-11-11, #13118)</li>
+<li>49ce61b7a3 ডক্স(পরিবর্তন): #13137 এর জন্য খণ্ড</li>
+<li>cfa102703c ডক্স(পরিবর্তন): #13133 খণ্ডটি খালি-পরিমাণ প্রত্যাখ্যানকে কভার করে</li>
+<li>e09b1c0612 পরীক্ষা(কম্পিউটার): পোর্টেড-টেস্ট মডিউল থেকে দুটি নতুন জাল পরীক্ষা সরান</li>
+<li>5bbc9b3628 ফিক্স(কম্পিউটার): নকল ক্যাপচার একটি শূন্য বা ঋণাত্মক মাত্রা প্রত্যাখ্যান করে, যেমন একটি অ-সীমাবদ্ধ</li>
+<li>894fccc8fb পরীক্ষা(কম্পিউটার): জাল ক্যাপচার অবশ্যই শূন্য বা নেতিবাচক মাত্রা প্রত্যাখ্যান করবে</li>
+<li>17532e73ad ফিক্স(স্ক্রিপ্ট): --residue একটি ফাইল প্যারেন্টের অধীনে একটি অপসারণের পথকে অনুপস্থিত হিসাবে বিবেচনা করে (#13099 ফলো-আপ)</li>
+<li>4923a763ec ডক্স(পরিবর্তন): #13133 এর জন্য খণ্ড</li>
+<li>a9d7bceeda fix(কম্পিউটার): Refusal.reason টাইপ করুন বন্ধ কারণ শব্দভান্ডার সহ (#13118)</li>
+<li>a141eb5b37 রিমোট-ট্র্যাকিং শাখা 'origin/feat/cu-v3-row14-fake-backend'কে fix/cu-v3-13121-জাল-অনুসরণে মার্জ করুন</li>
+<li>ceea65b550 পরীক্ষা(কম্পিউটার): বন্ধ শব্দভান্ডারের বাইরে একটি প্রত্যাখ্যানের কারণ সংকলন করে না (RED, #13118)</li>
+<li>f6cfcd0b94 ফিক্স(কম্পিউটার): নট_ডিলিভার বা ডেলিভারিড_অনভেরিফাইড (#13118) এর অধীনে একটি রসিদ প্রত্যাখ্যান করুন</li>
+<li>0848acd960 ফিক্স(কম্পিউটার): জাল এর সোর্স গার্ড পরিবেশকে নিষিদ্ধ করে</li>
+<li>f0e0c4a757 পরীক্ষা (কম্পিউটার): নকলের সোর্স গার্ডকে অবশ্যই পরিবেশের পাঠ ধরতে হবে</li>
+<li>8cef02f516 ফিক্স(কম্পিউটার): নকল ইনজেক্ট() কোনো ত্রুটি-টেবিল সারি ছাড়াই একটি ব্যর্থ জোড়া প্রত্যাখ্যান করে, যেমন লোডার করে</li>
+<li>13a3b37e0e পরীক্ষা(কম্পিউটার): নট_ডেলিভারি বা ডেলিভারি_অনভেরিফাইডের অধীনে একটি রসিদ প্রত্যাখ্যান করা হয়েছে (RED, #13118)</li>
+<li>f0fb135141 পরীক্ষা(কম্পিউটার): ইনজেকশন অবশ্যই একটি ব্যর্থ জোড়া প্রত্যাখ্যান করতে হবে যাতে কোনো ত্রুটি-সারণী সারি নেই</li>
+<li>eda4c5fb73 সারি 38: মার্জ dev 04e22c0b6b (পোস্ট বান-এফএমটি)</li>
+<li>be48ad7d1c সারি 35: মার্জ dev 04e22c0b6b (পোস্ট বান-এফএমটি)</li>
+<li>832f58d7b7 সারি 34: dev 04e22c0b6b মার্জ করুন (বান-এফএমটি পোস্ট করুন; গাড়ির উত্স পুনরায় ফর্ম্যাট করা হয়েছে)</li>
+<li>10e2c94dea সারি 33: dev 04e22c0b6b মার্জ করুন (বান-এফএমটি পোস্ট করুন; গাড়ির উত্স পুনরায় ফর্ম্যাট করা হয়েছে)</li>
+<li>a8bc42ef03 পরীক্ষা(ডেস্কটপ-সার্ভিস): ব্রিজড কল-ক্যাপ কেস ক্যাপ দিয়ে শেষ করা হয়, 5 সেকেন্ড রান ক্লক নয়</li>
+<li>55b9054e37 সারি 32: dev 04e22c0b6b মার্জ করুন (বান-এফএমটি পোস্ট করুন; গাড়ির উত্স পুনরায় ফর্ম্যাট করা হয়েছে)</li>
+<li>f6a7f12069 রিমোট-ট্র্যাকিং শাখা 'অরিজিন/দেব' ফিট/রিমোট-অনুমোদনগুলিতে মার্জ করুন</li>
+<li>fb4689a3db ফিক্স(কম্পিউটার): একটি অ-সীমাবদ্ধ জাল ক্যাপচার প্রত্যাখ্যান করুন এবং ফোকাস-রেকর্ড আইডি রাখুন</li>
+<li>e183279e43 ফিক্স(ci): অ্যাটাচ টেস্ট রিগ এর প্রাইভেটডির অরপ্তানি না করে রাখুন</li>
+<li>86460083c5 রিমোট-ট্র্যাকিং শাখা 'অরিজিন/দেব' ফিট/রিমোট-অনুমোদনগুলিতে মার্জ করুন</li>
+<li>81daf8160e ফিক্স(ci): অ্যাটাচ ডায়ালগ টেস্ট রিগ এক্সপোর্ট-চেক করুন এবং নেটিভ-কন্ট্রাক্ট কাজের সারাংশ লিখুন</li>
+<li>614b640865 পরীক্ষা(কম্পিউটার): v2 মান কভার আইডেন্টিটি 101 এবং সম্পূর্ণ প্রভাব তালিকা; ফোকাস-রিড রেকর্ডিং AC-70 দ্বারা বাতিল করা হয়েছে</li>
+<li>a577202f84 পরীক্ষা(কম্পিউটার): বড় আকারের-ক্যাপচার পরীক্ষা শুধুমাত্র ফ্রেমের আকারের রিপোর্ট করে</li>
+<li>3bc219ca91 ফিক্স(কম্পিউটার): জাল ক্যাপচার বরাদ্দ করার আগে একটি ওভার-ক্যাপ কম্পোজিট প্রত্যাখ্যান করে</li>
+<li>6a2dfbbf9e পরীক্ষা(কম্পিউটার): পোর্টেড প্যারিটি লাইনগুলি সেই পরীক্ষাগুলিকে উদ্ধৃত করে যা পুরানো আচরণের জন্য ব্যর্থ হয়</li>
+<li>6f66e5dbd3 ডক্স(পরিবর্তন): সারি 14 খণ্ড যোগ করুন</li>
+<li>868372c47f রিমোট-ট্র্যাকিং শাখা 'অরিজিন/দেব'কে feat/cu-v3-row14-fake-backend-এ মার্জ করুন</li>
+<li>5c21dcf160 সারি 38: মার্জ ডেভ 8b2916e152</li>
+<li>51dc257efb পরীক্ষা(eq): dev 8b2916e152 একত্রিত করার পরে linux-x64 E21-E24 পুনরায় রেকর্ড করুন (স্কিল ডাইজেস্ট)</li>
+<li>7407de76b7 সারি 33: মার্জ ডেভ 8b2916e152</li>
+<li>ef0eb90784 সারি 34: dev 8b2916e152 মার্জ করুন</li>
+<li>b4e72190b4 সারি 34: dev ade9aa69f3 মার্জ করুন</li>
+<li>9e073b79fd সারি 33: dev ade9aa69f3 মার্জ করুন</li>
+<li>308944e388 রিমোট-ট্র্যাকিং শাখা 'অরিজিন/দেব'কে feat/cu-v3-row14-fake-backend-এ মার্জ করুন</li>
+<li>d12cb4ed2f সারি 35: dev ade9aa69f3 মার্জ করুন</li>
+<li>626e994a73 সারি 35: dev c70f66f84a মার্জ করুন</li>
+<li>fb767bb14f রিফ্যাক্টর(কম্পিউটার): নকল ব্যবহার করে মূল প্রত্যাখ্যান::বেয়ার এবং রো(); বেয়ার-কারন সমাধান বাদ দিন</li>
+<li>b7ae338a17 শাখা 'feat/cu-v3-row13-core-contract'কে feat/cu-v3-row14-ফেক-ব্যাকেন্ডে একত্রিত করুন</li>
+<li>832b596c97 feat(কম্পিউটার): বন্ধ ইঞ্জিনকোড টেবিলের মাধ্যমে জাল প্রত্যাখ্যান; উত্তর না দেওয়া AX লেখাগুলি AxUnconfirmed৷</li>
+<li>0aa2360599 রিমোট-ট্র্যাকিং শাখা 'origin/dev'কে fix/10519-assets-এ মার্জ করুন</li>
+<li>607b336676 শাখা 'feat/cu-v3-row13-core-contract'কে feat/cu-v3-row14-ফেক-ব্যাকএন্ডে মার্জ করুন</li>
+<li>65ef2b374f শাখা 'feat/cu-v3-row12-core-protocol'কে feat/cu-v3-row14-ফেক-ব্যাকেন্ডে মার্জ করুন</li>
+<li>6fdbd8cd92 chore(omo-নেটিভ): সংযুক্ত ডায়ালগ মিররের জন্য পরিষেবা-প্রমাণ বান্ডিল পুনরায় তৈরি করুন</li>
+<li>3ee57c1e38 পরীক্ষা(কম্পিউটার): প্যারিটি ম্যানিফেস্টে পুরানো জাল-ব্যাকএন্ড পরীক্ষাগুলি পোর্ট করুন; পিন রেফারেন্স অস্বীকার</li>
+<li>628d018a9b শাখা 'feat/cu-v3-row12-core-protocol'কে feat/cu-v3-row14-ফেক-ব্যাকেন্ডে মার্জ করুন</li>
+<li>c02049357c পরীক্ষা(eq): dev 89deb5358e মার্জ করার পরে linux-x64 E21-E24 পুনরায় রেকর্ড করুন (স্কিল ডাইজেস্ট)</li>
+<li>39f016942b ডক্স(পরিবর্তন): প্রতিটি সংযুক্তির জন্য দূরবর্তী ডায়ালগগুলি নোট করুন (#12750)</li>
+<li>c4f1cb9d0c feat(remote): omo রিমোট অ্যাটাচ আরেকটি client উত্থাপিত একটি ডায়ালগ দেখায় এবং uiRequestId (#12749) দ্বারা উত্তর দেয়</li>
+<li>c58907b5fd পরীক্ষা(রিমোট): একজন দর্শক যে ডায়ালগ বাড়ায়নি তা ওমো রিমোট অ্যাটাচ (RED) এ দেখে এবং উত্তর দেয়</li>
+<li>f05f27c358 সারি 32: dev 89deb5358e মার্জ করুন</li>
+<li>af80df8e68 ডক্স(changelog): #13075 খণ্ডে শুধুমাত্র ডুপ্লিকেট-ডেল্টা ফিক্স বর্ণনা করুন</li>
+<li>6d59090611 সারি 32: dev ff3097f21d মার্জ করুন</li>
+<li>a1658f2d9c ফিক্স(কম্পিউটার): জাল দৃশ্য রুট একটি বস্তু হতে হবে; 28 সারিতে কনফর্মেন্স_রিপ্লে দিতে হবে</li>
+<li>71366a0dac chore(changelog): v5.1.69 (ট্রেন F) এ ইতিমধ্যেই পাঠানো #12737 খণ্ডটি ফেলে দিন</li>
+<li>ebb6bc95dd ডক্স(পরিবর্তন): মেমরি হট-রিলোড রেজিস্ট্রেশন ফিক্স নোট করুন (#13101)</li>
+<li>c41cad1b96 সারি 34: dev 6dca74badd মার্জ করুন</li>
+<li>a393fd921d ফিক্স(মেমরি): হট রিলোড জুড়ে মেমরি-সিঙ্ক প্রোভাইডার গার্ড প্রসেস জুড়ে রাখুন (#13098)</li>
+<li>464782021f কাজ(কম্পিউটার): পুনরায় স্থগিত করা C1 লেগ লাইনটি ফেলে দিন (সারি 12 এর মালিক)</li>
+<li>8456d3bcce সারি 33: dev 6dca74badd মার্জ করুন</li>
+<li>558ee0479f feat(কম্পিউটার): v3 স্ক্রিপ্টেবল ফেক ব্যাকএন্ড</li>
+<li>e0d44dd56f সারি 35: dev 6dca74badd মার্জ করুন</li>
+<li>a49f693894 পরীক্ষা (কম্পিউটার): RED - v3 জাল ব্যাকএন্ড পরীক্ষা (শুধুমাত্র স্বাক্ষর স্টাব)</li>
+<li>aca0e27b63 ফিক্স (cu-eval): প্রতিটি প্রস্থান পথের লাইভ কাজগুলি পুনরুদ্ধার করুন এবং ছিঁড়ে ফেলুন (#12849 পর্যালোচনা)</li>
+<li>1f25d28042 সারি 32: dev 6dca74badd মার্জ করুন</li>
+<li>90703680b0 ফিক্স (ডেস্কটপ-সার্ভিস): স্যান্ডবক্স সীমানায় অনির্ধারিত আর্গুমেন্ট ড্রপ করুন যাতে কুইকজেস vm এর সাথে মেলে (#12779 পর্যালোচনা)</li>
+<li>60262c8e07 ফিক্স(রিমোট): CLI এর শেয়ার্ড ডিভাইস-সার্ভিস সংযোগটি open_session জুড়ে খোলা রাখুন</li>
+<li>23085ff0cc সারি 35: dev c40c98690d মার্জ করুন</li>
+<li>dae30bf94c সারি 32: dev 17f633cb43 মার্জ করুন</li>
+<li>fede5bea23 সারি 32: dev a68fc1b0dd মার্জ করুন</li>
+<li>b65429ca71 সারি 33: dev a68fc1b0dd মার্জ করুন</li>
+<li>b530e2b446 ডক্স(changelog): #13075 এর জন্য খণ্ড</li>
+<li>c5503548ea ফিক্স(থ্রেড): একটি স্বল্পস্থায়ী সংযোগে দূরবর্তী open_session পাঠান (#12777)</li>
+<li>992c5e739d সারি 35: dev f177a773b1 মার্জ করুন</li>
+<li>28629ed003 সারি 33: dev e0fc0ff4f3 মার্জ করুন</li>
+<li>c3490e68a8 সারি 38: dev e0fc0ff4f3 মার্জ করুন</li>
+<li>6edcd23bae সারি 38: dev def0749b63 মার্জ করুন</li>
+<li>b28779965e সারি 34: dev def0749b63 মার্জ করুন</li>
+<li>f318539887 সারি 32: dev def0749b63 মার্জ করুন</li>
+<li>7c37d1476c সারি 33: মার্জ dev def0749b63</li>
+<li>0b4887cbcc সারি 35: dev def0749b63 মার্জ করুন</li>
+<li>10afe96d1e chore(পরিবর্তন): v5.1.66 রিলিজটি ইতিমধ্যেই ডেভ-এ গ্রাস করেছে 4 টুকরো ড্রপ</li>
+<li>51ca5a1574 সারি 35: পর্যালোচনা করা হেড 1e4cf94e56 (জেনারেট করা + গোল্ডেন + ফ্র্যাগমেন্ট) দিয়ে 4টি পথ সারিবদ্ধ করুন</li>
+<li>686a4e2684 সারি 35: প্রকৃত ডেভ বেসে বান্ডিলগুলি পুনরায় তৈরি করুন</li>
+<li>e8efe1005f পরীক্ষা(eq): dev a96a51d8fc (স্কিল ডাইজেস্ট) একত্রিত করার পরে linux-x64 E21-E24 পুনরায় রেকর্ড করুন</li>
+<li>97a4fafa65 ফিক্স(cu-eval): একটি sha256 ডাইজেস্ট দিয়ে রিয়েলস্টেট আনটাচড প্রমাণ করুন, দৈর্ঘ্য নয় (সারি 35)</li>
+<li>f9b30a000b ফিক্স (কিউ-ইভাল): টিয়ারডাউন পৃষ্ঠটি পুনরুদ্ধার করার আগে ওরাকল অবস্থাটি পর্যবেক্ষণ করুন (সারি 35)</li>
+<li>8d7db3c534 ডক্স(পরিবর্তন): #12849 এর জন্য খণ্ডটির নাম দিন</li>
+<li>b8eb5160d0 ফিক্স(qa): কিউ-ইভাল লঞ্চারকে রুট করুন এবং টেলিমেট্রিঅপ্টআউটের মাধ্যমে ইঞ্জিন তৈরি করুন</li>
+<li>3ff545d3d7 ডক্স(পরিবর্তন): প্ল্যান সারি 35-এর জন্য খণ্ড (প্লেসহোল্ডার নম্বর; পিআর নম্বরটি বিদ্যমান থাকলে পুনরায় নামকরণ করা হয়)</li>
+<li>00e5057d8e সারি 38: dev 5a582a49e1 মার্জ করুন</li>
+<li>01f4c8facc সারি 34: dev 5a582a49e1 মার্জ করুন</li>
+<li>9833415b9e পরীক্ষা(eq): dev a96a51d8fc (স্কিল ডাইজেস্ট) একত্রিত করার পরে linux-x64 E21-E24 পুনরায় রেকর্ড করুন</li>
+<li>0e5a6e85ee সারি 32: dev a96a51d8fc মার্জ করুন</li>
+<li>cd7b7715ac সারি 33: dev a96a51d8fc মার্জ করুন</li>
+<li>1dbaf6c56e রিমোট-ট্র্যাকিং শাখা 'অরিজিন/দেব'কে হেড-এ মার্জ করুন</li>
+<li>e131e1fb96 ডক্স(পরিবর্তন): #12876 এর জন্য খণ্ডটির নাম দিন</li>
+<li>72c60057f4 সারি 38: মার্জ সারি 35 80668d320c (ভাঁজ + ট্রেন E)</li>
+<li>4da93248f8 সারি 38: মার্জ ট্রেন E 7461ea5f23 (জিনোম এক্সটেনশন মুভ, প্লেসমেন্ট ফিক্স, ফিক্সচার প্লেসহোল্ডার)</li>
+<li>d8226b55af সারি 33: ট্রেন ই একত্রিত হওয়ার পরে পুনরায় জেনারেট করা বান্ডিল</li>
+<li>95cb26521c সারি 33: ট্রেন E 7461ea5f23 মার্জ করুন (জিনোম এক্সটেনশন মুভ, প্লেসমেন্ট ফিক্স, ফিক্সচার প্লেসহোল্ডার)</li>
+<li>4716a95884 সারি 32: মার্জ ট্রেন E 7461ea5f23 (জিনোম এক্সটেনশন মুভ, প্লেসমেন্ট ফিক্স, ফিক্সচার প্লেসহোল্ডার)</li>
+<li>62a570efd9 সারি 34: মার্জ ট্রেন E 7461ea5f23 (জিনোম এক্সটেনশন মুভ, প্লেসমেন্ট ফিক্স, ফিক্সচার প্লেসহোল্ডার)</li>
+<li>6de9a53a15 সারি 35: মার্জ ট্রেন E 7461ea5f23 (জিনোম এক্সটেনশন মুভ, প্লেসমেন্ট ফিক্স, ফিক্সচার প্লেসহোল্ডার)</li>
+<li>0b406607d9 chore(regen): সারি-32 রিভিউ ফোল্ডের জন্য জেনারেট করা বান্ডিল পুনর্নির্মাণ করুন</li>
+<li>e337d08388 পরীক্ষা (ডেস্কটপ-পরিষেবা): অবশিষ্ট সারি-32 ব্রিজ কেসগুলি কভার করুন (সারি 32)</li>
+<li>87e2400bc2 ফিক্স(ডেস্কটপ-সার্ভিস): ব্রিজড ত্রুটিগুলি কোড, ইঞ্জিন রিস্টার্ট এবং মেথড কে কুইকজেএস বডিতে বহন করে (সারি 32)</li>
+<li>c48e801abc ডক্স(স্যান্ডবক্স): হুমকি মডেলের নাম ফলাফল সাইজ এবং প্রতি-রান হ্যান্ডেল টেবিল (সারি 32)</li>
+<li>bcfdf3eafa ফিক্স(ডেস্কটপ-সার্ভিস): একটি ব্রিজড কল যা অনির্ধারিত রিটার্ন করে কুইকজেএস বডিতে অনির্ধারিত হিসাবে পৌঁছায় (সারি 32)</li>
+<li>a7b3c2669d ফিক্স(ডেস্কটপ-সেশন): নিষ্ক্রিয় ফ্লাশের মতো করে ফ্রেম ক্যাপ থেকে v1 সেশনগুলিকে ছাড় দেওয়া হয় (সারি 33)</li>
+<li>66e50ebe43 ফিক্স(ডেস্কটপ-ইঞ্জিন): রিকোয়েস্টের আইডি সহ রিকোয়েস্ট_টু_বড় উত্তর দিন যাতে clients এটি দেখতে পায় (সারি 33)</li>
+<li>818e86dd15 ফিক্স(cu-eval): একটি sha256 ডাইজেস্ট দিয়ে রিয়েলস্টেট আনটাচড প্রমাণ করুন, দৈর্ঘ্য নয় (সারি 35)</li>
+<li>f27a4e67be ফিক্স(cu-eval): টিয়ারডাউন পৃষ্ঠটি পুনরুদ্ধার করার আগে ওরাকল অবস্থাটি পর্যবেক্ষণ করুন (সারি 35)</li>
+<li>224a8f217e ডক্স(পরিবর্তন): #12807 এর জন্য খণ্ডটির নাম দিন</li>
+<li>c1f39a495d ডক্স(পরিবর্তন): #12779 এর জন্য খণ্ডটির নাম দিন</li>
+<li>f353203501 ডক্স (পরিবর্তন): সারি 38 খণ্ডটি যোগ করুন (নতুন-পিআর স্থানধারক)</li>
+<li>efc076c054 ci(ডেস্কটপ): কম্পিউটার-ব্যবহারের বেঞ্চ রিগ্রেশন ওয়ার্কফ্লো (পাথ-গেটেড, বেস বনাম হেড)</li>
+<li>4886b06250 ডক্স(পরিবর্তন): #12849 এর জন্য খণ্ডটির নাম দিন</li>
+<li>30e38b3738 ডক্স (পরিবর্তন): P12b রিসোর্স ক্যাপ এবং নিষ্ক্রিয় ফ্লাশের জন্য খণ্ড</li>
+<li>64ea701c7d ফিট(ডেস্কটপ-ইঞ্জিন): নিষ্ক্রিয় ফ্লাশ সহ অনুরোধ, ফ্রেম এবং রেফ ক্যাপ</li>
+<li>7d180ea9fc chore(regen): P5b-ii এর জন্য ট্রেন E তে জেনারেট করা বান্ডিল পুনর্নির্মাণ করুন</li>
+<li>3749333b92 ডক্স(পরিবর্তন): P5b-ii কম্পিউটার/অ্যাসার্ট হোস্ট ব্রিজের জন্য খণ্ড</li>
+<li>aae2e9c5f2 ফিক্স(ডেস্কটপ-পরিষেবা): SANDBOX_MAX_HANDLES মডিউল-ব্যক্তিগত থাকে</li>
+<li>02b378c5bd কৃতিত্ব(ডেস্কটপ-সার্ভিস): ব্রিজ কম্পিউটার এবং কুইকজেএস রান সেলে জোর দিন</li>
+<li>7e43522b3e ডক্স(পরিবর্তন): নতুন-PR প্লেসহোল্ডার সহ সারি 35 খণ্ডটির নাম দিন</li>
+<li>477675a756 সারি 35: ট্রেন নিন E cbd44b9736 এর নাম পরিবর্তন করুন</li>
+<li>40fb3e8be9 ফিক্স(qa): ডেস্কটপ sdk এর ভাইবোন ডেস্কটপ প্যাকেজগুলির পাশে ঘোষণা করুন (সারি 34)</li>
+<li>1d5bc73694 রিমোট-ট্র্যাকিং শাখা 'origin/dev' 8af3fae188 সারি 35 স্ট্যাকের মধ্যে মার্জ করুন</li>
+<li>8c8c28293b সারি 35: ট্রেনে স্ট্যাক E 7314d7fc6f</li>
+<li>a50a256a67 রিমোট-ট্র্যাকিং শাখা 'origin/dev' 8af3fae188 সারি 34 স্ট্যাকের মধ্যে মার্জ করুন</li>
+<li>b99fe53692 রিমোট-ট্র্যাকিং শাখা 'origin/dev' 1954eabe87 সারি 34 স্ট্যাকের মধ্যে মার্জ করুন</li>
+<li>a0b97833c0 ফিক্স(qa): macOS লাইভ পরিস্থিতিতে ভাঁজ পর্যালোচনা nits (সারি 34)</li>
+<li>a63241e782 সারি 34: #12737 c453e40928 এ স্ট্যাক</li>
+<li>c54219ee05 সারি 34: ট্রেনে স্ট্যাক E 7314d7fc6f</li>
+<li>29157a555f রিমোট-ট্র্যাকিং শাখা 'অরিজিন/দেব'কে cu-v2/task-35-p13b-latency-bench-and-cu-eval-7-tasks-3-এ মার্জ করুন</li>
+<li>f865f21be1 ডক্স(পরিবর্তন): #12823 এর জন্য খণ্ডটির নাম দিন</li>
+<li>9801654657 chore(knip): কম্পিউটার-কন্ট্রোল-লাইভ-ম্যাকোস-সিনেরিওস সারিগুলি এখন এই গাড়ি দ্বারা ব্যবহৃত হয়</li>
+<li>712d113540 রিমোট-ট্র্যাকিং শাখা 'অরিজিন/দেভ'কে cu-v2/task-34-macos-live-qa-scenarios-chrome-two-windo-এ মার্জ করুন</li>
+<li>bea1bb798c রিমোট-ট্র্যাকিং শাখা 'origin/dev' cu-v2/task-34-macos-live-qa-scenarios-chrome-two-windo-এ মার্জ করুন</li>
+<li>bd69caea43 ডক্স (কম্পিউটার-ব্যবহার): সঠিক X11 প্রত্যাখ্যান স্বাক্ষর এবং macOS রাইট-click জবরদস্তি</li>
+<li>49f6b88709 পরীক্ষা(eq): মুভড স্কিল ডাইজেস্টের জন্য ডারউইন-আর্ম64 E21-E24 গোল্ডেন পুনরায় রেকর্ড করুন</li>
+<li>95371e8682 ফিক্স(ডেস্কটপ-ম্যাকোস): প্রাইমিং এর ফোকাস রিডকে আবদ্ধ এবং শ্রেণীবদ্ধ করুন, লগ লেয়ার 1</li>
+<li>974ba0e51b পরীক্ষা(eq): কম্পিউটার-ব্যবহারের দক্ষতা হ্যাশের জন্য EQ.omo linux goldens পুনরায় রেকর্ড করুন</li>
+<li>005d9018d9 ডক্স(পরিবর্তন): #12737 এর জন্য খণ্ডটির নাম দিন</li>
+<li>318f73ebd6 রিমোট-ট্র্যাকিং শাখা 'অরিজিন/দেভ'কে cu-v2/task-16-p7b-exact-window-key-priming-steps-1-6-8-এ মার্জ করুন</li>
+<li>797769c533 ফিক্স(qa): কিউ-ইভাল লঞ্চার এবং ইঞ্জিনটি টেলিমেট্রিঅপ্টআউটের মাধ্যমে ছড়িয়ে পড়ে</li>
+<li>0abc2cf237 fix(qa): ক্যাপচার-সম্মতি প্রোব এবং অফ-স্পেস দৃশ্যকল্পকে টেলিমেট্রিঅপ্টআউটের মাধ্যমে রুট করুন</li>
+<li>40af05deae fix(qa): ক্যাপচার-সম্মতি প্রোব এবং অফ-স্পেস দৃশ্যকল্পকে টেলিমেট্রিঅপ্টআউটের মাধ্যমে রুট করুন</li>
+<li>83cc52e2a4 ফিক্স(qa): ক্যাপচার-কনসেন্ট প্রোব এবং অফ-স্পেস দৃশ্যকল্পকে টেলিমেট্রিঅপ্টআউটের মাধ্যমে রুট করুন</li>
+<li>0485d70601 ডক্স (পরিবর্তন): প্ল্যান সারি 35-এর জন্য খণ্ড (প্লেসহোল্ডার নম্বর; PR নম্বরটি উপস্থিত হলে পুনরায় নামকরণ করা হয়)</li>
+<li>fb142084d8 দস্তাবেজ(পরিবর্তনগুলি): 34 প্ল্যানের জন্য খণ্ড (প্লেসহোল্ডার নম্বর; পিআর নম্বরটি উপস্থিত হওয়ার পরে নামকরণ করা হয়েছে)</li>
+<li>7d0dcfa434 ডক্স (পরিবর্তন): প্ল্যান সারি 16-এর জন্য খণ্ড (প্লেসহোল্ডার নম্বর; PR নম্বরটি উপস্থিত হলে পুনরায় নামকরণ করা হয়েছে)</li>
+<li>5945057d9a ডক্স(কম্পিউটার-ব্যবহার): Windows/X11 প্ল্যাটফর্ম স্কোপ যোগ করুন, macOS রাইট-click প্রত্যাখ্যান নোট করুন এবং সম্পদ পুনরুত্পাদন করুন</li>
+<li>0aee1df3a7 পরীক্ষা(কম্পিউটার-ব্যবহার): #10410 এর জন্য COMPUTER_DOCUMENTATION sha256 ফিক্সচার আপডেট করুন</li>
+<li>be3d2a91be বিল্ড (কম্পিউটার-ব্যবহার): সিঙ্ক স্টেজড প্লাগইন সম্পদ এবং ডুপ্লিকেট শেয়ার করা দক্ষতা মুছে ফেলুন</li>
+<li>c846a314ab ডক্স (কম্পিউটার-ব্যবহার): নথি ক্রোমিয়াম ব্যাকগ্রাউন্ড ইনপুট প্রত্যাখ্যান (#10410)</li>
+<li>c732f00319 কাজ(বান্ডেল): ডেভ সিঙ্কের পরে O12 এক্সটেনশন পুনরুদ্ধার করুন</li>
+<li>eff2db93d6 dev সিঙ্ক: dev f2a520fff5কে feat/o12-computer-use-hand-permission-report-এ মার্জ করুন</li>
+<li>0d0a023ebf chore(বান্ডেল): #12598 ডেভ সিঙ্কের পরে O12 এক্সটেনশন পুনরায় জেনারেট করুন</li>
+<li>5e2fcd4bfa dev সিঙ্ক: dev efd4734e48কে feat/o12-computer-use-hand-permission-report-এ মার্জ করুন</li>
+<li>65ee58164d chore(বান্ডেল): ডেভ সিঙ্কের পরে O12 এক্সটেনশন পুনরায় জেনারেট করুন</li>
+<li>061ea8dac6 dev সিঙ্ক: feat/o12-computer-use-hand-permission-report-এ dev b4e373cd0a মার্জ করুন</li>
+<li>29576a3980 উত্স/দেবকে feat/o14-loopless-composition-এ মার্জ করুন</li>
+<li>8e85cfe874 উত্স/দেবকে feat/o14-লুপলেস-কম্পোজিনে একত্রিত করুন</li>
+<li>9f9294692d পরীক্ষা(অডিট): হ্যান্ড-ব্রাউজার-প্লেসমেন্ট চাইল্ড-প্রসেস ফিক্সচারের অনুমতি তালিকা (#12329)</li>
+<li>16c00f3d44 feat/o14-loopless-composition-এ origin/dev মার্জ করুন</li>
+<li>366b1e9256 chore(বান্ডেল): ডেভ সিঙ্কের পরে O12 এক্সটেনশন পুনরায় জেনারেট করুন</li>
+<li>e8cbee7ad2 রিমোট-ট্র্যাকিং শাখা 'অরিজিন/দেব'কে feat/o12-computer-use-hand-permission-report-এ মার্জ করুন</li>
+<li>1b169b9402 কাজ(পরিবর্তন): #12450 এর জন্য খণ্ড</li>
+<li>1fd4562fd0 কৃতিত্ব (কম্পিউটার-ব্যবহার): একটি হাতের সম্পাদনের সুযোগ (O12) থেকে OS-অনুমতি অস্বীকারের প্রতিবেদন করুন</li>
+<li>2dd0429c8c পরীক্ষা (কম্পিউটার-ব্যবহার): OS-অনুমতি অস্বীকার একটি হাতের কার্যকর করার সুযোগ থেকে রিপোর্ট করা হয়েছে (O12, RED)</li>
+<li>83d12fdfd5 কাজ(পরিবর্তন): #12339 এর জন্য খণ্ড</li>
+<li>4b2b8ce568 কাজ(পরিবর্তন): #12337 এর জন্য টুকরা</li>
+<li>91c3e2f9d9 পরীক্ষা (ডেস্কটপ-পরিষেবা): নকল ইঞ্জিন স্ক্রিন মার্কার যা ক্যাপচারের মধ্যে পরিবর্তিত হয় (O1d, W3)</li>
+<li>0253d5adfa পরীক্ষা (কম্পিউটার-ব্যবহার): প্রতি কলে একটি স্ক্রিনশট হ্যান্ড ওয়্যার থেকে বেঁচে থাকে, আজকের ক্যাপসের অধীনে (O1d, RED)</li>
+<li>85e620ba97 কাজ(পরিবর্তন): #12332 এর জন্য খণ্ড</li>
+<li>944d66c047 কাজ(পরিবর্তন): #12329 এর জন্য খণ্ড</li>
+<li>8007c7968a কাজ(পরিবর্তন): #12328 এর জন্য খণ্ড</li>
+<li>7bf1f3ab2b কৃতিত্ব (কম্পিউটার-ব্যবহার): হাত-স্থাপিত সেশনের জন্য (ইস্যুকারী, সুযোগ) দ্বারা ফোরগ্রাউন্ড লিজ (O1c)</li>
+<li>93b6d5f58a পরীক্ষা (কম্পিউটার-ব্যবহার): একটি ডিভাইসে সেশনের মধ্যে একটি ফোরগ্রাউন্ড লিজ (O1c, RED)</li>
+<li>816b21eeab feat(কম্পিউটার-ব্যবহার): ডিভাইস এক্সিক পলিসি একটি হাতের ফোরগ্রাউন্ড নিয়ন্ত্রণের সিদ্ধান্ত নেয় (O1b, C3(b))</li>
+<li>9267973a37 পরীক্ষা (কম্পিউটার-ব্যবহার): একটি হাতের ফোরগ্রাউন্ড নিয়ন্ত্রণ ডিভাইস এক্সিক সেটিং অনুসরণ করে (O1b, RED)</li>
+<li>5601b71001 ফিট(কম্পিউটার-ব্যবহার): হোল্ডিং সেশনের লাইফসাইকেল সোর্স (O1a) এর মাধ্যমে প্রত্যাহার করুন এবং বন্ধ করুন</li>
+<li>323ffbde1b পরীক্ষা (কম্পিউটার-ব্যবহার): অনুদান প্রত্যাহার হোল্ডিং সেশনের জীবনচক্র অনুসরণ করে, হ্যান্ড স্কোপ অন্তর্ভুক্ত (O1a, RED)</li>
+</ul>
+<pre><code class="language-bash">bun add -g omo-ai
+</code></pre>
+<hr />
+<blockquote>
+<p><strong>উৎস</strong> <a href="https://github.com/code-yeongyu/oh-my-openagent">code-yeongyu/oh-my-openagent</a> · <code>v5.1.73</code> · 2026-11-16 · <a href="https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.73">আপস্ট্রিম রিলিজ</a>
+<em>সূচীকরণের জন্য মিরর করা শব্দগুচ্ছ। সমস্ত অধিকার আপস্ট্রিম প্রকল্পের অন্তর্গত।</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release notes আপস্ট্রিম প্রকল্প থেকে আসে এবং নীচে সম্পূর্ণ রাখা হয়। এই পৃষ্ঠায় আপগ্রেডের রায়, চিত্র এবং বিশ্লেষণগুলি STAGS দ্বারা লেখা হয়েছে৷ কপিরাইট আপস্ট্রিম লেখকদের সাথে থাকে। </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/oh-my-openagent/5.1.74"> <span class="k">← পরবর্তী</span> <span class="t">v5.1.74</span> </a> <a href="/releases/oh-my-openagent/5.1.72"> <span class="k">আগের →</span> <span class="t">v5.1.72</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.73" target="_blank" rel="noopener"> <span>GitHub-এ আসল</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/code-yeongyu/oh-my-openagent" target="_blank" rel="noopener"> <span>code-yeongyu/oh-my-openagent</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">এই পৃষ্ঠায়</summary> <nav> <a href="#" class="lv3">পরিবর্তন হয়েছে</a><a href="#" class="lv3">স্থির</a><a href="#" class="lv3">যোগ করা হয়েছে</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">সংস্করণ ইতিহাস</summary> <ul class="rail-list"> <li> <a href="/releases/oh-my-openagent/5.1.83"> <span class="v">v5.1.83</span> <span class="d">26-11-24</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.82"> <span class="v">v5.1.82</span> <span class="d">26-11-23</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.81"> <span class="v">v5.1.81</span> <span class="d">26-11-21</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.79"> <span class="v">v5.1.79</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.78"> <span class="v">v5.1.78</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.77"> <span class="v">v5.1.77</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.75"> <span class="v">v5.1.75</span> <span class="d">26-11-16</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.74"> <span class="v">v5.1.74</span> <span class="d">26-11-16</span> </a> </li> </ul> <a href="/bn/releases/oh-my-openagent" class="mono rail-all"> সমস্ত 23 দেখুন →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/bn/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>ওপেন সোর্স রিলিজ ইন্টেলিজেন্স, প্রতিদিন প্রকাশিত।</p> </div> <div class="footer-col"> <h3>ট্র্যাক</h3> <ul> <li><a href="/bn/releases">মুক্তি দেয়</a></li> <li><a href="/bn/projects">প্রকল্প</a></li> <li><a href="/bn/releases.xml">আরএসএস ফিড</a></li> </ul> </div> <div class="footer-col"> <h3>সংরক্ষণাগার</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">চীনা সংরক্ষণাগার</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">প্রযুক্তিগত নোট</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>মেটা</h3> <ul> <li><a href="/privacy">গোপনীয়তা নীতি</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note তাদের আপস্ট্রিম প্রকল্পের অন্তর্গত।</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="অনুসন্ধান রিলিজ"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="রিলিজ, প্রকল্প, সংস্করণ অনুসন্ধান করুন..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

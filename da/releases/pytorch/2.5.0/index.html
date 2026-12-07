@@ -1,0 +1,1589 @@
+<!DOCTYPE html><html lang="da" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>pytorch v2.5.0 — STAGS NextStack</title><meta name="description" content="Highlights · Backwards Incompatible Change · Deprecations · New Features"><meta name="keywords" content="open source release notes, release tracker, changelog aggregator, breaking change, deprecation tracker, Kafka releases, Spring Boot releases, Kubernetes releases"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/da/releases/pytorch/2.5.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/da/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="pytorch v2.5.0 — STAGS NextStack"><meta property="og:description" content="Highlights · Backwards Incompatible Change · Deprecations · New Features"><meta property="og:url" content="https://www.stags.cn/da/releases/pytorch/2.5.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="da"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"da","description":"STAGS indekserer release note'er fra infrastruktur- og kunstig intelligens-projekter – brud på ændringer, udfasninger og migreringer – i ét engelsk-første feed.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/da/releases/pytorch/2.5.0/#article","headline":"pytorch v2.5.0 release notes","datePublished":"2024-10-17","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/pytorch/pytorch"},"opinion":"要 CuDNN SDPA 提速或区域编译的可升；无需求可等"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Gå til indhold</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/da/" class="brand" aria-label="STAGS NextStack — Open source-udgivelsesintelligens"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/da/releases">Udgivelser</a><a href="/da/projects">Projekter</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/da/releases" class="navmenu-item">Udgivelser</a><a href="/da/projects" class="navmenu-item">Projekter</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Søg udgivelser"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Søge</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Sprog"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">DA</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Sprog"> <p class="langmenu-head">Sprog</p> <a class="langmenu-item" href="/releases/pytorch/2.5.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/pytorch/pytorch_v2.5.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/pytorch/2.5.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/pytorch/2.5.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/pytorch/2.5.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/pytorch/2.5.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/pytorch/2.5.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/pytorch/2.5.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/pytorch/2.5.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/pytorch/2.5.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/pytorch/2.5.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/pytorch/2.5.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/pytorch/2.5.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/pytorch/2.5.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/pytorch/2.5.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/pytorch/2.5.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/pytorch/2.5.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/pytorch/2.5.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/pytorch/2.5.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/pytorch/2.5.0/" hreflang="da" lang="da" aria-current="true" data-on="true"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/pytorch/2.5.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/pytorch/2.5.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/pytorch/2.5.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/pytorch/2.5.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/pytorch/2.5.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/pytorch/2.5.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/pytorch/2.5.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/pytorch/2.5.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/pytorch/2.5.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/pytorch/2.5.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/pytorch/2.5.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/pytorch/2.5.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/pytorch/2.5.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/pytorch/2.5.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/pytorch/2.5.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/da/">Hjem</a> <span class="sep">/</span> <a href="/da/releases">Udgivelser</a> <span class="sep">/</span> <a href="/da/releases/pytorch">pytorch</a> </nav> <h1 class="detail-title"> <span class="p">pytorch</span> v2.5.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Redaktionel</span>  <span class="sep" aria-hidden="true"></span> <span>10248 oe · 47 min læst</span>  <span class="by-mode mode-analysis">STAGS analyse</span> </div> <div class="detail-meta"> <span class="chip chip--minor">mindre</span> <span><span class="k">Udgivet</span>Oct 17, 2024</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/pytorch/pytorch" target="_blank" rel="noopener"> <span class="k">Kilde</span>pytorch/pytorch </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/pytorch/2.5.0/"> Engelsk original </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/da/releases/pytorch/2.5.0/">Kopiér link</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Denne side er maskinoversat. Den engelske originaltekst er referencen.</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">STAGS ANALYSE</p> <div class="verdict-hd"> <h2 id="verdict-h">Opgrader dom</h2> <span class="verdict-level level-upgrade">Anbefalet opgradering</span> </div> <p class="verdict-text">要 CuDNN SDPA 提速或区域编译的可升；无需求可等</p> <div class="verdict-row"> <span class="verdict-k">Hvem skal bekymre sig</span> <span class="verdict-tags"> <span class="tag">CuDNN SDPA</span><span class="tag">区域编译</span><span class="tag">H100</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">Risikonotat</span> <span>无破坏性变更</span> </div>  </section>    <section data-strength="strong" class="prose analysis-body"><h1>pytorch v2.5.0</h1>
+<h1>PyTorch 2.5 Release Notes</h1>
+<ul>
+<li>Højdepunkter</li>
+<li>Bagud uforenelig ændring</li>
+<li>Afskrivninger</li>
+<li>Nye funktioner</li>
+<li>Forbedringer</li>
+<li>Fejlrettelser</li>
+<li>Ydeevne</li>
+<li>Dokumentation</li>
+<li>Udviklere</li>
+<li>Sikkerhed</li>
+</ul>
+<h2>Højdepunkter</h2>
+<p>Vi er glade for at kunne annoncere udgivelsen af PyTorch® 2.5! Denne udgivelse har en ny CuDNN-backend til SDPA, der som standard muliggør speedups for brugere af SDPA på H100'er eller nyere GPU'er. Regional kompilering af torch.compile tilbyder også en måde at reducere koldstartstiden for torch.compile ved at give brugerne mulighed for at kompilere et gentaget nn.Module (f.eks. et transformerlag i LLM) uden omkompilering. Endelig tilbyder TorchInductor CPP-backend solid ydeevnehastighed med adskillige forbedringer som FP16-understøttelse, CPP-indpakning, AOT-Inductor-tilstand og max-autotune-tilstand.
+Denne udgivelse er sammensat af 4095 commits fra 504 bidragydere siden PyTorch 2.4. Vi vil gerne takke vores dedikerede fællesskab for jeres bidrag. Som altid opfordrer vi dig til at prøve disse og rapportere eventuelle problemer, mens vi forbedrer 2.5. Mere information om, hvordan du kommer i gang med PyTorch 2-serien, kan findes på vores <a href="https://pytorch.org/get-started/pytorch-2.0/">Kom godt i gang</a> side.
+Tjek også vores nye udgivelser af økosystemprojekter med <a href="https://github.com/pytorch/torchrec">TorchRec</a> og <a href="https://github.com/pytorch-labs/torchfix/releases/tag/v0.6.0">TorchFix</a>.
+| Beta | Prototype |
+|------|--------|
+| CuDNN-backend til SDPA | FlexAttention |
+| torch.compile regional kompilering uden genkompilering | Kompileret Autograd |
+| TorchDynamo tilføjede understøttelse af undtagelseshåndtering og MutableMapping-typer | Flight Recorder |
+| TorchInductor CPU backend optimering | Max-autotune Support på CPU med GEMM-skabelon |
+| | TorchInductor på Windows |
+| | FP16-understøttelse på CPU-sti til både ivrig tilstand og TorchInductor CPP-backend |
+| | Autoload enhedsudvidelse |
+| | Forbedret Intel GPU-understøttelse |
+*For at se en komplet liste over offentlige indsendelser click <a href="https://docs.google.com/spreadsheets/d/1TzGkWuUMF1yTe88adz1dt2mzbIsZLd3PBasy588VWgk/edit?gid=949287277#gid=949287277">her</a>.</p>
+<h3>BETA-FUNKTIONER</h3>
+<h4>[Beta] CuDNN-backend til SDPA</h4>
+<p>cuDNN &quot;Fused Flash Attention&quot;-backend blev landet for <code>torch.nn.functional.scaled_dot_product_attention</code>. På NVIDIA H100 GPU'er kan dette give op til 75 % hastighed i forhold til FlashAttentionV2. Denne speedup er som standard aktiveret for alle brugere af SDPA på H100 eller nyere GPU'er.</p>
+<h4>[Beta] <em>torch.compile</em> regional kompilering uden genkompilering</h4>
+<p>Regional kompilering uden genkompilering, via <code>torch._dynamo.config.inline_inbuilt_nn_modules</code>, som som standard er True i 2.5+. Denne mulighed giver brugerne mulighed for at kompilere et gentaget nn.Module (f.eks. et transformerlag i LLM) uden rekompilering. Sammenlignet med kompilering af den fulde model kan denne mulighed resultere i mindre kompileringsforsinkelser med 1 %-5 % ydeevneforringelse sammenlignet med fuld modelkompilering.
+Se <a href="https://pytorch.org/tutorials/recipes/regional_compilation.html">tutorial</a> for mere information.</p>
+<h4>[Beta] TorchInductor CPU-backend-optimering</h4>
+<p>Denne funktion fremmer Inductors CPU-backend-optimering, herunder CPP-backend-kodegenerering og FX-fusioner med tilpassede CPU-kerner. Inductor CPU-backend understøtter vektorisering af almindelige datatyper og alle Inductor IR-operationer sammen med de statiske og symbolske former. Den er kompatibel med både Linux og Windows OS og understøtter standard Python-indpakningen, CPP-indpakningen og AOT-induktortilstanden.
+Derudover udvider den max-autotune-tilstanden for GEMM-skabelonen (prototype i 2.5), hvilket giver yderligere ydeevnegevinster. Backend understøtter forskellige FX-fusioner, sænkning til tilpassede kerner såsom oneDNN for Linear/Conv operationer og SDPA. Inductor CPU-backend opnår konsekvent ydeevne-speedups på tværs af tre benchmark-suiter – TorchBench, Hugging Face og timms – og overgår ivrig tilstand i 97.5 % af de 193 testede modeller.</p>
+<h3>PROTOTYPEFUNKTIONER</h3>
+<h4>[Prototype] FlexAttention</h4>
+<p>Vi har introduceret en fleksibel API, der gør det muligt at implementere forskellige opmærksomhedsmekanismer såsom glidende vindue, kausalmaske og præfiksLM med blot et par linjer idiomatisk PyTorch-kode. Denne API udnytter torch.compile til at generere en sammensmeltet FlashAttention-kerne, som eliminerer ekstra hukommelsesallokering og opnår ydeevne, der kan sammenlignes med håndskrevne implementeringer. Derudover genererer vi automatisk tilbageløbet ved hjælp af PyTorchs autograd-maskineri. Ydermere kan vores API drage fordel af sparsitet i opmærksomhedsmasken, hvilket resulterer i betydelige forbedringer i forhold til standard opmærksomhedsimplementeringer.
+For mere information og eksempler henvises til det <a href="https://pytorch.org/blog/flexattention/">officielle blogindlæg</a> og <a href="https://github.com/pytorch-labs/attention-gym">Attention Gym</a>.</p>
+<h4>[Prototype] Kompileret Autograd</h4>
+<p>Kompileret Autograd er en udvidelse af PT2-stakken, der tillader erobringen af hele baglænspasningen. I modsætning til baglæns grafen sporet af AOT dispatcher, udskydes Compiled Autograd tracing indtil baglæns eksekveringstid, hvilket gør det uigennemtrængeligt for fremadgående pass grafbrud og gør det muligt at registrere baglæns kroge i grafen.
+Se venligst <a href="https://pytorch.org/tutorials/intermediate/compiled_autograd_tutorial.html">tutorial</a> for mere information.</p>
+<h4>[Prototype] Flight Recorder</h4>
+<p>Flight recorder er et nyt fejlfindingsværktøj, der hjælper med at fejlfinde fastlåste job. Værktøjet fungerer ved løbende at fange information om kollektiver, mens de kører. Ved detektering af et fastlåst job kan informationen bruges til hurtigt at identificere ranger/maskiner, der opfører sig forkert, sammen med kodestakspor.
+For mere information henvises til følgende <a href="https://pytorch.org/tutorials/prototype/flight_recorder_tutorial.html">tutorial</a>.</p>
+<h4>[Prototype] Max-autotune Support på CPU med GEMM-skabelon</h4>
+<p>Max-autotune-tilstand for Inductor CPU-backend i torch.compile profilerer flere implementeringer af operationer på kompileringstidspunktet og vælger den bedst ydende. Dette er især fordelagtigt for GEMM-relaterede operationer ved at bruge en C++-skabelonbaseret GEMM-implementering som et alternativ til den ATen-baserede tilgang med oneDNN- og MKL-biblioteker. Vi understøtter FP32, BF16, FP16 og INT8 med epilogfusioner til x86 CPU'er. Vi har set op til 7 % geomean speedup på dynamo benchmark suiterne og op til 20 % boost i næste token latency for LLM inferens.
+For mere information henvises til <a href="https://pytorch.org/tutorials/prototype/max_autotune_on_CPU_tutorial.html">tutorial</a>.</p>
+<h4>[Prototype] TorchInductor CPU på Windows</h4>
+<p>Inductor CPU-backend i torch.compile fungerer nu på Windows. Vi understøtter MSVC (cl), clang (clang-cl) og Intel compiler (icx-cl) til Windows induktor i øjeblikket.
+Se <a href="https://pytorch.org/tutorials/prototype/inductor_windows_cpu.html">tutorial</a> for flere detaljer.</p>
+<h4>[Prototype] FP16-understøttelse på CPU-sti til både ivrig tilstand og TorchInductor CPP-backend</h4>
+<p>Float16 er en almindeligt anvendt reduceret flydende kommatype til forbedring af ydeevnen i neurale netværksslutninger/træning. Siden denne udgivelse er float16 for både eager og TorchInductor understøttet på CPU-stien.</p>
+<h4>[Prototype] Autoload enhedsudvidelse</h4>
+<p>PyTorch understøtter nu automatisk indlæsning af enhedsudvidelser uden for træet, hvilket strømliner integrationen ved at eliminere behovet for manuel import. Denne funktion, der er aktiveret gennem torch.backends-indgangspunktet, forenkler brugen ved at sikre problemfri udvidelsesindlæsning, samtidig med at brugerne kan deaktivere den via en miljøvariabel, hvis det er nødvendigt.
+Se <a href="https://pytorch.org/tutorials/prototype/python_extension_autoload.html">tutorial</a> for mere information.</p>
+<h4>[Prototype] Forbedret Intel GPU-understøttelse</h4>
+<p>Intel GPU'er understøttelsesforbedringer er nu tilgængelig for både Intel® Data Center GPU Max-serien og Intel® Client GPU'er (Intel® Core™ Ultra-processorer med indbygget Intel® Arc™-grafik og Intel® Arc™-grafik til dGPU-dele), hvilket skal gøre det nemmere at accelerere dine Machine Learning-arbejdsgange på Intel GPU'er ZPHZ-udgivelsen i Py3T5chZPH. Vi aktiverede også den indledende support af PyTorch på Windows til Intel® Client GPU'er i denne udgivelse.</p>
+<ul>
+<li>Udvidet PyTorch hardware backend-understøttelsesmatrix til at omfatte både Intel Data Center og Client GPU'er.  </li>
+<li>Implementeringen af ​​SYCL* kerner for at forbedre dækningen og udførelsen af ​​Aten-operatører på Intel GPU'er for at øge ydeevnen i PyTorch ivrig tilstand.</li>
+<li>Forbedret Intel GPU-backend af torch.compile for at forbedre inferens og træningsydelse for en bred vifte af deep learning-arbejdsbelastninger.<br />
+Disse funktioner er tilgængelige via PyTorch preview og natlige binære PIP-hjul. For mere information om Intel GPU-support, se venligst <a href="https://pytorch.org/docs/main/notes/get_start_xpu.html">dokumentation</a>.</li>
+</ul>
+<h2>Baglæns Inkompatible ændringer</h2>
+<h3>Distribueret</h3>
+<ul>
+<li>[c10d] Fjern mulighed for ProcessGroup og Expose backend-indstillinger for at afspejle den korrekte kodestruktur (#132931)
+<ul>
+<li>Vi udgav Dispatchable collectives i 2.0, og vi vil bruge Backend Option til Backend-initialisering, og PG-indstillingerne er ikke længere nødvendige.</li>
+<li>I 2.4 og tidligere kan brugere gøre:</li>
+</ul>
+<pre><code class="language-py"># Users can pass in a basic option when creating an instance of ProcessGroup
+base_pg_options = ProcessGroup.Options(backend=str(backend))
+base_pg_options._timeout = timeout
+
+pg: ProcessGroup = ProcessGroup(
+  store, rank, group_size, base_pg_options
+)
+
+# Users then need to create a backend option to create the comm backend (e.g., ProcessGroupNCCL)
+pg_options = ProcessGroupNCCL.Options()
+backend = ProcessGroupNCCL(
+  store, rank, group_size, pg_options
+)
+</code></pre>
+<ul>
+<li>Men fra 2.5 og fremefter behøver brugerne ikke at give en mulighed for at oprette en forekomst af ProcessGroup, og brugeren kan stadig indstille standard backend for pg'en, da brugere stadig forsøger at få standard backend i koden:</li>
+</ul>
+<pre><code class="language-py"># No basic option is passed in when creating a instance of ProcessGroup
+pg: ProcessGroup = ProcessGroup(store, rank, group_size)
+pg._set_default_backend(Backend.backend_type_map[backend])
+# Users then need to create a backend option to create the comm backend (e.g., ProcessGroupNCCL)
+pg_options = ProcessGroupNCCL.Options()
+backend = ProcessGroupNCCL(
+  store, rank, group_size, pg_options
+)
+</code></pre>
+</li>
+</ul>
+<h3>Eksporter</h3>
+<ul>
+<li>Fjern <code>dynamic_dim()</code> (#134211)
+<ul>
+<li><code>dynamic_dim()</code>-metoden til at specificere dynamiske former i <code>torch.export()</code> er blevet fjernet. Se venligst <a href="https://pytorch.org/tutorials/intermediate/torch_export_tutorial.html#constraints-dynamic-shapes">eksporttutorial</a> for at bruge <code>Dims</code> til at specificere dynamiske former.</li>
+</ul>
+</li>
+</ul>
+<h3>Induktor</h3>
+<ul>
+<li>[Torch] Understøtter meta-enhed i checkpoint (#132684)</li>
+<li>Skift til intern benchmarking og opdater benchmarkingsti (#132827)
+Denne ændring går fra at bruge tritons benchmarking-værktøjer til de interne induktorværktøjer på <code>torch._inductor.runtime.benchmarking</code>. Sådan opdaterer du din benchmarkingkode:
+<pre><code class="language-py"># beforefrom torch._inductor.runtime.runtime_utils import do_bench_gpu# ...do_bench_gpu(kernel, rep=40, fast_flush=True)# afterfrom torch._inductor.runtime.benchmarking import benchmarker# ...benchmarker.benchmark_gpu(kernel_call, rep=40, fast_flush=True)
+</code></pre></li>
+</ul>
+<h3>mps</h3>
+<ul>
+<li>[MPS][BE] Slet MacOS-12.3 specifikke kontroller (#133141)</li>
+</ul>
+<h3>nn</h3>
+<ul>
+<li>Opdater fusionerede kerner og ring til _safe_softmax fra SDPA (#131863)<br />
+Før denne PR ville fuldt maskerede rækker i <code>attn_mask</code> overført til <code>nn.functional.scaled_dot_product_attention</code> give NAN'er i outputtet, efter denne PR vil fuldt maskerede rækker give 0'er.
+Eksempel:
+2.4.0
+<pre><code class="language-py">B, S, D = 1, 1, 128q = torch.randn(B, S, D, device='cuda')  k = torch.randn(B, S, D, device='cuda')  v = torch.randn(B, S, D, device='cuda')attn_mask = torch.tensor([False], device='cuda')F.scaled_dot_product_attention(q, k, v, attn_mask=attn_mask)  tensor([[[nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan,            nan, nan, nan, nan, nan, nan, nan, nan, nan]]], device='cuda:0')  
+</code></pre>2.5.0
+<pre><code class="language-py">B, S, D = 1, 1, 128q = torch.randn(B, S, D, device='cuda')  k = torch.randn(B, S, D, device='cuda')  v = torch.randn(B, S, D, device='cuda')attn_mask = torch.tensor([False], device='cuda')F.scaled_dot_product_attention(q, k, v, attn_mask=attn_mask)  tensor([[[-0., -0., 0., -0., 0., 0., -0., -0., -0., -0., 0., -0., -0., -0., 0., -0., 0., 0., -0., -0., 0., -0., -0.,            0., 0., -0., 0., -0., -0., 0., -0., -0.]]], device='cuda:0')  
+</code></pre></li>
+</ul>
+<h3>Optimizer-frontend</h3>
+<ul>
+<li>Tilføj støtte til <code>GradScaler</code> for at respektere en allerede indstillet <code>grad_scale</code>-værdi (#123429)</li>
+</ul>
+<h3>Python Frontend</h3>
+<ul>
+<li>Ikke mere CPython 3.8 support og fjernelse fra binær (#132138)<br />
+CPython 3.8 er nu EOL og PyTorch 2.4 er den sidste version, der understøttes.<br />
+Se <a href="https://devguide.python.org/versions/">https://devguide.python.org/versions/</a> for CPython EOL tidslinjer og <a href="https://github.com/pytorch/pytorch/blob/main/RELEASE.md#python">https://github.com/pytorch/pytorch/blob/main/RELEASE.md#python</a> for PyTorchs support CPython versionspolitik.</li>
+</ul>
+<h3>ONNX</h3>
+<h4>Indstillinger til <code>torch.onnx.export</code> (bortset fra de første tre argumenter) er nu kun søgeord (#131501)</h4>
+<p>Valgmuligheder kan kun leveres af nøgleord for at muliggøre fremtidig tilføjelse og udvikling af <code>torch.onnx.export</code> API.
+Eksempel:<br />
+Version 2.4</p>
+<pre><code class="language-python">torch.onnx.export(model, input, f, True, False)  
+</code></pre>
+<p>Version 2.5:</p>
+<pre><code class="language-python">torch.onnx.export(model, input, f, export_params=True, verbose=False)  
+</code></pre>
+<h4>Forældet intern API <code>torch.onnx._export</code> er blevet fjernet (133824)</h4>
+<p><code>torch.onnx._export</code> er en intern API, som ikke er beregnet til offentligt forbrug. Brug den offentlige <code>torch.onnx.export</code> i stedet.
+Eksempel:<br />
+Version 2.4</p>
+<pre><code class="language-python">torch.onnx._export(...)  
+</code></pre>
+<p>Version 2.5:</p>
+<pre><code class="language-python">torch.onnx.export(...)  
+</code></pre>
+<h4><code>op_level_debug</code>-indstillingen fra <code>torch.onnx.ExportOptions</code> er blevet fjernet (#134961)</h4>
+<p>Denne mulighed, designet til at identificere operatørens uoverensstemmelser, viste sig upålidelig og er blevet fjernet. Brug i stedet muligheden <code>torch.onnx.export(..., report=True, verify=True)</code> til at validere eksporterede modeller.</p>
+<h4><code>ONNXProgramSerializer</code>-klassen er blevet fjernet (#135261)</h4>
+<p>ONNX-modellen i <code>torch.onnx.ONNXProgram</code> er nu vedligeholdt og serialiseret af <a href="https://github.com/microsoft/onnxscript/blob/main/onnxscript/ir/README.md">ONNX IR</a>.<br />
+Formaterne <code>textproto</code>, <code>onnxtext</code> og <code>json</code> understøttes som standard, når du kalder <code>ONNXProgram.save()</code> med en tilsvarende filtypenavn.</p>
+<h4><code>SymbolicContext</code>-klassen er blevet fjernet (#132184)</h4>
+<p>Den forældede <code>torch.onnx.SymbolicContext</code>-klasse er blevet fjernet. (Ikke-dynamo) brugerdefinerede symbolske funktioner kan ikke længere tage <code>ctx: torch.onnx.SymbolicContext</code> som det første argument.</p>
+<h4>Understøttelse af caffe2 er blevet fjernet (#129021)</h4>
+<ul>
+<li>Fjern Caffe2-håndtering fra <code>onnx_unpack_quantized_weights</code> (#129021)</li>
+<li>Fjern <code>is_caffe2_aten_fallback</code> i <code>torch.onnx.symbolic_helper</code></li>
+</ul>
+<h4>Nogle fejlklasser er fjernet</h4>
+<p><code>CheckerError</code> og <code>InvalidExportOptionsError</code> fjernes. Brugere kan altid fange <code>RuntimeError</code> for at håndtere torch.onnx eksportfejl.</p>
+<h2>Afskrivninger</h2>
+<h3>Dynamo</h3>
+<ul>
+<li>Fjern <code>torch._dynamo.utils.CompileProfiler</code> (#135133)</li>
+</ul>
+<h3>Eksporter</h3>
+<ul>
+<li>Fraskriv <code>None</code> for at angive statiske dimensioner i <code>dynamic_shapes</code> (#134877)&lt;br&gt;
+Brugen af <code>None</code> på dimensionsniveau til at specificere dynamiske former er nu forældet, og en brugeradvarsel vil blive rejst, så brug venligst <code>Dim.STATIC</code> i stedet. Angivelse af <code>None</code> for et helt input eller et helt program er stadig understøttet.</li>
+</ul>
+<h3>Induktor</h3>
+<ul>
+<li>aot_autograd: kopier metadata fra fw til bw noder (#126573)</li>
+<li>udelad <code>search_autotune_cache</code> (#133628)</li>
+</ul>
+<h3>Releng</h3>
+<ul>
+<li>Fraskriv Python 3.8-understøttelse fra CI/CD (#133621, #133624, #135245)</li>
+</ul>
+<h3>ONNX</h3>
+<h4>Levering af modelsøgeordsargumenter til <code>torch.onnx.export</code> er forældet (#131501)</h4>
+<p>Evnen til at levere modelnøgleordsargumenter som en endelig ordbog er forældet. Brugere bør bruge parameteren <code>kwargs</code> i stedet.
+Forældet:</p>
+<pre><code class="language-python">torch.onnx.export(model, (arg1, arg2, {“kwarg1”: …}))
+</code></pre>
+<p>Fremtid:</p>
+<pre><code class="language-python">torch.onnx.export(model, (arg1, arg2), kwargs={“kwarg1”: …})  
+</code></pre>
+<h4><code>torch.onnx.OperatorExportTypes</code> er forældet (#131501)</h4>
+<p>Muligheden for at levere <code>operator_export_type</code> i <code>torch.onnx.export()</code> er forældet. Eksporterede ONNX-grafer vil altid bruge ONNX-opset-domænet. Indstillingerne <code>ONNX_FALLTHROUGH</code>, <code>ONNX_ATEN</code> og <code>ONNX_ATEN_FALLBACK</code> understøttes ikke længere. <code>OperatorExportTypes</code>-klassen vil blive fjernet i en fremtidig udgivelse.</p>
+<h4><code>training</code>-indstillingen i <code>torch.onnx.export</code> er forældet</h4>
+<p>Indstil modeltræningstilstanden først, før du eksporterer i stedet.
+Forældet:</p>
+<pre><code class="language-python">torch.onnx.export(model, inputs, path, training=torch.onnx.TrainingMode.EVAL)  
+</code></pre>
+<p>Fremtid:</p>
+<pre><code class="language-python">model = model.eval()  
+torch.onnx.export(model, inputs, path)  
+</code></pre>
+<h2>Nye funktioner</h2>
+<h3>Autograd frontend</h3>
+<ul>
+<li>Tilføj understøttelse af selektiv aktiveringskontrolpunkt til <code>torch.utils.checkpoint</code> (#125795, #129262)</li>
+</ul>
+<h3>Distribueret</h3>
+<h4>Flight Recorder med en analysator</h4>
+<ul>
+<li>Flight Recorder fanger diagnosticeringsoplysninger, mens kollektiver kører - lige nu kun for NCCL-kollektiver. De registrerede diagnostiske oplysninger bruges til at hjælpe med årsagsproblemer, når job sætter sig fast eller timeout. Et tilgængeligt analysatorscript kører kendte heuristik ved hjælp af de indsamlede data og forsøger automatisk at identificere det underliggende problem, der fik jobbet til at gå i stå. (#110960, #113678, #114615, #114651, #114810, #114817, #115090, #115139, #115176, #115358, #115851, #118184, #118014,7, #118114,7 #119249, #119748, #119837, #120063, #120262, #120724, #120975, #122731, #126581, #126581, #126726, #1282190, #8,1281870, #8,1281870, #8,1281870, #129505, #130764, #131268, #133150, #133237, #133933, #133412, #134383, #134528, #134780, #134794)</li>
+</ul>
+<h4>c10d</h4>
+<ul>
+<li>Aktiveret symmetrisk hukommelsesbaseret intra-node med lavt indhold <code>all-gather</code> og <code>reduce-scatter</code> (#130583)</li>
+</ul>
+<h3>Dynamo</h3>
+<ul>
+<li>Introducer <code>torch._dynamo.config.enable_compiler_collectives</code> til synkronisering af kompilering på tværs af rækker (#130935)</li>
+</ul>
+<h3>Eksporter</h3>
+<ul>
+<li><code>export_for_training [WIP/unstable]</code> (#129092, #130062, #134677, #135549)</li>
+<li>Automatiske dynamiske former (#133620, #134486, #134702)</li>
+</ul>
+<h3>Induktor</h3>
+<ul>
+<li>[induktor] Tilføj Triton-skabelon til Conv3D (#129518)</li>
+<li>Autoheuristisk: tilføj konfigurationsmuligheder for at specificere, for hvilke optimeringer der skal indsamles data, og for hvilke optimeringer der skal bruges indlært heuristik (#130245)</li>
+<li>Automatisk horisontal fusion til Inductor ComboKernels (#131675)</li>
+<li>Tilstand til at emulere forstærkertal (#131595)</li>
+<li>[halide]Problemet Tilføj GPU-understøttelse til Halide-backend tilføjer den nødvendige funktionalitet for at muliggøre GPU-acceleration i PyTorchs Halide-backend, hvilket forbedrer kompatibiliteten med GPU-baseret beregning og forbedrer ydeevnen for specifikke arbejdsbelastninger.(#127506)</li>
+<li>[halide]Problemet Aktiver bfloat16-understøttelse for Halide-backend introducerer understøttelse af bfloat16 (bf16) datatyper i Halide-backend af PyTorch, hvilket udvider dens evne til at håndtere beregninger med lavere præcision og forbedrer ydeevnen for modeller, der drager fordel af træning med blandet præcision.(#129036)</li>
+<li>[halide]Problemet Understøtter scanningskerner i Halide-backend tilføjer understøttelse af scanningsoperationer i PyTorchs Halide-backend, hvilket muliggør effektive reduktioner på tværs af flere akser i tensorer(#129035)</li>
+<li>Problemet Understøttelse af tilføjelse af en ny induktor-backend ved hjælp af PrivateUse1 muliggør registrering af en brugerdefineret backend ved hjælp af PrivateUse1-enhedstypen i PyTorchs induktor, hvilket letter backend-udvidelser og nye enhedstyper til specialiseret hardware.(#129953)</li>
+<li>[halide]Problemet Generering af tilfældige tal til Halide-backend introducerer understøttelse af generering af tilfældige tal i PyTorchs Halide-backend, hvilket muliggør randomiserede operationer for visse tensorberegninger, der tidligere manglede understøttelse.(#130211)</li>
+<li>[aoti] Problemet Tilføj pakkeløsning introducerer en pakkeløsning til AOTInductor, der tillader AOT-genererede filer at blive pakket ind i en zip-fil og indlæst i Python. Denne funktion understøtter kompilering og indlæsning af prækompilerede modeller, hvilket muliggør en mere effektiv arbejdsgang for distribuerede modeller (#129895)</li>
+<li>Tilføjer understøttelse af matrixnedbrydninger, når der arbejdes med tensorer, der har ustøttede størrelser.(#128655)</li>
+<li>Tilføjer understøttelse af Intel GPU'er ved at opdele reduktionsoperationer.  (#129120)</li>
+<li>Introducerer et benchmark-flag for induktorkonfiguration, hvilket forbedrer test-workflows.  (#129034)</li>
+<li>Tilføjer understøttelse af indlejrede kerner i Triton ved brug af indirekte indeksering.  (#129223)</li>
+<li>Introducerer en komponerbar kerne-backend til ROCm-aktiverede enheder i PyTorchs induktor.  (#125453)</li>
+<li>Tilføjer understøttelse af mutation af inputtensorer i CUDAGraph-træer.  (#129184)</li>
+<li>Aktiverer vektorisering for bitvise operationer i C++ backend.  (#129733)</li>
+<li>Tilføjer understøttelse af kvantiserede lineære GEMM-skabeloner med FP32-output.  (#128825)</li>
+<li>Udvider GEMM-skabelonunderstøttelse til INT8-output med unær post-operation support.  (#129048)</li>
+<li>Tilføjer understøttelse af binær fusion i GEMM-skabeloner til kvantiserede lineære operationer.  (#129103)</li>
+<li>Tilføjer understøttelse af AMX mikro-GEMM kerne med int8 datatype til kvantiserede lineære operationer.  (#129220)</li>
+<li>Udvider UserDefinedTritonKernel til at understøtte flere udgange.  (#129325)</li>
+<li>Muliggør understøttelse af håndtering af flere output i FlexAttention-operationer.  (#129344)</li>
+<li>Introducerer visualiseringsmetoder til blokmasker i FlexAttention.  (#129950)</li>
+<li>Introducerer den indledende implementering af B2B-GEMM passet med tilhørende tests.  (#129995)</li>
+<li>Tilføjer understøttelse af FX-grafcaching på AMD GPU'er.  (#130463)</li>
+<li>Tilføjer en GroupedSchedulerNode til at håndtere noder, der skal planlægges sammen i FSDP2.  (#128568)</li>
+<li>Tilføjer understøttelse af flex-afkodning i FlexAttentions højordensprogrammering (HOP).  (#129415)</li>
+<li>Tilføjer delvis maskeringsstøtte til FlexAttention. (#130415)</li>
+<li>Tilføjer en DeferredCudaGridLine-indpakning til CUDA-netdrift.  (#129268)</li>
+<li>Tilføjer understøttelse af foldning af conv_bn med blandede datatyper i post-grad fase.  (#133968)</li>
+<li>Aktiverer OpenMP-understøttelse i induktoren, når du bruger Intel-kompileren på Linux.  (#134973)</li>
+<li>Muliggør brugen af CUDA-grafer, selv når der er ubrugte CPU-indgange.  (#134749)</li>
+<li>Tilføjer understøttelse af MKLDNN-foldningsoperationer i C++-indpakningen til induktor.  (#134475)</li>
+<li>Introducerer understøttelse af generaliserede lineære operationer ved hjælp af MKLDNN i C++-indpakningen.  (#134783)</li>
+<li>Udvider understøttelse af kvantiserede foldningsoperationer i MKLDNN via C++-indpakningen.  (#134795)</li>
+<li>Tilføjer understøttelse af ustøttede symbolske heltals (symint) divisorer i variabler og størrelser.  (#130595)</li>
+</ul>
+<h3>nn</h3>
+<ul>
+<li>Gjorde <code>FlexAttention</code> API offentlig (#130755)</li>
+<li>Tilføj <code>nn.Modules.set_submodule()</code> som <code>get_submodule</code> (#127714)</li>
+<li>Tilføj <code>nn.Buffer</code> som <code>nn.Parameter</code> (#125971)</li>
+</ul>
+<h3>Optim</h3>
+<ul>
+<li>Tilføj en Adafactor impl (forloop og foreach) (#129905, #132336)</li>
+<li>Tilføj understøttelse af optagelige optimeringsprogrammer på hpu og xpu (#132119)</li>
+</ul>
+<h3>Optimizer-frontend</h3>
+<ul>
+<li>Deaktiver udvidelige segmenter, der kontrollerer internt (#132048)</li>
+</ul>
+<h3>Profiler</h3>
+<ul>
+<li>[Profiler] Indsaml observatørspor fra C++ undertråde (#128743)</li>
+<li>[Profiler][XPU] Introducer kineto-baseret XPU-profiler (#130811)</li>
+<li>[Profiler] Tilføj API til dynamisk aktivitetsskift [2/n] (#133035)</li>
+<li>[Memory Snapshot][Viz] Vis begivenhedstidsstempler, hvis de indsamles (#132523)</li>
+<li>[Memory Snapshot][Viz] Fanen Tilføj tildelerindstillinger (#132518)</li>
+<li>[Profiler] Føj kwargs til Kineto Traces (#130373)</li>
+</ul>
+<h3>Python Frontend</h3>
+<ul>
+<li>Tilføj understøttelse af automatisk indlæsning af enhedsudvidelse (#127074)</li>
+<li>Tilføjet understøttelse af deling af tensorer på meta-enheden mellem processer (#129520)</li>
+<li>føj <code>__torch_function__</code> handler til <code>Tensor.get_device</code> cpp (#132567)</li>
+<li>Tilføj <code>torch.serialization.skip_data</code> context manager for at oprette et kontrolpunkt, der kun er metadata (#134504)</li>
+<li>Tilføj <code>torch.serialization.safe_globals</code> kontekstadministrator for at arbejde med serialisering (#127939)</li>
+</ul>
+<h3>Kvantisering</h3>
+<h4>PT2E Numerisk Debugger</h4>
+<ul>
+<li>Bevar <code>_numeric_debug_handle</code> gennem deepcopy og re-eksport (#129287)</li>
+<li>Tilføj <code>numeric_debugger</code> topniveau APIs (#130643)</li>
+<li>Opdater pt2e numerisk debugger for at bruge <code>node.meta[&quot;custom&quot;]</code>-feltet (#134040)</li>
+<li>Ret output nodes meta (#131706)</li>
+</ul>
+<h3>Releng</h3>
+<ul>
+<li>Split Build - Opret en distribution af pytorch, som er sammensat af en c++-komponent og for det meste python-komponent, der ligner jax og jaxlib (#129088, #127934, #126813, #129011, #129270, #1292927, #1292927, #1292927, #1292927, #1292927, #129295, #132537, #124995, #134624)</li>
+<li>Intel GPU-aktivering i CI/CD. Tilføj prototype Linux Manywheel binære builds med bedre ATen-driftsdækning og forbedret torch.compile-understøttelse (#129730, #129560, #128486, #130742, #130922, #133069, #132854, #1298447, #1298447, #1298447, #1298447, #1298447, #134214, #134461, #134464, #134455, #134312, #133151, #124147)</li>
+<li>Tilføj prototype Linux Manywheel Python 3.13 binære builds (#130030, #132984, #133670)</li>
+</ul>
+<h3>XPU</h3>
+<ul>
+<li>Forbedre ATen-driftsdækningen og understøtte Intel Client GPU'er ud over Intel Data Center GPU'er (#135833)</li>
+<li>Aktiver Windows-understøttelse og aktiver PyTorch-hjulbuild til Windows (#135833, #133151, #134312)</li>
+<li>Aktiver deterministisk understøttelse af Intel GPU-operationer (#127277, #129864)</li>
+<li>Understøtter _GLIBCXX_USE_CXX11_ABI både 0- og 1-tilstand (#130110)</li>
+</ul>
+<h3>Sparsom frontend</h3>
+<ul>
+<li>Tilføj fastgjort hukommelsesunderstøttelse til COO/CSR/CSC/BSR/BSC-tensorer (#129645)</li>
+<li>Tilføj MaskedTensor-understøttelse til _is_any_true (#128574)</li>
+<li>Tilføj MaskedTensor-understøttelse til *_like API, eksempel: empty_like, etc. ops (#128637)</li>
+<li>Tilføj MaskedTensor passthrough: udfold, F.Unfold, F.Fold, stak (#125262)</li>
+</ul>
+<h3>ONNX</h3>
+<h4><code>dynamo=True</code>-muligheden og ny eksportlogik (#132530, #133743, #134304, #134782, #135378, #135399, #135786, #136162, #135134, #1313956, #1341956, #1341,856, #1341,856 #135591, #135520)</h4>
+<p>Vi introducerer muligheden <code>dynamo=True</code> i <code>torch.onnx.export()</code>. Dette anbefales som erstatning for <code>torch.onnx.dynamo_export</code>, der starter i PyTorch 2.5.
+Version 2.5:</p>
+<pre><code class="language-python">onnx_program = torch.onnx.export(model, inputs, kwargs=kwargs, dynamo=True)  
+# Use the external_data option to save weights as external data  
+onnx_program.save(“model.onnx”, external_data=True)  
+# To save without initializers  
+onnx_program.save(“model.onnx”, include_initializers=False, keep_initializers_as_inputs=True)  
+</code></pre>
+<p><code>torch.onnx.export(model, args, dynamo=True, report=True, verify=True)</code> udnytter <code>torch.export</code> og <a href="https://github.com/microsoft/onnxscript/blob/main/onnxscript/ir/README.md">ONNX IR</a> til at konvertere opfangede <code>ExportedProgram</code>'er til ONNX effektivt og robust. Denne nye proces reducerer hukommelsesforbruget med det halve sammenlignet med <code>dynamo_export</code> i 2.4, samtidig med at rig tensorform og staksporingsinformation bevares i ONNX-grafen. Du kan udnytte <code>report=True</code>-indstillingen til at få en konverteringsrapport i markdown-format til at diagnosticere eventuelle konverteringsproblemer. Indstil <code>verify=True</code> til at verificere ONNX-modellen numerisk med ONNX Runtime.
+Når du bruger <code>external_data=True</code> til at gemme modelvægte som eksterne data til .onnx-filen, er vægte større end 1 MB nu justeret til 64 KB adresser. Dette tillader kørselstider til hukommelseskortvægte for bedre hukommelseseffektivitet under inferens.</p>
+<blockquote>
+<p>[BEMÆRK]<br />
+<code>dynamo=True</code>-indstillingen understøtter i øjeblikket kun ONNX opset 18. Fremtidige udgivelser vil udvide understøttelsen til nyere opsets.
+[BEMÆRK]<br />
+<code>dynamo=True</code>-indstillingen kræver de seneste versioner af <code>onnxscript</code>- og <code>onnx</code>-pakker.</p>
+</blockquote>
+<h2>Forbedringer</h2>
+<h3>Autograd frontend</h3>
+<ul>
+<li>Understøtter GradientEdge som output til <code>torch.autograd.grad</code> (#127766)</li>
+<li><code>torch.autograd.graph.increment_version</code> acceptere Liste[Tensor] (#132652)</li>
+<li>Hooks registreret via <code>torch.autograd.graph.Node.register_hook</code> under nodeudførelse køres (#134728)</li>
+</ul>
+<h3>Komposterbarhed</h3>
+<h4>Brugerdefinerede funktioner:</h4>
+<ul>
+<li>Forbedringer til torch.library.custom_op
+<ul>
+<li>Understøttet opkald fra en multitrådskontekst (#128547)</li>
+<li>Forbedret overhead, når autograd er unødvendig (#127976)</li>
+<li>Gjorde den kompatibel med <code>from __future__ import annotations</code> (#128809)</li>
+<li>Understøttede strengstandardværdier i skema (#129179)</li>
+<li>Tilføjet bedre forslag til ikke-understøttede typer (#129417)</li>
+<li>Tilføjet <code>mutates_args=”unknown”</code>, hvis du ikke kendte aliasoplysningerne for din brugerdefinerede operation (#129614)</li>
+</ul>
+</li>
+<li>Tilføjet mulighed for at tilføje standardværdier for enhedstyper (#129792)
+<ul>
+<li>Tilføjet mulighed for at konstruere fabriksfunktioner (#129978)</li>
+<li>Tilføjet mulighed for midlertidigt at deaktivere kerner (#130190, #130406)</li>
+<li>[docs] Omdiriger tilpasset operations-landingsside til det rigtige sted (#129177)</li>
+<li>Forhindrede Dynamo i at kigge ind i torch.library.{custom_op, register_kernel} (#133125)</li>
+<li>Forbedre aliasing fejlmeddelelse (#134688)</li>
+</ul>
+</li>
+<li>Diverse
+<ul>
+<li><code>register_flop_formula</code> gør nu faktisk noget for brugerdefinerede ops (#131777)</li>
+<li>Forbedret torch.library.opcheck docs. (#134692)</li>
+</ul>
+</li>
+</ul>
+<h4>Dynamiske former:</h4>
+<ul>
+<li>Brugervendte funktioner giver mere kontrol over dynamikken
+<ul>
+<li>[dynamisk] konfiguration for at deaktivere andestørrelse (#129804)</li>
+<li>Udløs dynamik ved skridtskift (#130232)</li>
+<li>Tilføj mark_unbacked (#128638)</li>
+</ul>
+</li>
+<li>Ustøttet SymInt-understøttelse
+<ul>
+<li>Ret set_unbacked_bindings, når listen over tensorer returneres (#133585)</li>
+<li>Beregn og foretag omdøbninger, selv når du ignorerer nye ikke-backed-symboler (#134407)</li>
+<li>Bevar også ubackede SymInts ved partitionering som baglæns input (#128338)</li>
+<li>Forbedre uunderbygget ræsonnement, der involverer internt overlap (#128332)</li>
+<li>Gør are_strides_like_channels_last size uvidende (#129677)</li>
+<li>Sæt mark_unbacked symboler korrekt i shape_env_to_source_to_symbol_cache (#129869)</li>
+<li>Forsøg ikke at beregne hints for ikke-understøttede udtryk (#132060)</li>
+</ul>
+</li>
+<li>Eksporter relaterede fejlrettelser
+<ul>
+<li>Ret ConstraintViolationError undtagelsesstreng, når exprs er int (#129271)</li>
+<li>foreslået rettelse til dataafhængig fejl (#125378)</li>
+<li>bære tilstand i dataafhængig fejl (#131932)</li>
+<li>tilføj src map til dataafhængige fejl (#132393)</li>
+<li>tjek ikke-understøttede sympy-funktioner for runtime asserts (#132457)</li>
+<li>ret dum fejl ved udskrivning af diff (#133345)</li>
+<li>fjern død kode for at foreslå legacy dynamiske former rettelser (#133700)</li>
+</ul>
+</li>
+<li>Forbedret symbolsk ræsonnement, herunder præstationsforbedringer
+<ul>
+<li>Fjern nogle implikationer fra static_eval-mønstermatcheren (#128500)</li>
+<li>Erstat sympy Min/Max med genimplementeringer (#133319)</li>
+<li>Fast dynamisk formslutning (#128807)</li>
+<li>fjern redundant øvre grænsekontrol ved kørsel (#133627)</li>
+<li>Fjern dead expect_rational (#135105)</li>
+<li>Stop med at opdatere tip (#129893)</li>
+<li>Begræns ikke rækkevidden af erstatningen for et symbol (#129907)</li>
+<li>Gør sym_node-log mere nyttig (#130436)</li>
+<li>Når oversættelsesvalidering er aktiveret, skal du hævde, at hint er konsekvent (#130478)</li>
+<li>Tilføj trace_shape_events artefaktsporing til ShapeEnv-begivenheder (#130473)</li>
+<li>FakeTensor-cache SymInt-understøttelse (#127596)</li>
+</ul>
+</li>
+<li>Dynamiske former forbedringer til specifikke operatører
+<ul>
+<li>[PT2] Løs PT2-kompatibilitetsproblem i skive og diff (#133740)</li>
+<li>Brug heltalsdeling i rækkelængdeberegning, når start/slut/trin er integral (#134296)</li>
+<li>Fjern unødvendig expect_true i split_with_sizes (#133439)</li>
+</ul>
+</li>
+</ul>
+<h4>Dekomponeringer, FakeTensor og meta-tensorer</h4>
+<p>Operatørnedbrydninger, FakeTensorer og meta-tensorer bruges til at spore en graf i <code>torch.compile</code> og <code>torch.export</code>. De fik flere forbedringer:</p>
+<h5>Nedbrydninger:</h5>
+<ul>
+<li>Rettelser til eksisterende nedbrydninger:
+<ul>
+<li>rot90 (#129097)</li>
+<li>aten.slice_scatter (#123744)</li>
+<li>bucketize (#133652)</li>
+<li>torch.istft (#135234)</li>
+<li>torch.exp (#129154)</li>
+<li>aten._to_copy (#130381)</li>
+<li>aten.masked_fill_ (#127871)</li>
+<li>const_pad_nd (#132679)</li>
+</ul>
+</li>
+<li>Nye operatørnedbrydninger:</li>
+<li>aten.channel_shuffle (#118775)
+<ul>
+<li>aten.nll_loss2d (#133534)</li>
+<li>aten.reflection_pad{1,2,3}d_backward (#130299)</li>
+<li>aten._unsafe_index_put (#133365)</li>
+</ul>
+</li>
+</ul>
+<h5>Meta tensorer:</h5>
+<ul>
+<li>Rettelser til eksisterende meta tensor op implementering</li>
+<li>aten._scaled_mm (#129521)</li>
+<li>_convert_weight_to_int4pack (#130707)</li>
+<li>Ny meta tensor op impls
+<ul>
+<li><em>fused_adamw</em> (#133728)</li>
+<li>gift (#134103)</li>
+</ul>
+</li>
+</ul>
+<h5>Diverse rettelser:</h5>
+<ul>
+<li>Udled prim-tags fra tilsvarende aten (#130367)</li>
+<li>Ret beregning af svag rækkefølge for channels_last in decomps (#131366)</li>
+<li>Tillad kopier på tværs af enheder til cpu-skalarer i refs (#135140)</li>
+<li>Opdater falske tensor fejltjek for bool tensor subtraktion (#128492)</li>
+</ul>
+<h3>Cpp frontend</h3>
+<ul>
+<li>Tilføj <code>padding_side</code> til <code>pad_sequence</code> med <code>&quot;left&quot;</code> og <code>&quot;right&quot;</code> muligheder (<code>&quot;right&quot;</code> som standard) (#131884)</li>
+<li>Tilføj varianter til avg_pool1d og adaptive_avg_pool1d (#135051)</li>
+</ul>
+<h3>Cuda</h3>
+<ul>
+<li>[BE] Forbedre CUDA UpSample fejlmeddelelse (#131252)</li>
+<li>Reducer antallet af guards introduceret af check_cudnn_tensor_shapes, når cudnn-versionen er højere nok (#132384)</li>
+<li>[CUDA]: Tilføj frexp CUDA bfloat16-understøttelse (#133313)</li>
+<li>Tillad torch.cuda.memory.mem_get_info at tage et device str-argument med et uspecificeret enhedsindeks. (#132616)</li>
+<li>Skift index_put på GPU for at acceptere FP8-input (#128758)</li>
+</ul>
+<h3>Distribueret</h3>
+<h4>Aktiveringskontrolpunkt (AC)</h4>
+<ul>
+<li>Tilføjet <code>kwargs</code> til den komponerbare AC API for at muliggøre fuld kapacitet (#128516)</li>
+<li>Gjorde <code>ActivationWrapper</code> til en abstrakt klasse (#129808)</li>
+</ul>
+<h4>c10d</h4>
+<ul>
+<li>Anvendt <code>somaxconn</code> og aktiveret <code>TCP_NODELAY</code> til <code>TCPStoreLibUvBackend</code> (#128739)</li>
+<li>Forbedret logik for forbindelse og forsøg igen for <code>TCPStore</code> (#129261)</li>
+<li>Tilføjet ping for at bekræfte netværksforbindelse ved tilslutning til <code>TCPStore</code> (#129985)</li>
+<li>Gjorde <code>new_group</code> ivrig, når den blev brugt med <code>comm_split</code> (#129284)</li>
+<li>Udsatte løbehåndtag fra Python til kontrolplan (#130149)</li>
+<li>Tilføjet ny kontrolplanbehandler (#129712)</li>
+<li>Tilføjet en ny Pytorch API <code>split_group</code> for at oprette en procesgruppe (#130507)</li>
+<li>Tilføj <code>bfloat16</code>-understøttelse til NAN-tjek (#131131)</li>
+<li>Aktiveret brugerdefineret arbejdsregistrering fra python i Functional Collective (#130354)</li>
+<li>Ikke fjernet kollektive ops i dce, da de har en bivirkning i det funktionelle kollektiv (#131023)</li>
+<li>Brugt flydetensor til <code>ProcessGroupNCCL</code> barriere <code>all-reduce</code> (#132701)</li>
+<li>Indstil en kortere timeout for hjerteslagsregistrering for at undgå race med <code>ProcessGroupNCCL</code> watchdog timeout (#133028)</li>
+<li>Fik det til ikke at kalde <code>ncclCommAbort</code>, hvis comm ikke er initialiseret (#133630)</li>
+<li>Fik det til ikke at udsende unikt id under en split (#133962)</li>
+<li>Afstemt barriere og NaN-tjek (#134707)</li>
+<li>Udløser gil lock under ivrig init (#134779)</li>
+<li>Forbedret logik til at udlede enhed for barriere (#134617)</li>
+</ul>
+<h4>DeviceMesh</h4>
+<ul>
+<li>Tilføjet understøttelse af ikke-kontinuerlig udskæring (#132310)</li>
+</ul>
+<h4>Dtensor</h4>
+<ul>
+<li>Flyttet <code>DTensor</code> til offentligt navneområde (#134203)</li>
+<li>Lavede <code>slice_backward</code> til at bruge op-strategi (#130287)</li>
+<li>Forbedret <code>from_local</code> API med run_check (#130289)</li>
+<li>Tilføjet et par dunder-metoder til punktvise ops (#130754)</li>
+<li>Tilføjet naiv understøttelse af <code>nn.init.orthogonal_</code> (#132104)</li>
+<li>Tilføjet support til brugerdefineret op-registrering (#131108)</li>
+<li>Tilføjet flere foreach ops til understøttede sharding rekvisitter (#132066)</li>
+<li>Tilføjet naiv replikatstrategi for flere diagonale operationer (#132201)</li>
+<li>Omskrev redistribute-algoritmen til multi-dim mesh (#131210)</li>
+<li>Tilføjet manglende alle til offentlige moduler (#133305)</li>
+<li>Gjorde DTensor-sharding-udbredelse til <code>scaled_dot_product_efficient_attention</code> og <code>scaled_dot_product_flash_attention</code> mere konservativt cachelagret (#134146)
+<ul>
+<li>Udvidet implicit replikering for at replikere <code>DTensor</code> for foreach operations, så modellen ikke behøver at være fuldt udbygget, når du bruger 2D (#134551)</li>
+<li>Tilføjet gradient scaler til <code>DTensor</code> (#132816)</li>
+</ul>
+</li>
+</ul>
+<h4>DistributedStateDict (DSD)</h4>
+<ul>
+<li>Beholdt 'exp_avg' som <code>DTensor</code> efter <code>torch.distributed.checkpoint.state_dict.set_optimizer_state_dict</code> (#128004)</li>
+<li>Korrekt håndterede delte parametre for optimizer <code>state_dict</code> (#128685)</li>
+</ul>
+<h4>FullyShardedDataParallel (FSDP)</h4>
+<ul>
+<li>Integrerede enheds-agnostiske API'er i FSDP-bibliotek (#134337)</li>
+<li>Lavet <code>clip_grad_norm_</code> normberegningsorden deterministisk (#134673)</li>
+<li>Castede input args med <code>dataclass(frozen=True)</code> (#135067)</li>
+<li>Undgået GPU-synkronisering ved at genbruge præ-allokeret Zero Tensor (#128069)</li>
+</ul>
+<h4>fuldt_shard (FSDP2)</h4>
+<ul>
+<li>Inkluderet modul FQN i <code>FSDPParamGroup</code> <code>record_functions</code> (#128624)</li>
+<li>Tilføjet API'er til eksplicit fwd/bwd-forhentning (#128884)</li>
+<li>Tilføjet <code>set_post_optim_event</code> (#128975)</li>
+<li>Kørte reducere-spredning kopiering i standard stream (#129721)</li>
+<li>Afslappet <code>contract</code> for at tillade <code>Sequence[nn.Module]</code> (#127773) (#130947)</li>
+<li>Tilladt <code>List[nn.Module]</code> som arg (#130949)</li>
+<li>Bevaret <code>fsdp.set_ op</code> gennem sænkning (#130786)</li>
+<li>Tilføjet <code>set_reduce_scatter_divide_factor</code> (#129286)</li>
+<li>Tilføjet hpu-enhed til <code>_get_remote_device_str</code> (#132120)</li>
+<li>Tilføjet repr til <code>FSDPParamGroup</code> og <code>FSDPParam</code> (#132350)</li>
+<li>Tilføjet manglende event-vent (for fremtiden) i FSDP2 (#132568)</li>
+<li>Lad <code>fsdp.set_</code> formidle til funktionalisering, at den muterer lagring (#132322)</li>
+<li>Aktiveret automatisk valg af standardenhed i FSDP-konstruktion. (#127609)</li>
+<li>Nulstil <code>FSDPParam.sharded_param</code> i <code>lazy_init</code> (#132954)</li>
+<li>Aktiveret HSDP + TP i FSDP2 (#133335)</li>
+<li>Tilføjet ivrig hurtigsti til fp32-&gt;bf16 param cast (#133369)</li>
+<li>Beholdt DTensor-parametre til <code>replicate</code> og <code>fully_shard</code> (#133059)</li>
+</ul>
+<h4>TorchElastic</h4>
+<ul>
+<li>Delt <code>TCPStore</code> som standard ved brug af <code>c10d_rendezvous_backend</code> (#128096)</li>
+<li>Brugte <code>wait</code> i stedet for <code>get</code> til butiksbarriere (#130148)</li>
+<li>Tilføjet manglende rangsporingsstøtte i barrieren inde i TorchElastic (#132818)</li>
+<li>Lavet lommelygtelastik behøver ikke at realisere <code>TCPStore</code>-backend-typen og stole på, at c10d beslutter, hvilken backend der skal bruges (#134882)</li>
+<li>Ingen signalhåndtering, når du er væk fra hovedtråden (#135088)</li>
+<li>Understøttet <code>local_addr</code> på tværs af alle rendezvous-implementeringer (#135262)</li>
+<li>Oprettede processer parallelt i <code>mp.start_processes</code> til <code>forkserver</code> (#134629)</li>
+</ul>
+<h4>TensorParallel(TP)</h4>
+<ul>
+<li>Forbedre <code>SequenceParallel</code> og dens dokumentation (#131346)</li>
+</ul>
+<h4>Rørføring</h4>
+<ul>
+<li>Understøttet separat <code>dw_runner</code> til PipelineStage (#128983)</li>
+<li>Understøttet vilkårlig trinrækkefølge på rækker (#128976)</li>
+<li>Understøttet W-handling for tidsplaner (#129233)</li>
+<li>Tilføjet til/fra CSV-format og forbedret repr (#129264)</li>
+<li>Implementeret fleksibel PP tidsplan (#129597)</li>
+<li>Ombestilt <code>_Action</code> fra <code>F1_1</code> til <code>1F1</code> (#129786)</li>
+<li>Tilføjet kun fremadrettet tidsplan (#132177)</li>
+<li>Tilføjet tidsplan <code>unshard/reshard</code> pass (#129810)</li>
+<li>Tilføjet tidsplan <code>send/recv</code> pass (#130378)</li>
+<li>Tilføjet <code>zb1p</code> tidsplan (#130210)</li>
+<li>Tilføjet <code>get_schedule_class</code> util (#132768)</li>
+<li>Tilføjet pytorch-native input/weight grad split (#132691)</li>
+<li>Tilføjet ZeroBubble tidsplan (#133467)</li>
+<li>Ublokeret nul-boble-komponering med DP (#134052)</li>
+</ul>
+<h3>Dynamo</h3>
+<ul>
+<li>Mere sporingsstøtte: (ikke-udtømmende liste) -
+<ul>
+<li>
+<ul>
+<li>Weakref objekter (#128533) -</li>
+</ul>
+</li>
+<li>Nogle sæt metoder (f.eks. <code>discard</code> (#133317), <code>intersection</code> (#130672), <code>remove</code> (#132943))</li>
+<li>Understøttelse af proxying af frosne dataklasser (#134846)</li>
+<li><code>inspect.signature.bind</code> (#132330) og <code>inspect.signature.Parameter</code> attributadgang (#134636)</li>
+<li><code>random.Random</code> objekter (#133725)</li>
+</ul>
+</li>
+<li>Brugerdefinerede metodebeskrivelser (#130159)
+<ul>
+<li><code>set</code> på <code>KeysView</code> (#131389)</li>
+<li><code>dict</code> konvertering af objekter afledt af <code>MutableMapping</code> (#131367), begrænsede underklasser af dict og OrderedDict (#132558)</li>
+<li><code>__contains__</code> på <code>__dict__</code> af brugerdefinerede klasser (#131378)</li>
+<li><code>abc.MutableMapping.get</code> (#132363)</li>
+<li><code>frozenset</code> (#134563)</li>
+<li>læsning af attributter fra pybind-objekter (#134630)</li>
+<li>klasser med brugerdefinerede <code>__new__</code> (#132977), <code>object.__new__</code> (#133746)</li>
+<li><code>torch.cuda.device</code> (#133385)</li>
+<li><code>id(Parameter)</code> (#130100)</li>
+<li><code>str</code> på UserDefinedObjectVariable (#130506)</li>
+<li><code>out</code>-variant tilpassede operationer, der returnerer Ingen (#129078)</li>
+<li><code>autograd.Function</code> <code>mark_non_differentiable</code> (#134087), <code>ctx.set_materialize_grads</code> (#133978)</li>
+<li>Bedre understøttelse af HuggingFace <code>ModelOutput</code> klasse (#127780)</li>
+</ul>
+</li>
+<li><code>mark_static</code> kan nu bruges på <code>nn.Module</code>s til at gøre int-attributter statiske (i stedet for automatisk dynamiske) (#134713)</li>
+<li>Spring billeder over rekursivt, når Dynamo-cache-grænsen er ramt (#135144)</li>
+<li>Konteksttip til backend-kompilere (#132860)</li>
+<li>Tilføj queue_callback() support (#126366)</li>
+<li>Undertryk vagter genereret af empty_strided i ir_node_to_tensor (#130431)</li>
+</ul>
+<h3>Eksporter</h3>
+<ul>
+<li>Effekttoken-understøttelse for TorchBind-opkald (#128397)</li>
+<li>Smukt print til unflatterer (#128617)</li>
+<li>Nedbrydningsstøtte til <code>export_for_training</code> (#128077, #129249, #134801)</li>
+<li>Tilføj CSE og SymInt compute optimering for at eksportere grafer (#130380)</li>
+<li>Tjek nodeskemaet for bivirkninger ved DCE-ing (#130552)</li>
+<li>Eksperimentel eksport af fælles grafer API (#128847)</li>
+<li>Serialisering af dynamiske former (#134718)</li>
+<li>Foreslåede rettelser til dataafhængige fejl i ikke-streng tilstand (#125378)</li>
+<li>Dræb tvungne specialiseringer, og foretrækker runtime asserts for dynamiske former (#130775, #132698)</li>
+<li>Fuld support for udvidelsesoperatører i de/serialisering (#130851)</li>
+<li>Håndter konserverede_ops fuldt ud med <code>run_decompositions()</code> (#130970, #131075)</li>
+<li>Tilføj <code>torch.amp.autocast_mode</code> som en højere ordens op-undergraf (#132677)</li>
+<li>Gør <code>ExportedProgram.validate()</code> offentligt vendt (#132777)</li>
+<li>Tillad strengoutput for eksporterede programmer (#132808)</li>
+<li>Bedre brugerfejlmeddelelser for dynamic_shapes-uoverensstemmelser (#132982)</li>
+<li>Tilføj et <code>“custom”</code>-metadatafelt på graf og nodeniveau (#131912)</li>
+<li>Tilføj et <code>getitem</code> deduplikeringspas (#133618, #134830)</li>
+<li>Gør <code>move_to_device_pass</code> offentligt vendt (#134263)</li>
+<li>Gør <code>while_loop</code> højere-orden-op offentligt vendt (#128562)</li>
+<li><code>TORCHEXPORT_EXTENDED_DEBUG_CURRENT_LOC=1</code>-flag til linje-for-linje debugging i ikke-streng tilstand (#134298)</li>
+<li>Understøtter <code>aten.full.default</code> og <code>aten.full_like.default</code> (#130639)</li>
+<li>Håndter python liste tilføje, liste tilføje, <code>aten.to.dtype</code> + <code>mutation_op</code> mønster til TSConverter (#132529)</li>
+<li>Kvantiseret ops til standard ops pass. (#133026)</li>
+<li>Føj <code>InterpreterModule</code> til trace_rules (#132949)</li>
+<li>Tilføj <code>tracing_mode</code>-understøttelse til TorchBind (#129586)</li>
+<li>Inline True branch for torch.cond, når prædikatet er en Python konstant (#130493)</li>
+<li>Understøtter ikke-backed SymBool-indgange til torch.cond (#133589)</li>
+<li>Understøtter <code>set_grad_enabled</code> højere-ordens-op i dynamo for at muliggøre re-tracing (#134281)</li>
+</ul>
+<h3>For hver frontend</h3>
+<ul>
+<li>Øg pariteten for dtype-understøttelse for <code>_foreach_sigmoid</code> og <code>_foreach_lgamma</code> (#134253, #134344)</li>
+</ul>
+<h3>Fx</h3>
+<ul>
+<li>Brug to_dtype node og const foldning i convert fp32 til fp16 fx pass (#127829)</li>
+<li>Tilføj decomposition_table som et arg til <code>get_isolated_graphmodule</code> (#130886)</li>
+<li>Understøtter <code>meta[&quot;val&quot;]</code>, der er en dict, for triton kerner og for partitioneren (#132466)</li>
+<li>Tillad SymInt-input for torch.fx genplaceringspas (#133178)</li>
+<li>Tilføj <code>max_acc_splits</code> (#133041, #133724)</li>
+<li>Opdater kildematcher for at bruge torch_fn (#133642)</li>
+<li>Indstil maksimalt antal advarsler under <code>fx.Graph.lint</code> (#135069)</li>
+<li>Graftryk:
+<ul>
+<li>Skift farvet logning til kun at være slået til, hvis der udskrives til interaktiv terminal (#128874)</li>
+<li>Print float med fuld præcision, afkort ikke (#130027)</li>
+<li>Gem DOT-fil med graf i stedet for SVG til GraphTranformObserver (#128634)</li>
+<li>Tilføj normalize_args constructor argument til FxGraphDrawer (#130348)</li>
+<li>Vis størrelse/skridt for alle tensorer i <code>python_code(verbose=True)</code> (#132192)</li>
+</ul>
+</li>
+<li>Ret py codegen for at slette værdier, der ikke har nogen brugere (#131028)</li>
+<li>Udbred sparsomhed i fx graf (#131920)</li>
+</ul>
+<h3>Induktor</h3>
+<ul>
+<li>Induktorvinduer understøtter forbedringer (#134772, #133921, #131767, #131980, #132025, #132326, #132533, #132491, #132630, #132848, #132841, #132831, #132841, #132841, #132831, #134033. #134221, #132387, #132394, #132571, #134365)</li>
+<li>Autoheuristiske forbedringer (#130304, #133608, #131610, #132685, #131615, #131714, #131710)</li>
+<li>ROCm-understøttelse: aktiver dynamiske former for CK-backend (#133285)</li>
+<li>ppc64le: VSX-understøttelse af induktor (#132746)</li>
+<li>Tilføj en mulighed for at ekskludere CPU-omkostninger ved hjælp af <code>do_bench_using_profiling</code> i <code>TORCHINDUCTOR_PROFILE</code> (#133523)</li>
+<li>Tilføj trådblokeringskonfiguration <code>TORCHINDUCTOR_CPP_GEMM_THREAD_FACTORS</code> (#132730)</li>
+<li>FlexAttention-forbedringer (#133019, #132015, #133159, #134065, #134351, #133836, #133664, #132157, #131559, #132547, #131405, #131405, #131405, #131405, #131405, #131405, #131405, #131405, #133836 #134055)</li>
+<li>Gør config.autotune_remote_cache til en tre-vejs mulighed (#132285)</li>
+<li>Tilføj konfigurationsmulighed for at tvinge højere dimensionelle fliser (#132937)</li>
+<li>Tilføj torch.save() for individuel mellemtensor (#133871)</li>
+<li>Tilføj induktorkonfiguration: masked_vec (#134566)</li>
+<li>Tilføj dynamiske former til combo_kenel/foreach_kernel (#134477)</li>
+<li>Tilføj Inductor config for standard skridtadfærd (#135238)</li>
+<li>Tillad eventuelt polstring på ikke-GPU-enheder (#135280)</li>
+<li>Få konv. skabelon til at fungere med dynamisk skridt/polstring (#132938)</li>
+<li>Tilføjer en print_readable funktion til unflattener for bedre debug output, hvilket forbedrer læsbarheden af modulstrukturen.  (#128617)</li>
+<li>Tilføjer logning for statiske inputindekser i CUDAGraphs for at hjælpe med fejlfinding.  (#132726)</li>
+<li>Forbedrer afsendelseslogik for vektoriserede instruktionssæt i CPU-kode.  (#128320)</li>
+<li>Tilføjer en formegenskab til mellemliggende repræsentationsknuder for bedre formslutning.  (#127818)</li>
+<li>Understøtter omfattende polstring til tensoroperationer, hvilket øger fleksibiliteten i polstringsskemaer.  (#128555)</li>
+<li>Reducerer overflødig maskehåndtering i Triton-kodegenerering.  (#128518)</li>
+<li>Forbedrer fusionslogfiler ved at gøre det nemmere at tilskrive noder til aten-grafen, hvilket hjælper med fejlfinding og justering af ydeevne.  (#127159)</li>
+<li>Sikrer at mixed_mm-operationer kun er aktiveret, når der castes fra en lavere bitbreddetype til en højere, og undgår unødvendige typekonverteringer.  (#128899)</li>
+<li>Gør det muligt for flere arbejdere at fungere korrekt, hvis den anvendte metode er underproces.  (#129002)</li>
+<li>Vedtager fremtidige annoteringer for bedre typeantydninger og vedligeholdelsesmuligheder i induktorens skemalægger og IR.  (#128892)</li>
+<li>Flytter automatisk tuning for Triton-kerner til en separat blok for bedre ydeevneisolering.  (#129057)</li>
+<li>Forbedrer foldningsudvidelse ved at tilføje et size_hint for at optimere hukommelsesallokering.  (#129631)</li>
+<li>Skifter Halide-kodecachen til den nye cpp_builder-ramme for bedre kompileringsunderstøttelse.  (#129441)</li>
+<li>Refactors GEMM-skabelon til eksplicit at videregive vægtdatatypen.  (#129221)</li>
+<li>Introducerer hjælpefunktioner til at konvertere score_mod til block_mask i FlexAttention.  (#129909)</li>
+<li>Opdaterer HalideCodeCache for at bruge den nye cpp_builder-ramme til forbedret funktionalitet.  (#130146)</li>
+<li>Begrænser funktioner i hver operation, når den er afhængig af flere underkerner for at forbedre konsistensen.  (#130046)</li>
+<li>Introducerer forbedrede metoder til at generere runtime-tjek for symbolske dimensioner.  (#130220)</li>
+<li>Tilføjer en kontrol for at kontrollere, om FX-grafen, der returneres af aot_compile, er en tupel.  (#129824)</li>
+<li>Tilføjer understøttelse for at overføre et modulkort til Triton make_ir API for bedre modularitet.  (#134774)</li>
+<li>Fjerner VecChecker og implementerer et fallback for ikke-understøttede vektoroperationer med en skalar loop.  (#134569)</li>
+<li>Genererer en reindexer for hver epilogue_node i C++ induktoroperationer.  (#134984)</li>
+<li>Tilføjer en padding_value for grænsekontrollerede belastninger i FlexAttention, hvilket forbedrer belastningsoperationer i hjørnetilfælde.  (#134573)</li>
+<li>Forbedrer den måde, argumentnavne bruges som nøgler i konstant- og signaturordbøger for bedre konsistens.  (#135170)</li>
+<li>Fjerner &quot;spawn&quot; som en mulighed for parallel kompilering for at undgå problemer med visse platforme.  (#130746)</li>
+<li>Introducerer en heuristik til at bestemme, om polstring skal anvendes før matrixmultiplikationsoperationer.  (#128643)</li>
+<li>Introducerer induktorspecifikke tællere i FX-grafcachen for bedre debugging og ydelsessporing.  (#130635)</li>
+<li>Tilføjer en tæller for num_matches_for_scatter på konstante tensorer til de cachelagrede metrics.  (#130843)</li>
+<li>Problemet Lift inductor sænkninger for takkede &lt;-&gt; polstrede tætte kerner introducerer sænkninger til konverteringer mellem takkede og polstrede tætte tensorer, der understøtter operationer som _jagged_to_padded_dense_forward og _padded_dense_to_jagged_forward. Dette forbedrer PyTorchs evne til at håndtere uregelmæssige tensorstrukturer effektivt, især i opgaver som naturlig sprogbehandling, hvor udfyldning er almindelig.(#125968)</li>
+<li>Problemet Add BackendFeature gating introducerer en mekanisme til gate backend-funktioner i PyTorchs induktor baseret på tilgængeligheden af specifikke backend-kapaciteter. Dette sikrer, at operationer, der kræver specialiseret backend-support, kun aktiveres, når disse funktioner er til stede, hvilket forbedrer kompatibiliteten og stabiliteten.  (#128266)</li>
+<li>Problemet Understøttelse af yderligere løftede konstanter, der leveres til konstant foldning, forbedrer AOTInductors konstante foldning ved at tillade, at yderligere løftede konstanter fra grafer inkluderes. Denne opdatering forbedrer kompatibiliteten ved brug af løftede grafer i konstante foldeprocesser, især med split_const_gm-funktionen.  (#130743)</li>
+<li>Problemet Beregn q_num_blokke fra kv_num_blokke, hvis q_num_blokke ikke sendes i opdaterer logikken i flex_attention til at beregne q_num_blokke fra kv_num_blokke, når q_num_blokke ikke er eksplicit angivet, hvilket sikrer ensartet adfærd på tværs af forskellige inputkonfigurationer. (#130809)</li>
+<li>Problemet Fjern statisk parametertælling, hvis inlining af NN-moduler eliminerer behovet for statisk parametertælling ved inlining af neurale netværksmoduler i induktor-backend. Dette forenkler logikken for håndtering af parametre og forbedrer ydeevnen ved at springe unødvendig optælling over. (#130503)</li>
+<li>Problemet Brug get_reduction_combine_fn til reduktionsops opdaterer Halide-backend ved at introducere en funktion, der bestemmer, hvordan reduktioner kombineres under beregning, hvilket forbedrer klarheden og effektiviteten af ​​reduktionsoperationer i backend. (#130212)</li>
+<li>Problemet Brug 0D skalære input/outputs gør det muligt for Halide-backend at håndtere 0-dimensionelle skalar input og output, der løser problemer relateret til skalar operationer i Halide integrationen med PyTorch. (#130129)</li>
+<li>Problemet Change the schema of QLinear Binary ændrer skemaet for bedre at understøtte de tilsvarende GEMM-skabeloner, hvilket gør det nemmere at håndtere autotuning ved at omarrangere tensor-input. (#129049)</li>
+<li>Problemet Dimensionsbaseret indeksering for halogenide-backend ændrer indekseringen i den genererede Halide-kode til at være dimensionsbaseret i stedet for 1D-baseret, hvilket løser flere fejl og ydeevneproblemer relateret til indeksering i PyTorchs Halide-backend. (#129026)</li>
+<li>Problemet Brug _unsafe_masked_index i masked_scatter-dekomponering opdaterer masked_scatter-operationen ved at bruge funktionen _unsafe_masked_index i dens nedbrydning, hvilket forbedrer ydeevnen og pålideligheden.(#123667)</li>
+<li>Problemet Kun autotune på kompileringstidspunktet, når det er aktiveret via config, sikrer, at autotuning i AOTInductor kun forekommer, når det udtrykkeligt er aktiveret via konfiguration, hvilket forhindrer utilsigtet autotuning under udførelse, medmindre det er angivet. (#129413)</li>
+<li>Problemet Juster efficient_conv_bn_eval_graph for inlining ændrer inliningen af efficient_conv_bn_eval_graph-funktionen for at forbedre udførelsen under evaluering i PyTorch, især for indbyggede neurale netværksmoduler. (#128878)</li>
+<li>Problemet Gør config.fx_graph_remote_cache til en switch med tre værdier introducerer en konfigurationsmulighed, der tillader, at fx_graph_remote_cache indstilles som True, False eller None, hvor None deaktiverer det for OSS (open source-software), men aktiverer interne konfigurationer for JK. (#128628)</li>
+<li>Aktiverer GraphTransformObserver til induktor-backend.(#127962)</li>
+</ul>
+<h3>mps</h3>
+<ul>
+<li>[MPS] Tilføj metal-implementering af exp op (#128421)</li>
+<li>[MPS] Tilføj lu_factor i MPS (#99269)</li>
+<li>[MPS] Tilføj understøttelse af autocast i MPS (#99272)</li>
+<li>[MPS] Tilføj understøttelse af autocast i MPS (#99272)</li>
+<li>[MPS] Aktiver MPS mm fra macOS &gt;= 14.4 (#133494)</li>
+<li>[MPS] Tilføj understøttelse af autocast i MPS (#99272)</li>
+<li>[MPS] Tilføj int4mm vægtpakning mps kerne og forbedret int4mm shader (#128965)</li>
+<li>[MPS] Fast math env var (#129007)</li>
+<li>[MPS] Kontroller og fejlmeddelelse for ingen understøttelse af konv. med output_channels &gt; 2^16 (#129484)</li>
+<li>[MPS] Tilføj tensor_lr-overbelastninger til fused adam &amp; adamw (#129451)</li>
+<li>[MPS] Tilføj SDPA-implementering (#131362)</li>
+<li>[MPS] Tilføj native implementering til shift-operationer (#131813)</li>
+<li>[MPS] Tilføj native strided API til MPSNDArray startende med macOS 15 (#128393)</li>
+</ul>
+<h3>nn</h3>
+<ul>
+<li>Lavet nn.Module state_dict load_state_dict pre-hook og state_dict post-hook public (#131690)</li>
+<li>Tilføj deterministisk understøttelse i nn.functional.interpolate til XPU (#129864)</li>
+<li>Tilføj batching-regel for sdpa_math, sdpa_efficient_attention forward, cudnn og flash opmærksomhed (#133964)</li>
+<li>Understøtter <code>nn.Module.mtia()</code> (#131499)</li>
+</ul>
+<h3>Optim</h3>
+<ul>
+<li>Flyt fused optimizers param's enhedstjek til senere i <code>_init_group</code> for at tillade bedre fejlkontrol i flere tilfælde (#131153)</li>
+<li>Opdater indtastning og 1-element check for tensor lr support på alle optimizere (#131065)</li>
+</ul>
+<h3>Optimizer-frontend</h3>
+<ul>
+<li>Ret fake_tensor m/ non-view tensor (#132050)</li>
+<li>[BE][optim] Få ophavsretten til at genkende eksporterede symboler (#135043)</li>
+</ul>
+<h3>Profiler</h3>
+<ul>
+<li>[Memory Snapshot] Flyt brugerdefinerede annoteringer til Native Caching Allocator (#130964)</li>
+<li>[Memory Snapshot] Tilføj recordAnnotations for at fange record_function annotations (#129072)</li>
+</ul>
+<h3>Python Frontend</h3>
+<ul>
+<li>Forbedre fejlmeddelelsen for weights_only torch.load (#129705)</li>
+<li>Tilføj ny blokeringsliste for vægt_kun belastning for at forhindre, at nogle moduler bliver godkendt (#131259)</li>
+<li>Få PyTorch argparser til at forstå pythons &quot;komplekse&quot; type (#129580)</li>
+<li>Tillad at registrere &quot;faldback&quot; til torch.library (#131707)</li>
+<li>Flyt module_tracker til generelt logningssystem, når du rapporterer forvirret hierarki (#134467)</li>
+<li>Gør <code>torch.serialization.set_default_mmap_options</code> brugbar som kontekstadministrator (#134371)</li>
+</ul>
+<h3>Kvantisering</h3>
+<h4>PT2E kvantisering</h4>
+<ul>
+<li>Understøtter <code>set_module_name_qconfig</code> i X86InductorQuantizer (#126044)</li>
+<li>Aktiver PT2E symmetrisk dynamisk kvantisering i metadataportering (#124615)</li>
+<li>Rette tilføje annotering med konstant (#132092)</li>
+<li>Ret Maxpool2d share kvantiseringsparametre (#132704)</li>
+<li>Ret getattr til kvantisering af konstanter (#132705)</li>
+<li>Brug returneret model fra Quantizer.transform_for_annotation i prepare_pt2e (#132893)</li>
+</ul>
+<h4>Observatører</h4>
+<ul>
+<li>Reparer kantsager til HistogramObserver (#129387)</li>
+<li>Hjørne-case-fix for upscale_histogram i den nye HistogramObserver (#130316)</li>
+</ul>
+<h4>Eksporter IR-migrering</h4>
+<ul>
+<li>Ret batchnormmønstermatch i kvantisering (#134157)</li>
+<li>Fix getitem eksisterer ikke (#134259)</li>
+<li>Rette test for quantized_decomposed.quantize_per_tensor-dekomponering (#134525)</li>
+</ul>
+<h4>Andre</h4>
+<ul>
+<li>Aktiver torch.empty for float8 dtypes på cpu i deterministisk tilstand (#128744)</li>
+<li>Reparation af equalize med tre ting og forbedring af funktionaliteten (#124632)</li>
+<li>Ret advarslen for katteoperatører med samme qparams (#133999)</li>
+</ul>
+<h3>Releng</h3>
+<ul>
+<li>Opdater NCCL til 2.21.5 (#124014)</li>
+<li>Opdater cuSPARSELt til v0.6.2 (#134022)</li>
+<li>Opdater CI/CD til CUDA 12.4.1 (#132202, #125944)</li>
+<li>[ROCm] opgradere CI/CD til 6.2, triton-rocm forbedringer.  (#132875, #133238, #128525, #131637, #129361, #129480, #128873, #127947, #129094)</li>
+<li>Migrer conda, manywheel, libtorch Docker billeder bygget fra pytorch/builder til pytorch/pytorch. (#129022, #132410, #133699, #133709)</li>
+<li>Migrer natlige CD builds til flygtige løbere (#134469, #134380, #134367, #134463, #134473)</li>
+</ul>
+<h4>Infrastruktur</h4>
+<ul>
+<li>Fjern brug af Rockset som opbevaring til fordel for AWS (#129503, #129594, #129544, #130153, #130168)</li>
+<li>Migrerede pytorch/pytorchs CI til at køre på hardware ejet af Linux Foundation (#129246, #129462, #129746, #133225, #133232, #133320, #133124, #133457, #1342307, #1342309, #1342309, #1342309 #129612, #131325, #131188, #128969, #128985, #129679, #129977, #131955, #132870, #131472, #134128)</li>
+<li>Opgraderet CI Linux-løberne til at bruge Amazon Linux 2023 AMI (#128619, #132918, #131792, #134355, #131246, #131514, #131485, #131677, #1311373, #136,307, #131,307, #136, #133352, #133469, #133355, #133641, #134116, #131821, #131250)</li>
+</ul>
+<h3>XPU</h3>
+<h4>Intel GPU Backend for Inductor</h4>
+<ul>
+<li>Generaliser GPU-typen til Intel GPU og CUDA til Inductor Triton-backend (#132740)</li>
+<li>Initialiser AOTInductor-understøttelse for Intel GPU ved at understøtte lager SPIR-V binær filoutput fra Intel Triton. (#130849)</li>
+<li>Håndter device_put op i konstant foldning. (#130824)</li>
+<li>Støtte reduktion split. (#129120)</li>
+<li>Tilføj ny prop til _XpuDevicePropertie til triton gemm-optimering (#131738)</li>
+</ul>
+<h4>Intel GPU ATen Operation</h4>
+<ul>
+<li>Tillad XPU-enhed i kopi, cdist, index_put_impl (#130088)
+<ul>
+<li>Tilpasset XPU-adfærd i indeksering, gruppenorm (#134453)</li>
+<li>Aktiver kodegen til Intel GPU (#130082)</li>
+<li>Aktiver Dispatch Stub-understøttelse for Intel GPU (#130019)</li>
+<li>Forbedre stabiliteten af den komplekse delekode (#134647)</li>
+<li>Tilføj understøttelse af XPU-akkumuleringstype (#128579)</li>
+</ul>
+</li>
+</ul>
+<h4>Intel GPU Runtime og generalisering</h4>
+<ul>
+<li>Enhedsbeskyttelseskodegen til XPU (#133980)</li>
+<li>Refactor caching enhed allokator utils (#130923)</li>
+<li>Refactor cached tensor mere generisk (#129359)</li>
+<li>Forfin logikken i enhedskonstruktionen, når kun enhedsindeks er givet (#129119)</li>
+<li>XPUHooksInterface arver fra AcceleratorHooksInterface (#129463)</li>
+<li>Tilføj XPU-hukommelsesrelaterede API'er (#129919)</li>
+<li>Tilføj xpu til getAccelerator (#129205)</li>
+</ul>
+<h3>Nested-Tensor Frontend</h3>
+<ul>
+<li>Baglæns understøttelse af unbind() med NJT (#128032)</li>
+<li>Baglæns understøttelse af cat() med NJT (#132076)</li>
+<li>Baglæns understøttelse af chunk() på ikke-batch, ikke-jagged dimensioner for NJT'er (#132193)</li>
+<li>Understøtter lineær bagud for NJT med dæmpning &gt; 3 (#129393)</li>
+<li>Accepter min/maks. sekvenslængde i nested_tensor_from_jagged()-konstruktør (#130175)</li>
+<li>Understøtte sumoperator langs den takkede dimension for NJT'er (#130425)</li>
+<li>Støt gennemsnitlig operatør langs den takkede dimension til NJT'er (#131132)</li>
+<li>Understøtter permute() for NJT (#135336)</li>
+<li>Understøttelse af dtype-konverteringer til NJT (#134164)</li>
+<li>Understøttelse af copy_() når formen er identisk for NJT'er (#132193)</li>
+<li>Implementer 2D-version af masked_select() til NJT'er (#133889)</li>
+</ul>
+<h3>cuDNN</h3>
+<ul>
+<li>[cuDNN][64-bit indeksering] cuDNN v9.3+ understøtter ikke-batch-opdelingbare foldninger med &gt; 2**31 elementer (#134890)</li>
+<li>cuDNN understøtter nu foldninger med rumlige dimensioner, der kræver 64-bit indeksering. Tidligere ville dette falde tilbage til en native im2col eller vol2col stil implementering, der var meget hukommelsesineffektiv og førte til OOM'er.</li>
+</ul>
+<h3>Sparsom frontend</h3>
+<ul>
+<li>Tilføj halvdel for sparse.mm reduktion på CPU (#133672)</li>
+<li>Tilføj delvis understøttelse af COO/CSR/CSC/BSR/BSC-repræsentation i sporet graf (#132690, #134037, #133371, #129983)</li>
+</ul>
+<h3>ONNX</h3>
+<ul>
+<li>Lazy-import <code>onnxruntime</code> (#134662)</li>
+<li>Tilføj upsample trilineær for at springe dekomp. over (#128259)</li>
+<li>Tilføj onnx::Gelu-understøttelse til version 20 (#128773)</li>
+</ul>
+<h3>ROCm</h3>
+<ul>
+<li>Tilføj warpSize til torch.cuda.get_device_properties (#128449)</li>
+</ul>
+<h2>Fejlrettelser</h2>
+<h3>Autograd frontend</h3>
+<ul>
+<li>Ret tilfælde, hvor gemte tensorer er forkert delt versionstæller (#128545)</li>
+<li>Fastgør gevindsikkerheden på <code>torch.autograd.graph.register_multi_grad_hook</code> (#132055)</li>
+<li>Ret PyObject-referencetælling af <code>torch.autograd.graph.saved_tensors_hooks</code> (#131700)</li>
+<li>Opdater <code>torch.autograd.graph.saved_tensors_hooks</code> for ikke at løsne sig ved udpakning af tensorer, der ikke kræver graduering (#127959)</li>
+<li>Ret enhedsudbredelse for <code>torch.utils.checkpoint</code> (#128671)</li>
+</ul>
+<h3>Komposterbarhed</h3>
+<ul>
+<li>Ret interaktion mellem <code>torch.conj()</code> tensorunderklasser og skalære tensorer (#131482)</li>
+<li>Bedre understøttelse af komplekse tal til aliasing af prim-operatorer (#132699)</li>
+<li>AOTDispatcher er en komponent i torch.compile-stakken, der er ansvarlig for at fange en graf over normaliseret/funktionaliseret ATen IR samt at fange baglæns. Et par fejlrettelser i denne udgivelse:
+<ul>
+<li>Korrekt bump versionstæller på inputmutationer i inferensgrafer (#131665)</li>
+<li>Sørg for, at grafinputmutationer bagud forbliver i baglænsgrafen efter partitionering (#129130)</li>
+</ul>
+</li>
+<li>Dynamiske former
+<ul>
+<li>Generer ikke -1* i SymPy-udtryk ved kanonisering (#128411)</li>
+<li>Tilføj FloatPow i den symbolske formbeskyttelseslukning (#129857)</li>
+</ul>
+</li>
+<li>Føj FloatTrueDiv og ToFloat til SYMPY_INTERP (#128418)
+<ul>
+<li>Ret symbolsk indlejret int-udskrivning (#131916)</li>
+</ul>
+</li>
+</ul>
+<h3>Cuda</h3>
+<ul>
+<li>[CUDA][Pooling] Ret 64-bit indeksering i <code>avg_pool_2d</code> baglæns forsøg 2 (#129818)</li>
+<li>rettelser (#124582, #128483)</li>
+<li>Tilføj gevindhegn til 2-trins reduktion for korrekt skrivesynlighed (#128455)</li>
+<li>[cuDNN][SDPA] Begræns cuDNN SDPA head-dim til 128 (#130494)</li>
+<li>eksponer host_emptyCache for python, ret en fejl i at frigøre cudaHostRegist... (#134919)</li>
+</ul>
+<h3>Distribueret</h3>
+<h4>Distribueret kontrolpunkt</h4>
+<ul>
+<li>Opdater _all_gather_keys utils funktion til at udlede verdens størrelse baseret på input proces gruppe. (#135045)</li>
+<li>Reparer ikke-tensor-objekter, der ikke indlæses korrekt under kontrolpunktbelastninger. (#129398)</li>
+<li>Ret meta-tensorer, der ikke bliver belastet under kontrolpunktbelastninger. (#133256)</li>
+</ul>
+<h4>c10d</h4>
+<ul>
+<li>Rettede <code>commSplit</code>-fejl ved at få hver rang kaldet, selvom den er uden farve (#128459)</li>
+<li>Sørget for, at den aktuelle enhed er korrekt i <code>torch.distributed.barrier()</code>'s <code>streamSynchronize</code> (#129908)</li>
+<li>Tilføjet flag for at kontrollere, hvilken rang der skal udføre NaN-tjek (#134345)</li>
+<li>Indstil den korrekte enhed til CUDA-skærme (#134357)</li>
+<li>Rettet p2p gruppe commsplit (#128803)</li>
+<li>Rettet korrupt log på grund af uint_8-udskrivning som char (#130184)</li>
+<li>Rettede et problem, hvor <code>ENABLE_INTRA_NODE_COMM=1</code> + flere procesgrupper fører til fejl (#130269)</li>
+<li>Rettede et problem, hvor inputcheck mislykkedes, når du kører all-reduce på undergrupper (#130492)</li>
+<li>Rettede nogle problemer i two-shot <code>all-reduce</code> (#131244)</li>
+<li>Fast <code>split_group</code>-brug, når der er en enkelt rang (#131824)</li>
+<li>Fast fjernadresse i <code>TCPStore</code> (#131773) (#131913)</li>
+<li>Rettede en getenv-segfault på grund af et kapløb om at få nccl-version (#133744)</li>
+<li>Ændret kollektiv for at tage en liste over tensorer ind, så det fungerer fuldt ud for alle kollektiver (#135049)</li>
+</ul>
+<h4>CPU-profiler til distribueret</h4>
+<ul>
+<li>Fast input/output dimension overløb (#134360)</li>
+</ul>
+<h4>DSD</h4>
+<ul>
+<li>Deaktiveret 2D state_dict midlertidigt, før funktionen er helt klar (#129519)</li>
+</ul>
+<h4>DeviceMesh</h4>
+<ul>
+<li>Fast replikat med <code>DeviceMesh</code> initialisering (#133024)</li>
+</ul>
+<h4>DTensor</h4>
+<ul>
+<li>Rettet <code>foreach_norm</code>, når ord er 2 (#130753)</li>
+<li>Rettet <code>_MaskPartial</code>, når flere indlejringer eksisterer side om side (#131264)</li>
+<li>Rettede fejlen, hvor Sharding Prop-cachen forkert blev delt mellem flertrådede ProcessGroup i test (#134509)</li>
+</ul>
+<h4>FSDP2</h4>
+<ul>
+<li>Fast <code>unshard</code> uden doven init (#129241)</li>
+</ul>
+<h4>TensorParallel(TP)</h4>
+<ul>
+<li>Rettet <code>loss_parallel</code> med BF16 logits (#130550)</li>
+</ul>
+<h4>RPC</h4>
+<ul>
+<li>Fixed Distributed EventList-brug (#132448)</li>
+</ul>
+<h3>Dynamo</h3>
+<ul>
+<li>Kør ikke standard gemte tensorkroge under sporing (#123196)</li>
+<li>Gør <code>.data</code> mutationer usynlige for autograd (#131403)</li>
+<li>Spring ramme over, hvis <code>TorchDispatchMode</code> er aktiveret (#131828)</li>
+<li>Sørg for, at <code>nn_module_stack</code> er den samme, når du indsætter indbyggede <code>nn.Module</code>'er (#128295)</li>
+<li>Kompileret autograd fejlrettelser:
+<ul>
+<li>brug samme grafnodenavne som AOTDispatcher (#133148)</li>
+<li>match ivrig adfærd for <code>post_acc_grad_hook</code>s (#134205) og <code>ctx.saved_variables</code> (#134286)</li>
+<li>fejl i stedet for dødvande på reentrant autograd (#134530)</li>
+<li>match ivrig adfærd for inplace-fritliggende aktiveringer (#134186)</li>
+</ul>
+</li>
+<li><code>OptimizedModule.training</code> flag spejler nu det indpakkede modul. (#131546)</li>
+<li>Rettelser til undtagelseshåndtering (#131795, #131801, #132425)</li>
+<li>Ret indeksering og udskæring af intervaller (#128567)</li>
+<li>Opret listeudsnit som nye lokale objekter (#132912)</li>
+<li>Håndter uendelig <code>map</code>/<code>zip</code> og returner <code>map</code>/<code>zip</code> i stedet for en tupel (#135074)</li>
+<li>Beskyt korrekt på tensorunderklasser (#130780)</li>
+<li>Registrer alle entrypoint-backends ved første forsøg til <code>list_backends</code> (#132546)</li>
+<li>Cache attr_proxy for nn_module attribut for at rette fejl i guard check (#130280)</li>
+</ul>
+<h3>Eksporter</h3>
+<ul>
+<li>Fix unflatterer for ubrugte input/outputs + <code>preserve_module_call_signature</code> (#128260)</li>
+<li>Bevar <code>.requires_grad</code> på FakeTensors i grafmetadata (#128656)</li>
+<li>Håndter deduplikerede SymInt-beregningsknuder ved unflatning (#129153)</li>
+<li>Håndter muteret FakeScriptObject-tilstand, når det genbruges i <code>aot_export</code> (#128844)</li>
+<li>Ret uoverensstemmelse i FakeMode for eksport af fælles grafer API (#129421)</li>
+<li>Undlad at DCE bivirkninger af tilpassede funktioner (#129680, #130970)</li>
+<li>Ret FakeMode-detektion for 0-input grafer (#129928, #131995)</li>
+<li>Tillad kwargs til træning af IR (#130553)</li>
+<li>Ret konstanter og ikke-vedvarende buffere til træning af IR (#130864)</li>
+<li>Fix trænings-IR for 0-input grafer (#130990, #133031)</li>
+<li>Forbedre bevaring af output node metadata for streng tilstand (#131706)</li>
+<li>Bevar autograd tilstand ved sænkning til inferens IR (#131988)</li>
+<li>Bevar <code>source_fn_stack</code> til træning af IR (#132033)</li>
+<li>Bevar <code>.requires_grad</code> for ikke-udjævnede parametre (#134353)</li>
+<li>Bevar <code>aten::to</code> til træning af IR (#134622)</li>
+<li>Fejl ude ved eksport af ScriptModule (#135302)</li>
+<li>Ret advarsel for ComposeImplicitAutograd brugerdefinerede ops i pre-dispatch (#130623)</li>
+<li>ret <code>node.users</code> ved inlining af højere ordens-ops (#133144)</li>
+<li>Forbedre logning for TSConverter (#132082)</li>
+<li>Ret serialisering af OpOverload med SymInt-udgange (#132126)</li>
+<li>Konstruer tom graf, når der ikke er nogen tensorberegning (#129541)</li>
+<li>Ret inline_inbuilt_nn_modules + eksport (#133731)</li>
+</ul>
+<h3>For hver frontend</h3>
+<ul>
+<li>Udfør gensidig optimering med foreach_div (#128433)</li>
+</ul>
+<h3>Fx</h3>
+<ul>
+<li>Løs indeksproblemer i torch.fx.interpreter (#129527)</li>
+<li>Anvend rekursivt muligheder på print_readable (#130268)</li>
+<li>Implementer deepcopy til proxy (#133706, #133470)</li>
+<li>Ret <code>linearize(grad(...))</code>-opkald ved at flytte DCE (#133364)</li>
+<li>Respekter find_all-indstillingen i sekventiel minimeringstilstand (#134339)</li>
+</ul>
+<h3>Jit</h3>
+<ul>
+<li>Bekræft, at node TK_ASSIGN har feltet initialiseret (#127878)</li>
+<li>Rettelser til LLVM 18 og ASAN (#130661, #133623, #134572)</li>
+</ul>
+<h3>Linalg Frontend</h3>
+<ul>
+<li>Ret inputtjek for <code>linalg.lstsq</code> (#130612)</li>
+</ul>
+<h3>mps</h3>
+<ul>
+<li>[MPS] Gør erfinv kompatible for bfloat16 (#128375)</li>
+<li>[MPS] Fix Clamp korrekthed med typepromovering (#130226)</li>
+<li>[MPS] Fix <code>torch.[all|any]</code> til 5+D tensorer (#130542)</li>
+<li>[MPS] Gem philox-tæller som en del af RNG-tilstanden (#130662)</li>
+<li>[MPS] Min og maks. NaN-udbredelsesfix i MPS-backend (#130445)</li>
+<li>[MPS] Ret ikke-nul-advarsel og ret testen (#132127)</li>
+<li>[MPS] Fix SDP-træning (#134719)</li>
+<li>[MPS] Ret bachnorm_2d for kanaler sidst (#134618)</li>
+<li>[MPS] Fix NaNs in triu op (#128575)</li>
+<li>[MPS] Parameteriser group_size i int4_mm test, fix int4mm for group_size &gt; 128 (#129628)</li>
+<li>[MPS] Ret nedbrud, når du kører PyTorch med Metal API-validering slået til (#130377)</li>
+<li>[MPS] LSTM baglæns kerne-løsning på MacOS 14.4+ for at rette korrekthed (#130038)</li>
+<li>[MPS] Ret masked_fill_ i ikke_sammenhængende tilfælde (#131957)</li>
+<li>[MPS] Fix relu for 0-element input case (#133191)</li>
+<li>[MPS] Tilføj en løsning for ikke-nul med store/komplekse input (#126188)</li>
+<li>[MPS] Aktiver batchmatmul for størrelser &gt; 2**32, når tensoren kan opdeles langs batchaksen (#133430)</li>
+</ul>
+<h3>nn</h3>
+<ul>
+<li>Brug nyere <code>toAccumulateType</code>-signatur i <code>Normalization.cpp</code> (#134540)</li>
+</ul>
+<h3>Optim</h3>
+<ul>
+<li>Ret utilsigtet ændring af trinsignaturen, der påvirkede GradScaler-interaktionen (#129933)</li>
+<li>Fjern en introduceret Host &amp; Device Sync In LR Scheduler (#133663)</li>
+<li>Fald tilbage til langsommere foreach_add i optim.step() når is_compiling() for at undgå usporet tensor under grafsporing (#130909)</li>
+</ul>
+<h3>Optimizer-frontend</h3>
+<ul>
+<li>[3/N] Aktiver clang-rydy på fakkel/csrc/induktor (#132101)</li>
+</ul>
+<h3>Profiler</h3>
+<ul>
+<li>[Profiler] Ret profiler_kineto Clang-fejl (#128464)</li>
+<li>[Profiler] Tilføj rang til NCCL Debug Info (#129528)</li>
+<li>[Profiler] Brug end_ns direkte til at oprette FunctionEvent i stedet for at bruge start_ns + duration_ns i pytorch profiler efterbehandling for at kontrollere forælder-barn præcist (#129554)</li>
+<li>[Profiler] ekskluder gpu_user_annotation ved akkumulering af cuda time total (#130733)</li>
+<li>[Memory Snapshot] Få recordAnnotations callback initialisere dovent (#129242)</li>
+<li>[Memory Snapshot] Fix race på alloc_trace vektor - S430480 (#130180)</li>
+<li>[Memory Snapshot] Stop med at duplikere annoteringer til alle device_traces (#130315)</li>
+<li>[Profiler] Tillad record_function kwargs at være ikke-strengværdier (#134893)</li>
+<li>[Profiler] Ret CPU-anmærkning, der overlapper med Python-begivenheder (#129599)</li>
+</ul>
+<h3>Python Frontend</h3>
+<ul>
+<li>Ret Storage.filename for ikke at spore filnavnet, da lageret blev mmap-ed med MAP_PRIVATE (#128725)</li>
+<li>Ret tilladelsesliste for indbyggede elementer til vægte_kun unpickler (#129244)</li>
+<li>Ret div med rounding_mode=&quot;floor&quot;, når division løber over (#129536)</li>
+<li>Ret advarsel, når pickle.load torch. Storage (#130246)</li>
+<li>Ret dtype uoverensstemmelse i lobpcg egen solver (#132762)</li>
+<li>Forebyg en unødvendig enhed -&gt; værtskopi for CuPy-arrays, når du ikke udtrykkeligt indstiller en enhed i torch.as_tensor.  (#132595)</li>
+<li>Fix type promotion for torch.<code>ldexp</code> (#133519)</li>
+<li>Fix 0-dim tensor af kompleks eller bool type til torch.aminmax. (#128404)</li>
+<li>Ret torch.prod vektoriseret sti til bool (#128009)</li>
+</ul>
+<h3>Releng</h3>
+<ul>
+<li>Ret MacOS dobbeltindlæsning af OpenMP runtime (#129473)</li>
+<li>Ret udsættelse af statisk forbundne libstdc++ CXX11 ABI-symboler i Linux-binære filer (#137209)</li>
+<li>Frigiv ingeniørværktøj og CI rettelser. Workflows, Trymerge, Bot Labeler, Mergebot (#128840, #129924, #129500, #128924, #129291, #128842, #129720, #129987, #130570, #132313, #132313,0 #133372, #133861, #131475, #134047, #134711, #134785, #133869)</li>
+</ul>
+<h3>XPU</h3>
+<ul>
+<li>Ret xpu-natlige hjultestfejl (#130742)</li>
+<li>Ret xpu nightly wheel test env (#134395)</li>
+<li>Ret test_sgd_weight_decay_xpu nøjagtighedsfejl (#134744)</li>
+<li>Løs Windows xpu build-problem (#133845)</li>
+<li>Ret tensorudskrivningsadfærd for XPU (#130523)</li>
+<li>Ret tilsidesættende standard CMAKE_CXX_FLAGS på Windows (#135093)</li>
+<li>Fjern dublet XPU-switch-etui i DispatchStub (#132480)</li>
+<li>Hold nul-tjek være kompatibel med forskellige sympy-versioner (#130729)</li>
+<li>Juster udseendet af device_put op i fx_graph genereret til CUDA og XPU, som er afsløret i udgaven #130823 (#132479)</li>
+<li>Rette patch til gammel llvm-pakkefejl til triton xpu (#134204)</li>
+<li>Ret tensorudskrivningsadfærd for XPU (#130523)</li>
+<li>Løs Windows xpu build-problem (#133845)</li>
+<li>Tjek kompileringsstatus før forespørgsel cudnn version i konv (#135332)</li>
+</ul>
+<h3>Nested-Tensor Frontend</h3>
+<ul>
+<li>Standard til inputtensorenhed for as_nested_tensor(t) (#130050)</li>
+<li>Reparer SDPA baglæns for det specielle tilfælde af en NJT med ujævn anden batch-dæmpning og konstant længde (#128349)</li>
+</ul>
+<h3>cuDNN</h3>
+<ul>
+<li>[CUDNN][SDPA] Ret ikke-understøttet trivielt stride-1 transponeringshus (#134031)</li>
+<li>Mindre fejlrettelser til cuDNN SDPA</li>
+</ul>
+<h3>ONNX</h3>
+<ul>
+<li>Ret onnx-konvertering <code>scaled_dot_product_attention</code> (#133314)</li>
+<li>Fix <code>scaled_dot_product_attention</code> med flydevægt (#135594)</li>
+<li>Føj påstandsknudepunkter til ignoreringslisten (#135591)</li>
+</ul>
+<h3>ROCm</h3>
+<ul>
+<li>[ROCm] CUDA_VISIBLE_DEVICES reservemulighed for device_count (#129650)</li>
+<li>[ROCm] Returner korrekt AMDSMI socket_power metric (#130331)</li>
+<li>[ROCm] Tjek understøttede buer, før du indstiller den foretrukne blas-backend til hipblasLT (#128753)</li>
+</ul>
+<h2>Ydeevne</h2>
+<h3>Cuda</h3>
+<ul>
+<li>[pytorch][cuda] Generer kerner til 5x5 filtre ved dybdegående foldning bagud (#129609)</li>
+<li>[fp8 rowwise] Juster fliseheuristikken for at øge perf (#134781)</li>
+</ul>
+<h3>Distribueret</h3>
+<h4>CPU-profiler til distribueret</h4>
+<ul>
+<li>Tilføjet API til dynamisk aktivitetsskift til CPU-profiler (#133353)</li>
+</ul>
+<h3>Dynamo</h3>
+<h4>Kompiler tidsforbedringer</h4>
+<ul>
+<li>Implementer <code>nn.Module.__getattr__</code> manuelt (#129315)</li>
+<li>Implementer <code>nn.Module._call_impl</code> manuelt (#129285)</li>
+<li>Spor <code>torch.nn.Module.parameters</code> manuelt (#129583)</li>
+<li>Optimer beskyttelse til små tupler (#130400)</li>
+<li>Brug dict-tags til at springe vagter over på uforanderlige dict <code>getitem</code>s (#130654)</li>
+<li>Reducer overhead for <code>PolyfilledFunctionVariable.call_function</code> (#134842)</li>
+</ul>
+<h3>Fx</h3>
+<ul>
+<li>Fremskynd fx-grafiteration ved at implementere det i C++ (#128288)</li>
+<li>Fjern unødvendige <code>get_implications</code>-opkald (#128410)</li>
+<li>Implementer en hurtig vej til FakeTensor-frakobling (#131899)</li>
+<li>Optimer <code>Node.__update_args_kwargs</code> (#135076)</li>
+<li>Fjern generatorer i map_aggregate (#135082)</li>
+<li>Omgå brugerdefineret <code>setattr</code> i <code>Node.__init__</code> (#135079)</li>
+</ul>
+<h3>Induktor</h3>
+<ul>
+<li>[Kompiler] Tilføj NEON-implementering til bf16-&gt;fp32 cast (#134297)</li>
+<li>Fjern dtype check/assert for reduktionsvektorisering og understøtte bool for min/max (#132473)</li>
+<li>Understøtte maskeret vektorisering for tail_loop for INT8 datatype (#131155)</li>
+<li>Understøtte vektorisering til torch.argmax/min(float/int64_t)-&gt; int64_t i induktor cpp-backend (#131016)</li>
+<li>Optimer aten.cat-kald af et gentaget element (#132081)</li>
+<li>Fix mm pad-regression - mere konservativ estimering af planbare input (#128909)</li>
+<li>Ugyldig fallback-etui til brugerdefineret sænkning af scanning (#130936)</li>
+<li>Flyt skævhed tilføj til gemm epilog (#130675)</li>
+<li>Tilføj B2B-GEMM ydeevnejustering (#130778)</li>
+<li>Optimer vilkårlig N i cpp pakket gemm skabelon (#130690)</li>
+<li>Forbedre cacheblokering med CPU-oplysninger i cpp GEM-skabelonen (#129348)</li>
+<li>Forbedre trådblokeringsheuristik i cpp gemm (#131024)</li>
+<li>Støt k-skæring til statiske former i cpp gemm (#130821)</li>
+<li>Anvend compute/comm genbestillingspas for at opnå overlapning (#131614)</li>
+<li>Understøtter punktvise mellemknuder i B2B-GEMM (#131685)</li>
+<li>Tilføj sænkning for _scaled_mm, der autotunes mellem ATen-kerner og Triton-kerner (#130422)</li>
+<li>Gem og kør postkompileringstrin i FXGraphCache (#132294)</li>
+<li>Tilføj vektoriseringsunderstøttelse til doubler i induktor-cpp (#131886)</li>
+<li>Understøtter vektorisering til torch.any(bool) -&gt; bool (#132472)</li>
+<li>Forbedringer af ydeevne, præcision og afhængighed til B2B-GEMM (#132354)</li>
+<li>Understøtte use_libdevice_for_f64 for punktvise ops på XPU, juster med CUDA. (#132739)</li>
+<li>Intel GPU Support: Understøtter codegen empty_strided_xpu, juster med #118255 (#126678)</li>
+<li>Flyt GPU_TYPE (den tilgængelige gpu-type, cuda eller xpu) fra (#132740)</li>
+<li>Support _check_triton_bf16_support på XPU. (#132748)</li>
+<li>Flytter mellemliggende tensorer, som er konstrueret på cpu'en, til XPU, når de er sikre, justeres med CUDA. (#132843)</li>
+<li>Understøtte maskeret vektorisering til tail_loop af 2d flisekernen (#130724)</li>
+<li>Forbedre stor bs perf med bedre cacheblokering i cpp gemm (#132729)</li>
+<li>Tilføj automatisk tuning for sparsom semistruktureret MM-operatør (#123742)</li>
+<li>Understøtte vektorisering til atomic add (#131314)</li>
+<li>Spring over cudagraph, hvis der er for mange forskellige størrelser (#131387)</li>
+<li>Forbedre sorteringskernens ydeevne (#131719)</li>
+<li>Tilføj unbind_stack_to_cat_pass (#132542)</li>
+<li>understøtter maskeret vektorisering for tail_loop (#126526)</li>
+<li>Opdater unbind_cat_to_view pass for at inkludere mere komplicerede sager (#132831)</li>
+<li>Udvid split_stack_to_cats, når split og stack har forskellige dæmpninger (#133060)</li>
+<li>Tilføj unbind_stack_to_slices pass (#133420)</li>
+<li>Forbedre kompileringstidsregression fra MemoryDep.normalize (#135070)</li>
+<li>Reducer hukommelsesallokering overhead ved at allokere lokal acc én gang pr. tråd i cpp gemm (#135277)</li>
+<li>Aktiver dynamisk M for k-slicing i cpp gemm (#133447)</li>
+<li>Fremskynd int8-til-float-konvertering på aarch64 (#132676)</li>
+<li>Optimerer cache-nøgleberegning ved at huske enhedsdata til forudsigelig adfærd. (#128366)</li>
+<li>Justerer baglæns kerneblokstørrelser for FlexAttention-modulet. (#128853)</li>
+<li>Opdaterer skabelonindeksering for at bruge broadcasting i stedet for masker i FlexAttention-modulet, hvilket optimerer ydeevnen. (#128938)</li>
+<li>Evaluerer symbolske udtryk under indlæsning af cachelagrede poster, hvilket forhindrer unødvendige beregninger under skrivning. (#128997)</li>
+<li>Tilføjer understøttelse af BF16 matrix multiplikation (micro-gemm) ved hjælp af Advanced Matrix eXtension (AMX) instruktioner tilgængelige i Intel-processorer til ydeevneforbedringer. (#127195)</li>
+<li>Optimerer hukommelsesbrugen ved at undgå materialisering af store sparsomme matricer under baglæns afleveringer i betinget udførelse. (#129043)</li>
+<li>Forbedrer autotuning af FlexAttention ved at sende falske input til blokering af sparsomme indgange. (#129915)</li>
+<li>Reducerer unødvendige tensor-metadata i AOTAutogradCache for at forbedre ydeevnen. (#128583)</li>
+<li>Introducerer en caching-mekanisme til prækompileringsfunktioner for at undgå redundant kompilering. (#130350)</li>
+<li>Opdaterer sløjferækkefølgen til at ske efter fusion i induktor. (#126254)</li>
+<li>Sikrer, at icx indbyggede matematikbiblioteker er forudindlæst i kompileringsprocessen. (#134870)</li>
+<li>Konverterer addmm til en nedbrydningsoperation i stedet for en fallback for bedre ydeevne. (#134823)</li>
+<li>Tilføjer understøttelse af vektorisering i haleløkken for dynamiske former i induktor. (#131745)</li>
+<li>Optimerer template_buffer-brugen ved at introducere en lokal akkumulator, når bufferen har flere brugere. (#135081)</li>
+<li>Maksimerer brugen af tilgængelige bits til BF16/FP16 vektorisering i CPU-operationer. (#126502)</li>
+<li>Indstiller direkte meta.val for effektiv batchfusion under aten operationer. (#135078)</li>
+<li>Forbedrer ydeevnen ved at tune INT8 AMX WoQ mikrokernen til CPU. (#134832)</li>
+<li>Justerer flisefaktoren for datatyper med lavere præcision (f.eks. BF16, FP16) i induktorens C++-backend for at optimere ydeevnen. (#133830)</li>
+<li>Forbedrer cache-blokeringsmekanismer til dynamisk matrixmultiplikationer. (#131306)</li>
+<li>Løser problemer med sløjfeopdelingsoptimeringer i induktor-backend. (#135303)</li>
+<li>Tilføjer forbedrede cache-blokerende konfigurationer til dynamiske former i GEMM-operationer. (#133538)</li>
+<li>Optimerer brugen af tensorkerne under matrixmultiplikationer i FlexAttention. (#135168)</li>
+<li>Refaktorerer hukommelsesbrugsmønstre i LoopBody for at forbedre effektiviteten. (#135286)</li>
+<li>Introducerer en hurtig vej til at udtrække læse/skrive information uden at kræve fuld sporing, hvilket forbedrer ydeevnen. (#135377)</li>
+<li>Bruger direkte tomme tensorer med skridt i CUDA-grafer under kopioperationer for effektivitet. (#130777)</li>
+<li>Problemet Løs kompileringstidsregression ved at cache get_gpu_type adresserer en betydelig kompileringstidsregression i induktor ved at cache resultaterne af GPU-typeforespørgsler, hvilket reducerer behovet for gentagne opkald til nvidia-smi. Dette fører til væsentlige præstationsforbedringer, især for job, der involverer kollektive operationer (#128363)</li>
+<li>Problemet Introducer heuristic for mixed_mm på A100 tilføjer en heuristik for blandede matrix-multiplikationer, specifikt for A100 GPU'en, hvilket forbedrer ydeevnen betydeligt i visse konfigurationer ved at tune heuristikken til at overgå eksisterende løsninger. (#128232)</li>
+<li>Problemet Improve codegen for ops.masked in triton forbedrer kodegenerering for maskerede operationer i Triton-backend, hvilket sikrer bedre ydeevne og korrekthed for disse operationer i PyTorch-induktoren. (#128054)</li>
+<li>Problemet Aktiver shape_padding-multiplikatorjustering giver mulighed for justering af shape_padding_multiplier-værdien i PT2 for at forbedre query-per-second (QPS) ydeevne baseret på specifikke konfigurationer. (#128346)</li>
+<li>Problemet Emit strided block pointer fra ModularIndexing og FloorDiv forbedrer effektiviteten af indeksering i multi-dimensionelle tensorer ved at udsende blokpointere i stedet for at stole på division og modulo operationer. Denne forbedring optimerer ydeevnen, især for arbejdsbelastninger, der involverer strided tensor-adgangsmønstre. (#127342)</li>
+<li>Problemet Gør tl.atomic_add afslappet ændrer atomadditionsoperationen i Triton til at bruge afslappet hukommelsesbestilling i stedet for at erhverve/frigive synkronisering, hvilket forbedrer ydeevnen uden at ofre korrektheden, hvor streng hukommelsessynkronisering er unødvendig. (#129133)</li>
+<li>Problemet med eliminering af lineær tid død node optimerer induktorens død kode eliminering ved at sikre døde noder fjernes i lineær tid, hvilket forbedrer eksekveringseffektiviteten i PyTorchs beregningsgrafer.  (#129082)</li>
+<li>Problemet Tilføj sænkning og kodegen til aten.sort implementerer sænkning og kodegenerering for aten.sort i PyTorchs induktor, hvilket forbedrer udførelsen af sorteringsoperationer ved at optimere dem til Triton-kerner under specifikke størrelsestærskler. (#128458)</li>
+<li>Problemet Fallback to eager if re-record for mange gange sikrer, at hvis en CUDAGraph genoptager en funktion for ofte (mere end cudagraph_max_recording), falder PyTorch tilbage til den ivrige eksekveringstilstand, hvilket forhindrer ydeevneforringelse fra overdreven genoptagelse.(#129349)</li>
+<li>Problemet Genplacering bør ignorere copy_ noder, hvor det muterede argument ikke læses, opdaterer genplaceringspasset i induktor-backend for at springe unødvendige clone()-operationer over, når den oprindelige tensorværdi ikke er nødvendig. Dette forbedrer ydeevnen ved at undgå overflødige operationer, især for brugerdefinerede operationer og Triton-kerner.  (#130866)</li>
+<li>Problemet Undgå <code>OpOverloadPacket.__getattr__</code>-kald i induktorsænkning løser ineffektivitet forårsaget af for mange opkald til <code>__getattr__</code> under induktorsænkning. Ved at undgå disse opkald forhindrer patchen unødvendige undtagelser, der sænker kompileringen, hvilket forbedrer den samlede ydeevne. (#131348)</li>
+<li>Problemet Always realiser sigmoid for CPU modificerer induktor-backend for at sikre, at sigmoid realiseres i CPU-operationer, svarende til hvordan exp håndteres. Denne opdatering forbedrer ydeevnen ved at forhindre gentagen beregning af exp i indlejrede loops under inferensopgaver, især for modeller som LLaMA2. (#128339)</li>
+<li>Problemet bf16/fp16 gemm-skabelon beregnet med fp32 genintroducerer GEMM-skabelonen til beregning med blandet præcision, hvilket tillader bf16- og fp16-værdier at blive beregnet ved hjælp af fp32-præcision i PyTorchs induktor-backend. Dette forbedrer nøjagtigheden og stabiliteten for matrixmultiplikationer, der involverer datatyper med lavere præcision. (#128472)</li>
+</ul>
+<h3>mps</h3>
+<ul>
+<li>[MPS] GGML inspireret int8 MM Metal shader (#127646)</li>
+<li>[MPS] Fused Adam &amp; AdamW (#127242)</li>
+<li>[MPS] Fused SGD optimizer (#129350)</li>
+</ul>
+<h3>Profiler</h3>
+<ul>
+<li>[Profiler] Tilføj TSC Clock Callback til CUPTI (#125036)</li>
+<li>[Profiler] Kun parse kineto-anmodninger og bygge træ, når det kræves (#132713)</li>
+</ul>
+<h3>Kvantisering</h3>
+<ul>
+<li>Fremskynd <code>torch.ops.decomposed.dequantize_per_channel</code> (#132828)</li>
+<li>Fremskynd <code>torch.ops.decomposed.quantize_per_channel</code> (#133029)</li>
+<li>Aktiver optimeret dynamisk kvantisering på aarch64 (#126687)</li>
+</ul>
+<h3>cuDNN</h3>
+<ul>
+<li>[cuDNN][SDPA] cherrypick Support attn_bias i cuDNN (#130482)
+<ul>
+<li>cuDNN SDPA understøtter nu vilkårlig fuldt materialiseret vilkårlig bias (masker)</li>
+</ul>
+</li>
+</ul>
+<h3>Sparsom frontend</h3>
+<ul>
+<li>Forbedre addmm (dense, BSR) ydeevne på specifikke former og GPU'er (#132646)</li>
+</ul>
+<h2>Dokumentation</h2>
+<h3>Autograd frontend</h3>
+<ul>
+<li>Forbedre ordlyden af <code>torch.inference_mode</code>-dokumentationen (#132321, #130307)</li>
+<li>Lavet <code>torch.autograd.graph.register_multi_grad_hook</code> returtype <code>RemovableHandle</code> (#132074)</li>
+</ul>
+<h3>Distribueret</h3>
+<h4>TorchElastic</h4>
+<ul>
+<li>Tilføjet docstring til <code>torch.distributed.elastic.utils.distributed.get_free_port</code>-funktionen (#128133)</li>
+<li>Tilføjet docstring til <code>construct_and_record_rdzv_event()</code> (#128189)</li>
+</ul>
+<h4>c10d</h4>
+<ul>
+<li>Tilføjet noter om samme størrelse tensorer til <code>dist.gather()</code> (#128676)</li>
+<li>Rettet <code>DDPLoadBalancingPlanner</code> docstring (#134044)</li>
+<li>Renset op i <code>distributed/CONTRIBUTING.md</code> (#128450)</li>
+<li>Forklaret advarsel for samtidig PG-brug (#131895)</li>
+<li>Rettet tastefejl i dokumenter af <code>all_gather</code> (#133066)</li>
+<li>Tilføj dokumenter til ENV-variabler <code>TORCH_NCCL_ASYNC_ERROR_HANDLING</code> - <code>TORCH_NCCL_TRACE_CPP_STACK</code> og <code>TORCH_NCCL_COORD_CHECK_MILSEC</code> (#132920)</li>
+</ul>
+<h4>DeviceMesh</h4>
+<ul>
+<li>Opdateret udskæringsdokumentation til at inkludere n-D og ikke-kontinuerlig udskæring (#132311)</li>
+</ul>
+<h4>DTensor</h4>
+<ul>
+<li>Forbedrede dokumenter og kommentarer i <code>DTensor</code> (#132683, #133149, #133306)</li>
+</ul>
+<h4>Rørføring</h4>
+<ul>
+<li>tilføjet en lille logningssektion til dokumenter (#129368)</li>
+</ul>
+<h3>Dynamo</h3>
+<ul>
+<li>Skift referencer fra gammel brugerdefineret ops-landingsside til ny landingsside (#129178)</li>
+<li>Peg C++ tilpasset autograd funktion sporingsfejl til google doc (#134514)</li>
+<li>Foreslå at bruge <code>pytree</code>, når grafen brydes på <code>optree</code> (#131827)</li>
+</ul>
+<h3>Fx</h3>
+<ul>
+<li>Dokumenter torch.fx.annotate.annotate-funktionen (#128337)</li>
+<li>Ret tastefejl i <code>torch/fx/passes/README.md</code> (#134078)</li>
+<li>Tilføj docstring til torch.fx.operator_schemas.create_type_hint (#128139)</li>
+<li>Ret link til dynamo i fakkel/fx readme (#130233)</li>
+</ul>
+<h3>Induktor</h3>
+<ul>
+<li>Tilføj en 'til'-metode til at flytte til og fra enhed til BlockMask (#132087)</li>
+<li>Opdater max-autotune dokumentation for CPU (#134986)</li>
+<li>Ret stavefejl (#128258, #128587)</li>
+<li>Forbedrer dokumentationen til oprettelse af blokmasker for bedre at forklare dens brug og struktur. (#130649)x</li>
+</ul>
+<h3>pyt</h3>
+<ul>
+<li>Dokumenter torch.jit.frontend.get_jit_class_def-metoden (#128391)</li>
+<li>Dokument <code>torch.jit.frontend.get_default_args</code> (#128408)</li>
+<li>Dokument c10::AliasAnalysisKind::CONSERVATIVE (#130765)</li>
+</ul>
+<h3>Linalg Frontend</h3>
+<ul>
+<li>Ret en tastefejl i <code>solve_triangular</code> og <code>householder_product</code> (#129766, #124279)</li>
+</ul>
+<h3>mps</h3>
+<ul>
+<li>[MPS] Tilføj mps miljøvariabel tabel (#129008)</li>
+<li>[MPS] Tilføj mps profiler env vars til dokumenter (#129552)</li>
+</ul>
+<h3>nn</h3>
+<ul>
+<li>Ret en lille tastefejl i docstring i <code>nn.ParameterList</code> (#129193)</li>
+<li>Ret max_norm værdien i en note for <code>nn.Embedding</code> (#129687)</li>
+<li>Tilføj bemærkning om initialiseringer af transponeret vægt i <code>nn.init</code> (#130122)</li>
+<li>Ret et eksempel på udsendelsesfejl af <code>attn_bias</code> og <code>attn_mask</code> for <code>nn.functional.scaled_dot_product_attention</code> (#130209)</li>
+<li>Fix eksempel for <code>convert_conv3d_weight_memory_format</code> (#131742)</li>
+<li>Ret dokumentstreng for clip_grad_norm_ til (#133406)</li>
+<li>Ret dokumenter til L1Loss og MSELoss (#133501)</li>
+</ul>
+<h3>Optim</h3>
+<ul>
+<li>Forbedre docstrings for Learning Rate Scheduler (#128679, #130306, #132482)</li>
+<li>Dokumentoptimeringskroge på Optimizer-basisklasse (#131628)</li>
+<li>Tilføj en reference til LRSscheduler-klassen fra main torch.optim doc (#133243)</li>
+<li>Gør optim.swa.util-indhold tilgængeligt fra torch.optim-dokumentet (#133393)</li>
+<li>Forbedre docstrings til Optimizer (#129086, #135384)</li>
+</ul>
+<h3>Optimizer-frontend</h3>
+<ul>
+<li>[NeuralNetInference] Få iOS-builds frem (#131917)</li>
+</ul>
+<h3>Profiler</h3>
+<ul>
+<li>[Profiler] Dokumenter torch.cuda.profiler.profile-funktionen (#128216)</li>
+<li>[Profiler] Dokument <code>torch.cuda.profiler.start</code> (#128098)</li>
+</ul>
+<h3>Python Frontend</h3>
+<ul>
+<li>Fjern unøjagtig enten float32- eller float64-sætning fra set_default_type (#128192)</li>
+<li>Tilføj docstring til funktionen torch.typename (#128129)</li>
+<li>Tilføj dokumentation for automatisk blandet præcision til xpu-backend (#127276)</li>
+<li>Tilføj eksempel for torch.serialization.add_safe_globals (#129396)</li>
+<li>Ret gengivelse af Tensor.module_load doc (#130489)</li>
+<li>Rette dokumentation for tensor.repeat. (#131195)</li>
+<li>Ret gengivelse af unicode-tegnene (#134597)</li>
+<li>Ret dokumentation til <code>torch.nn.utils.rnn.pack_padded_sequence</code> (#135417)</li>
+<li>Tilføj docstring til funktionen torch.serialization.default_restore_location (#128132)</li>
+<li>Opdater <code>torch.nanmean</code> docstring for at nævne input dtype-krav (#128155)</li>
+<li>Ret reference til <code>Multinomial</code>-klassen i torch.multinomial dokumentation (#131904)</li>
+<li>Forbedre <code>torch.stack</code> eksempelkode, så den kan reproduceres (#133857)</li>
+</ul>
+<h3>Releng</h3>
+<ul>
+<li>Slettede forældede og vildledende oplysninger fra .ci/pytorch/README.md (#131502)</li>
+</ul>
+<h3>XPU</h3>
+<ul>
+<li>Tilføjelse af en note til Kom godt i gang med PyTorch på Intel GPU'er (#127872)</li>
+<li>Løs problemer med installationsfejl i requirements.txt på Windows (#136893)</li>
+<li>Tilføj xpu til forstærker (#127276)</li>
+<li>Tilføj xpu til <code>torch.compile</code> (#127279)</li>
+<li>Opdater forstærkereksempel til device-agnostic (#127278)</li>
+<li>Tilføj xpu til <code>torch.tensors</code> (#127280)</li>
+<li>Introducer konceptet med acceleratorer til PyTorch doc (#129363)</li>
+</ul>
+<h3>Sparsom frontend</h3>
+<ul>
+<li>Definer <strong>nul-bevarende unære funktioner</strong> (#130804)</li>
+</ul>
+<h3>ONNX</h3>
+<ul>
+<li>Opdater brug af falsk tilstand i onnx-dokumenter (#135512)</li>
+<li>Forbedre kommentarer (#128083, #128171, #128082)</li>
+</ul>
+<h2>Udviklere</h2>
+<h3>Distribueret</h3>
+<h4>c10d</h4>
+<ul>
+<li>Udsat <code>set_thread_name</code> til Python og sæt trådnavne (#128448)</li>
+<li>Tilføjet bedre logning for <code>Socket</code> og <code>TCPStore</code>: (#128673)</li>
+<li>Rettet pyi-annotering til <code>ProcessGroupNCCL.Options</code> (#130957)</li>
+<li>Tilføjet <code>dump_traceback</code> handler til kontrolplan (#128904)</li>
+<li>Tilføjet logfiler, når vi sover i <code>ProcessGroupNCCL</code> (#129197)</li>
+<li>Introducerede et hjælpeprogram til at detektere DMA-forbindelse mellem enheder (#129510)</li>
+<li>Dukkede bedre fejlmeddelelse på 0 bytes (#130056)</li>
+<li>Logget port på fejl inde i <code>TCPStoreLibUvBackend</code> (#130797)</li>
+<li>Tilføjet en advarselsmeddelelse i kommentaren om cuda hang (#130844)</li>
+<li>Ændret til LOG-fejl i stedet for info i enhedstjek (#131483)</li>
+<li>Tilføj bedre log-on-ventetimeout i <code>TCPStore</code> (#131808)</li>
+<li>Rettet pyi-annotering til <code>ProcessGroupGloo.Options</code> (#132080)</li>
+<li>Tilføjet en ny API for at tilføje flygtig timeout for én lokal rang, og timeouten nulstilles, når det første kollektiv slutter (#130905)</li>
+<li>Brug <code>pg_id</code> i stedet for <code>pg_name</code> til at logge præfiks (#132058)</li>
+<li>Tilføjet mellemrum mellem PG ID og PG UID (#133497)</li>
+<li>Styr logning af c++-spor med et flag i <code>ProcessGroupNCCL</code> (#133490)</li>
+<li>Gjorde NCCL PG fejlmeddelelser mere præcise og enklere (#134017, #134036)</li>
+<li>Brugte ventetællere i stedet i <code>TCPStore</code> (#135283)</li>
+<li>Skiftet LOG-niveau fra FEJL til ADVARSEL for <code>TCPStore</code>-fejl (#134349)</li>
+</ul>
+<h4>DTensor</h4>
+<ul>
+<li>Inkluderet masker i krydsmaske-fejlmeddelelse (#130454)</li>
+<li>Tilføjet <code>dtensor</code> til <code>TORCH_LOGS</code> (#129512)</li>
+</ul>
+<h4>FDSP</h4>
+<ul>
+<li>Fjernede spam-logfiler i <code>_runtime_utils.py</code> (#129967)</li>
+</ul>
+<h4>FDSP2</h4>
+<ul>
+<li>Tilføjet <code>TORCH_LOGS=+fsdp</code> til at logge kroge (pre/post forward/backward) og FQN (_init_fqns) (#128663)</li>
+</ul>
+<h4>DSD</h4>
+<ul>
+<li>Fangede læser-, skribent- og planlæggerkomponenter i DCP API loggeren (#129548)</li>
+</ul>
+<h4>TorchElastic</h4>
+<ul>
+<li>Fixed torchrun log-meddelelse (#131652)</li>
+<li>Fast stdout / stderr-indtastning i <code>SubprocessHandler</code> (#132071)</li>
+<li>Tilføjet advarsel, når brugere forsøger at sende et <code>use_libuv</code>-argument til <code>create_c10d_store</code> (#135062)</li>
+</ul>
+<h3>Fx</h3>
+<ul>
+<li>Tilføj bits16 til grafen dtype_abbrs (#130339)</li>
+</ul>
+<h3>Optim</h3>
+<ul>
+<li>Tilføj <code>__all__</code> til torch.optim for at definere offentlig grænseflade (#131959)</li>
+<li>Fjern cirkulær import, der kommer fra torch.optim._multi_tensor (#128875)</li>
+</ul>
+<h3>Optimizer-frontend</h3>
+<ul>
+<li>[pytorch][counters] DynamicCounter (#132166)</li>
+</ul>
+<h3>Releng</h3>
+<ul>
+<li>Bedre teknik, Ruff fnugforbedringer, bedre fejlmeddelelser (#130199, #133200, #129374, #129809, #129752, #129753, #131547, #130139)</li>
+</ul>
+<h3>XPU</h3>
+<ul>
+<li>Skift conda til miniforge for xpu-billeder (#134455)</li>
+<li>Aktiver python 3.13 for xpu natlig build (#133670)</li>
+<li>Opdater xpu cd brugt driver til rullende version (#133454)</li>
+<li>Skift xpu nightly build tilbage til ABI=0 (#132854)</li>
+<li>Deaktiver xpu kineto build (#133069)</li>
+<li>Skift xpu ci build runner type for at reducere byggetiden (#130922)</li>
+<li>Tilføj pytorch xpu-hjul indbygget hver nat (#129560)</li>
+<li>Tilføj triton xpu hjul build (#129730)</li>
+<li>Deaktiver Kineto PTI kun på Windows (#134620)</li>
+<li>Opdater Intel Triton til frigivelse/2.5.0 (#134074)</li>
+<li>Brug større instans til at bygge triton whl (#135201)</li>
+<li>Indstil make triton install pre-built whl som standard (#130313)</li>
+<li>Tilføj <code>xpu_cmake_macros.h</code> til xpu build (#132847)</li>
+</ul>
+<h3>ONNX</h3>
+<ul>
+<li>Fjern beartype-brug (#130484)</li>
+</ul>
+<h2>Sikkerhed</h2>
+<h3>Induktor</h3>
+<ul>
+<li>slap af foreningstjek, når størrelseslignende symboler kan være 0 (#133112)</li>
+</ul>
+<h3>Linalg Frontend</h3>
+<ul>
+<li>Tving inkonsistent-manglende-tilsidesættelse for fakkelmål (#130010)</li>
+</ul>
+<h3>Optimizer-frontend</h3>
+<ul>
+<li>[torch][take2] Implement BFloat16 <code>__hip_bfloat16</code> overbelastninger (#132234)</li>
+</ul>
+<h3>Kvantisering</h3>
+<ul>
+<li>Hipify Pytorch3D (#133343)</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Kilde</strong> <a href="https://github.com/pytorch/pytorch">pytorch/pytorch</a> · <code>v2.5.0</code> · 2024-10-17 · <a href="https://github.com/pytorch/pytorch/releases/tag/v2.5.0">upstream release</a>
+<em>Ordret spejlet til indeksering. Alle rettigheder tilhører upstream-projektet.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note&#39;er kommer fra opstrømsprojektet og opbevares i sin helhed nedenfor. Opgraderingsdommen, diagrammet og analysen på denne side er skrevet af STAGS. Ophavsretten forbliver hos upstream-forfatterne. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/pytorch/2.5.1"> <span class="k">← Næste</span> <span class="t">v2.5.1</span> </a> <a href="/releases/pytorch/2.4.1"> <span class="k">Tidligere →</span> <span class="t">v2.4.1</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/pytorch/pytorch/releases/tag/v2.5.0" target="_blank" rel="noopener"> <span>Original på GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/pytorch/pytorch" target="_blank" rel="noopener"> <span>pytorch/pytorch</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">På denne side</summary> <nav> <a href="#" class>Højdepunkter</a><a href="#" class="lv3">BETA-FUNKTIONER</a><a href="#" class="lv3">PROTOTYPEFUNKTIONER</a><a href="#" class>Baglæns Inkompatible ændringer</a><a href="#" class="lv3">Distribueret</a><a href="#" class="lv3">Eksporter</a><a href="#" class="lv3">Induktor</a><a href="#" class="lv3">mps</a><a href="#" class="lv3">nn</a><a href="#" class="lv3">Optimizer-frontend</a><a href="#" class="lv3">Python Frontend</a><a href="#" class="lv3">ONNX</a><a href="#" class>Afskrivninger</a><a href="#" class="lv3">Dynamo</a><a href="#" class="lv3">Eksporter</a><a href="#" class="lv3">Induktor</a><a href="#" class="lv3">Releng</a><a href="#" class="lv3">ONNX</a><a href="#" class>Nye funktioner</a><a href="#" class="lv3">Autograd frontend</a><a href="#" class="lv3">Distribueret</a><a href="#" class="lv3">Dynamo</a><a href="#" class="lv3">Eksporter</a><a href="#" class="lv3">Induktor</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Versionshistorik</summary> <ul class="rail-list"> <li> <a href="/releases/pytorch/2.15.0"> <span class="v">v2.15.0</span> <span class="d">26-10-28</span> </a> </li><li> <a href="/releases/pytorch/2.14.1"> <span class="v">v2.14.1</span> <span class="d">26-09-30</span> </a> </li><li> <a href="/releases/pytorch/2.14.0"> <span class="v">v2.14.0</span> <span class="d">26-09-02</span> </a> </li><li> <a href="/releases/pytorch/2.13.0"> <span class="v">v2.13.0</span> <span class="d">26-07-08</span> </a> </li><li> <a href="/releases/pytorch/2.12.1"> <span class="v">v2.12.1</span> <span class="d">26-06-18</span> </a> </li><li> <a href="/releases/pytorch/2.12.0"> <span class="v">v2.12.0</span> <span class="d">26-05-13</span> </a> </li><li> <a href="/releases/pytorch/2.11.0"> <span class="v">v2.11.0</span> <span class="d">26-03-23</span> </a> </li><li> <a href="/releases/pytorch/2.10.0"> <span class="v">v2.10.0</span> <span class="d">26-01-21</span> </a> </li> </ul> <a href="/da/releases/pytorch" class="mono rail-all"> Se alle 20 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/da/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Open-source release intelligence, udgivet dagligt.</p> </div> <div class="footer-col"> <h3>Se</h3> <ul> <li><a href="/da/releases">Udgivelser</a></li> <li><a href="/da/projects">Projekter</a></li> <li><a href="/da/releases.xml">RSS feed</a></li> </ul> </div> <div class="footer-col"> <h3>Arkiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">kinesisk arkiv</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Tekniske noter</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Privatlivspolitik</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note&#39;er tilhører deres upstream-projekter.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Søg udgivelser"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Søg efter udgivelser, projekter, versioner..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>
